@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 8: Electric Charges, Fields, and Gauss's Law | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Practice problems with Socratic hints for AP Physics C: E&amp;M Unit 8: electric charge, force, fields, flux, and Gauss's law.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="unit-8.html" aria-current="page">Unit 8</a>
+      <a href="unit-9.html">Unit 9</a>
+      <a href="unit-10.html">Unit 10</a>
+      <a href="formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Unit 8: Electric Charges, Fields, and Gauss's Law</h1>
+  <p class="lede">Exam weighting: 15&ndash;25%. Problems run from single-idea warm-ups to calculus-based challenges. Try each problem before opening a hint. Each hint is a question; answer it for yourself before opening the next one.</p>
+
+  <table class="topic-table">
+    <tr><td>8.1</td><td>Electric Charge and Electric Force</td></tr>
+    <tr><td>8.2</td><td>Conservation of Electric Charge and the Process of Charging</td></tr>
+    <tr><td>8.3</td><td>Electric Fields</td></tr>
+    <tr><td>8.4</td><td>Electric Fields of Charge Distributions</td></tr>
+    <tr><td>8.5</td><td>Electric Flux</td></tr>
+    <tr><td>8.6</td><td>Gauss's Law</td></tr>
+  </table>
+
+  <div class="toolbar" data-level-filter>
+    <span class="label">Show:</span>
+    <button type="button" data-level="all">All levels</button>
+    <button type="button" data-level="1">Level 1</button>
+    <button type="button" data-level="2">Level 2</button>
+    <button type="button" data-level="3">Level 3</button>
+    <button type="button" data-level="4">Level 4</button>
+    <span class="progress" data-unit-progress></span>
+  </div>
+
+  <!-- ===================== LEVEL 1 ===================== -->
+  <section class="level-section" data-level="1" id="level-1">
+    <h2>Level 1: Warm-up</h2>
+    <p class="level-note">One idea at a time: scaling, definitions, and single-step reasoning.</p>
+
+    <article class="problem" id="u8-01">
+      <div class="problem-head"><span class="num">Problem 1</span><span class="title">Scaling Coulomb's law</span><span class="tag">Topic 8.1</span><span class="tag">Multiple choice</span></div>
+      <p>Two small spheres with charges \(+q\) and \(+4q\) are a distance \(r\) apart and exert electrostatic forces of magnitude \(F\) on each other. The charges are changed to \(+3q\) and \(+2q\), and the spheres are moved so that they are \(2r\) apart. What is the magnitude of the new force?</p>
+      <ol class="choices" data-answer="B">
+        <li>\(\dfrac{3}{2}F\)</li>
+        <li>\(\dfrac{3}{8}F\)</li>
+        <li>\(\dfrac{3}{4}F\)</li>
+        <li>\(6F\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Coulomb's law, \(F = k|q_1q_2|/r^2\), has two ingredients that change here. What are they? Does anything else in the equation change?</p></div>
+        <div class="hint"><p>Before the change, the product of the charges is \(4q^2\). What is the product after the change? By what factor did the product change?</p></div>
+        <div class="hint"><p>The distance doubled. Because force depends on \(1/r^2\), does doubling \(r\) cut the force in half, or by some other factor?</p></div>
+        <div class="hint"><p>Multiply your two factors together. Is the result bigger or smaller than 1? Does that match your sense that the spheres are now farther apart but carry a bit more charge?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> \(F \propto q_1q_2/r^2\). The charge product goes from \(4q^2\) to \(6q^2\), a factor of \(\tfrac32\). The distance factor is \(1/2^2 = \tfrac14\). So \(F' = \tfrac32\cdot\tfrac14 F = \tfrac38F\).</p>
+        <p>Common trap: \(\tfrac34F\) comes from dividing by 2 instead of by \(2^2\).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-02">
+      <div class="problem-head"><span class="num">Problem 2</span><span class="title">Sharing charge by contact</span><span class="tag">Topic 8.2</span><span class="tag">Multiple choice</span></div>
+      <p>Three identical small metal spheres sit on insulating stands. Sphere A carries \(+6.0\ \text{nC}\), sphere B carries \(-2.0\ \text{nC}\), and sphere C is neutral. Sphere A is touched to sphere B and then separated. Sphere B is then touched to sphere C and separated. What is the final charge on sphere C?</p>
+      <ol class="choices" data-answer="D">
+        <li>\(0\)</li>
+        <li>\(+\dfrac43\ \text{nC}\)</li>
+        <li>\(+2.0\ \text{nC}\)</li>
+        <li>\(+1.0\ \text{nC}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>When A and B touch, they act like one conductor. Is charge created or destroyed, or is the total conserved? What is the total charge of A and B together?</p></div>
+        <div class="hint"><p>A and B are identical. If nothing distinguishes them, how should that total be split when they separate?</p></div>
+        <div class="hint"><p>Now B carries the charge you just found and C is neutral. Apply the same reasoning to the B and C pair. What total do they share?</p></div>
+        <div class="hint"><p>Check yourself: add the final charges on A, B, and C. Does the sum equal the original total of \(+4.0\ \text{nC}\)?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> A and B share \(+6.0 - 2.0 = +4.0\ \text{nC}\), so each ends with \(+2.0\ \text{nC}\). B and C then share \(+2.0\ \text{nC}\), so each ends with \(+1.0\ \text{nC}\). Final charges: A \(= +2.0\), B \(= +1.0\), C \(= +1.0\ \text{nC}\), which sum to \(+4.0\ \text{nC}\) as required.</p>
+        <p>Common trap: \(+\tfrac43\ \text{nC}\) assumes all three spheres touch at the same time.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-03">
+      <div class="problem-head"><span class="num">Problem 3</span><span class="title">Holding up an oil drop</span><span class="tag">Topic 8.3</span><span class="tag">Multiple choice</span></div>
+      <p>A tiny oil drop of mass \(3.2\times10^{-15}\ \text{kg}\) carries a charge of \(-4.8\times10^{-19}\ \text{C}\). Which uniform electric field will hold the drop at rest? Use \(g = 9.8\ \text{m/s}^2\).</p>
+      <ol class="choices" data-answer="D">
+        <li>\(6.5\times10^{4}\ \text{N/C}\), directed upward</li>
+        <li>\(1.5\times10^{-5}\ \text{N/C}\), directed downward</li>
+        <li>\(1.5\times10^{-5}\ \text{N/C}\), directed upward</li>
+        <li>\(6.5\times10^{4}\ \text{N/C}\), directed downward</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Sketch the forces on the drop. If it stays at rest, what must be true about the net force?</p></div>
+        <div class="hint"><p>Gravity pulls down. In which direction must the electric force point?</p></div>
+        <div class="hint"><p>Since \(\vec F = q\vec E\), how does the direction of the force on a <em>negative</em> charge compare with the direction of the field?</p></div>
+        <div class="hint"><p>Set the magnitudes equal, \(|q|E = mg\), and solve for \(E\). Sanity check: should a field that supports a drop carrying only three electrons' worth of charge be large or small?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> \(E = \dfrac{mg}{|q|} = \dfrac{(3.2\times10^{-15})(9.8)}{4.8\times10^{-19}} \approx 6.5\times10^{4}\ \text{N/C}\). The electric force must point up. Because the charge is negative, the field points opposite the force: downward.</p>
+        <p>Common traps: choice A has the right magnitude but gives the force direction instead of the field direction. Choices B and C invert the ratio.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-04">
+      <div class="problem-head"><span class="num">Problem 4</span><span class="title">Flux through a tilted sheet</span><span class="tag">Topic 8.5</span><span class="tag">Multiple choice</span></div>
+      <p>A flat rectangular sheet measuring \(0.30\ \text{m}\) by \(0.20\ \text{m}\) sits in a uniform electric field of magnitude \(400\ \text{N/C}\). The field makes an angle of \(60^\circ\) with the <em>plane</em> of the sheet. What is the magnitude of the electric flux through the sheet?</p>
+      <ol class="choices" data-answer="C">
+        <li>\(0\)</li>
+        <li>\(12\ \text{N}{\cdot}\text{m}^2/\text{C}\)</li>
+        <li>\(21\ \text{N}{\cdot}\text{m}^2/\text{C}\)</li>
+        <li>\(24\ \text{N}{\cdot}\text{m}^2/\text{C}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Flux uses the area vector, which points perpendicular to the surface. Is the \(60^\circ\) in this problem measured from the surface or from its area vector?</p></div>
+        <div class="hint"><p>If the field makes \(60^\circ\) with the plane, what angle does it make with the normal to the plane?</p></div>
+        <div class="hint"><p>Think about the extremes first. What is the flux if the field is parallel to the sheet? Perpendicular to it? Should your answer be closer to zero or closer to \(EA\)?</p></div>
+        <div class="hint"><p>Now use \(\Phi_E = EA\cos\theta\) with \(\theta\) measured from the normal.</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> The angle from the normal is \(90^\circ - 60^\circ = 30^\circ\). \(\Phi_E = (400)(0.30\times0.20)\cos30^\circ \approx 21\ \text{N}{\cdot}\text{m}^2/\text{C}\). Since the field is mostly perpendicular to the sheet, the flux is close to the maximum \(EA = 24\ \text{N}{\cdot}\text{m}^2/\text{C}\).</p>
+        <p>Common trap: \(12\ \text{N}{\cdot}\text{m}^2/\text{C}\) uses \(\cos60^\circ\), treating the angle as if it were measured from the normal.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 2 ===================== -->
+  <section class="level-section" data-level="2" id="level-2">
+    <h2>Level 2: Core skills</h2>
+    <p class="level-note">Two-step problems: vector superposition, symmetry, and standard Gauss's law setups.</p>
+
+    <article class="problem" id="u8-05">
+      <div class="problem-head"><span class="num">Problem 5</span><span class="title">Net force from two neighbors</span><span class="tag">Topic 8.1</span><span class="tag">Multiple choice</span></div>
+      <p>Three point charges sit at three corners of a square of side \(a\). Charge \(+q\) is at corner O, a second \(+q\) is a distance \(a\) to the right of O, and a charge \(-q\) is a distance \(a\) above O. Which gives the magnitude and direction of the net electrostatic force on the charge at O? (Here \(k = 1/4\pi\varepsilon_0\).)</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 260 190" width="260" role="img" aria-label="Charge plus q at the origin O, plus q a distance a to the right, minus q a distance a above.">
+          <g stroke="currentColor" fill="none" stroke-width="1.2" stroke-dasharray="4 4">
+            <line x1="60" y1="150" x2="190" y2="150"/>
+            <line x1="60" y1="150" x2="60" y2="20"/>
+            <line x1="190" y1="150" x2="190" y2="20" opacity="0.4"/>
+            <line x1="60" y1="20" x2="190" y2="20" opacity="0.4"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="14">
+            <circle cx="60" cy="150" r="6"/><text x="16" y="172">+q (O)</text>
+            <circle cx="190" cy="150" r="6"/><text x="180" y="174">+q</text>
+            <circle cx="60" cy="20" r="6"/><text x="26" y="16">&#8722;q</text>
+            <text x="120" y="168">a</text>
+            <text x="44" y="95">a</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="A">
+        <li>\(\dfrac{\sqrt2\,kq^2}{a^2}\), up and to the left</li>
+        <li>\(\dfrac{2kq^2}{a^2}\), up and to the left</li>
+        <li>\(\dfrac{\sqrt2\,kq^2}{a^2}\), down and to the right</li>
+        <li>Zero</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Handle one neighbor at a time. Is the force from the \(+q\) on the right attractive or repulsive? Which way does it push the charge at O?</p></div>
+        <div class="hint"><p>Is the force from the \(-q\) above attractive or repulsive? Which way does it pull the charge at O?</p></div>
+        <div class="hint"><p>Compare the two magnitudes, then look at the angle between the two forces. Can you add perpendicular vectors by simply adding their magnitudes?</p></div>
+        <div class="hint"><p>One force points in \(-x\) and the other in \(+y\). What is the magnitude of their resultant, and which quadrant does it point into?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> The \(+q\) on the right repels the charge at O: \(kq^2/a^2\) toward \(-x\). The \(-q\) above attracts it: \(kq^2/a^2\) toward \(+y\). These are perpendicular, so the net force is \(\sqrt{2}\,kq^2/a^2\) at \(45^\circ\), up and to the left.</p>
+        <p>Common traps: B adds the magnitudes as if they were parallel. C swaps attraction and repulsion.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-06">
+      <div class="problem-head"><span class="num">Problem 6</span><span class="title">Where does the field vanish?</span><span class="tag">Topic 8.3</span><span class="tag">Multiple choice</span></div>
+      <p>A charge \(+4Q\) is fixed at \(x = 0\) and a charge \(-Q\) is fixed at \(x = d\). At what location on the x-axis (other than infinitely far away) is the net electric field zero?</p>
+      <ol class="choices" data-answer="C">
+        <li>\(x = \dfrac23 d\)</li>
+        <li>\(x = \dfrac13 d\)</li>
+        <li>\(x = 2d\)</li>
+        <li>There is no such location.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Split the axis into three regions: left of both charges, between them, and right of \(-Q\). In each region, which way does the field from each charge point?</p></div>
+        <div class="hint"><p>Between the charges, do the two fields point the same way or opposite ways? Can they cancel there?</p></div>
+        <div class="hint"><p>In the outer regions the fields point in opposite directions. To cancel, the two magnitudes must be equal. Should the point be closer to the larger charge or the smaller one? Which outer region does that pick out?</p></div>
+        <div class="hint"><p>For a point at \(x \gt d\), set \(\dfrac{k(4Q)}{x^2} = \dfrac{kQ}{(x-d)^2}\). Taking the square root of both sides first keeps the algebra short.</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> Between the charges, the field from \(+4Q\) points \(+x\) (away from it) and the field from \(-Q\) also points \(+x\) (toward it), so they add. Left of the origin, every point is closer to the larger charge, so its field always wins. Right of \(-Q\) the fields oppose, and \(\dfrac{4}{x^2} = \dfrac{1}{(x-d)^2}\) gives \(2(x-d) = x\), so \(x = 2d\).</p>
+        <p>Common trap: \(\tfrac23d\) is the answer you would get if both charges were positive.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-07">
+      <div class="problem-head"><span class="num">Problem 7</span><span class="title">Charging by induction</span><span class="tag">Topic 8.2</span><span class="tag">Multiple choice</span></div>
+      <p>A neutral metal sphere sits on an insulating stand. A negatively charged rod is held near, but not touching, the left side of the sphere. While the rod is held in place, a wire briefly connects the right side of the sphere to ground. The ground wire is removed, and then the rod is taken away. Which describes the final charge on the sphere and the flow of electrons while the ground wire was connected?</p>
+      <ol class="choices" data-answer="D">
+        <li>Final charge negative; electrons flowed from ground into the sphere.</li>
+        <li>Final charge positive; electrons flowed from ground into the sphere.</li>
+        <li>Final charge zero; no electrons flowed.</li>
+        <li>Final charge positive; electrons flowed from the sphere to ground.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Before grounding, the rod is negative. Are electrons in the sphere pushed toward or away from the rod? Which side of the sphere becomes negative?</p></div>
+        <div class="hint"><p>Ground is a huge reservoir that electrons can flow into or out of. With the rod still nearby and repelling electrons, which way would electrons move through the ground wire?</p></div>
+        <div class="hint"><p>In a metal, only electrons move. If electrons leave the sphere, what sign of net charge is left behind?</p></div>
+        <div class="hint"><p>Why does the order of the last two steps matter? What would happen if the rod were removed before the ground wire?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> The rod repels electrons in the sphere. When the ground wire is attached, some of those electrons escape to ground. Removing the wire traps the electron deficit, so the sphere is left positive; when the rod is removed, that positive charge spreads over the surface. If the rod were removed first, electrons would flow back from ground and the sphere would end up neutral.</p>
+        <p>Common trap: B has the right final sign, but in a metal it is electrons that move, and here they leave the sphere.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-08">
+      <div class="problem-head"><span class="num">Problem 8</span><span class="title">Inside versus outside charge</span><span class="tag">Topic 8.6</span><span class="tag">Multiple choice</span></div>
+      <p>A closed cubical surface contains a \(+6.0\ \text{nC}\) point charge and a \(-2.0\ \text{nC}\) point charge. A \(+8.0\ \text{nC}\) point charge sits outside the cube, \(1.0\ \text{cm}\) from one face. What is the net electric flux through the cube's surface?</p>
+      <ol class="choices" data-answer="B">
+        <li>\(0\)</li>
+        <li>\(4.5\times10^{2}\ \text{N}{\cdot}\text{m}^2/\text{C}\)</li>
+        <li>\(9.0\times10^{2}\ \text{N}{\cdot}\text{m}^2/\text{C}\)</li>
+        <li>\(1.4\times10^{3}\ \text{N}{\cdot}\text{m}^2/\text{C}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Gauss's law relates the net flux through a closed surface to which charge: all the charge nearby, or only some of it?</p></div>
+        <div class="hint"><p>The outside charge certainly creates field on the cube's faces, and some of its field lines enter the cube. What must happen to each of those lines after it enters?</p></div>
+        <div class="hint"><p>What is the net charge enclosed? Keep track of signs.</p></div>
+        <div class="hint"><p>Divide by \(\varepsilon_0 = 8.85\times10^{-12}\ \text{C}^2/(\text{N}{\cdot}\text{m}^2)\).</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> \(Q_{\text{enc}} = +6.0 - 2.0 = +4.0\ \text{nC}\), so \(\Phi_E = \dfrac{4.0\times10^{-9}}{8.85\times10^{-12}} \approx 4.5\times10^{2}\ \text{N}{\cdot}\text{m}^2/\text{C}\). Every field line from the outside charge that enters the cube also leaves it, so that charge contributes zero <em>net</em> flux even though it changes the field on every face.</p>
+        <p>Common traps: C adds the magnitudes \(6 + 2\). D also counts the outside charge.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-09">
+      <div class="problem-head"><span class="num">Problem 9</span><span class="title">Field of a long charged wire</span><span class="tag">Topic 8.6</span><span class="tag">Multiple choice</span></div>
+      <p>A very long, thin wire carries a uniform linear charge density of \(-5.0\ \text{nC/m}\). What is the electric field \(0.15\ \text{m}\) from the wire, far from its ends?</p>
+      <ol class="choices" data-answer="A">
+        <li>\(600\ \text{N/C}\), toward the wire</li>
+        <li>\(600\ \text{N/C}\), away from the wire</li>
+        <li>\(300\ \text{N/C}\), toward the wire</li>
+        <li>\(2000\ \text{N/C}\), toward the wire</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>What symmetry does a long straight wire have? What shape of Gaussian surface shares that symmetry?</p></div>
+        <div class="hint"><p>On a coaxial cylinder of radius \(r\) and length \(L\), through which parts of the surface does flux pass? Where is \(\vec E\cdot d\vec A\) zero?</p></div>
+        <div class="hint"><p>Apply Gauss's law: \(E(2\pi rL) = \lambda L/\varepsilon_0\). What happens to \(L\)?</p></div>
+        <div class="hint"><p>For the direction: the wire is negative. Do field lines point toward or away from negative charge?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> \(E = \dfrac{|\lambda|}{2\pi\varepsilon_0 r} = \dfrac{2k|\lambda|}{r} = \dfrac{2(9.0\times10^9)(5.0\times10^{-9})}{0.15} = 600\ \text{N/C}\), pointing toward the negatively charged wire. The end caps contribute no flux because \(\vec E\) is parallel to them.</p>
+        <p>Common traps: C drops the factor of 2 (uses \(k\lambda/r\)). D uses the point-charge form \(k\lambda/r^2\).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-10">
+      <div class="problem-head"><span class="num">Problem 10</span><span class="title">Read the source from the graph</span><span class="tag">Topic 8.6</span><span class="tag">Multiple choice</span></div>
+      <p>The graph shows the magnitude of the electric field \(E\) as a function of distance \(r\) from the center (or central axis) of a charge distribution. For \(r \lt R\) the field increases linearly. The marked points show \(E_0\) at \(R\), \(E_0/2\) at \(2R\), and \(E_0/4\) at \(4R\). Which distribution could produce this graph?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 320 180" width="320" role="img" aria-label="Graph of E versus r: linear rise from zero to E0 at R, then falling to E0 over 2 at 2R and E0 over 4 at 4R.">
+          <g stroke="currentColor" fill="none" stroke-width="1.2">
+            <line x1="40" y1="150" x2="300" y2="150"/>
+            <line x1="40" y1="150" x2="40" y2="20"/>
+            <polyline stroke-width="2" points="40,150 100,50 115,70 130,83.3 145,92.9 160,100 190,110 220,116.7 250,121.4 280,125 295,126.3"/>
+            <line x1="100" y1="50" x2="100" y2="150" stroke-dasharray="3 3" opacity="0.5"/>
+            <line x1="160" y1="100" x2="160" y2="150" stroke-dasharray="3 3" opacity="0.5"/>
+            <line x1="280" y1="125" x2="280" y2="150" stroke-dasharray="3 3" opacity="0.5"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <circle cx="100" cy="50" r="3.5"/><circle cx="160" cy="100" r="3.5"/><circle cx="280" cy="125" r="3.5"/>
+            <text x="94" y="166">R</text><text x="150" y="166">2R</text><text x="270" y="166">4R</text>
+            <text x="104" y="44">E&#8320;</text><text x="164" y="94">E&#8320;/2</text><text x="262" y="118">E&#8320;/4</text>
+            <text x="20" y="28">E</text><text x="302" y="155">r</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="A">
+        <li>A very long, uniformly charged solid insulating cylinder of radius \(R\), with \(r\) measured from its axis</li>
+        <li>A uniformly charged solid insulating sphere of radius \(R\), with \(r\) measured from its center</li>
+        <li>A charged solid conducting sphere of radius \(R\), with \(r\) measured from its center</li>
+        <li>A very large, uniformly charged slab of thickness \(2R\), with \(r\) measured from its central plane</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Start inside, \(r \lt R\). Which choice would give \(E = 0\) there? Can you eliminate it?</p></div>
+        <div class="hint"><p>Now look outside. When \(r\) doubles from \(R\) to \(2R\), \(E\) is cut in half. What would a \(1/r^2\) field do when \(r\) doubles? What would a field from a large slab do?</p></div>
+        <div class="hint"><p>So outside, \(E \propto 1/r\). Which geometry has a Gaussian surface whose area grows in proportion to \(r\), rather than \(r^2\) or not at all?</p></div>
+        <div class="hint"><p>Check the inside as well. For the geometry you picked, does the enclosed charge grow fast enough to make \(E \propto r\)?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> Outside, \(E\) halves when \(r\) doubles, so \(E \propto 1/r\): the signature of cylindrical symmetry (Gaussian area \(2\pi rL\)). Inside a uniform cylinder, \(Q_{\text{enc}} \propto r^2\) and the area \(\propto r\), so \(E \propto r\), matching the linear rise.</p>
+        <p>Why not the others: a sphere would give \(E_0/4\) at \(2R\); a conductor has \(E = 0\) inside; a slab's field is constant outside.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 3 ===================== -->
+  <section class="level-section" data-level="3" id="level-3">
+    <h2>Level 3: Exam level</h2>
+    <p class="level-note">Multi-step reasoning, symbolic answers, and setting up integrals the way the AP exam does.</p>
+
+    <article class="problem" id="u8-11">
+      <div class="problem-head"><span class="num">Problem 11</span><span class="title">Moving one charge</span><span class="tag">Topic 8.3</span><span class="tag">Multiple choice</span></div>
+      <p>A charge \(+2Q\) is fixed at \(x = 0\) and a charge \(-Q\) is fixed at \(x = 3d\). Point P is at \(x = d\), where the field magnitude is \(E_i\). The \(-Q\) charge is then moved to \(x = -d\), and the field magnitude at P becomes \(E_f\). What is \(E_f/E_i\)?</p>
+      <ol class="choices" data-answer="A">
+        <li>\(\dfrac79\)</li>
+        <li>\(\dfrac97\)</li>
+        <li>\(1\)</li>
+        <li>\(\dfrac19\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>In the initial arrangement, how far is P from each charge? For each charge, which way does its field point at P?</p></div>
+        <div class="hint"><p>Do the two initial contributions add or partly cancel? Write \(E_i\) as a multiple of \(kQ/d^2\).</p></div>
+        <div class="hint"><p>After the move, \(-Q\) is to the left of P. Which way does its field point at P now? How far away is it?</p></div>
+        <div class="hint"><p>Write \(E_f\) as a multiple of \(kQ/d^2\) and divide. Should the ratio be more or less than 1, given that one contribution now opposes the other?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> Initially: \(+2Q\) at distance \(d\) gives \(2kQ/d^2\) toward \(+x\); \(-Q\) at distance \(2d\) gives \(kQ/4d^2\) toward itself, also \(+x\). \(E_i = \tfrac94\,kQ/d^2\).</p>
+        <p>Finally: \(-Q\) is still \(2d\) away but now on the left, so its \(kQ/4d^2\) points toward \(-x\). \(E_f = \left(2 - \tfrac14\right)kQ/d^2 = \tfrac74\,kQ/d^2\). The ratio is \(\tfrac{7}{9}\).</p>
+        <p>Common trap: C notices the distance did not change but forgets that the direction did.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-12">
+      <div class="problem-head"><span class="num">Problem 12</span><span class="title">A ring made of two halves</span><span class="tag">Topic 8.4</span><span class="tag">Multiple choice</span></div>
+      <p>A thin insulating ring of radius \(R\) is made of two semicircles. The upper semicircle carries \(+Q\) and the lower semicircle carries \(-Q\), each distributed uniformly. Which gives the electric field at the center C?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 200 200" width="200" role="img" aria-label="Ring of radius R: upper half charged plus Q, lower half charged minus Q, center C.">
+          <g fill="none" stroke="currentColor">
+            <path d="M40 100 A60 60 0 0 1 160 100" stroke-width="3"/>
+            <path d="M40 100 A60 60 0 0 0 160 100" stroke-width="3" stroke-dasharray="7 4"/>
+            <line x1="100" y1="100" x2="142" y2="58" stroke-width="1"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="14">
+            <circle cx="100" cy="100" r="3.5"/><text x="88" y="118">C</text>
+            <text x="122" y="88">R</text>
+            <text x="88" y="30">+Q</text><text x="88" y="182">&#8722;Q</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="D">
+        <li>Zero, because the total charge on the ring is zero</li>
+        <li>\(\dfrac{2kQ}{\pi R^2}\), directed downward</li>
+        <li>\(\dfrac{4kQ}{\pi R^2}\), directed upward</li>
+        <li>\(\dfrac{4kQ}{\pi R^2}\), directed downward</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Look at the upper semicircle alone. Pair each small piece \(dq\) on the left with its mirror image on the right. At C, which components of their two fields cancel and which add?</p></div>
+        <div class="hint"><p>So the field from the upper half at C points straight up or straight down? Remember that field points away from positive charge.</p></div>
+        <div class="hint"><p>Now the lower half, carrying \(-Q\). Which way does its field point at C? Do the two halves add or cancel?</p></div>
+        <div class="hint"><p>For one semicircle: \(dq = \lambda R\,d\theta\) with \(\lambda = Q/\pi R\), every piece is a distance \(R\) from C, and the surviving component is \(dE\sin\theta\). Integrate \(\theta\) from \(0\) to \(\pi\). What do you get?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> For one semicircle, \(E = \displaystyle\int_0^\pi \frac{k\lambda R\,d\theta}{R^2}\sin\theta = \frac{2k\lambda}{R} = \frac{2kQ}{\pi R^2}\). The \(+Q\) half's field points away from it (down); the \(-Q\) half's field points toward it (also down). Total: \(\dfrac{4kQ}{\pi R^2}\), downward.</p>
+        <p>Common trap: A. Zero net charge does not imply zero field; what matters is where the charge sits.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-13">
+      <div class="problem-head"><span class="num">Problem 13</span><span class="title">Flux of a nonuniform field</span><span class="tag">Topic 8.5</span><span class="tag">Multiple choice</span></div>
+      <p>A square of side \(s\) lies in the xy-plane with corners at \((0,0)\), \((s,0)\), \((s,s)\), and \((0,s)\). The electric field in the region is \(\vec E = E_0\left(\dfrac{x}{s}\right)^2\hat z\), where \(E_0\) is a positive constant. Taking the square's area vector along \(+\hat z\), what is the electric flux through the square?</p>
+      <ol class="choices" data-answer="C">
+        <li>\(E_0s^2\)</li>
+        <li>\(\dfrac12E_0s^2\)</li>
+        <li>\(\dfrac13E_0s^2\)</li>
+        <li>\(\dfrac14E_0s^2\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Is the field the same everywhere on the square? If not, can you use \(\Phi_E = EA\) directly?</p></div>
+        <div class="hint"><p>The field depends only on \(x\). What shape of small area element would have the same field everywhere on it?</p></div>
+        <div class="hint"><p>A thin strip at position \(x\) with width \(dx\) has area \(dA = s\,dx\). Write \(d\Phi_E\) for that strip.</p></div>
+        <div class="hint"><p>Integrate from \(x = 0\) to \(x = s\). Check: is your answer between (smallest field)\(\times\)(area) and (largest field)\(\times\)(area)?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> \(\Phi_E = \displaystyle\int_0^s E_0\frac{x^2}{s^2}\,s\,dx = \frac{E_0}{s}\cdot\frac{s^3}{3} = \tfrac13E_0s^2\).</p>
+        <p>Common traps: D multiplies the field at the center (\(x = s/2\)) by the area, which only works for a field that is linear in \(x\). B averages the two edge values.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-14">
+      <div class="problem-head"><span class="num">Problem 14</span><span class="title">Two unequal sheets</span><span class="tag">Topic 8.6</span><span class="tag">Multiple choice</span></div>
+      <p>Two very large, thin, parallel sheets are perpendicular to the x-axis. Sheet 1 at \(x = 0\) carries uniform surface charge density \(+2\sigma\); sheet 2 at \(x = d\) carries \(-\sigma\). Which correctly gives the electric field in region I \((x \lt 0)\), region II \((0 \lt x \lt d)\), and region III \((x \gt d)\)?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 300 150" width="300" role="img" aria-label="Sheet 1 at x equals 0 with plus 2 sigma, sheet 2 at x equals d with minus sigma, regions I, II, III.">
+          <g stroke="currentColor" fill="none">
+            <line x1="110" y1="20" x2="110" y2="120" stroke-width="3"/>
+            <line x1="200" y1="20" x2="200" y2="120" stroke-width="3" stroke-dasharray="6 4"/>
+            <line x1="20" y1="135" x2="285" y2="135" stroke-width="1"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="96" y="14">+2&#963;</text><text x="190" y="14">&#8722;&#963;</text>
+            <text x="55" y="75">I</text><text x="150" y="75">II</text><text x="240" y="75">III</text>
+            <text x="106" y="150">0</text><text x="196" y="150">d</text><text x="285" y="150">x</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="B">
+        <li>I: zero; II: \(\dfrac{3\sigma}{2\varepsilon_0}\) toward \(+x\); III: zero</li>
+        <li>I: \(\dfrac{\sigma}{2\varepsilon_0}\) toward \(-x\); II: \(\dfrac{3\sigma}{2\varepsilon_0}\) toward \(+x\); III: \(\dfrac{\sigma}{2\varepsilon_0}\) toward \(+x\)</li>
+        <li>I: \(\dfrac{3\sigma}{2\varepsilon_0}\) toward \(-x\); II: \(\dfrac{\sigma}{2\varepsilon_0}\) toward \(+x\); III: \(\dfrac{3\sigma}{2\varepsilon_0}\) toward \(+x\)</li>
+        <li>I: \(\dfrac{\sigma}{2\varepsilon_0}\) toward \(+x\); II: \(\dfrac{3\sigma}{2\varepsilon_0}\) toward \(+x\); III: \(\dfrac{\sigma}{2\varepsilon_0}\) toward \(-x\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>What is the field of a single infinite sheet with density \(\sigma\)? Does it depend on how far you are from the sheet?</p></div>
+        <div class="hint"><p>Sheet 1 has \(+2\sigma\). In each of the three regions, which way does its field point and how large is it?</p></div>
+        <div class="hint"><p>Sheet 2 has \(-\sigma\). In each region, which way does its field point and how large is it?</p></div>
+        <div class="hint"><p>Add the contributions region by region with signs. Should the field outside be zero, as it is for a capacitor? What would have to be true for that?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> Sheet 1 contributes \(\sigma/\varepsilon_0\) pointing away from it (\(-x\) in I, \(+x\) in II and III). Sheet 2 contributes \(\sigma/2\varepsilon_0\) pointing toward it (\(+x\) in I and II, \(-x\) in III).</p>
+        <p>Region I: \(-\tfrac{\sigma}{\varepsilon_0} + \tfrac{\sigma}{2\varepsilon_0} = \tfrac{\sigma}{2\varepsilon_0}\) toward \(-x\). Region II: \(\tfrac{3\sigma}{2\varepsilon_0}\) toward \(+x\). Region III: \(\tfrac{\sigma}{2\varepsilon_0}\) toward \(+x\).</p>
+        <p>Common trap: A assumes the outside fields cancel, which only happens when the two sheets carry equal and opposite charge.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-15">
+      <div class="problem-head"><span class="num">Problem 15</span><span class="title">A rod with growing charge density</span><span class="tag">Topic 8.4</span><span class="tag">Multiple choice</span></div>
+      <p>A thin rod lies on the x-axis from \(x = 0\) to \(x = L\). Its linear charge density is \(\lambda(x) = \alpha x\), where \(\alpha\) is a positive constant. Point P is on the x-axis at \(x = -a\). Which expression gives the magnitude of the electric field at P?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 320 90" width="320" role="img" aria-label="Rod from x equals 0 to L on the x-axis, point P at x equals minus a.">
+          <g stroke="currentColor" fill="none">
+            <line x1="10" y1="50" x2="310" y2="50" stroke-width="1"/>
+            <line x1="120" y1="50" x2="280" y2="50" stroke-width="6" opacity="0.75"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <circle cx="50" cy="50" r="4"/><text x="44" y="38">P</text>
+            <text x="38" y="74">&#8722;a</text><text x="116" y="74">0</text><text x="274" y="74">L</text>
+            <text x="166" y="32">&#955; = &#945;x</text><text x="302" y="70">x</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="B">
+        <li>\(\displaystyle k\alpha\int_0^L \frac{dx}{(x+a)^2}\)</li>
+        <li>\(\displaystyle k\alpha\int_0^L \frac{x\,dx}{(x+a)^2}\)</li>
+        <li>\(\displaystyle k\alpha\int_0^L \frac{x\,dx}{(x-a)^2}\)</li>
+        <li>\(\displaystyle \frac{k\alpha L^2}{2}\cdot\frac{1}{\left(a + L/2\right)^2}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Pick a small piece of the rod at position \(x\) with length \(dx\). How much charge \(dq\) does it carry? The density is not constant.</p></div>
+        <div class="hint"><p>How far is that piece from P? Careful: P is at \(x = -a\), on the opposite side of the origin.</p></div>
+        <div class="hint"><p>Do all the pieces produce fields in the same direction at P? If so, can you add the magnitudes directly?</p></div>
+        <div class="hint"><p>Look at choice D. It treats the whole rod as a point charge at its midpoint. When would that be a good approximation, and why is it not exact here?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> \(dq = \alpha x\,dx\), and the piece is a distance \(x + a\) from P. Every piece is positive and on the same side, so every contribution points toward \(-x\) and the magnitudes add: \(E = k\alpha\displaystyle\int_0^L\frac{x\,dx}{(x+a)^2}\).</p>
+        <p>Going further: substituting \(u = x + a\) gives \(E = k\alpha\left[\ln\!\left(\dfrac{a+L}{a}\right) + \dfrac{a}{a+L} - 1\right]\).</p>
+        <p>Common traps: A forgets that \(\lambda\) depends on \(x\). C uses the wrong distance. D uses the total charge \(\alpha L^2/2\) as a point charge, which is only approximately right when \(a \gg L\).</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 4 ===================== -->
+  <section class="level-section" data-level="4" id="level-4">
+    <h2>Level 4: Challenge</h2>
+    <p class="level-note">Calculus-heavy: nonuniform charge densities and full derivations. Expect these to take 10 to 15 minutes each.</p>
+
+    <article class="problem" id="u8-16">
+      <div class="problem-head"><span class="num">Problem 16</span><span class="title">A sphere that thins out</span><span class="tag">Topic 8.6</span><span class="tag">Free response</span></div>
+      <p>A solid insulating sphere of radius \(R\) has a volume charge density that decreases linearly from its center: \(\rho(r) = \rho_0\left(1 - \dfrac{r}{R}\right)\) for \(r \le R\), where \(\rho_0\) is a positive constant.</p>
+      <ol class="parts">
+        <li>Show that the total charge of the sphere is \(Q = \tfrac13\pi\rho_0R^3\).</li>
+        <li>Derive an expression for the electric field magnitude \(E(r)\) for \(r \lt R\).</li>
+        <li>Write \(E(r)\) for \(r \gt R\) in terms of \(\rho_0\), \(R\), \(r\), and constants.</li>
+        <li>At what radius inside the sphere is the field strongest? Is the field there stronger or weaker than at the surface?</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>The density depends on \(r\), so you cannot simply multiply \(\rho\) by a volume. What is the volume of a thin spherical shell of radius \(r\) and thickness \(dr\)?</p></div>
+        <div class="hint"><p>Write \(dq = \rho(r)\,4\pi r^2\,dr\) and integrate from 0 to the radius you care about. For part (a) the upper limit is \(R\); for part (b) it is \(r\). Why are those different?</p></div>
+        <div class="hint"><p>With \(Q_{\text{enc}}(r)\) in hand, apply Gauss's law on a concentric sphere of radius \(r\): \(E\cdot4\pi r^2 = Q_{\text{enc}}/\varepsilon_0\). Simplify.</p></div>
+        <div class="hint"><p>Outside the sphere, do the details of the distribution matter, or only the total charge?</p></div>
+        <div class="hint"><p>For part (d), \(E(r)\) is a function with a maximum somewhere. How do you find the maximum of a function? Compare the value there with \(E(R)\).</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) \(Q = \displaystyle\int_0^R \rho_0\left(1 - \frac{r}{R}\right)4\pi r^2\,dr = 4\pi\rho_0\left(\frac{R^3}{3} - \frac{R^3}{4}\right) = \tfrac13\pi\rho_0R^3\).</p>
+        <p>(b) \(Q_{\text{enc}}(r) = 4\pi\rho_0\left(\dfrac{r^3}{3} - \dfrac{r^4}{4R}\right)\), so \(E(r) = \dfrac{Q_{\text{enc}}}{4\pi\varepsilon_0r^2} = \dfrac{\rho_0}{\varepsilon_0}\left(\dfrac{r}{3} - \dfrac{r^2}{4R}\right)\).</p>
+        <p>(c) \(E(r) = \dfrac{Q}{4\pi\varepsilon_0r^2} = \dfrac{\rho_0R^3}{12\varepsilon_0r^2}\). Check: at \(r = R\), parts (b) and (c) both give \(\rho_0R/12\varepsilon_0\).</p>
+        <p>(d) \(\dfrac{dE}{dr} = \dfrac{\rho_0}{\varepsilon_0}\left(\dfrac13 - \dfrac{r}{2R}\right) = 0\) at \(r = \tfrac23R\), where \(E = \dfrac{\rho_0R}{9\varepsilon_0}\). That is <em>stronger</em> than the surface value \(\dfrac{\rho_0R}{12\varepsilon_0}\): near the surface, very little charge is added while the Gaussian area keeps growing.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-17">
+      <div class="problem-head"><span class="num">Problem 17</span><span class="title">A slab with a quadratic profile</span><span class="tag">Topic 8.6</span><span class="tag">Multiple choice</span></div>
+      <p>A very large insulating slab occupies the region \(-z_0 \le z \le z_0\). Its volume charge density is \(\rho(z) = \rho_0\left(\dfrac{z}{z_0}\right)^2\), where \(\rho_0\) is a positive constant. The field magnitude at the surface \(z = z_0\) is \(E_0\). What is the field magnitude at \(z = z_0/2\)?</p>
+      <ol class="choices" data-answer="C">
+        <li>\(\dfrac12E_0\)</li>
+        <li>\(\dfrac14E_0\)</li>
+        <li>\(\dfrac18E_0\)</li>
+        <li>\(\dfrac1{16}E_0\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>By symmetry, what is the field at \(z = 0\)? Which way does the field point above the central plane, and which way below?</p></div>
+        <div class="hint"><p>Choose a pillbox that runs from \(-z\) to \(+z\) with end caps of area \(A\). Through which faces does flux pass? Write the total flux in terms of \(E(z)\) and \(A\).</p></div>
+        <div class="hint"><p>How much charge is inside? Write \(dq = \rho(z')A\,dz'\) and integrate from \(-z\) to \(z\), or twice from \(0\) to \(z\).</p></div>
+        <div class="hint"><p>You should find \(E \propto z^n\) for some power \(n\). What is \(n\), and what ratio does it give between \(z_0/2\) and \(z_0\)?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> \(E\cdot2A = \dfrac{2A}{\varepsilon_0}\displaystyle\int_0^z \rho_0\frac{z'^2}{z_0^2}\,dz' = \frac{2A\rho_0z^3}{3\varepsilon_0z_0^2}\), so \(E(z) = \dfrac{\rho_0z^3}{3\varepsilon_0z_0^2}\). Since \(E \propto z^3\), \(E(z_0/2) = \left(\tfrac12\right)^3E_0 = \tfrac18E_0\).</p>
+        <p>Common trap: B assumes \(E \propto z^2\), the same power as \(\rho\); integrating raises the power by one.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u8-18">
+      <div class="problem-head"><span class="num">Problem 18</span><span class="title">Field above the middle of a rod</span><span class="tag">Topic 8.4</span><span class="tag">Free response</span></div>
+      <p>A thin rod of length \(L\) carries total charge \(+Q\) distributed uniformly. Point P is a distance \(y\) from the rod's midpoint, along the perpendicular bisector.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 300 150" width="300" role="img" aria-label="Horizontal rod of length L with point P a distance y above its midpoint.">
+          <g stroke="currentColor" fill="none">
+            <line x1="40" y1="120" x2="260" y2="120" stroke-width="6" opacity="0.75"/>
+            <line x1="150" y1="120" x2="150" y2="30" stroke-dasharray="4 4"/>
+            <line x1="210" y1="120" x2="150" y2="30" stroke-dasharray="2 3" opacity="0.6"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <circle cx="150" cy="30" r="4"/><text x="158" y="28">P</text>
+            <text x="134" y="80">y</text>
+            <text x="206" y="140">x</text>
+            <text x="34" y="142">&#8722;L/2</text><text x="246" y="142">+L/2</text>
+            <circle cx="210" cy="120" r="2.5"/>
+          </g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li>Explain which component of the field at P is zero, and why.</li>
+        <li>Write an integral for the nonzero component.</li>
+        <li>Evaluate the integral to find \(E\) at P.</li>
+        <li>Show that your result behaves correctly when \(y \gg L\) and when \(y \ll L\).</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Put the rod on the x-axis from \(-L/2\) to \(L/2\) with P at \((0, y)\). Pick a piece at \(x\) and its mirror image at \(-x\). Which components of their two fields cancel at P?</p></div>
+        <div class="hint"><p>The piece at \(x\) is a distance \(r = \sqrt{x^2 + y^2}\) from P. What fraction of its field \(dE\) points along \(y\)? Express that fraction using \(y\) and \(r\).</p></div>
+        <div class="hint"><p>Write \(dE_y = \dfrac{k\lambda\,dx}{x^2+y^2}\cdot\dfrac{y}{\sqrt{x^2+y^2}}\) and choose the limits. The formula sheet's calculus toolkit has the integral you need.</p></div>
+        <div class="hint"><p>For the limits: when \(y \gg L\), what does \(\sqrt{y^2 + L^2/4}\) become? When \(y \ll L\)? Should your results look like a point charge and an infinite line?</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) \(E_x = 0\). For every piece at \(+x\) there is an identical piece at \(-x\); their x-components are equal and opposite, while their y-components add.</p>
+        <p>(b) \(E_y = k\lambda y\displaystyle\int_{-L/2}^{L/2}\frac{dx}{\left(x^2+y^2\right)^{3/2}}\), with \(\lambda = Q/L\).</p>
+        <p>(c) Using \(\displaystyle\int\frac{dx}{(x^2+y^2)^{3/2}} = \frac{x}{y^2\sqrt{x^2+y^2}}\): \(E = k\lambda y\cdot\dfrac{L}{y^2\sqrt{y^2 + L^2/4}} = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{y\sqrt{y^2 + L^2/4}}\), pointing away from the rod.</p>
+        <p>(d) If \(y \gg L\): \(\sqrt{y^2 + L^2/4} \approx y\), so \(E \approx kQ/y^2\), a point charge. If \(y \ll L\): \(\sqrt{y^2 + L^2/4} \approx L/2\), so \(E \approx \dfrac{2kQ}{Ly} = \dfrac{\lambda}{2\pi\varepsilon_0y}\), an infinite line.</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

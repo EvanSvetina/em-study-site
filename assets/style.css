@@ -1,0 +1,264 @@
+/* AP Physics C: E&M Study - minimal styles */
+
+:root {
+  --text: #1b1b1b;
+  --muted: #5a5a5a;
+  --bg: #ffffff;
+  --panel: #f6f6f4;
+  --border: #d9d9d4;
+  --accent: #1f4e8c;
+  --good: #1e6b34;
+  --good-bg: #e8f3ea;
+  --bad: #9a2a1d;
+  --bad-bg: #f8e9e6;
+  --drawer-w: 480px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e6e6e3;
+    --muted: #a3a39e;
+    --bg: #161616;
+    --panel: #202020;
+    --border: #3a3a38;
+    --accent: #8fb4ea;
+    --good: #8fd19e;
+    --good-bg: #1d2d21;
+    --bad: #f0a093;
+    --bad-bg: #33201d;
+  }
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+a { color: var(--accent); }
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 18px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.site-title { font-weight: 700; color: var(--text); text-decoration: none; margin-right: auto; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 15px; }
+.site-nav a { text-decoration: none; }
+.site-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+
+main { padding: 24px 0 48px; }
+
+h1 { font-size: 1.7em; line-height: 1.25; margin: 0.3em 0 0.4em; }
+h2 { font-size: 1.3em; margin: 1.8em 0 0.5em; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+h3 { font-size: 1.08em; margin: 1.4em 0 0.4em; }
+
+.lede { color: var(--muted); margin-top: 0; }
+
+.site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 14px; padding: 16px 0 32px; }
+
+/* Buttons */
+button, .btn {
+  font: inherit;
+  font-size: 15px;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button:hover, .btn:hover { border-color: var(--muted); }
+button:disabled { opacity: 0.55; cursor: default; }
+button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+/* Home page unit list */
+.unit-list { list-style: none; padding: 0; margin: 0; }
+.unit-list li { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; }
+.unit-list a.unit-link { font-weight: 600; font-size: 1.05em; }
+.unit-list .topics { color: var(--muted); font-size: 15px; margin: 4px 0 0; }
+.unit-list .progress { font-size: 14px; color: var(--muted); }
+.unit-list li.soon { color: var(--muted); }
+
+/* Unit page */
+.topic-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.topic-table td { border-top: 1px solid var(--border); padding: 5px 8px 5px 0; vertical-align: top; }
+.topic-table td:first-child { white-space: nowrap; color: var(--muted); width: 3.5em; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 8px;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+html:not(.js) .toolbar { display: none; }
+.toolbar .label { font-size: 14px; color: var(--muted); margin-right: 4px; }
+.toolbar .progress { margin-left: auto; font-size: 14px; color: var(--muted); }
+
+.level-note { color: var(--muted); margin-top: -0.2em; font-size: 15px; }
+
+/* Problems */
+.problem {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px 12px;
+  margin: 16px 0;
+}
+.problem.is-solved { border-left: 4px solid var(--good); }
+.problem-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.problem-head .num { font-weight: 700; }
+.problem-head .title { font-weight: 600; }
+.problem-head .tag {
+  font-size: 13px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 6px;
+}
+.problem-head .tag:first-of-type { margin-left: auto; }
+.problem p { margin: 0.5em 0; }
+.problem ol.parts { padding-left: 1.6em; }
+.problem ol.parts > li { margin: 0.35em 0; }
+.problem ol.parts { list-style: lower-alpha; }
+
+figure.diagram { margin: 10px 0; text-align: center; }
+figure.diagram svg { max-width: 100%; height: auto; color: var(--text); }
+figure.diagram figcaption { font-size: 14px; color: var(--muted); }
+
+/* Multiple choice */
+ol.choices { list-style: upper-alpha; padding-left: 2em; margin: 8px 0; }
+ol.choices li { padding: 3px 8px; margin: 3px 0; border: 1px solid transparent; border-radius: 6px; }
+.js ol.choices li { cursor: pointer; }
+.js ol.choices li:hover { border-color: var(--border); }
+ol.choices li.correct { background: var(--good-bg); border-color: var(--good); }
+ol.choices li.incorrect { background: var(--bad-bg); border-color: var(--bad); }
+.choice-feedback { font-size: 15px; margin: 2px 0 6px; min-height: 1.2em; }
+.choice-feedback.good { color: var(--good); }
+.choice-feedback.bad { color: var(--bad); }
+
+/* Hints and answers */
+.hint-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.hint-controls .solved { margin-left: auto; font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.hints { margin-top: 8px; }
+.hint {
+  border-left: 3px solid var(--accent);
+  background: var(--panel);
+  padding: 6px 12px;
+  margin: 8px 0;
+  border-radius: 0 6px 6px 0;
+}
+.hint-label { font-weight: 600; font-size: 14px; color: var(--accent); display: block; }
+.answer {
+  border-left: 3px solid var(--good);
+  background: var(--panel);
+  padding: 6px 12px;
+  margin: 8px 0;
+  border-radius: 0 6px 6px 0;
+}
+.answer-label { font-weight: 600; font-size: 14px; color: var(--good); display: block; }
+
+/* Hidden until revealed (only when JS is running; without JS everything shows) */
+.js .hint:not(.shown), .js .answer:not(.shown) { display: none; }
+.js .level-section.filtered-out { display: none; }
+
+/* Formula sheet page */
+.formula-section { margin-bottom: 8px; }
+.formula-table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.formula-table th, .formula-table td { text-align: left; border-top: 1px solid var(--border); padding: 6px 8px 6px 0; vertical-align: top; }
+.formula-table th { font-weight: 600; color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+.formula-table td:first-child { width: 34%; }
+.note { font-size: 14px; color: var(--muted); }
+.callout { border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; background: var(--panel); font-size: 15px; }
+
+/* Formula drawer (opens from any page) */
+.formula-fab {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 20;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+  background: var(--bg);
+}
+.formula-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--drawer-w);
+  max-width: 100%;
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  box-shadow: -2px 0 10px rgba(0,0,0,0.12);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+}
+.formula-drawer[hidden] { display: none; }
+.formula-drawer .drawer-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+.formula-drawer .drawer-bar strong { margin-right: auto; }
+.formula-drawer iframe { flex: 1; width: 100%; border: 0; background: var(--bg); }
+
+@media (min-width: 1200px) {
+  body.drawer-open main, body.drawer-open .site-footer { margin-right: var(--drawer-w); }
+  body.drawer-open .site-header { padding-right: var(--drawer-w); }
+}
+
+/* Embedded mode: formula sheet shown inside the drawer */
+.embed .site-header, .embed .site-footer, .embed .formula-fab, .embed .page-only { display: none !important; }
+.embed main { padding-top: 8px; }
+.embed body { font-size: 15px; }
+
+/* Math overflow on narrow screens */
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .problem { padding: 12px; }
+  .problem-head .tag:first-of-type { margin-left: 0; }
+  .formula-table td:first-child { width: auto; }
+}
+
+@media print {
+  .site-header, .site-footer, .formula-fab, .formula-drawer, .toolbar, .hint-controls, .choice-feedback { display: none !important; }
+  .problem { break-inside: avoid; }
+}

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula Sheet | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Formula and cheat sheet for AP Physics C: Electricity and Magnetism, Units 8 to 10.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body data-formula-page>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="unit-8.html">Unit 8</a>
+      <a href="unit-9.html">Unit 9</a>
+      <a href="unit-10.html">Unit 10</a>
+      <a href="formulas.html" data-formula-link aria-current="page">Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Formula Sheet</h1>
+  <p class="callout">Rows marked <strong>derive</strong> are results you are expected to be able to <em>derive</em> (with Gauss's law, an integral, or superposition); they are not printed on the AP exam's equation sheet. Everything else is a definition or a core relationship. Check AP Central for the official exam equation sheet.</p>
+
+  <nav class="page-only" aria-label="Sections">
+    <p><a href="#constants">Constants</a> &middot; <a href="#unit8">Unit 8</a> &middot; <a href="#unit9">Unit 9</a> &middot; <a href="#unit10">Unit 10</a> &middot; <a href="#calculus">Calculus toolkit</a></p>
+  </nav>
+
+  <section class="formula-section" id="constants">
+    <h2>Constants</h2>
+    <table class="formula-table">
+      <tr><th>Quantity</th><th>Value</th></tr>
+      <tr><td>Elementary charge</td><td>\(e = 1.60\times10^{-19}\ \text{C}\)</td></tr>
+      <tr><td>Coulomb constant</td><td>\(k = \dfrac{1}{4\pi\varepsilon_0} = 9.0\times10^{9}\ \text{N}{\cdot}\text{m}^2/\text{C}^2\)</td></tr>
+      <tr><td>Vacuum permittivity</td><td>\(\varepsilon_0 = 8.85\times10^{-12}\ \text{C}^2/(\text{N}{\cdot}\text{m}^2)\)</td></tr>
+      <tr><td>Electron mass</td><td>\(m_e = 9.11\times10^{-31}\ \text{kg}\)</td></tr>
+      <tr><td>Proton mass</td><td>\(m_p = 1.67\times10^{-27}\ \text{kg}\)</td></tr>
+      <tr><td>Electron-volt</td><td>\(1\ \text{eV} = 1.60\times10^{-19}\ \text{J}\)</td></tr>
+    </table>
+  </section>
+
+  <section class="formula-section" id="unit8">
+    <h2>Unit 8: Charges, Fields, and Gauss's Law</h2>
+    <table class="formula-table">
+      <tr><th>Relationship</th><th>Equation and notes</th></tr>
+      <tr><td>Coulomb's law</td><td>\(\left|\vec F_E\right| = \dfrac{1}{4\pi\varepsilon_0}\dfrac{|q_1q_2|}{r^2}\). Like charges repel, opposite charges attract.</td></tr>
+      <tr><td>Electric field (definition)</td><td>\(\vec E = \dfrac{\vec F_E}{q}\), so \(\vec F_E = q\vec E\). Force on a negative charge points opposite \(\vec E\).</td></tr>
+      <tr><td>Point charge field</td><td>\(\left|\vec E\right| = \dfrac{1}{4\pi\varepsilon_0}\dfrac{|q|}{r^2}\), directed away from \(+q\), toward \(-q\).</td></tr>
+      <tr><td>Superposition</td><td>\(\vec E_{\text{net}} = \sum \vec E_i\). Add vectors by components; use symmetry to cancel components first.</td></tr>
+      <tr><td>Continuous charge</td><td>\(\vec E = \displaystyle\int \frac{1}{4\pi\varepsilon_0}\frac{dq}{r^2}\,\hat r\)</td></tr>
+      <tr><td>Charge densities</td><td>\(\lambda = \dfrac{dq}{d\ell},\quad \sigma = \dfrac{dq}{dA},\quad \rho = \dfrac{dq}{dV}\). Total charge: \(Q = \int dq\).</td></tr>
+      <tr><td>Electric flux</td><td>\(\Phi_E = \displaystyle\int \vec E\cdot d\vec A\). Uniform field, flat surface: \(\Phi_E = EA\cos\theta\), where \(\theta\) is the angle between \(\vec E\) and the area vector (the normal), not the surface.</td></tr>
+      <tr><td>Gauss's law</td><td>\(\displaystyle\oint \vec E\cdot d\vec A = \frac{Q_{\text{enc}}}{\varepsilon_0}\). Flux through a closed surface depends only on enclosed charge.</td></tr>
+      <tr><td>Charge conservation</td><td>Total charge of an isolated system is constant. Charging by friction, conduction (contact), or induction (for example, grounding while a charged object is nearby).</td></tr>
+    </table>
+
+    <h3>Standard fields <span class="note">(derive)</span></h3>
+    <table class="formula-table">
+      <tr><th>Distribution</th><th>Field magnitude</th></tr>
+      <tr><td>Infinite line, charge density \(\lambda\)</td><td>\(E = \dfrac{\lambda}{2\pi\varepsilon_0 r}\)</td></tr>
+      <tr><td>Infinite nonconducting sheet, \(\sigma\)</td><td>\(E = \dfrac{\sigma}{2\varepsilon_0}\), uniform on both sides</td></tr>
+      <tr><td>Just outside a conductor's surface</td><td>\(E = \dfrac{\sigma}{\varepsilon_0}\), perpendicular to surface</td></tr>
+      <tr><td>Ring of radius \(R\), on its axis at distance \(x\)</td><td>\(E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qx}{\left(x^2+R^2\right)^{3/2}}\), along the axis</td></tr>
+      <tr><td>Uniform disk of radius \(R\), on axis</td><td>\(E = \dfrac{\sigma}{2\varepsilon_0}\left(1 - \dfrac{x}{\sqrt{x^2+R^2}}\right)\)</td></tr>
+      <tr><td>Uniform rod of length \(L\), on its axis, distance \(a\) from the near end</td><td>\(E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{a(a+L)}\)</td></tr>
+      <tr><td>Semicircular arc of radius \(R\), at its center</td><td>\(E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{2\lambda}{R} = \dfrac{Q}{2\pi^2\varepsilon_0 R^2}\)</td></tr>
+      <tr><td>Thin spherical shell, radius \(R\)</td><td>\(E = 0\) for \(r \lt R\); \(E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{r^2}\) for \(r \gt R\)</td></tr>
+      <tr><td>Uniform solid sphere (insulator), radius \(R\)</td><td>\(E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Qr}{R^3}\) for \(r \lt R\); \(\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{r^2}\) for \(r \gt R\)</td></tr>
+      <tr><td>Long uniform cylinder, \(\rho\), radius \(R\)</td><td>\(E = \dfrac{\rho r}{2\varepsilon_0}\) inside; \(E = \dfrac{\rho R^2}{2\varepsilon_0 r}\) outside</td></tr>
+    </table>
+
+    <h3>Choosing a Gaussian surface</h3>
+    <table class="formula-table">
+      <tr><th>Symmetry</th><th>Surface and \(\oint \vec E\cdot d\vec A\)</th></tr>
+      <tr><td>Spherical (point, shell, sphere)</td><td>Concentric sphere: \(E\,(4\pi r^2)\)</td></tr>
+      <tr><td>Cylindrical (line, cylinder)</td><td>Coaxial cylinder of length \(L\): \(E\,(2\pi r L)\); end caps contribute zero</td></tr>
+      <tr><td>Planar (sheet, slab)</td><td>Pillbox through the sheet: \(E\,(2A)\); side wall contributes zero</td></tr>
+    </table>
+    <p class="note">Nonuniform charge density: \(Q_{\text{enc}} = \int \rho\, dV\) with \(dV = 4\pi r^2\,dr\) (sphere) or \(dV = 2\pi r L\,dr\) (cylinder).</p>
+  </section>
+
+  <section class="formula-section" id="unit9">
+    <h2>Unit 9: Electric Potential</h2>
+    <table class="formula-table">
+      <tr><th>Relationship</th><th>Equation and notes</th></tr>
+      <tr><td>Potential energy of two point charges</td><td>\(U_E = \dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r}\) (zero at infinite separation). Signs matter.</td></tr>
+      <tr><td>System of charges</td><td>\(U_{\text{system}} = \sum_{\text{pairs}} \dfrac{1}{4\pi\varepsilon_0}\dfrac{q_iq_j}{r_{ij}}\). Count each pair once.</td></tr>
+      <tr><td>Potential energy and potential</td><td>\(\Delta U_E = q\,\Delta V\)</td></tr>
+      <tr><td>Work</td><td>\(W_{\text{field}} = -\Delta U_E\). An external agent moving a charge slowly does \(W_{\text{ext}} = +\Delta U_E\).</td></tr>
+      <tr><td>Point charge potential</td><td>\(V = \dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r}\). Potential is a scalar: add with signs, no components.</td></tr>
+      <tr><td>Superposition</td><td>\(V = \dfrac{1}{4\pi\varepsilon_0}\sum \dfrac{q_i}{r_i}\), or \(V = \displaystyle\int \frac{1}{4\pi\varepsilon_0}\frac{dq}{r}\)</td></tr>
+      <tr><td>Potential from field</td><td>\(\Delta V = V_B - V_A = -\displaystyle\int_A^B \vec E\cdot d\vec r\)</td></tr>
+      <tr><td>Field from potential</td><td>\(E_x = -\dfrac{dV}{dx}\). \(\vec E\) points toward decreasing \(V\); slope of \(V(x)\) graph gives \(-E_x\).</td></tr>
+      <tr><td>Uniform field</td><td>\(|\Delta V| = E\,d\), with \(d\) measured along the field direction</td></tr>
+      <tr><td>Energy conservation</td><td>\(K_i + U_i = K_f + U_f\). Through potential difference \(\Delta V\): \(\Delta K = -q\,\Delta V\).</td></tr>
+      <tr><td>Equipotentials</td><td>Always perpendicular to field lines. No work is done moving along an equipotential.</td></tr>
+    </table>
+
+    <h3>Standard potentials <span class="note">(derive; \(V = 0\) at infinity)</span></h3>
+    <table class="formula-table">
+      <tr><th>Distribution</th><th>Potential</th></tr>
+      <tr><td>Ring of radius \(R\), on axis</td><td>\(V = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{\sqrt{x^2+R^2}}\)</td></tr>
+      <tr><td>Arc or ring, at its center</td><td>\(V = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{R}\) (every \(dq\) is the same distance \(R\) away)</td></tr>
+      <tr><td>Uniform disk, on axis</td><td>\(V = \dfrac{\sigma}{2\varepsilon_0}\left(\sqrt{x^2+R^2} - x\right)\)</td></tr>
+      <tr><td>Uniform rod of length \(L\), on its axis, distance \(a\) from near end</td><td>\(V = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{L}\ln\!\left(\dfrac{a+L}{a}\right)\)</td></tr>
+      <tr><td>Spherical shell or conducting sphere</td><td>\(V = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{R}\) for \(r \le R\) (constant); \(\dfrac{1}{4\pi\varepsilon_0}\dfrac{Q}{r}\) outside</td></tr>
+      <tr><td>Uniform solid sphere, inside</td><td>\(V = \dfrac{1}{4\pi\varepsilon_0}\dfrac{Q\left(3R^2 - r^2\right)}{2R^3}\)</td></tr>
+      <tr><td>Infinite line (relative to \(r_0\))</td><td>\(V(r) - V(r_0) = -\dfrac{\lambda}{2\pi\varepsilon_0}\ln\!\left(\dfrac{r}{r_0}\right)\); cannot set \(V = 0\) at infinity</td></tr>
+    </table>
+  </section>
+
+  <section class="formula-section" id="unit10">
+    <h2>Unit 10: Conductors and Capacitors</h2>
+    <table class="formula-table">
+      <tr><th>Relationship</th><th>Equation and notes</th></tr>
+      <tr><td>Conductor in electrostatic equilibrium</td><td>\(\vec E = 0\) inside the material; excess charge resides on surfaces; the whole conductor is one equipotential; \(\vec E\) just outside is perpendicular to the surface with \(E = \sigma/\varepsilon_0\).</td></tr>
+      <tr><td>Charge in a cavity</td><td>Charge \(q\) inside a cavity induces \(-q\) on the cavity wall and (for a neutral conductor) \(+q\) on the outer surface.</td></tr>
+      <tr><td>Sharing charge (spheres joined by a wire)</td><td>Final potentials equal: \(\dfrac{q_1}{R_1} = \dfrac{q_2}{R_2}\), \(q_1 + q_2 = Q_{\text{total}}\). Smaller sphere has larger \(\sigma\) and larger surface field.</td></tr>
+      <tr><td>Grounding</td><td>Ground fixes \(V = 0\); charge flows to or from Earth as needed.</td></tr>
+      <tr><td>Capacitance (definition)</td><td>\(C = \dfrac{Q}{\Delta V}\). Depends only on geometry and the material between the conductors.</td></tr>
+      <tr><td>Parallel plates</td><td>\(C = \dfrac{\kappa\varepsilon_0 A}{d}\); field between plates \(E = \dfrac{\sigma}{\kappa\varepsilon_0} = \dfrac{\Delta V}{d}\)</td></tr>
+      <tr><td>Stored energy</td><td>\(U_C = \tfrac12 Q\,\Delta V = \tfrac12 C(\Delta V)^2 = \dfrac{Q^2}{2C}\)</td></tr>
+      <tr><td>Energy density <span class="note">(derive)</span></td><td>\(u_E = \tfrac12 \kappa\varepsilon_0 E^2\); total \(U = \int u_E\, dV\)</td></tr>
+      <tr><td>Parallel combination</td><td>\(C_p = \sum C_i\) (same \(\Delta V\), charges add)</td></tr>
+      <tr><td>Series combination</td><td>\(\dfrac{1}{C_s} = \sum \dfrac{1}{C_i}\) (same \(Q\), voltages add)</td></tr>
+      <tr><td>Isolated sphere <span class="note">(derive)</span></td><td>\(C = 4\pi\varepsilon_0 R\)</td></tr>
+      <tr><td>Spherical capacitor, radii \(a \lt b\) <span class="note">(derive)</span></td><td>\(C = 4\pi\varepsilon_0\dfrac{ab}{b-a}\)</td></tr>
+      <tr><td>Cylindrical capacitor, radii \(a \lt b\), length \(L\) <span class="note">(derive)</span></td><td>\(C = \dfrac{2\pi\varepsilon_0 L}{\ln(b/a)}\)</td></tr>
+    </table>
+
+    <h3>Dielectrics</h3>
+    <table class="formula-table">
+      <tr><th>Situation</th><th>What happens when a dielectric \(\kappa\) fills the gap</th></tr>
+      <tr><td>Always</td><td>\(C \to \kappa C_0\). The dielectric polarizes; its bound surface charge partly cancels the field of the free charge, so <em>for a given free charge</em> \(E\) is smaller by a factor of \(\kappa\).</td></tr>
+      <tr><td>Connected to a battery (\(\Delta V\) fixed)</td><td>\(Q \to \kappa Q_0\), \(E\) unchanged \((=\Delta V/d)\), \(U \to \kappa U_0\)</td></tr>
+      <tr><td>Isolated (\(Q\) fixed)</td><td>\(\Delta V \to \Delta V_0/\kappa\), \(E \to E_0/\kappa\), \(U \to U_0/\kappa\)</td></tr>
+      <tr><td>Slab filling part of the gap</td><td>Layers stacked between plates act in <strong>series</strong>; side-by-side regions act in <strong>parallel</strong>.</td></tr>
+    </table>
+  </section>
+
+  <section class="formula-section" id="calculus">
+    <h2>Calculus toolkit</h2>
+    <table class="formula-table">
+      <tr><th>Tool</th><th>Expression</th></tr>
+      <tr><td>Line, surface, and volume elements</td><td>Rod: \(dq = \lambda\,dx\); arc: \(dq = \lambda R\,d\theta\); ring of a disk: \(dA = 2\pi r\,dr\); spherical shell: \(dV = 4\pi r^2\,dr\); cylindrical shell: \(dV = 2\pi r L\,dr\)</td></tr>
+      <tr><td>Power rule</td><td>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1}\ (n \ne -1)\)<br>\(\displaystyle \int \frac{dx}{x} = \ln|x|\)</td></tr>
+      <tr><td>Axis integrals</td><td>\(\displaystyle \int \frac{x\,dx}{(x^2+a^2)^{3/2}} = -\frac{1}{\sqrt{x^2+a^2}}\)<br>\(\displaystyle \int \frac{x\,dx}{\sqrt{x^2+a^2}} = \sqrt{x^2+a^2}\)</td></tr>
+      <tr><td>Perpendicular-to-rod integrals</td><td>\(\displaystyle \int \frac{dx}{(x^2+a^2)^{3/2}} = \frac{x}{a^2\sqrt{x^2+a^2}}\)<br>\(\displaystyle \int \frac{dx}{\sqrt{x^2+a^2}} = \ln\!\left(x+\sqrt{x^2+a^2}\right)\)</td></tr>
+      <tr><td>Trig</td><td>\(\displaystyle \int \cos\theta\,d\theta = \sin\theta\)<br>\(\displaystyle \int \sin\theta\,d\theta = -\cos\theta\)</td></tr>
+      <tr><td>Exponential</td><td>\(\displaystyle\int e^{ax}\,dx = \frac{e^{ax}}{a}\)</td></tr>
+    </table>
+    <p class="note">Strategy for any continuous distribution: (1) pick a small piece \(dq\); (2) write its distance \(r\) to the field point; (3) use symmetry to decide which components cancel; (4) integrate only the surviving component with consistent limits.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board.</div>
+</footer>
+</body>
+</html>

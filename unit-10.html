@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 10: Conductors and Capacitors | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Practice problems with Socratic hints for AP Physics C: E&amp;M Unit 10: conductors, redistribution of charge, capacitors, and dielectrics.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="unit-8.html">Unit 8</a>
+      <a href="unit-9.html">Unit 9</a>
+      <a href="unit-10.html" aria-current="page">Unit 10</a>
+      <a href="formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Unit 10: Conductors and Capacitors</h1>
+  <p class="lede">Exam weighting: 10&ndash;15%. Most mistakes in this unit come from one question: is the charge fixed (isolated) or is the potential difference fixed (connected to a battery)? Ask it first on every problem.</p>
+
+  <table class="topic-table">
+    <tr><td>10.1</td><td>Electrostatics with Conductors</td></tr>
+    <tr><td>10.2</td><td>Redistribution of Charge between Conductors</td></tr>
+    <tr><td>10.3</td><td>Capacitors</td></tr>
+    <tr><td>10.4</td><td>Dielectrics</td></tr>
+  </table>
+
+  <div class="toolbar" data-level-filter>
+    <span class="label">Show:</span>
+    <button type="button" data-level="all">All levels</button>
+    <button type="button" data-level="1">Level 1</button>
+    <button type="button" data-level="2">Level 2</button>
+    <button type="button" data-level="3">Level 3</button>
+    <button type="button" data-level="4">Level 4</button>
+    <span class="progress" data-unit-progress></span>
+  </div>
+
+  <!-- ===================== LEVEL 1 ===================== -->
+  <section class="level-section" data-level="1" id="level-1">
+    <h2>Level 1: Warm-up</h2>
+    <p class="level-note">What stays fixed, and what changes?</p>
+
+    <article class="problem" id="u10-01">
+      <div class="problem-head"><span class="num">Problem 1</span><span class="title">Pulling the plates apart</span><span class="tag">Topic 10.3</span><span class="tag">Multiple choice</span></div>
+      <p>A parallel-plate capacitor is charged by a battery and then disconnected. The plate separation is then tripled. Which describes the charge \(Q\) on each plate and the stored energy \(U\)?</p>
+      <ol class="choices" data-answer="C">
+        <li>\(Q\) unchanged; \(U\) unchanged</li>
+        <li>\(Q\) tripled; \(U\) tripled</li>
+        <li>\(Q\) unchanged; \(U\) tripled</li>
+        <li>\(Q\) unchanged; \(U\) reduced to one-third</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Once the battery is disconnected, can charge leave the plates? Which is fixed now: \(Q\) or \(\Delta V\)?</p></div>
+        <div class="hint"><p>Using \(C = \varepsilon_0A/d\), what happens to the capacitance when \(d\) triples?</p></div>
+        <div class="hint"><p>There are three forms of the energy equation: \(\tfrac12Q\Delta V\), \(\tfrac12C(\Delta V)^2\), and \(Q^2/2C\). Which one uses only the quantity that stayed fixed and the one you just found?</p></div>
+        <div class="hint"><p>Does it make sense for the energy to increase? The plates attract each other. Who did work, and was it positive or negative?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> Isolated, so \(Q\) is fixed. \(C \to C/3\), so \(U = Q^2/2C\) triples. The extra energy comes from the work done pulling the oppositely charged plates apart.</p>
+        <p>Common trap: D uses \(\tfrac12C(\Delta V)^2\) while treating \(\Delta V\) as fixed, but \(\Delta V = Q/C\) also triples.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u10-02">
+      <div class="problem-head"><span class="num">Problem 2</span><span class="title">Dielectric with the battery attached</span><span class="tag">Topic 10.4</span><span class="tag">Multiple choice</span></div>
+      <p>A parallel-plate capacitor remains connected to a battery while a slab with dielectric constant \(\kappa = 3\) is inserted, completely filling the gap. By what factors do the charge on each plate and the electric field between the plates change?</p>
+      <ol class="choices" data-answer="A">
+        <li>Charge \(\times3\); field \(\times1\) (unchanged)</li>
+        <li>Charge \(\times1\) (unchanged); field \(\times\dfrac13\)</li>
+        <li>Charge \(\times3\); field \(\times3\)</li>
+        <li>Charge \(\times\dfrac13\); field \(\times1\) (unchanged)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>The battery stays connected. What quantity does the battery hold fixed?</p></div>
+        <div class="hint"><p>With the gap filled by the dielectric, what happens to the capacitance?</p></div>
+        <div class="hint"><p>Use \(Q = C\Delta V\). What happens to the charge?</p></div>
+        <div class="hint"><p>Between parallel plates, \(E = \Delta V/d\). Did either \(\Delta V\) or \(d\) change?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> \(\Delta V\) is fixed by the battery, \(C \to 3C\), so \(Q \to 3Q\). The field is \(E = \Delta V/d\), which is unchanged: the battery pumps on extra free charge that exactly makes up for the dielectric's opposing bound charge.</p>
+        <p>Common trap: B is the correct answer for an <em>isolated</em> capacitor.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u10-03">
+      <div class="problem-head"><span class="num">Problem 3</span><span class="title">A charge in a cavity</span><span class="tag">Topic 10.1</span><span class="tag">Multiple choice</span></div>
+      <p>A solid conducting sphere has a net charge of \(+4.0\ \text{nC}\). Inside it is a hollow cavity containing a \(-6.0\ \text{nC}\) point charge that does not touch the metal. In electrostatic equilibrium, what are the charges on the cavity wall and on the outer surface of the sphere?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 200 180" width="200" role="img" aria-label="Conducting sphere with an off-center cavity containing a negative point charge.">
+          <circle cx="100" cy="90" r="80" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+          <ellipse cx="85" cy="100" rx="32" ry="26" stroke="currentColor" style="fill: var(--bg)"/>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <circle cx="85" cy="108" r="4"/><text x="61" y="98" font-size="12">&#8722;6.0 nC</text>
+            <text x="44" y="52">metal, net +4.0 nC</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="D">
+        <li>Cavity wall: \(0\); outer surface: \(+4.0\ \text{nC}\)</li>
+        <li>Cavity wall: \(-6.0\ \text{nC}\); outer surface: \(+10\ \text{nC}\)</li>
+        <li>Cavity wall: \(+4.0\ \text{nC}\); outer surface: \(0\)</li>
+        <li>Cavity wall: \(+6.0\ \text{nC}\); outer surface: \(-2.0\ \text{nC}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>In equilibrium, what is the electric field inside the metal itself?</p></div>
+        <div class="hint"><p>Imagine a Gaussian surface that lies entirely in the metal and surrounds the cavity. What must its net flux be, and so what must the net charge inside it be?</p></div>
+        <div class="hint"><p>That surface encloses the \(-6.0\ \text{nC}\) point charge and the cavity wall. What charge must the wall carry?</p></div>
+        <div class="hint"><p>The conductor's total charge is fixed at \(+4.0\ \text{nC}\). After the cavity wall takes its share, what is left for the outer surface?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> \(E = 0\) in the metal, so a Gaussian surface inside the metal encloses zero net charge: the cavity wall carries \(+6.0\ \text{nC}\). The outer surface gets the rest: \(+4.0 - 6.0 = -2.0\ \text{nC}\). Seen from far away, the object looks like a net \(-2.0\ \text{nC}\), the total of everything inside.</p>
+        <p>Common trap: A treats the cavity charge as if it could be ignored.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 2 ===================== -->
+  <section class="level-section" data-level="2" id="level-2">
+    <h2>Level 2: Core skills</h2>
+    <p class="level-note">Equal potentials, induced charge, and energy bookkeeping.</p>
+
+    <article class="problem" id="u10-04">
+      <div class="problem-head"><span class="num">Problem 4</span><span class="title">Two spheres, one wire</span><span class="tag">Topic 10.2</span><span class="tag">Multiple choice</span></div>
+      <p>A metal sphere of radius \(R\) carries charge \(+4Q\). A metal sphere of radius \(3R\) carries charge \(-Q\). The spheres are far apart and are connected by a long, thin conducting wire. After equilibrium is reached, what is the charge on the larger sphere?</p>
+      <ol class="choices" data-answer="C">
+        <li>\(+\dfrac34Q\)</li>
+        <li>\(+\dfrac32Q\)</li>
+        <li>\(+\dfrac94Q\)</li>
+        <li>\(+3Q\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>When the wire connects the spheres, charge flows until what quantity is the same on both?</p></div>
+        <div class="hint"><p>For an isolated sphere far from other charges, \(V = kq/R\). Write the condition from the previous hint as an equation.</p></div>
+        <div class="hint"><p>How much total charge is there to share? Use charge conservation, keeping the sign of \(-Q\).</p></div>
+        <div class="hint"><p>Solve your two equations. Which sphere ends with more charge? Which ends with the larger surface charge density?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> Equal potentials: \(\dfrac{q_1}{R} = \dfrac{q_2}{3R}\), so \(q_2 = 3q_1\). Conservation: \(q_1 + q_2 = 4Q - Q = 3Q\). So \(q_1 = \tfrac34Q\) and \(q_2 = \tfrac94Q\).</p>
+        <p>Surface densities: \(\sigma \propto q/R^2\), so \(\sigma_{\text{small}}/\sigma_{\text{large}} = \dfrac{(3/4)/1}{(9/4)/9} = 3\). The smaller sphere has less charge but a denser surface charge and a stronger surface field.</p>
+        <p>Common trap: B splits the charge equally, which only happens for identical spheres.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u10-05">
+      <div class="problem-head"><span class="num">Problem 5</span><span class="title">Sharp points and flat sides</span><span class="tag">Topic 10.1</span><span class="tag">Multiple choice</span></div>
+      <p>An isolated, irregularly shaped metal object carries a net negative charge. Point P is on a sharply curved tip of its surface, point F is on a nearly flat part of the surface, and point I is inside the metal. Which statement is correct?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 280 150" width="280" role="img" aria-label="Irregular conductor with a sharp tip at P, a flat side at F, and interior point I.">
+          <path d="M30 75 C 60 30, 150 25, 200 40 L 262 72 L 200 106 C 150 125, 60 120, 30 75 Z" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <circle cx="262" cy="72" r="3.5"/><text x="248" y="62">P</text>
+            <circle cx="120" cy="33.5" r="3.5"/><text x="116" y="25">F</text>
+            <circle cx="110" cy="76" r="3.5"/><text x="118" y="80">I</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="A">
+        <li>\(V_P = V_F = V_I\), and \(|\sigma_P| \gt |\sigma_F|\)</li>
+        <li>\(V_P \gt V_F\), and the field at I is not zero</li>
+        <li>\(V_P = V_F\), and \(|\sigma_P| = |\sigma_F|\)</li>
+        <li>\(V_I = 0\) because \(E = 0\) inside, while \(V_P = V_F \ne 0\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>In electrostatic equilibrium, what is \(E\) inside the metal? What does that imply about how \(V\) varies from point to point inside?</p></div>
+        <div class="hint"><p>The surface is connected to the interior through the metal. So how does \(V\) on the surface compare with \(V\) inside?</p></div>
+        <div class="hint"><p>Does \(E = 0\) mean \(V = 0\)? Does the field tell you the value of \(V\), or how it changes?</p></div>
+        <div class="hint"><p>Recall two connected spheres of different radii: same potential, but which has the larger \(\sigma\)? Which part of this object behaves like a small sphere?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> \(E = 0\) throughout the metal, so \(V\) cannot change inside it: the whole object, surface included, is one equipotential (here a negative value). Charge piles up where the surface curves most sharply, so \(|\sigma|\), and the field just outside, are largest at P.</p>
+        <p>Common trap: D. A zero field means the potential is <em>constant</em>, not zero.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u10-06">
+      <div class="problem-head"><span class="num">Problem 6</span><span class="title">A metal slab in the gap</span><span class="tag">Topic 10.3</span><span class="tag">Multiple choice</span></div>
+      <p>An isolated parallel-plate capacitor with plate separation \(d\) holds charge \(Q\) and has potential difference \(\Delta V_0\). An uncharged metal slab of thickness \(d/3\), with the same area as the plates, is inserted parallel to the plates without touching either one. What is the new potential difference?</p>
+      <ol class="choices" data-answer="B">
+        <li>\(\dfrac13\Delta V_0\)</li>
+        <li>\(\dfrac23\Delta V_0\)</li>
+        <li>\(\Delta V_0\)</li>
+        <li>\(\dfrac32\Delta V_0\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>The capacitor is isolated. Which stays fixed: \(Q\) or \(\Delta V\)?</p></div>
+        <div class="hint"><p>What is the field inside the metal slab? Which charges appear on the slab's two faces?</p></div>
+        <div class="hint"><p>In the empty gaps between the slab and the plates, does the field change? Use a Gaussian pillbox that starts inside a plate.</p></div>
+        <div class="hint"><p>\(\Delta V\) adds up \(E\times\)(distance) across each region. Over what total distance is the field nonzero now?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> \(Q\) is fixed, so the field in each air gap is still \(\sigma/\varepsilon_0\). Inside the slab \(E = 0\). The field now acts across only \(d - d/3 = \tfrac23d\), so \(\Delta V = \tfrac23\Delta V_0\). (Equivalently, \(C\) rises to \(\tfrac32C_0\).) The slab's position within the gap does not matter.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u10-07">
+      <div class="problem-head"><span class="num">Problem 7</span><span class="title">Sharing charge between capacitors</span><span class="tag">Topics 10.2, 10.3</span><span class="tag">Multiple choice</span></div>
+      <p>Capacitor 1, with capacitance \(C\), is charged to potential difference \(V_0\) by a battery and then disconnected. It is then connected, positive plate to positive plate and negative plate to negative plate, to an identical uncharged capacitor 2. After equilibrium is reached, what fraction of the original stored energy is still stored in the two capacitors?</p>
+      <ol class="choices" data-answer="B">
+        <li>All of it</li>
+        <li>\(\dfrac12\)</li>
+        <li>\(\dfrac14\)</li>
+        <li>\(\dfrac18\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>After connection, the top plates form one conductor and the bottom plates form another. What must be equal across the two capacitors at the end?</p></div>
+        <div class="hint"><p>No charge can leave this isolated system. What is the total charge, and how does it split between two identical capacitors?</p></div>
+        <div class="hint"><p>Find the final potential difference. Then compute the total energy stored in both capacitors and compare it with \(\tfrac12CV_0^2\).</p></div>
+        <div class="hint"><p>Charge is conserved, but is stored energy? Where could energy go while charge flows through the connecting wires?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> The charge \(Q_0 = CV_0\) splits equally, so each capacitor has \(\Delta V = V_0/2\). Total energy: \(2\cdot\tfrac12C(V_0/2)^2 = \tfrac14CV_0^2\), which is half of the original \(\tfrac12CV_0^2\). The other half is dissipated as heat in the wires (and radiated) while the charge redistributes.</p>
+        <p>Common trap: A assumes stored energy is conserved the way charge is.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 3 ===================== -->
+  <section class="level-section" data-level="3" id="level-3">
+    <h2>Level 3: Exam level</h2>
+    <p class="level-note">Partial dielectrics, multi-step redistribution, and claim-plus-reasoning energy questions.</p>
+
+    <article class="problem" id="u10-08">
+      <div class="problem-head"><span class="num">Problem 8</span><span class="title">Half full two ways</span><span class="tag">Topic 10.4</span><span class="tag">Multiple choice</span></div>
+      <p>Two identical parallel-plate capacitors each have plate area \(A\), separation \(d\), and air capacitance \(C_0\). In capacitor X, a slab with \(\kappa = 3\) fills the left half of the plate area across the full gap. In capacitor Y, a slab with \(\kappa = 3\) covers the full plate area but fills only half the gap (thickness \(d/2\)). Which correctly gives their capacitances?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 320 130" width="320" role="img" aria-label="Capacitor X with dielectric filling the left half side by side; capacitor Y with dielectric filling the lower half of the gap.">
+          <g stroke="currentColor" stroke-width="3">
+            <line x1="20" y1="25" x2="140" y2="25"/><line x1="20" y1="95" x2="140" y2="95"/>
+            <line x1="180" y1="25" x2="300" y2="25"/><line x1="180" y1="95" x2="300" y2="95"/>
+          </g>
+          <rect x="20" y="27" width="60" height="66" fill="currentColor" fill-opacity="0.25"/>
+          <rect x="180" y="60" width="120" height="33" fill="currentColor" fill-opacity="0.25"/>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="38" y="64">&#954;=3</text><text x="224" y="82">&#954;=3</text>
+            <text x="74" y="118">X</text><text x="236" y="118">Y</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="D">
+        <li>\(C_X = C_Y = 2C_0\)</li>
+        <li>\(C_X = 1.5C_0\) and \(C_Y = 2C_0\)</li>
+        <li>\(C_X = C_Y = 3C_0\)</li>
+        <li>\(C_X = 2C_0\) and \(C_Y = 1.5C_0\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>In X, the two halves sit side by side and each spans the whole gap. Do the halves share the same \(\Delta V\) or the same charge? What kind of combination does that make?</p></div>
+        <div class="hint"><p>Each half of X has area \(A/2\). What is the capacitance of each half, and what do they add to?</p></div>
+        <div class="hint"><p>In Y, a path from the top plate to the bottom plate passes through both layers. Do the layers share the same charge or the same \(\Delta V\)?</p></div>
+        <div class="hint"><p>For Y, with the same \(\sigma\) on the plates, \(\Delta V = E_{\text{air}}\tfrac d2 + E_{\text{diel}}\tfrac d2\), where \(E_{\text{diel}} = E_{\text{air}}/\kappa\). Then \(C = Q/\Delta V\). Compare with \(C_0\).</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> X is two capacitors in parallel (same \(\Delta V\)): \(\tfrac12C_0 + \tfrac12\kappa C_0 = \dfrac{\kappa+1}{2}C_0 = 2C_0\).</p>
+        <p>Y is two layers in series (same \(Q\)): \(\Delta V = \dfrac{\sigma}{\varepsilon_0}\cdot\dfrac d2\left(1 + \dfrac1\kappa\right)\), so \(C_Y = \dfrac{2\kappa}{\kappa+1}C_0 = 1.5C_0\).</p>
+        <p>In series, the air layer limits the capacitance, so the same amount of dielectric helps less.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u10-09">
+      <div class="problem-head"><span class="num">Problem 9</span><span class="title">Three spheres in sequence</span><span class="tag">Topic 10.2</span><span class="tag">Multiple choice</span></div>
+      <p>Metal spheres 1 and 3 have radius \(R\); metal sphere 2 has radius \(2R\). Initially sphere 1 carries \(+6Q\), sphere 2 is neutral, and sphere 3 carries \(-3Q\). Sphere 1 is connected to sphere 2 by a long wire, and the wire is removed. Then sphere 2 is connected to sphere 3, and that wire is removed. The spheres are always far apart. Which correctly ranks the final potentials of the spheres?</p>
+      <ol class="choices" data-answer="A">
+        <li>\(V_1 \gt V_2 = V_3\)</li>
+        <li>\(V_1 = V_2 = V_3\)</li>
+        <li>\(V_2 = V_3 \gt V_1\)</li>
+        <li>\(V_1 \gt V_2 \gt V_3\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>In the first connection, what is equal at the end, and in what ratio does the charge split between radii \(R\) and \(2R\)?</p></div>
+        <div class="hint"><p>Find the charges on spheres 1 and 2 after the first connection. Do they add up to \(+6Q\)?</p></div>
+        <div class="hint"><p>In the second connection, what total charge do spheres 2 and 3 share? Keep the sign of sphere 3's charge.</p></div>
+        <div class="hint"><p>Find the final charges on spheres 2 and 3, then compute \(V = kq/R\) for all three spheres.</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> First connection: \(q \propto R\), so sphere 1 gets \(2Q\) and sphere 2 gets \(4Q\), both at \(V = 2kQ/R\).</p>
+        <p>Second connection: spheres 2 and 3 share \(4Q - 3Q = Q\) in the ratio \(2:1\), so \(q_2 = \tfrac23Q\) and \(q_3 = \tfrac13Q\), both at \(V = \dfrac{kQ}{3R}\).</p>
+        <p>Sphere 1 still sits at \(2kQ/R\), so \(V_1 \gt V_2 = V_3\).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u10-10">
+      <div class="problem-head"><span class="num">Problem 10</span><span class="title">Where did the energy go?</span><span class="tag">Topic 10.4</span><span class="tag">Multiple choice</span></div>
+      <p>An isolated, charged parallel-plate capacitor stores energy \(U_0\). A student slowly inserts a slab with \(\kappa = 4\) until it fills the gap, holding the slab so that it never speeds up. Which claim and reasoning are correct?</p>
+      <ol class="choices" data-answer="C">
+        <li>The final energy is \(4U_0\); the student must push the slab in, doing positive work.</li>
+        <li>The final energy is \(U_0\); energy is conserved because the capacitor is isolated.</li>
+        <li>The final energy is \(\dfrac14U_0\); the capacitor pulls the slab in, so the student does negative work holding it back.</li>
+        <li>The final energy is \(\dfrac14U_0\); the missing energy is returned to the battery.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>The capacitor is isolated. Which is fixed, \(Q\) or \(\Delta V\)? Which energy formula is simplest with that quantity fixed?</p></div>
+        <div class="hint"><p>With the dielectric in place, \(C \to \kappa C\). What happens to \(U\)?</p></div>
+        <div class="hint"><p>The stored energy went down, there is no battery, and the slab never gains kinetic energy. So who or what absorbed the energy? Which way did the student have to push?</p></div>
+        <div class="hint"><p>Why would the plates pull on a neutral dielectric at all? Think about the polarized charges at the slab's leading edge and the fringing field near the plate edges.</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> With \(Q\) fixed, \(U = Q^2/2C\) and \(C \to 4C\), so \(U \to \tfrac14U_0\). The fringing field pulls the polarized slab into the gap. Because the slab's kinetic energy stays zero, the student's work equals \(\Delta U = -\tfrac34U_0\): the student holds the slab back.</p>
+        <p>Common traps: A uses battery-connected reasoning. D invents a battery that is not there.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 4 ===================== -->
+  <section class="level-section" data-level="4" id="level-4">
+    <h2>Level 4: Challenge</h2>
+    <p class="level-note">Derive capacitance from Gauss's law, and integrate through nonuniform materials.</p>
+
+    <article class="problem" id="u10-11">
+      <div class="problem-head"><span class="num">Problem 11</span><span class="title">The spherical capacitor, start to finish</span><span class="tag">Topic 10.3</span><span class="tag">Free response</span></div>
+      <p>A spherical capacitor consists of a conducting sphere of radius \(a\) carrying charge \(+Q\), surrounded by a concentric thin conducting shell of radius \(b\) carrying charge \(-Q\). The region between them is vacuum.</p>
+      <ol class="parts">
+        <li>Use Gauss's law to find the electric field for \(a \lt r \lt b\).</li>
+        <li>Find the potential difference between the conductors.</li>
+        <li>Find the capacitance.</li>
+        <li>Integrate the energy density \(u_E = \tfrac12\varepsilon_0E^2\) over the region between the conductors, and show that the result equals \(Q^2/2C\).</li>
+        <li>Show that when the gap \(d = b - a\) is much smaller than \(a\), your capacitance reduces to the parallel-plate result.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>What symmetry does the system have? Draw a Gaussian sphere between the conductors. How much charge does it enclose?</p></div>
+        <div class="hint"><p>Integrate the field from one conductor to the other. Which conductor is at the higher potential?</p></div>
+        <div class="hint"><p>Use \(C = Q/\Delta V\) and simplify to a single fraction. Does \(Q\) cancel, as it should?</p></div>
+        <div class="hint"><p>For the energy, a thin shell between \(r\) and \(r + dr\) has volume \(4\pi r^2\,dr\). Multiply by \(u_E\) and integrate from \(a\) to \(b\).</p></div>
+        <div class="hint"><p>For part (e): if the gap is tiny, what are \(ab\) and \(b - a\) approximately? What does \(4\pi a^2\) represent?</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) \(E\cdot4\pi r^2 = Q/\varepsilon_0\), so \(E = \dfrac{Q}{4\pi\varepsilon_0r^2}\), pointing outward.</p>
+        <p>(b) \(\Delta V = V_a - V_b = \displaystyle\int_a^b \frac{Q}{4\pi\varepsilon_0r^2}\,dr = \frac{Q}{4\pi\varepsilon_0}\left(\frac1a - \frac1b\right) = \frac{Q(b-a)}{4\pi\varepsilon_0ab}\). The inner sphere is at the higher potential.</p>
+        <p>(c) \(C = \dfrac{Q}{\Delta V} = \dfrac{4\pi\varepsilon_0ab}{b-a}\).</p>
+        <p>(d) \(U = \displaystyle\int_a^b \frac12\varepsilon_0\left(\frac{Q}{4\pi\varepsilon_0r^2}\right)^2 4\pi r^2\,dr = \frac{Q^2}{8\pi\varepsilon_0}\int_a^b\frac{dr}{r^2} = \frac{Q^2(b-a)}{8\pi\varepsilon_0ab}\). And \(\dfrac{Q^2}{2C} = \dfrac{Q^2(b-a)}{8\pi\varepsilon_0ab}\): the same.</p>
+        <p>(e) With \(b \approx a\), \(ab \approx a^2\) and \(b - a = d\), so \(C \approx \dfrac{\varepsilon_0(4\pi a^2)}{d} = \dfrac{\varepsilon_0A}{d}\), where \(A\) is the sphere's surface area.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u10-12">
+      <div class="problem-head"><span class="num">Problem 12</span><span class="title">A graded dielectric</span><span class="tag">Topic 10.4</span><span class="tag">Free response</span></div>
+      <p>A parallel-plate capacitor has plate area \(A\) and separation \(d\), with charges \(\pm Q\) on the plates. The gap is filled with a material whose dielectric constant increases with distance \(x\) from the bottom plate: \(\kappa(x) = 1 + \dfrac{x}{d}\).</p>
+      <ol class="parts">
+        <li>Treating the material as many thin layers parallel to the plates, find the electric field \(E(x)\) in the gap.</li>
+        <li>Find the potential difference between the plates.</li>
+        <li>Find the capacitance as a multiple of \(\varepsilon_0A/d\).</li>
+        <li>Compare your result with a capacitor uniformly filled with \(\kappa = 1.5\), the average of \(\kappa(x)\). Which is larger, and why?</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Slice the gap into thin layers of thickness \(dx\) parallel to the plates. Within one layer, \(\kappa\) is nearly constant. Are the layers in series or in parallel?</p></div>
+        <div class="hint"><p>Every layer sits between the same \(\pm Q\). For a uniform dielectric \(\kappa\) between plates with surface density \(Q/A\), what is the field? Apply that layer by layer.</p></div>
+        <div class="hint"><p>Each layer contributes \(dV = E(x)\,dx\). Integrate from \(0\) to \(d\). The integral of \(1/(1 + x/d)\) is a logarithm.</p></div>
+        <div class="hint"><p>Use \(C = Q/\Delta V\). For part (d), compare \(1/\ln 2\) with \(1.5\). In a series combination, do the low-\(\kappa\) layers or the high-\(\kappa\) layers have more influence?</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) The layers are in series and each sits between the same free charge density \(Q/A\), so \(E(x) = \dfrac{Q}{\kappa(x)\varepsilon_0A} = \dfrac{Q}{\varepsilon_0A\,(1 + x/d)}\), perpendicular to the plates.</p>
+        <p>(b) \(\Delta V = \displaystyle\int_0^d \frac{Q\,dx}{\varepsilon_0A(1 + x/d)} = \frac{Qd}{\varepsilon_0A}\ln 2\).</p>
+        <p>(c) \(C = \dfrac{\varepsilon_0A}{d\ln2} \approx 1.44\,\dfrac{\varepsilon_0A}{d}\).</p>
+        <p>(d) The uniform \(\kappa = 1.5\) capacitor has \(C = 1.5\,\varepsilon_0A/d\), which is larger. In series, \(1/C\) adds up \(\int dx/\kappa\), so the capacitance depends on the <em>harmonic</em> average of \(\kappa\), which is always less than or equal to the ordinary average. The low-\(\kappa\) layers near the bottom plate hold the largest field and dominate \(\Delta V\).</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>
