@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start Here: Integrals in E&amp;M | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="When to use a simple formula, when to use Gauss's law, and how to set up and evaluate integrals for AP Physics C: E&amp;M, step by step.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Start here</p>
+  <h1>Start Here: Integrals in E&amp;M</h1>
+  <p class="lede">Almost every hard problem in Units 8 to 10 is one of a handful of integrals. This page shows how to tell when you need one, which one it is, and how to set it up step by step without guessing. Every topic lesson refers back here.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#why">Why integrals appear at all</a></li>
+      <li><a href="#decide">Formula, Gauss's law, or integral? The decision checklist</a></li>
+      <li><a href="#six">The six integrals of this course</a></li>
+      <li><a href="#dq">Choosing the piece: the \(dq\) menu</a></li>
+      <li><a href="#recipe">The eight-step recipe</a></li>
+      <li><a href="#example">Full worked example: a rod seen from above one end</a></li>
+      <li><a href="#gauss">Integrals inside Gauss's law (enclosed charge)</a></li>
+      <li><a href="#potential">Integrating the field to get potential</a></li>
+      <li><a href="#which">"Which integral expression ...?" questions</a></li>
+      <li><a href="#evaluate">Evaluating the integrals you will meet</a></li>
+      <li><a href="#mistakes">The mistakes that cost the most points</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="why">1. Why integrals appear at all</h2>
+  <p>The formulas \(E = \dfrac{kq}{r^2}\) and \(V = \dfrac{kq}{r}\) are for a <strong>point</strong> charge: all of the charge sits at one location, at one distance \(r\) from you, in one direction. When charge is spread over a rod, a ring, a disk, or a volume, different parts of it are at <em>different distances</em> and in <em>different directions</em>. No single \(r\) works.</p>
+  <p>The fix is to chop the object into pieces so small that each one <em>is</em> a point charge, apply the point-charge formula to each piece, and add up the pieces. With finitely many pieces that is a sum; in the limit of infinitely many infinitely small pieces it is an integral:</p>
+  \[\vec E = \sum_i \frac{k\,\Delta q_i}{r_i^2}\,\hat r_i \quad\longrightarrow\quad \vec E = \int \frac{k\,dq}{r^2}\,\hat r\]
+  <p>So an integral in this course always means the same thing: <strong>"the point-charge formula, applied to one tiny piece, added up over the whole object."</strong> If you can write the formula for one piece correctly, the rest is bookkeeping.</p>
+  <div class="callout key">
+    <p><strong>For the field, potential, or total charge of a distribution, there are exactly two reasons you might need to integrate.</strong></p>
+    <p>(1) <strong>The geometry varies:</strong> different pieces sit at different distances or directions from the point you care about (a finite rod, a disk, an arc seen from off-center).</p>
+    <p>(2) <strong>The density varies:</strong> the charge per length, area, or volume changes with position (\(\lambda = \alpha x\), \(\rho = Ar\)). Then even the <em>total charge</em> needs an integral.</p>
+    <p>If neither is true, a simple formula will do. If either is true, expect an integral.</p>
+  </div>
+
+  <h2 id="decide">2. Formula, Gauss's law, or integral? The decision checklist</h2>
+  <p>Ask these questions <strong>in order</strong> and stop at the first "yes." Most students reach for an integral too early (wasting time) or too late (using \(kQ/r^2\) on a rod). This checklist prevents both.</p>
+  <table class="formula-table">
+    <tr><th>Ask</th><th>If yes, do this</th></tr>
+    <tr><td><strong>Q1.</strong> Is every charge a point charge, or a uniformly (spherically symmetrically) charged sphere that you are outside of?</td><td>Use the point-charge formulas and add. Add <strong>vectors</strong> (by components) for \(\vec F\) and \(\vec E\); add plain <strong>signed numbers</strong> for \(V\) and \(U\). <strong>No integral.</strong></td></tr>
+    <tr><td><strong>Q2.</strong> Do you want \(\vec E\), and is the charge spherical, infinitely long and cylindrical, or an infinite plane or slab?</td><td>Use <a href="topic-8-6.html">Gauss's law</a>. If the density is uniform, \(Q_{\text{enc}}\) is density times volume (or area, or length): <strong>no integral.</strong> If the density depends on position, you need <strong>one</strong> integral, only to find \(Q_{\text{enc}}\) (<a href="#gauss">section 7</a>).</td></tr>
+    <tr><td><strong>Q3.</strong> Is it a standard shape at its standard point (ring or disk on its axis, arc or ring at its center, uniform rod on its own axis or on its perpendicular bisector) and the problem does <em>not</em> say "derive"?</td><td>Use the known result (the "derive" rows of this site's formula sheet; they are not on the AP equation sheet, so you must remember or derive them). If the problem says "derive," "starting from Coulomb's law," or "using integral calculus," you must show the integral even though you know the answer.</td></tr>
+    <tr><td><strong>Q4.</strong> Is it anything else: a finite rod at any other point, an arc seen from anywhere except its center, a nonuniform \(\lambda(x)\), or a point with no special symmetry?</td><td><strong>Integrate directly</strong>: \(\vec E = \int k\,dq\,\hat r/r^2\) one component at a time, or \(V = \int k\,dq/r\). Use the <a href="#recipe">eight-step recipe</a>.</td></tr>
+    <tr><td><strong>Q5.</strong> Are you converting between field and potential?</td><td>Know \(\vec E\), want \(\Delta V\): <strong>integrate</strong>, \(\Delta V = -\int \vec E\cdot d\vec r\). Know \(V(x)\), want \(E_x\): <strong>differentiate</strong>, \(E_x = -dV/dx\). No integral for the second one.</td></tr>
+    <tr><td><strong>Q6.</strong> Does something vary across a surface or volume that you need a total of?</td><td>Nonuniform field through a surface: \(\Phi = \int \vec E\cdot d\vec A\). Nonuniform density: \(Q = \int \lambda\,dx\), \(\int\sigma\,dA\), \(\int\rho\,dV\). Energy stored in a field: \(U = \int u_E\,dV\). Work by a changing force: \(W = \int \vec F\cdot d\vec r\).</td></tr>
+  </table>
+
+  <h3>Words in the problem that tell you which way to go</h3>
+  <table class="formula-table">
+    <tr><th>Signals an integral</th><th>Signals a simple formula or Gauss's law</th></tr>
+    <tr><td>"derive," "using integral calculus," "which integral expression"</td><td>"point charges," "small spheres," "a distance \(d\) apart"</td></tr>
+    <tr><td>\(\lambda(x) = \dots\), \(\rho(r) = \dots\), "nonuniform," "varies with," "proportional to the distance from"</td><td>"uniformly distributed" <em>and</em> a Gauss-friendly shape</td></tr>
+    <tr><td>"rod of length \(L\)," "arc subtending \(\theta\)," "disk," "a distance \(d\) from one end"</td><td>"very long," "infinite," "very large sheet," "far from the ends"</td></tr>
+    <tr><td>"field varies over the surface," "\(E = E_0 x/s\)"</td><td>"uniform electric field," flat surface</td></tr>
+    <tr><td>"potential at the center of the sphere" (inside a charge distribution)</td><td>"potential at a distance \(r\) from a point charge"</td></tr>
+  </table>
+
+  <h2 id="six">3. The six integrals of this course</h2>
+  <p>Every integral in Units 8 to 10 is one of these. When you get stuck, first identify which row you are in.</p>
+  <table class="formula-table">
+    <tr><th>You want</th><th>Integral, and where it is used</th></tr>
+    <tr><td>Total or enclosed charge</td><td>\(Q = \displaystyle\int \lambda\,dx\), \(\displaystyle\int\sigma\,dA\), or \(\displaystyle\int\rho\,dV\). Used whenever a density is given as a function (Topics <a href="topic-8-4.html">8.4</a>, <a href="topic-8-6.html">8.6</a>).</td></tr>
+    <tr><td>Electric field of a continuous object</td><td>\(\vec E = \displaystyle\int \frac{k\,dq}{r^2}\,\hat r\), done <strong>one component at a time</strong> (Topic <a href="topic-8-4.html">8.4</a>).</td></tr>
+    <tr><td>Potential of a continuous object</td><td>\(V = \displaystyle\int \frac{k\,dq}{r}\). A scalar: no components, no cancellation by direction (Topic <a href="topic-9-2.html">9.2</a>).</td></tr>
+    <tr><td>Electric flux</td><td>\(\Phi_E = \displaystyle\int \vec E\cdot d\vec A\), needed when \(E\) or its angle changes across the surface (Topic <a href="topic-8-5.html">8.5</a>).</td></tr>
+    <tr><td>Potential difference from a field</td><td>\(\Delta V = -\displaystyle\int \vec E\cdot d\vec r\), region by region (Topics <a href="topic-9-2.html">9.2</a>, <a href="topic-10-1.html">10.1</a>, <a href="topic-10-3.html">10.3</a>).</td></tr>
+    <tr><td>Work or stored energy</td><td>\(W = \displaystyle\int \vec F\cdot d\vec r\) and \(U = \displaystyle\int u_E\,dV\) with \(u_E = \tfrac12\varepsilon_0E^2\) (Topics <a href="topic-9-1.html">9.1</a>, <a href="topic-10-3.html">10.3</a>).</td></tr>
+  </table>
+
+  <h2 id="dq">4. Choosing the piece: the \(dq\) menu</h2>
+  <p>The single most important choice is the shape of your small piece. The rule:</p>
+  <div class="callout key"><p><strong>Choose a piece so that everything inside it is the same distance from the point you care about</strong> (or has the same density, or sees the same field). Then the piece behaves like a point, a ring, or a shell, and you already know its formula.</p></div>
+  <div class="fig-row">
+    <figure>
+      <svg viewBox="0 0 160 110" width="160" role="img" aria-label="Rod with a short segment dx highlighted at position x.">
+        <line x1="10" y1="70" x2="150" y2="70" stroke="currentColor" stroke-width="5" opacity="0.35"/>
+        <line x1="92" y1="70" x2="104" y2="70" stroke="currentColor" stroke-width="7"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12"><text x="90" y="58">dx</text><text x="94" y="90">x</text><text x="8" y="100">0</text><text x="142" y="100">L</text></g>
+      </svg>
+      <figcaption>Line: \(dq = \lambda\,dx\)</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 110" width="160" role="img" aria-label="Arc of radius R with a small element at angle theta.">
+        <path d="M 30 90 A 50 50 0 0 1 130 90" fill="none" stroke="currentColor" stroke-width="5" opacity="0.35"/>
+        <path d="M 101.1 44.7 A 50 50 0 0 1 108.7 49.0" fill="none" stroke="currentColor" stroke-width="7"/>
+        <line x1="80" y1="90" x2="105.0" y2="46.7" stroke="currentColor" stroke-width="1"/>
+        <line x1="80" y1="90" x2="135" y2="90" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12"><text x="110" y="42">R dθ</text><text x="98" y="86">θ</text><text x="78" y="66">R</text></g>
+      </svg>
+      <figcaption>Arc: \(dq = \lambda R\,d\theta\)</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 110" width="160" role="img" aria-label="Disk with a thin ring of radius r and width dr highlighted.">
+        <circle cx="80" cy="55" r="48" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+        <circle cx="80" cy="55" r="28" fill="none" stroke="currentColor" stroke-width="6"/>
+        <line x1="80" y1="55" x2="108" y2="55" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12"><text x="88" y="50">r</text><text x="110" y="22">dr</text></g>
+        <line x1="109" y1="25" x2="101.5" y2="33.5" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <figcaption>Disk: \(dq = \sigma\,2\pi r\,dr\)</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 110" width="160" role="img" aria-label="Solid sphere with a thin spherical shell of radius r and thickness dr highlighted.">
+        <circle cx="80" cy="55" r="48" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+        <circle cx="80" cy="55" r="28" fill="none" stroke="currentColor" stroke-width="6"/>
+        <ellipse cx="80" cy="55" rx="28" ry="8" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="80" y1="55" x2="80" y2="27" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12"><text x="84" y="44">r</text></g>
+      </svg>
+      <figcaption>Sphere: \(dq = \rho\,4\pi r^2\,dr\)</figcaption>
+    </figure>
+  </div>
+  <table class="formula-table">
+    <tr><th>Object</th><th>Piece, \(dq\), and the integration variable</th></tr>
+    <tr><td>Straight rod or line segment</td><td>A short segment of length \(dx\) at position \(x\): \(dq = \lambda\,dx\). The variable \(x\) runs from one end of the rod to the other.</td></tr>
+    <tr><td>Arc or ring of radius \(R\)</td><td>A short arc at angle \(\theta\): its length is \(R\,d\theta\), so \(dq = \lambda R\,d\theta\). \(\theta\) runs over the arc's angles <strong>in radians</strong>. Every piece is the same distance \(R\) from the center.</td></tr>
+    <tr><td>Disk (field or potential on its axis)</td><td>A thin <strong>ring</strong> of radius \(r\) and width \(dr\): area \(2\pi r\,dr\), so \(dq = \sigma\,2\pi r\,dr\). Every point of that ring is the same distance from an axis point, so you can reuse the ring formula. \(r\) runs from 0 to \(R\).</td></tr>
+    <tr><td>Flat rectangle with \(E\) varying in one direction (flux)</td><td>A thin <strong>strip</strong> perpendicular to the direction \(E\) varies in, so \(E\) is constant along it: \(dA = (\text{strip length})\,dx\).</td></tr>
+    <tr><td>Solid sphere with \(\rho(r)\)</td><td>A thin <strong>spherical shell</strong> of radius \(r\), thickness \(dr\): \(dV = 4\pi r^2\,dr\), so \(dq = \rho(r)\,4\pi r^2\,dr\).</td></tr>
+    <tr><td>Long cylinder with \(\rho(r)\)</td><td>A thin <strong>cylindrical shell</strong> of radius \(r\), thickness \(dr\), length \(L\): \(dV = 2\pi r L\,dr\).</td></tr>
+    <tr><td>Large slab with \(\rho(z)\)</td><td>A thin <strong>layer</strong> of thickness \(dz\) and face area \(A\): \(dV = A\,dz\).</td></tr>
+  </table>
+  <p class="note">Notice the pattern for the volume elements: (surface area of the shape at radius \(r\)) \(\times\) (thickness \(dr\)). A sphere's surface area is \(4\pi r^2\); a cylinder's side is \(2\pi rL\). Forgetting this and writing \(dV = dr\) is the most common Gauss's-law integral error.</p>
+
+  <h2 id="recipe">5. The eight-step recipe</h2>
+  <p>Use these steps, in this order, for any "field (or potential) of a continuous object" problem. Write each step down on paper. On a free-response question the setup is usually scored separately from the final answer: a correct \(dq\), \(r\), component factor, and limits typically earn credit even if your algebra slips.</p>
+  <ol class="steps">
+    <li><span class="step-title">Draw it big and choose coordinates.</span>
+      <p>Draw the charged object and the field point P. Put the origin where it makes distances simplest: at the center of a symmetric object, or at one end of a rod. Write P's coordinates on the drawing, for example \(P = (0, d)\).</p>
+      <p>Why: every later step needs positions. A bad origin choice does not make the problem wrong, but it makes \(r\) and the limits messier.</p></li>
+    <li><span class="step-title">Draw one piece \(dq\) at a general position, and write \(dq\).</span>
+      <p>Put the piece somewhere in the <em>middle</em> of the object, not at an end and not at a point of symmetry. Label its position with your variable (\(x\), \(\theta\), or \(r\)). Then write \(dq\) from the menu above: \(\lambda\,dx\), \(\lambda R\,d\theta\), \(\sigma\,dA\), or \(\rho\,dV\).</p>
+      <p>If the density depends on position, substitute it <strong>now</strong>: \(\lambda = \alpha x\) gives \(dq = \alpha x\,dx\). If you are given only the total charge \(Q\) of a uniform object, use \(\lambda = Q/L\) (or \(Q/\text{arc length}\), \(Q/\text{area}\)).</p></li>
+    <li><span class="step-title">Write the distance \(r\) from \(dq\) to P using your variable.</span>
+      <p>Use the distance formula between the piece's coordinates and P's coordinates: \(r = \sqrt{(x_P - x_{dq})^2 + (y_P - y_{dq})^2}\). For a piece at \((x, 0)\) and P at \((0, d)\): \(r = \sqrt{x^2 + d^2}\). For P on the axis at \(x = -a\) and a piece at \(x\): \(r = x + a\).</p>
+      <p>Why: this is where most wrong answers come from. The distance is from the <strong>piece</strong> to P, not from the origin to P, and it must contain the variable (it changes from piece to piece).</p></li>
+    <li><span class="step-title">Use symmetry to find which components cancel. (Skip for potential.)</span>
+      <p>Pick the piece's mirror image across any symmetry line through P. Draw both \(d\vec E\) arrows. Components that point in opposite directions cancel; components that point the same way add. State the result in words: "the x-components cancel, so I only need \(E_y\)."</p>
+      <p>If there is no symmetry (P is off to one side), <em>both</em> components survive and you do two integrals. Potential is a scalar, so it has no components and nothing cancels by direction: skip this step for \(V\).</p></li>
+    <li><span class="step-title">Write the surviving component of \(dE\) with geometry, not angles that change.</span>
+      <p>The magnitude from one piece is \(dE = \dfrac{k\,dq}{r^2}\). The fraction of it along y is (y-distance from piece to P)/\(r\); along x it is (x-distance)/\(r\). So</p>
+      \[dE_y = \frac{k\,dq}{r^2}\cdot\frac{\Delta y}{r} = \frac{k\,dq\,\Delta y}{r^3}\]
+      <p>This is where the \((x^2 + d^2)^{3/2}\) denominators come from: \(r^2\) from Coulomb's law times one more \(r\) from the component. Here \(\Delta x = x_P - x_{dq}\) and \(\Delta y = y_P - y_{dq}\) are <em>signed</em>, so the sign comes out automatically; check it against your drawing. (Lessons 8.1 and 8.3 instead use \(|\Delta x|\) and take the sign from the sketch. Either way works, but never apply the sign twice.)</p>
+      <p>Everything must be in <strong>one</strong> variable. If you used \(x\), replace \(\cos\theta\) or \(\sin\theta\) by distance ratios. If you used \(\theta\) (arcs), write everything in \(\theta\).</p></li>
+    <li><span class="step-title">Set the limits: where the charge starts and stops, in your variable.</span>
+      <p>The limits are the values of your variable at the two ends of the charged object, not at P. A rod from \(x = 0\) to \(x = L\) gives limits \(0\) and \(L\). An arc from \(-60^\circ\) to \(+60^\circ\) gives \(-\pi/3\) to \(\pi/3\). If the charge changes sign partway (half \(+\lambda\), half \(-\lambda\)), split it into two integrals with their own signs.</p></li>
+    <li><span class="step-title">Pull out the constants, then integrate.</span>
+      <p>Move \(k\), \(\lambda\) (if uniform), and fixed distances like \(d\) outside the integral. What is left should match one of the forms in <a href="#evaluate">section 10</a>. Evaluate at the limits: upper minus lower.</p></li>
+    <li><span class="step-title">Check the answer three ways.</span>
+      <p><strong>Units:</strong> a field must reduce to \(kQ/(\text{length})^2\) and a potential to \(kQ/\text{length}\). <strong>Direction:</strong> the sign should match your drawing (away from positive charge). <strong>A limiting case:</strong> make P very far away (the object should look like a point charge, \(kQ/r^2\)) or make the object very long. If P is opposite the middle, it should look like an infinite line, \(2k\lambda/r\); if P is opposite one end (section 6), it looks like a half-infinite line, with \(k\lambda/r\) perpendicular to the rod and \(k\lambda/r\) along it. If a limit fails, a step above is wrong.</p></li>
+  </ol>
+
+  <h2 id="example">6. Full worked example: a rod seen from above one end</h2>
+  <div class="example">
+    <h3>Problem</h3>
+    <p>A thin rod of length \(L\) carries total charge \(+Q\) uniformly. Point P is a distance \(d\) directly above the left end of the rod. Find both components of the electric field at P.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 150" width="320" role="img" aria-label="Rod along the x-axis from 0 to L; point P at height d above the left end; a piece dq at position x with distance r to P.">
+        <line x1="50" y1="115" x2="280" y2="115" stroke="currentColor" stroke-width="6" opacity="0.4"/>
+        <line x1="170" y1="115" x2="182" y2="115" stroke="currentColor" stroke-width="8"/>
+        <line x1="50" y1="115" x2="50" y2="25" stroke="currentColor" stroke-dasharray="4 4"/>
+        <line x1="176" y1="115" x2="50" y2="25" stroke="currentColor" stroke-dasharray="2 3"/>
+        <line x1="50" y1="25" x2="24" y2="6.8" stroke="currentColor" stroke-width="1.5"/>
+        <polygon points="20,4 27.7,5.1 23.7,10.9" fill="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <circle cx="50" cy="25" r="4"/><text x="58" y="22">P = (0, d)</text>
+          <text x="36" y="74">d</text><text x="118" y="64">r</text>
+          <text x="164" y="104">dq</text><text x="172" y="135">x</text>
+          <text x="46" y="135">0</text><text x="274" y="135">L</text>
+          <text x="4" y="16">dE</text>
+        </g>
+      </svg>
+      <figcaption>The field from \(dq\) points from the piece toward P and beyond (up and to the left).</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Coordinates.</span><p>Origin at the left end of the rod, rod along the x-axis from \(0\) to \(L\). Then \(P = (0, d)\).</p></li>
+      <li><span class="step-title">The piece.</span><p>A segment of length \(dx\) at \((x, 0)\). The rod is uniform, so \(\lambda = Q/L\) and \(dq = \lambda\,dx\).</p></li>
+      <li><span class="step-title">The distance.</span><p>\(r = \sqrt{(0 - x)^2 + (d - 0)^2} = \sqrt{x^2 + d^2}\). It contains \(x\), as it should: far pieces are farther away.</p></li>
+      <li><span class="step-title">Symmetry.</span><p>None. Every piece is to the right of P, so every \(d\vec E\) points up and to the left. Nothing cancels; we need <em>both</em> \(E_x\) and \(E_y\). (Contrast: if P were above the <em>middle</em>, the x-components would cancel in pairs.)</p></li>
+      <li><span class="step-title">Components.</span><p>From the piece to P is \(\Delta x = 0 - x = -x\) and \(\Delta y = d\). So</p>
+        \[\begin{aligned}
+dE_x &= \frac{k\lambda\,dx}{r^2}\cdot\frac{-x}{r} \\
+&= -\frac{k\lambda\,x\,dx}{(x^2+d^2)^{3/2}} \\
+dE_y &= \frac{k\lambda\,dx}{r^2}\cdot\frac{d}{r} \\
+&= \frac{k\lambda\,d\,dx}{(x^2+d^2)^{3/2}}
+\end{aligned}\]
+        <p>The minus sign on \(dE_x\) records "points toward \(-x\)."</p></li>
+      <li><span class="step-title">Limits.</span><p>The charge runs from \(x = 0\) to \(x = L\).</p></li>
+      <li><span class="step-title">Integrate.</span>
+        <p>For \(E_x\), substitute \(u = x^2 + d^2\), \(du = 2x\,dx\):</p>
+        \[\begin{aligned}
+E_x &= -k\lambda\int_0^L \frac{x\,dx}{(x^2+d^2)^{3/2}} \\
+&= -k\lambda\left[-\frac{1}{\sqrt{x^2+d^2}}\right]_0^L \\
+&= -k\lambda\left(\frac1d - \frac{1}{\sqrt{L^2+d^2}}\right)
+\end{aligned}\]
+        <p>For \(E_y\), \(d\) is a constant and comes out; use the table integral \(\int \dfrac{dx}{(x^2+d^2)^{3/2}} = \dfrac{x}{d^2\sqrt{x^2+d^2}}\):</p>
+        \[\begin{aligned}
+E_y &= k\lambda d\left[\frac{x}{d^2\sqrt{x^2+d^2}}\right]_0^L \\
+&= \frac{k\lambda L}{d\sqrt{L^2+d^2}} \\
+&= \frac{kQ}{d\sqrt{L^2+d^2}}
+\end{aligned}\]</li>
+      <li><span class="step-title">Check.</span>
+        <p><strong>Units:</strong> \(k\lambda/d\) is \(kQ/(\text{length})^2\). Good.</p>
+        <p><strong>Far away</strong> (\(d \gg L\)): \(\sqrt{L^2+d^2} \approx d\), so \(E_y \to kQ/d^2\), the point-charge field, and \(E_x \to 0\) because the rod now looks like a point directly below P. Good.</p>
+        <p><strong>Very long rod</strong> (\(L \to \infty\)): \(E_x \to -k\lambda/d\) and \(E_y \to k\lambda/d\). Two such half-infinite rods, one extending each way, make an infinite line: their x-components cancel and their y-components add to \(2k\lambda/d\), exactly the infinite-line result from Gauss's law. The integral and Gauss's law agree.</p></li>
+    </ol>
+  </div>
+  <p class="note">The potential at this same point is <a href="../practice/unit-9.html#u9-12">Unit 9 practice, Problem 12</a>. Compare the two: the potential needs one integral and no components.</p>
+
+  <h2 id="gauss">7. Integrals inside Gauss's law (enclosed charge)</h2>
+  <p>Gauss's law itself never needs an integral of the field when you have symmetry: \(\oint \vec E\cdot d\vec A\) becomes \(E\times(\text{area of the Gaussian surface})\). The only integral that appears is for \(Q_{\text{enc}}\) when the density is not uniform.</p>
+  <ol class="steps">
+    <li><span class="step-title">Name two different radii.</span><p>The Gaussian surface has radius \(r\) (where you want \(E\)). The integration variable must be a <em>different letter</em>, say \(r'\), for the shell you are adding up. Mixing them up is the classic error.</p></li>
+    <li><span class="step-title">Write the shell volume.</span><p>Sphere: \(dV = 4\pi r'^2\,dr'\). Cylinder: \(dV = 2\pi r' L\,dr'\). Slab: \(dV = A\,dz'\).</p></li>
+    <li><span class="step-title">Integrate over the charge inside the Gaussian surface.</span><p>Run from 0 (or a hollow object's inner radius) out to the Gaussian surface. The upper limit is \(r\) if the Gaussian surface is inside the charge, or the object's outer radius \(R\) if the surface is outside it (all of the charge is then enclosed). For a slab and a pillbox, run from \(-z\) to \(z\), or twice from 0 to \(z\) when the density is the same on both sides of the middle.</p></li>
+    <li><span class="step-title">Set flux equal to \(Q_{\text{enc}}/\varepsilon_0\) and solve for \(E\).</span></li>
+  </ol>
+  <div class="example">
+    <h3>Mini example: \(\rho = Ar\) in a sphere of radius \(R\)</h3>
+    <p>Inside (\(r \lt R\)): \(Q_{\text{enc}} = \displaystyle\int_0^r A r'\,4\pi r'^2\,dr' = 4\pi A\frac{r^4}{4} = \pi A r^4\). Then \(E\,(4\pi r^2) = \pi A r^4/\varepsilon_0\), so \(E = \dfrac{A r^2}{4\varepsilon_0}\).</p>
+    <p>Outside (\(r \gt R\)): the upper limit becomes \(R\), \(Q_{\text{enc}} = \pi A R^4\), and \(E = \dfrac{AR^4}{4\varepsilon_0 r^2}\). Check: both give \(AR^2/4\varepsilon_0\) at \(r = R\).</p>
+    <p>Notice the power: \(\rho \propto r^1\) gave \(Q_{\text{enc}} \propto r^4\), not \(r^2\). The shell volume adds \(r^2\) and integrating adds one more power.</p>
+  </div>
+
+  <h2 id="potential">8. Integrating the field to get potential</h2>
+  <p>When you can find \(\vec E\) easily (usually by Gauss's law) but need \(V\), integrate the field: \(V_B - V_A = -\displaystyle\int_A^B \vec E\cdot d\vec r\).</p>
+  <ol class="steps">
+    <li><span class="step-title">Find \(E\) in every region first.</span><p>Write a separate formula for each region (inside the sphere, in the gap, inside the metal, outside). The field formula often changes at boundaries.</p></li>
+    <li><span class="step-title">Start where you know \(V\).</span><p>Usually \(V = 0\) at infinity. (For an infinite line or sheet, infinity does not work; pick a reference distance instead.)</p></li>
+    <li><span class="step-title">Walk toward your point one region at a time.</span><p>In each region, integrate that region's field between that region's boundaries and add the change to the running total.</p></li>
+    <li><span class="step-title">Get the sign from the direction.</span><p>Moving <em>with</em> the field, \(V\) goes down; moving <em>against</em> it, \(V\) goes up. Walking against the field, \(V\) never decreases: it rises wherever \(E \ne 0\) and stays constant where \(E = 0\).</p></li>
+  </ol>
+  <div class="example">
+    <h3>Mini example: center of a uniform solid sphere</h3>
+    <p>Outside, \(E = kQ/r^2\), so \(V(R) = kQ/R\) (the point-charge result). Inside, \(E = kQr/R^3\). Walking from \(R\) in to \(0\):</p>
+    \[\begin{aligned}
+V(0) - V(R) &= -\int_R^0 \frac{kQr}{R^3}\,dr \\
+&= \int_0^R \frac{kQr}{R^3}\,dr \\
+&= \frac{kQ}{2R}
+\end{aligned}\]
+    <p>So \(V(0) = \dfrac{kQ}{R} + \dfrac{kQ}{2R} = \dfrac{3kQ}{2R}\). The potential keeps rising inside, even though the field gets weaker toward the center.</p>
+  </div>
+
+  <h2 id="which">9. "Which integral expression ...?" questions</h2>
+  <p>Multiple-choice questions often give four integrals and ask which one is correct. You do not evaluate anything. Check the choices in this order and cross out as you go:</p>
+  <ol>
+    <li><strong>\(dq\):</strong> Does the integrand include the density, and the right one? If \(\lambda = \alpha x\), an \(x\) must appear in the numerator.</li>
+    <li><strong>\(r\):</strong> Is the distance from a general piece to P? Plug in one easy piece (for example, the end of the rod nearest P) and see whether the expression gives the right distance.</li>
+    <li><strong>Component factor:</strong> Whenever the pieces' fields point in different directions, each component integral needs a factor like \(d/r\) (the leg along that component, over \(r\)), which turns \(r^2\) into \(r^3\) in the denominator. This holds with or without symmetry; symmetry only tells you which component integrals are zero. Make sure it is the right leg of the triangle.</li>
+    <li><strong>Limits:</strong> Do they match where the charge is, in the chosen coordinates?</li>
+    <li><strong>Signs:</strong> If parts of the object have opposite charge, or point opposite ways, is there a minus sign between two integrals?</li>
+  </ol>
+
+  <h2 id="evaluate">10. Evaluating the integrals you will meet</h2>
+  <p>Almost every integral in this course reduces to one of these. They are collected in the calculus toolkit on this site's formula sheet. Do not count on the trig-substitution forms being printed on the AP equation sheet (check AP Central); an exam problem that needs one usually gives it, or asks only for the setup.</p>
+  <table class="formula-table">
+    <tr><th>Form</th><th>Result, and where it shows up</th></tr>
+    <tr><td>\(\displaystyle\int x^n\,dx\)</td><td>\(\dfrac{x^{n+1}}{n+1}\). Rods on their own axis (\(n = -2\)), every polynomial density.</td></tr>
+    <tr><td>\(\displaystyle\int \frac{dx}{x}\)</td><td>\(\ln x\). Potential of a rod on its axis, \(\Delta V\) near a line charge, cylindrical capacitors.</td></tr>
+    <tr><td>\(\displaystyle\int \frac{x\,dx}{(x^2+a^2)^{3/2}}\)</td><td>\(-\dfrac{1}{\sqrt{x^2+a^2}}\). Substitute \(u = x^2 + a^2\). Disks on their axis, rod components along the rod.</td></tr>
+    <tr><td>\(\displaystyle\int \frac{x\,dx}{\sqrt{x^2+a^2}}\)</td><td>\(\sqrt{x^2+a^2}\). Same substitution. Potential of a disk on its axis.</td></tr>
+    <tr><td>\(\displaystyle\int \frac{dx}{(x^2+a^2)^{3/2}}\)</td><td>\(\dfrac{x}{a^2\sqrt{x^2+a^2}}\). Field perpendicular to a rod. (Comes from \(x = a\tan\theta\).)</td></tr>
+    <tr><td>\(\displaystyle\int \frac{dx}{\sqrt{x^2+a^2}}\)</td><td>\(\ln\!\left(x + \sqrt{x^2+a^2}\right)\). Potential off the end or side of a rod.</td></tr>
+    <tr><td>\(\displaystyle\int \cos\theta\,d\theta\), \(\displaystyle\int \sin\theta\,d\theta\)</td><td>\(\sin\theta\), \(-\cos\theta\). Fields of arcs at their center.</td></tr>
+  </table>
+  <p><strong>How to run the \(u\)-substitution</strong> for \(\int \dfrac{x\,dx}{(x^2+a^2)^{3/2}}\): let \(u = x^2 + a^2\), so \(du = 2x\,dx\) and \(x\,dx = \tfrac12du\). The integral becomes \(\tfrac12\int u^{-3/2}du = \tfrac12\cdot\dfrac{u^{-1/2}}{-1/2} = -u^{-1/2}\). Substitute back: \(-1/\sqrt{x^2+a^2}\). The "\(x\) on top" is the signal that this substitution will work. With no \(x\) on top you need the table (trig-substitution) result instead.</p>
+
+  <h2 id="mistakes">11. The mistakes that cost the most points</h2>
+  <div class="callout warn">
+    <p><strong>Using \(kQ/r^2\) for an extended object.</strong> Only valid for points and for uniformly (spherically symmetrically) charged spheres seen from outside. A rod's field is not \(kQ/(\text{distance to its center})^2\).</p>
+    <p><strong>Writing \(r\) to the origin or to an endpoint.</strong> \(r\) is from a general piece to P and must contain the integration variable.</p>
+    <p><strong>Integrating the magnitude when components cancel.</strong> \(\int dE\) adds arrows that point different ways as if they were parallel; the answer comes out too big. Integrate a component.</p>
+    <p><strong>Dropping the component factor.</strong> If the answer's denominator has \(r^2\) where it should have \(r^3\) (or a power \(1\) where it should be \(3/2\)), the \(\cos\theta\) is missing.</p>
+    <p><strong>Mixing variables.</strong> An integrand with both \(x\) and \(\theta\), or with the Gaussian radius \(r\) used as the integration variable, cannot be evaluated correctly.</p>
+    <p><strong>Degrees in a \(d\theta\) integral.</strong> Limits must be in radians: a semicircle is \(0\) to \(\pi\), not \(0\) to \(180\).</p>
+    <p><strong>\(dV = dr\) in Gauss's law.</strong> The shell volume is \(4\pi r^2\,dr\) (sphere) or \(2\pi rL\,dr\) (cylinder).</p>
+  </div>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li>Setting up and choosing integrals: <a href="../practice/unit-8.html#u8-15">Unit 8, Problem 15</a> (nonuniform rod), <a href="../practice/unit-8.html#u8-18">Problem 18</a> (rod, perpendicular bisector), <a href="../practice/unit-8.html#u8-12">Problem 12</a> (arcs)</li>
+    <li>Integrals for enclosed charge: <a href="../practice/unit-8.html#u8-16">Unit 8, Problem 16</a>, <a href="../practice/unit-8.html#u8-17">Problem 17</a></li>
+    <li>Flux through a nonuniform field: <a href="../practice/unit-8.html#u8-13">Unit 8, Problem 13</a></li>
+    <li>Potential by integration: <a href="../practice/unit-9.html#u9-11">Unit 9, Problem 11</a>, <a href="../practice/unit-9.html#u9-12">Problem 12</a></li>
+    <li>Capacitance and energy by integration: <a href="../practice/unit-10.html#u10-11">Unit 10, Problem 11</a>, <a href="../practice/unit-10.html#u10-12">Problem 12</a></li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="index.html">All lessons</a>
+    <a href="topic-8-1.html">Next: 8.1 Electric Charge and Electric Force</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

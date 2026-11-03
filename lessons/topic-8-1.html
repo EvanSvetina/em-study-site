@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.1 Electric Charge and Electric Force | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on Coulomb's law: scaling by ratios, adding forces as vectors, equilibrium of charges and hanging spheres, and the one integral in this topic, the force from a charged rod.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 8 / Topic 8.1</p>
+  <h1>8.1 Electric Charge and Electric Force</h1>
+  <p class="lede">How to find the force between charges: the size from Coulomb's law, the direction from a sketch, and the total by adding vectors. Almost everything in this topic is point charges, so you rarely need an integral. This lesson says exactly when you do, and works the one integral that appears, using the method from <a href="integrals.html">Start Here: Integrals in E&amp;M</a>.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Scaling by ratios</a></li>
+      <li><a href="#ex2">Example 2: Net force from two charges, by components</a></li>
+      <li><a href="#ex3">Example 3: Where a third charge feels no force</a></li>
+      <li><a href="#ex4">Example 4: Two hanging charged spheres</a></li>
+      <li><a href="#ex5">Example 5: Force from a charged rod (the integral)</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>Charge comes in two kinds, positive and negative. Like charges repel and unlike charges attract. For two point charges, the force on each one points along the line joining them, and its size is given by Coulomb's law:</p>
+  \[F = \frac{k\,|q_1q_2|}{r^2}, \qquad k = \frac{1}{4\pi\varepsilon_0} = 9.0\times10^{9}\ \text{N}{\cdot}\text{m}^2/\text{C}^2\]
+  <p>Three facts do most of the work in this topic:</p>
+  <ul>
+    <li><strong>Forces come in equal and opposite pairs</strong> (Newton's third law). A tiny charge pushes on a big charge exactly as hard as the big charge pushes on it.</li>
+    <li><strong>Each pair acts as if the other charges were not there.</strong> To get the net force on one charge, find the force from each other charge separately, then add them as vectors. This is called superposition.</li>
+    <li><strong>Coulomb's law is for points.</strong> A uniformly charged sphere, seen from outside, also acts exactly like a point charge at its center (you will prove this with Gauss's law in <a href="topic-8-6.html">8.6</a>). Anything else that is spread out, like a rod, has different parts at different distances, so it must be chopped into point-like pieces and added with an integral.</li>
+  </ul>
+  <p>Use the formula for the <em>size</em> of each force and a sketch for its <em>direction</em>. On a single line you can let \(+\) and \(-\) signs carry the direction. In two dimensions, put \(|q|\) into Coulomb's law and read the direction off the picture: away from a like charge, toward an unlike charge.</p>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Two point charges, or two small charged spheres</td><td>Coulomb's law. <strong>No integral.</strong> Size from \(k|q_1q_2|/r^2\), direction from like or unlike.</td></tr>
+    <tr><td>"By what factor does the force change?"</td><td><strong>Ratio method.</strong> Write \(F'/F\), cancel \(k\) and everything that did not change, and multiply the factors. No numbers needed. See Example 1.</td></tr>
+    <tr><td>Three or more point charges; force on one of them</td><td>Find each force separately, split each into x and y components using distance ratios, and add the components. Add magnitudes only if the forces point in the same direction; along one line, add with signs. See Example 2.</td></tr>
+    <tr><td>All the charges on one line</td><td>Work on one axis. Give each force a sign from its direction and add. To find where a charge feels no force, check the regions first, then use the square-root shortcut. See Example 3.</td></tr>
+    <tr><td>"At rest," "in equilibrium," hanging from a thread</td><td>Net force is zero: \(\sum F_x = 0\) and \(\sum F_y = 0\), with gravity and tension included. See Example 4.</td></tr>
+    <tr><td>Uniformly charged sphere or spherical shell, and a charge outside it</td><td>Treat the sphere as a point charge at its center, with \(r\) measured center to center. This is <strong>exact</strong>, not an approximation. No integral. (A metal sphere does not stay uniformly charged when another charge, a point charge or another sphere, is close. Its charge shifts, so the formula is only approximate. AP problems say "small spheres" and treat them as points.)</td></tr>
+    <tr><td>Point charge on the line of a finite uniform rod</td><td><strong>One integral</strong>, \(F = q\displaystyle\int \frac{k\,dq}{r^2}\). It is the same integral as the rod's field in <a href="topic-8-4.html">8.4</a>, multiplied by \(q\). Result: \(F = \dfrac{k|q|Q}{a(a+L)}\), with \(a\) the distance from \(q\) to the near end. See Example 5.</td></tr>
+    <tr><td>Point charge anywhere else near a rod, arc, ring, or disk</td><td>Find the object's field \(\vec E\) at the charge with the methods of <a href="topic-8-4.html">8.4</a> (integrate one component at a time, using the <a href="integrals.html#recipe">eight-step recipe</a>), then \(\vec F = q\vec E\).</td></tr>
+    <tr><td>Point charge <strong>far</strong> from a rod (distance much larger than \(L\))</td><td><strong>Skip the integral.</strong> Treat the rod as a point charge \(Q\) at its center: \(F \approx kqQ/D^2\), with \(D\) the distance to the center. At \(3L\) from the near end this is off by only about 2% (on the axis, the worst direction; see Check yourself).</td></tr>
+    <tr><td>Rod with a nonuniform density \(\lambda(x)\)</td><td>Always an integral, even on the rod's axis. Put \(\lambda(x)\) into \(dq\) (<a href="topic-8-4.html#ex5">8.4, Example 5</a>), then multiply by \(q\).</td></tr>
+    <tr><td>Very long line of charge or very large sheet</td><td><strong>Do not integrate.</strong> Get \(E\) from Gauss's law (<a href="topic-8-6.html">8.6</a>): \(E = 2k\lambda/r\) or \(\sigma/2\varepsilon_0\). Then \(F = qE\).</td></tr>
+  </table>
+  <p class="note">If a problem says "derive" or "using integral calculus," show the integral even when you know the result. This table is the 8.1 version of the <a href="integrals.html#decide">decision checklist on Start Here</a>: nearly every 8.1 problem stops at its first question ("Is every charge a point charge, or a sphere you are outside of?").</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Coulomb's law (magnitude)</td><td>\(F = \dfrac{k\,|q_1q_2|}{r^2}\), with \(k = \dfrac{1}{4\pi\varepsilon_0} = 9.0\times10^{9}\ \text{N}{\cdot}\text{m}^2/\text{C}^2\)</td></tr>
+    <tr><td>Coulomb's law (vector form)</td><td>\(\vec F_{\text{on }1} = \dfrac{k\,q_1q_2}{r^2}\,\hat r_{2\to1}\), where \(\hat r_{2\to1}\) points from charge 2 toward charge 1. A positive product means repulsion; a negative product means attraction.</td></tr>
+    <tr><td>Newton's third law</td><td>\(\vec F_{\text{on }1} = -\vec F_{\text{on }2}\), even when \(|q_1| \ne |q_2|\)</td></tr>
+    <tr><td>Superposition</td><td>\(\vec F_{\text{net}} = \vec F_1 + \vec F_2 + \cdots\). By components: \(F_{ix} = F_i\,\dfrac{|\Delta x_i|}{r_i}\) and \(F_{iy} = F_i\,\dfrac{|\Delta y_i|}{r_i}\), each with the sign of its direction in your sketch</td></tr>
+    <tr><td>Ratio method</td><td>\(\dfrac{F'}{F} = \dfrac{q_1'q_2'}{q_1q_2}\left(\dfrac{r}{r'}\right)^2\)</td></tr>
+    <tr><td>Uniformly charged insulating sphere or shell, charge \(q\) outside</td><td>\(F = \dfrac{kqQ}{r^2}\) exactly, \(r\) from the sphere's center</td></tr>
+    <tr><td>Force from a continuous object</td><td>\(\vec F = q\displaystyle\int \frac{k\,dq}{r^2}\,\hat r = q\vec E\)</td></tr>
+    <tr><td>Uniform rod, point charge \(q\) on its axis a distance \(a\) from the near end <span class="note">(derive)</span></td><td>\(F = \dfrac{k|q|Q}{a(a+L)}\)</td></tr>
+    <tr><td>Two identical spheres hanging from one point <span class="note">(derive)</span></td><td>\(\tan\theta = \dfrac{F_E}{mg}\), with \(F_E = \dfrac{kq^2}{r^2}\) and \(r = 2L\sin\theta\)</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Scaling by ratios</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two small charged spheres a distance \(r\) apart repel each other with a force of \(0.36\ \text{N}\). The charge on sphere A is tripled, the charge on sphere B is cut in half (keeping its sign), and the spheres are moved to a separation of \(1.5r\). (a) What is the new force? (b) To what separation must the spheres then be moved to make the force \(0.36\ \text{N}\) again?</p>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>Small spheres are point charges, so this is Coulomb's law with no integral. You are given only <em>factors</em> ("tripled," "\(1.5r\)"), not the charges themselves. That is the signal for the ratio method.</p></li>
+      <li><span class="step-title">Write the ratio of new to old.</span>
+        \[\frac{F'}{F} = \frac{k\,q_A'q_B'/r'^2}{k\,q_Aq_B/r^2} = \frac{q_A'}{q_A}\cdot\frac{q_B'}{q_B}\cdot\left(\frac{r}{r'}\right)^2\]
+        <p>Why: dividing cancels \(k\) and the unknown charges. Only the factors are left.</p></li>
+      <li><span class="step-title">Put in each factor.</span><p>Charges: \(3 \times \tfrac12 = \tfrac32\). Distance: \(\left(\dfrac{r}{1.5r}\right)^2 = \dfrac{1}{2.25} = \dfrac49\). Note the square: the distance grew by 1.5, so the force shrinks by \(1.5^2\), not by 1.5.</p></li>
+      <li><span class="step-title">(a) Multiply.</span><p>\(\dfrac{F'}{F} = \dfrac32\cdot\dfrac49 = \dfrac23\), so \(F' = \tfrac23(0.36\ \text{N}) = 0.24\ \text{N}\). The signs did not change, so it is still repulsive.</p></li>
+      <li><span class="step-title">(b) Undo the charge factor with distance.</span><p>The charges now give a factor of \(\tfrac32\). For the force to return to its original value, the distance factor must be \(\tfrac23\):</p>
+        \[\left(\frac{r}{r''}\right)^2 = \frac23 \quad\Rightarrow\quad r'' = \sqrt{\tfrac32}\,r \approx 1.22\,r\]</li>
+      <li><span class="step-title">Check.</span><p>The charge product went up, so the spheres must end up farther apart than \(r\) to keep the same force: \(1.22r \gt r\). And at \(1.5r\) the force was too small (0.24 N), so the answer must be less than \(1.5r\). Both hold.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Net force from two charges, by components</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Charge \(q_1 = +3.0\ \mu\text{C}\) is at the origin, \(q_2 = -4.0\ \mu\text{C}\) is at \((0.40\ \text{m},\ 0)\), and \(q_0 = +2.0\ \mu\text{C}\) is at \((0.40\ \text{m},\ 0.30\ \text{m})\). Find the magnitude and direction of the net electric force on \(q_0\).</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 200" width="320" role="img" aria-label="Charge q1 = +3.0 microcoulombs at the origin, q2 = -4.0 microcoulombs 0.40 m to the right, and q0 = +2.0 microcoulombs 0.30 m above q2. At q0, the force F1 points away from q1, the force F2 points down toward q2, and the net force points down and slightly to the right.">
+      <line x1="50" y1="165" x2="210" y2="165" stroke="currentColor" stroke-dasharray="4 4"/><line x1="50" y1="165" x2="210" y2="45" stroke="currentColor" stroke-dasharray="4 4"/><line x1="262" y1="45" x2="262" y2="165" stroke="currentColor" stroke-width="1"/><line x1="258" y1="45" x2="266" y2="45" stroke="currentColor"/><line x1="258" y1="165" x2="266" y2="165" stroke="currentColor"/><line x1="210" y1="45" x2="225.1" y2="33.6" stroke="currentColor" stroke-width="2"/><polygon points="230.7,29.4 227,36.2 223.2,31.1" fill="currentColor"/><line x1="210" y1="45" x2="210" y2="133" stroke="currentColor" stroke-width="2"/><polygon points="210,141 206.4,133 213.6,133" fill="currentColor"/><line x1="210" y1="45" x2="228.7" y2="117.7" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/><polygon points="230.7,125.4 225.3,118.6 232.2,116.8" fill="currentColor"/><circle cx="50" cy="165" r="9" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M45.5 165H54.5M50 160.5V169.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="210" cy="165" r="9" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M205.5 165H214.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="210" cy="45" r="9" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M205.5 45H214.5M210 40.5V49.5" stroke="currentColor" stroke-width="1.5" fill="none"/><g fill="currentColor" font-family="sans-serif" font-size="13"><text x="36" y="189">q₁ = +3.0 μC</text><text x="180" y="189">q₂ = −4.0 μC</text><text x="102" y="37">q₀ = +2.0 μC</text><text x="234.7" y="31.4">F₁</text><text x="188" y="137">F₂</text><text x="235.7" y="127.4">F<tspan font-size="10" dy="3">net</tspan></text><text x="112" y="159">0.40 m</text><text x="80" y="101">0.50 m</text><text x="268" y="109">0.30 m</text></g>
+      </svg>
+      <figcaption>Forces on \(q_0\) drawn to scale. \(\vec F_1\) points along the line from \(q_1\) through \(q_0\); \(\vec F_2\) points from \(q_0\) toward \(q_2\).</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>All three are point charges, so: Coulomb's law twice, then add the two forces as vectors. No integral. The two forces point in different directions, so you must use components.</p></li>
+      <li><span class="step-title">Draw each force on \(q_0\) separately.</span><p>\(q_1\) and \(q_0\) are both positive, so they repel: \(\vec F_1\) points <em>away from</em> \(q_1\), along the line from \(q_1\) through \(q_0\) (up and to the right). \(q_2\) is negative, so it attracts \(q_0\): \(\vec F_2\) points from \(q_0\) <em>toward</em> \(q_2\) (straight down).</p>
+        <p>Why first: once the arrows are drawn, every sign in the components comes from the picture, and you never have to trust a sign that came out of the formula.</p></li>
+      <li><span class="step-title">Find each distance.</span><p>From \(q_1\) to \(q_0\): \(r_1 = \sqrt{0.40^2 + 0.30^2} = 0.50\ \text{m}\). From \(q_2\) to \(q_0\): \(r_2 = 0.30\ \text{m}\). Each distance is from the other charge to \(q_0\), not from the origin.</p></li>
+      <li><span class="step-title">Find each magnitude, using \(|q|\).</span>
+        \[\begin{aligned}
+F_1 &= \frac{(9.0\times10^9)(3.0\times10^{-6})(2.0\times10^{-6})}{(0.50)^2} \\
+&= 0.216\ \text{N} \\
+F_2 &= \frac{(9.0\times10^9)(4.0\times10^{-6})(2.0\times10^{-6})}{(0.30)^2} \\
+&= 0.80\ \text{N}
+\end{aligned}\]</li>
+      <li><span class="step-title">Split into components with distance ratios.</span><p>\(\vec F_1\) points the same way as the displacement from \(q_1\) to \(q_0\), which is \((0.40,\ 0.30)\) over a length of \(0.50\). So its direction is \((0.80,\ 0.60)\):</p>
+        \[\begin{aligned}
+F_{1x} &= (0.216)(0.80) \\
+&= 0.173\ \text{N} \\
+F_{1y} &= (0.216)(0.60) \\
+&= 0.130\ \text{N}
+\end{aligned}\]
+        <p>\(\vec F_2\) is straight down: \(F_{2x} = 0\), \(F_{2y} = -0.80\ \text{N}\).</p>
+        <p>Why ratios: the sides of the triangle give the cosine and sine directly (\(0.40/0.50\) and \(0.30/0.50\)). There is no need to find the angle first.</p></li>
+      <li><span class="step-title">Add the components.</span><p>\(F_x = 0.173 + 0 = 0.173\ \text{N}\) and \(F_y = 0.130 - 0.80 = -0.670\ \text{N}\).</p></li>
+      <li><span class="step-title">Rebuild the vector.</span>
+        \[\begin{aligned}
+|\vec F| &= \sqrt{0.173^2 + 0.670^2} \\
+&= 0.69\ \text{N} \\
+\tan^{-1}\!\left(\frac{0.670}{0.173}\right) &= 76^\circ\ \text{below the } +x \text{ axis}
+\end{aligned}\]
+        <p>So the net force is \(0.69\ \text{N}\), pointing down and slightly to the right.</p></li>
+      <li><span class="step-title">Check.</span><p>\(F_2\) is much bigger than \(F_1\), so the net force should point mostly toward \(q_2\): it does. The magnitude must lie between \(F_2 - F_1 = 0.58\ \text{N}\) and \(F_2 + F_1 = 1.02\ \text{N}\): \(0.69\ \text{N}\) does. Adding magnitudes would give \(1.02\ \text{N}\), which is only correct when the forces point the same way.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Where a third charge feels no force</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Charge \(q_A = +2.0\ \text{nC}\) is fixed at \(x = 0\) and \(q_B = +8.0\ \text{nC}\) is fixed at \(x = 0.30\ \text{m}\). (a) Where on the x-axis can a third charge \(q\) be placed so that the net electric force on it is zero? Does the answer depend on the sign or size of \(q\)? (b) Now suppose \(q_A\) and \(q_B\) are free to move. What value of \(q\), at that spot, makes the net force on <em>all three</em> charges zero?</p>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>Point charges on one line: Coulomb's law on one axis, with a sign for each direction. No integral.</p></li>
+      <li><span class="step-title">Check each region before doing any algebra.</span><p>Imagine a positive \(q\) (step 5 shows the sign does not matter). <strong>Left of A:</strong> both charges push it to the left, so the forces add. <strong>Right of B:</strong> both push it to the right, so they add. <strong>Between A and B:</strong> A pushes it right and B pushes it left, so they can cancel. The answer must be between the charges.</p>
+        <p>Why first: the algebra in step 4 can produce an extra "answer" in a region where the forces cannot cancel. The region check tells you which root to keep.</p></li>
+      <li><span class="step-title">Set the two magnitudes equal.</span><p>At position \(x\) between them, the distance to A is \(x\) and the distance to B is \(0.30 - x\):</p>
+        \[\frac{k\,(2.0)\,|q|}{x^2} = \frac{k\,(8.0)\,|q|}{(0.30 - x)^2}\]
+        <p>\(k\) and \(|q|\) cancel. (The nC units cancel too, so they can stay as plain numbers.)</p></li>
+      <li><span class="step-title">Take the square root of both sides.</span>
+        \[\begin{aligned}
+\frac{\sqrt{2.0}}{x} &= \frac{\sqrt{8.0}}{0.30 - x} \\
+0.30 - x &= 2x \\
+x &= 0.10\ \text{m}
+\end{aligned}\]
+        <p>Why: both distances are positive, so the positive roots are all you need, and you avoid a quadratic. If you expand into a quadratic instead, you also get \(x = -0.30\ \text{m}\). There the two magnitudes are equal, but both forces point the same way (step 2), so it is not an answer.</p></li>
+      <li><span class="step-title">Does \(q\) matter?</span><p>No. \(q\) cancelled in step 3, so any charge, of either sign, feels zero net force at \(x = 0.10\ \text{m}\). A negative charge there is <em>pulled</em> equally hard both ways instead of pushed. Notice the spot is closer to the smaller charge, as it must be for the weaker charge to keep up.</p></li>
+      <li><span class="step-title">(b) Make A balance too.</span><p>B pushes A to the left. For A to be in equilibrium, \(q\) must pull A to the right, so \(q\) must be <strong>negative</strong>. Set the sizes equal (A is \(0.30\ \text{m}\) from B and \(0.10\ \text{m}\) from \(q\)):</p>
+        \[\begin{aligned}
+\frac{k\,(2.0)(8.0)}{(0.30)^2} &= \frac{k\,(2.0)\,|q|}{(0.10)^2} \\
+|q| &= 8.0\left(\frac{0.10}{0.30}\right)^2 \\
+&= 0.89\ \text{nC}
+\end{aligned}\]
+        <p>So \(q = -0.89\ \text{nC}\).</p></li>
+      <li><span class="step-title">Check B.</span><p>On B: A pushes right with \(k(8.0)(2.0)/0.30^2 = 178k\); \(q\) pulls left with \(k(8.0)(0.89)/0.20^2 = 178k\) (in units of \(\text{nC}^2/\text{m}^2\)). Balanced. This had to happen: the internal forces of a system add to zero (Newton's third law), so if two of the three charges are in equilibrium, the third is too.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Two hanging charged spheres</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two identical small spheres, each of mass \(2.0\ \text{g}\), hang from the same point on insulating threads \(0.50\ \text{m}\) long. When they are given equal charges \(q\), they come to rest with each thread at \(10^\circ\) from the vertical. Find \(q\) and the tension in each thread.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 220" width="320" role="img" aria-label="Two identical spheres, each with charge q, hang from one point on threads of length L, each thread at angle theta from the vertical, a distance r apart. Free-body diagram of the right sphere: tension T along the thread, up and to the left; weight mg down; electric force F_E horizontal, to the right.">
+      <line x1="50" y1="18" x2="110" y2="18" stroke="currentColor" stroke-width="3"/><line x1="80" y1="18" x2="80" y2="185.6" stroke="currentColor" stroke-dasharray="3 3"/><line x1="80" y1="18" x2="107.8" y2="175.6" stroke="currentColor" stroke-width="1.2"/><line x1="80" y1="18" x2="52.2" y2="175.6" stroke="currentColor" stroke-width="1.2"/><path d="M 80 80 A 62 62 0 0 0 90.8 79.1" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="107.8" cy="175.6" r="8" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><circle cx="52.2" cy="175.6" r="8" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><line x1="52.2" y1="191.6" x2="107.8" y2="191.6" stroke="currentColor" stroke-width="1"/><line x1="52.2" y1="187.6" x2="52.2" y2="195.6" stroke="currentColor"/><line x1="107.8" y1="187.6" x2="107.8" y2="195.6" stroke="currentColor"/><circle cx="250" cy="112" r="4" fill="currentColor"/><line x1="250" y1="112" x2="250" y2="184" stroke="currentColor" stroke-width="1.8"/><polygon points="250,192 246.4,184 253.6,184" fill="currentColor"/><line x1="250" y1="112" x2="257.1" y2="112" stroke="currentColor" stroke-width="1.8"/><polygon points="264.1,112 257.1,115.2 257.1,108.8" fill="currentColor"/><line x1="250" y1="112" x2="237.3" y2="39.9" stroke="currentColor" stroke-width="1.8"/><polygon points="235.9,32 240.8,39.3 233.7,40.5" fill="currentColor"/><line x1="250" y1="112" x2="250" y2="30.8" stroke="currentColor" stroke-dasharray="3 3"/><path d="M 250 64 A 48 48 0 0 0 241.7 64.7" fill="none" stroke="currentColor" stroke-width="1"/><g fill="currentColor" font-family="sans-serif" font-size="13"><text x="82" y="98" font-size="12">θ</text><text x="101.9" y="96.8">L</text><text x="76" y="207.6">r</text><text x="119.8" y="180.6">q</text><text x="31.2" y="180.6">q</text><text x="256" y="188">mg</text><text x="268.1" y="116">F<tspan font-size="10" dy="3">E</tspan></text><text x="219.9" y="46">T</text><text x="253" y="62" font-size="12">θ</text><text x="200" y="218" font-size="12">right sphere</text></g>
+      </svg>
+      <figcaption>Left: the setup, drawn at \(10^\circ\). Right: free-body diagram of the right sphere, to scale; the electric force is small compared with the weight.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>"Come to rest" means equilibrium: net force zero on each sphere. The spheres are small, so the electric force between them is Coulomb's law for point charges. No integral.</p></li>
+      <li><span class="step-title">Draw the free-body diagram of one sphere.</span><p>Three forces: weight \(mg\) straight down, tension \(T\) along the thread toward the pivot, and the electric force \(F_E\) pushing directly away from the other sphere. That last force is <strong>horizontal</strong>, because by symmetry the two spheres hang at the same height, so the line joining them is horizontal.</p></li>
+      <li><span class="step-title">Write \(\sum F = 0\) in each direction.</span><p>Vertical: \(T\cos\theta = mg\). Horizontal: \(T\sin\theta = F_E\). Dividing the second equation by the first eliminates the unknown \(T\):</p>
+        \[\begin{aligned}
+\tan\theta &= \frac{F_E}{mg} \\
+F_E &= mg\tan\theta \\
+&= (2.0\times10^{-3})(9.8)\tan10^\circ \\
+&= 3.46\times10^{-3}\ \text{N}
+\end{aligned}\]</li>
+      <li><span class="step-title">Find the separation.</span><p>Each sphere sits \(L\sin\theta\) to one side of the vertical line through the pivot, so the spheres are</p>
+        \[r = 2L\sin\theta = 2(0.50)\sin10^\circ = 0.174\ \text{m}\]
+        <p>apart. The factor of 2 is easy to drop: \(L\sin\theta\) is only half the gap.</p></li>
+      <li><span class="step-title">Use Coulomb's law to get \(q\).</span>
+        \[\begin{aligned}
+F_E &= \frac{kq^2}{r^2} \\
+q &= r\sqrt{\frac{F_E}{k}} \\
+&= (0.174)\sqrt{\frac{3.46\times10^{-3}}{9.0\times10^9}} \\
+&= 1.1\times10^{-7}\ \text{C} \\
+&= 0.11\ \mu\text{C}
+\end{aligned}\]
+        <p>The sign cannot be found: two positive or two negative spheres give the same picture.</p></li>
+      <li><span class="step-title">Find the tension.</span><p>From the vertical equation, \(T = \dfrac{mg}{\cos\theta} = \dfrac{0.0196}{\cos10^\circ} = 0.020\ \text{N}\).</p></li>
+      <li><span class="step-title">Check.</span><p>\(F_E\) is about 18% of \(mg\), which fits the small angle (\(\tan10^\circ = 0.18\)). Using \(r = L\sin\theta\) by mistake would give a charge half as big.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: Force from a charged rod (the integral)</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A thin rod of length \(L = 0.20\ \text{m}\) carries charge \(Q = +5.0\ \text{nC}\) spread uniformly. A point charge \(q = -2.0\ \text{nC}\) sits on the line of the rod, \(a = 0.10\ \text{m}\) from its near end. (a) Derive an expression for the force on \(q\). (b) Evaluate it. (c) Compare it with treating the rod as a point charge.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 80" width="320" role="img" aria-label="Negative point charge q at the origin. A uniformly charged rod lies on the x-axis from x = a to x = a + L. A small piece dq sits at position x. The force dF on q from that piece points toward the rod, in the plus x direction.">
+      <line x1="20" y1="52" x2="312" y2="52" stroke="currentColor" stroke-width="1"/><line x1="120" y1="52" x2="280" y2="52" stroke="currentColor" stroke-width="6" opacity="0.4"/><line x1="186" y1="52" x2="198" y2="52" stroke="currentColor" stroke-width="8"/><line x1="40" y1="36" x2="63" y2="36" stroke="currentColor" stroke-width="1.6"/><polygon points="70,36 63,39.1 63,32.9" fill="currentColor"/><circle cx="40" cy="52" r="7" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M36.5 52H43.5" stroke="currentColor" stroke-width="1.5" fill="none"/><g fill="currentColor" font-family="sans-serif" font-size="13"><text x="36" y="76">0</text><text x="32" y="28">q</text><text x="74" y="40" font-size="12">dF</text><text x="116" y="76">a</text><text x="260" y="76">a + L</text><text x="184" y="40">dq</text><text x="188" y="76">x</text></g>
+      </svg>
+      <figcaption>Origin at the point charge. A piece \(dq\) at position \(x\) is a distance \(r = x\) from \(q\). Drawn to scale.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide why an integral is needed.</span><p>Different parts of the rod are at different distances from \(q\): from \(0.10\ \text{m}\) at the near end to \(0.30\ \text{m}\) at the far end. There is no single \(r\) to put in Coulomb's law. The rod is not a sphere, and \(q\) is not far away (\(a\) is smaller than \(L\)). So chop the rod into pieces, apply Coulomb's law to each, and add.</p>
+        <p>This is the same integral as the field on a rod's axis in <a href="topic-8-4.html#ex1">8.4, Example 1</a>, with every term multiplied by \(q\). The steps below are the <a href="integrals.html#recipe">eight-step recipe</a>.</p></li>
+      <li><span class="step-title">Coordinates.</span><p>Put the origin at the point charge and the rod along \(+x\), from \(x = a\) to \(x = a + L\). Why here: the distance from a piece to \(q\) is then just its coordinate. (8.4 put the origin at the rod's end; both choices work.)</p></li>
+      <li><span class="step-title">The piece.</span><p>A segment of length \(dx\) at position \(x\). The rod is uniform, so \(\lambda = Q/L\) and \(dq = \lambda\,dx\) (see the <a href="integrals.html#dq">\(dq\) menu</a>).</p></li>
+      <li><span class="step-title">The distance.</span><p>\(r = x\). Check it with an easy piece: the near end, at \(x = a\), is a distance \(a\) from \(q\). Correct.</p></li>
+      <li><span class="step-title">Direction: do the pieces' forces cancel or add?</span><p>\(q\) is negative and every piece is positive, so every piece pulls \(q\) toward itself, in the \(+x\) direction. All the \(d\vec F\) arrows point the same way, so you can add magnitudes. No components are needed.</p></li>
+      <li><span class="step-title">One piece's force.</span><p>Coulomb's law for one piece: \(dF = \dfrac{k\,|q|\,dq}{r^2} = \dfrac{k\,|q|\,\lambda\,dx}{x^2}\).</p></li>
+      <li><span class="step-title">Limits.</span><p>The charge runs from \(x = a\) to \(x = a + L\). The limits are where the rod is, not where \(q\) is.</p></li>
+      <li><span class="step-title">(a) Integrate.</span><p>Pull out the constants \(k\), \(|q|\), and \(\lambda\), then use the power rule:</p>
+        \[\begin{aligned}
+F &= k|q|\lambda\int_a^{a+L}\frac{dx}{x^2} \\
+&= k|q|\lambda\left[-\frac1x\right]_a^{a+L} \\
+&= k|q|\lambda\left(\frac1a - \frac{1}{a+L}\right) \\
+&= \frac{k|q|\lambda L}{a(a+L)} \\
+&= \frac{k|q|Q}{a(a+L)}
+\end{aligned}\]
+        <p>pointing toward the rod. This is \(|q|\) times the rod's on-axis field from 8.4, as promised.</p></li>
+      <li><span class="step-title">(b) Numbers.</span>
+        \[\begin{aligned}
+F &= \frac{(9.0\times10^9)(2.0\times10^{-9})(5.0\times10^{-9})}{(0.10)(0.30)} \\
+&= 3.0\times10^{-6}\ \text{N}, \text{ toward the rod}
+\end{aligned}\]
+        <p>By Newton's third law the rod feels \(3.0\times10^{-6}\ \text{N}\) toward \(q\). You do not need a second integral for that.</p></li>
+      <li><span class="step-title">(c) Check the limits and the shortcuts.</span><p><strong>Far away</strong> (\(a \gg L\)): \(a(a+L) \approx a^2\), so \(F \to k|q|Q/a^2\), a point charge. <strong>Touching</strong> (\(a \to 0\)): \(F\) blows up, as it should right next to charge.</p>
+        <p><strong>Shortcuts at this distance:</strong> a point charge at the rod's center (\(0.20\ \text{m}\) away) gives \(2.25\times10^{-6}\ \text{N}\), 25% too small. A point charge at the near end gives \(9.0\times10^{-6}\ \text{N}\), three times too big. Neither works, because \(q\) is closer to the rod than the rod is long. That is exactly when you need the integral.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Dividing by \(r\) instead of \(r^2\).</strong> Doubling the distance cuts the force to \(\tfrac14\), not \(\tfrac12\). In ratio problems, square the distance factor.</p>
+    <p><strong>Adding magnitudes of forces that point different ways.</strong> \(3\ \text{N} + 4\ \text{N}\) is \(7\ \text{N}\) only if both point the same way. Otherwise use components.</p>
+    <p><strong>Letting a minus sign stand for a direction in two dimensions.</strong> A negative result from \(kq_1q_2/r^2\) means "attractive," not "to the left" or "down." In 2D, put \(|q|\) into the formula and get the direction from your sketch.</p>
+    <p><strong>Measuring \(r\) from the origin, or from a sphere's surface.</strong> \(r\) runs from one charge to the other, center to center.</p>
+    <p><strong>Skipping unit conversions.</strong> \(1\ \mu\text{C} = 10^{-6}\ \text{C}\), \(1\ \text{nC} = 10^{-9}\ \text{C}\), and centimeters must become meters before you square them.</p>
+    <p><strong>"The bigger charge feels the bigger force."</strong> No. The two forces in a pair are always equal in size (Newton's third law).</p>
+    <p><strong>Treating a nearby rod as a point at its center.</strong> \(kqQ/(\text{distance to center})^2\) is only close when the charge is several rod lengths away. Up close, integrate (Example 5).</p>
+    <p><strong>Using \(r = L\sin\theta\) for hanging spheres.</strong> That is the distance from one sphere to the vertical line. The spheres are \(2L\sin\theta\) apart.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>Two small spheres hang from one point on equal threads, as in Example 4, but sphere 1 has twice the charge of sphere 2. Do the two threads make equal angles with the vertical?</summary>
+    <p>Yes, as long as the masses are equal. By Newton's third law the electric force on sphere 1 is exactly as large as the electric force on sphere 2, even though their charges differ. Each sphere has the same weight and feels the same horizontal push, so \(\tan\theta = F_E/mg\) is the same for both. The angles would differ only if the <em>masses</em> differed: the lighter sphere swings out farther.</p>
+  </details>
+  <details class="check">
+    <summary>A point charge \(q\) is on the axis of a uniform rod (length \(L\), charge \(Q\)), a distance \(3L\) from the rod's near end. How far off is the shortcut "point charge \(Q\) at the rod's center"?</summary>
+    <p>Exact, from Example 5 with \(a = 3L\): \(F = \dfrac{kqQ}{3L\cdot4L} = \dfrac{kqQ}{12L^2}\). Shortcut: the center is \(3.5L\) away, so \(F \approx \dfrac{kqQ}{(3.5L)^2} = \dfrac{kqQ}{12.25L^2}\). The shortcut is only about 2% low (2.04%). Once the charge is a few rod lengths away, you can skip the integral (unless the problem says "derive").</p>
+  </details>
+  <details class="check">
+    <summary>In Example 3, a positive charge resting at \(x = 0.10\ \text{m}\) is nudged slightly toward B, along the axis. Does it come back? What if the charge were negative?</summary>
+    <p>A positive charge comes back. Moving toward B makes B's push (to the left) stronger and A's push (to the right) weaker, so the net force points back toward \(x = 0.10\ \text{m}\). A negative charge does not come back: moving toward B makes B's <em>pull</em> stronger and A's pull weaker, so the net force points farther toward B. Same equilibrium point, opposite behavior. (This is only along the axis. Nudged sideways, the positive charge is pushed farther off the axis and the negative one is pulled back. No arrangement of fixed charges is stable in every direction.)</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-8.html#u8-01">Unit 8, Problem 1</a>: scaling Coulomb's law when both charges and the distance change (Level 1)</li>
+    <li><a href="../practice/unit-8.html#u8-05">Unit 8, Problem 5</a>: net force on a corner charge from two perpendicular neighbors (Level 2)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="integrals.html">Previous: Start Here: Integrals in E&amp;M</a>
+    <a href="topic-8-2.html">Next: 8.2 Conservation of Electric Charge and the Process of Charging</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

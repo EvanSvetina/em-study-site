@@ -65,7 +65,7 @@ a { color: var(--accent); }
 .site-title { font-weight: 700; color: var(--text); text-decoration: none; margin-right: auto; }
 .site-nav { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 15px; }
 .site-nav a { text-decoration: none; }
-.site-nav a[aria-current="page"] { color: var(--text); font-weight: 600; }
+.site-nav a[aria-current] { color: var(--text); font-weight: 600; }
 
 main { padding: 24px 0 48px; }
 
@@ -155,7 +155,7 @@ html:not(.js) .toolbar { display: none; }
 .problem ol.parts { list-style: lower-alpha; }
 
 figure.diagram { margin: 10px 0; text-align: center; }
-figure.diagram svg { max-width: 100%; height: auto; color: var(--text); }
+figure.diagram > svg { max-width: 100%; height: auto; color: var(--text); }
 figure.diagram figcaption { font-size: 14px; color: var(--muted); }
 
 /* Multiple choice */
@@ -193,6 +193,35 @@ ol.choices li.incorrect { background: var(--bad-bg); border-color: var(--bad); }
 /* Hidden until revealed (only when JS is running; without JS everything shows) */
 .js .hint:not(.shown), .js .answer:not(.shown) { display: none; }
 .js .level-section.filtered-out { display: none; }
+
+/* Breadcrumbs and topic links */
+.breadcrumb { font-size: 14px; color: var(--muted); margin: 0 0 2px; }
+.breadcrumb a { color: var(--muted); }
+.problem-head .tag a { text-decoration: none; }
+
+/* Lessons */
+.toc { font-size: 15px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; margin: 16px 0; }
+.toc strong { font-size: 14px; color: var(--muted); }
+.toc ol { margin: 4px 0; padding-left: 1.4em; }
+.lesson h2, .lesson h3 { scroll-margin-top: 72px; }
+.example { border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; margin: 18px 0; }
+.example > h3 { margin-top: 0.2em; }
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 10px 0; }
+ol.steps > li { counter-increment: step; border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; }
+ol.steps > li > .step-title { display: block; font-weight: 600; }
+ol.steps > li > .step-title::before { content: "Step " counter(step) ". "; color: var(--accent); }
+ol.steps > li > p { margin: 0.35em 0; }
+.callout.key { border-left: 4px solid var(--accent); }
+.callout.warn { border-left: 4px solid var(--bad); }
+.callout p { margin: 0.4em 0; }
+details.check { border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; margin: 10px 0; }
+details.check > summary { cursor: pointer; }
+details.check[open] > summary { margin-bottom: 6px; }
+.pager { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; border-top: 1px solid var(--border); margin-top: 36px; padding-top: 12px; font-size: 15px; }
+.sections { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 8px 0 16px; }
+.sections > div { border: 1px solid var(--border); border-radius: 8px; padding: 4px 16px 12px; }
+.sections h2 { border: 0; margin-top: 0.6em; }
+@media (max-width: 700px) { .sections { grid-template-columns: 1fr; } }
 
 /* Formula sheet page */
 .formula-section { margin-bottom: 8px; }
@@ -260,5 +289,27 @@ ol.choices li.incorrect { background: var(--bad-bg); border-color: var(--bad); }
 
 @media print {
   .site-header, .site-footer, .formula-fab, .formula-drawer, .toolbar, .hint-controls, .choice-feedback { display: none !important; }
-  .problem { break-inside: avoid; }
+  .problem, .example { break-inside: avoid; }
+  details.check > *:not(summary) { display: block; }
 }
+
+/* Row of small figures that wraps on narrow screens */
+.fig-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 12px 0; }
+.fig-row figure { margin: 0; text-align: center; }
+.fig-row figure > svg { max-width: 100%; height: auto; color: var(--text); }
+.fig-row figcaption { font-size: 14px; color: var(--muted); }
+
+/* Small labels on the lessons index */
+.chip { display: inline-block; font-size: 13px; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 0 6px; margin-left: 6px; white-space: nowrap; }
+.chip.heavy { color: var(--accent); border-color: var(--accent); }
+.lesson-index li { margin: 6px 0; }
+.lesson-index .desc { display: block; color: var(--muted); font-size: 15px; }
+
+/* Daily problems */
+.daily-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; font-size: 15px; color: var(--muted); padding: 8px 12px; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; margin: 12px 0 4px; }
+.daily-meta [data-unit-progress], .daily-meta #daily-streak { color: var(--text); }
+.daily-tier h2 .note { font-weight: normal; font-size: 15px; margin-left: 4px; }
+.daily-archive-list { list-style: none; padding: 0; margin: 6px 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+.daily-card { border: 1px solid var(--accent); border-radius: 8px; padding: 8px 16px; margin: 16px 0; }
+.daily-card h2 { border: 0; margin: 0.4em 0 0.2em; }
+.daily-card p { margin: 0.3em 0 0.6em; }

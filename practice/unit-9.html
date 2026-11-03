@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 9: Electric Potential | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Practice problems with Socratic hints for AP Physics C: E&amp;M Unit 9: electric potential energy, electric potential, and conservation of energy.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html">Lessons</a>
+      <a href="../practice/index.html" aria-current="true">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="breadcrumb"><a href="index.html">Practice</a> / Unit 9</p>
+  <h1>Unit 9: Electric Potential</h1>
+  <p class="lede">Exam weighting: 10&ndash;20%. Potential is a scalar, which makes many problems easier than their field versions, but signs and reference points matter. Try each problem before opening a hint, and answer each hint's question before opening the next.</p>
+
+  <p class="note">Each topic links to its lesson. Review the lesson first if a problem stalls you.</p>
+  <table class="topic-table">
+    <tr><td>9.1</td><td><a href="../lessons/topic-9-1.html">Electric Potential Energy</a></td></tr>
+    <tr><td>9.2</td><td><a href="../lessons/topic-9-2.html">Electric Potential</a></td></tr>
+    <tr><td>9.3</td><td><a href="../lessons/topic-9-3.html">Conservation of Electric Energy</a></td></tr>
+  </table>
+
+  <div class="toolbar" data-level-filter>
+    <span class="label">Show:</span>
+    <button type="button" data-level="all">All levels</button>
+    <button type="button" data-level="1">Level 1</button>
+    <button type="button" data-level="2">Level 2</button>
+    <button type="button" data-level="3">Level 3</button>
+    <button type="button" data-level="4">Level 4</button>
+    <span class="progress" data-unit-progress></span>
+  </div>
+
+  <!-- ===================== LEVEL 1 ===================== -->
+  <section class="level-section" data-level="1" id="level-1">
+    <h2>Level 1: Warm-up</h2>
+    <p class="level-note">Definitions and single-step energy reasoning.</p>
+
+    <article class="problem" id="u9-01">
+      <div class="problem-head"><span class="num">Problem 1</span><span class="title">Work to assemble two charges</span><span class="tag"><a href="../lessons/topic-9-1.html">Topic 9.1</a></span><span class="tag">Multiple choice</span></div>
+      <p>A \(+5.0\ \mu\text{C}\) charge is fixed in place. How much work must an external agent do to move a \(+2.0\ \mu\text{C}\) charge slowly from very far away to a point \(0.30\ \text{m}\) from the fixed charge?</p>
+      <ol class="choices" data-answer="C">
+        <li>\(-0.30\ \text{J}\)</li>
+        <li>\(0.15\ \text{J}\)</li>
+        <li>\(0.30\ \text{J}\)</li>
+        <li>\(1.0\ \text{J}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>If the charge is moved slowly, its kinetic energy does not change. So where does the agent's work go?</p></div>
+        <div class="hint"><p>What is the potential energy of the two-charge system when the charges are very far apart? When they are \(0.30\ \text{m}\) apart?</p></div>
+        <div class="hint"><p>Does \(U_E\) depend on \(1/r\) or on \(1/r^2\)? Which choice comes from using the wrong one?</p></div>
+        <div class="hint"><p>Sign check: the charges repel. Does the agent push along the direction of motion or against the repulsion?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> \(W_{\text{ext}} = \Delta U_E = \dfrac{kq_1q_2}{r} - 0 = \dfrac{(9.0\times10^9)(5.0\times10^{-6})(2.0\times10^{-6})}{0.30} = 0.30\ \text{J}\). It is positive because the agent must push against the repulsion.</p>
+        <p>Common traps: A is the work done by the electric field (\(-\Delta U\)). D uses \(r^2\) as in Coulomb's law.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u9-02">
+      <div class="problem-head"><span class="num">Problem 2</span><span class="title">Zero potential, nonzero field</span><span class="tag"><a href="../lessons/topic-9-2.html">Topic 9.2</a></span><span class="tag">Multiple choice</span></div>
+      <p>A \(+3.0\ \text{nC}\) charge is at \(x = 0\) and a \(-6.0\ \text{nC}\) charge is at \(x = 0.30\ \text{m}\). Point P is at \(x = 0.10\ \text{m}\). Taking \(V = 0\) at infinity, which statement about point P is correct?</p>
+      <ol class="choices" data-answer="D">
+        <li>\(V = 0\) and \(\vec E = 0\)</li>
+        <li>\(V = 0\) and \(\vec E\) is nonzero, pointing toward \(-x\)</li>
+        <li>\(V \ne 0\) and \(\vec E = 0\)</li>
+        <li>\(V = 0\) and \(\vec E\) is nonzero, pointing toward \(+x\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Potential is a scalar. To find \(V\) at P, do you need directions, or only charges (with signs) and distances?</p></div>
+        <div class="hint"><p>Compute \(q/r\) for each charge. The distances from P are \(0.10\ \text{m}\) and \(0.20\ \text{m}\). What do you notice?</p></div>
+        <div class="hint"><p>The field is a vector. At P, which way does the field from the \(+3.0\ \text{nC}\) charge point? From the \(-6.0\ \text{nC}\) charge?</p></div>
+        <div class="hint"><p>Do the two field contributions add or cancel? So does \(V = 0\) at a point guarantee \(E = 0\) there?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> \(V = k\left(\dfrac{3.0\times10^{-9}}{0.10} + \dfrac{-6.0\times10^{-9}}{0.20}\right) = 0\). Both field contributions point toward \(+x\) (away from the positive charge, toward the negative one), so they add: \(E = 4.05\times10^{3}\ \text{N/C}\).</p>
+        <p>Key idea: the field depends on how \(V\) <em>changes</em> with position, not on the value of \(V\) at one point.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u9-03">
+      <div class="problem-head"><span class="num">Problem 3</span><span class="title">Same push, different particles</span><span class="tag"><a href="../lessons/topic-9-3.html">Topic 9.3</a></span><span class="tag">Multiple choice</span></div>
+      <p>A proton and an alpha particle (charge \(+2e\), mass approximately \(4m_p\)) each start from rest and are accelerated through the same potential difference. What is the ratio \(v_\alpha/v_p\) of their final speeds?</p>
+      <ol class="choices" data-answer="B">
+        <li>\(\dfrac12\)</li>
+        <li>\(\dfrac{1}{\sqrt2}\)</li>
+        <li>\(\sqrt2\)</li>
+        <li>\(2\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Through a potential difference \(\Delta V\), how much kinetic energy does a charge \(q\) gain?</p></div>
+        <div class="hint"><p>Which particle gains more kinetic energy, and by what factor?</p></div>
+        <div class="hint"><p>Use \(K = \tfrac12mv^2\) to write \(v\) in terms of \(q\), \(\Delta V\), and \(m\).</p></div>
+        <div class="hint"><p>Form the ratio. The alpha particle gains more energy but is also heavier. Which effect wins?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> \(|q|\Delta V = \tfrac12mv^2\), so \(v = \sqrt{2|q|\Delta V/m} \propto \sqrt{q/m}\). Then \(\dfrac{v_\alpha}{v_p} = \sqrt{\dfrac{2e/4m_p}{e/m_p}} = \sqrt{\tfrac12} = \dfrac{1}{\sqrt2}\). The alpha particle gets twice the energy but has four times the mass.</p>
+        <p>Common trap: A forgets the square root.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 2 ===================== -->
+  <section class="level-section" data-level="2" id="level-2">
+    <h2>Level 2: Core skills</h2>
+    <p class="level-note">Reading equipotentials, summing pair energies, and energy conservation for systems.</p>
+
+    <article class="problem" id="u9-04">
+      <div class="problem-head"><span class="num">Problem 4</span><span class="title">Crowded equipotentials</span><span class="tag"><a href="../lessons/topic-9-2.html">Topic 9.2</a></span><span class="tag">Multiple choice</span></div>
+      <p>The figure shows four equipotential lines in a region of space. The lines are perpendicular to the x-axis at \(x = 0\), \(2.0\), \(3.0\), and \(3.5\ \text{cm}\), with potentials \(40\ \text{V}\), \(30\ \text{V}\), \(20\ \text{V}\), and \(10\ \text{V}\). Points A, B, and C lie midway between neighboring lines. Which correctly ranks the field magnitudes and gives the field's direction?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 320 170" width="320" role="img" aria-label="Vertical equipotential lines at 0, 2, 3 and 3.5 centimeters labeled 40, 30, 20 and 10 volts, with points A, B, C between them.">
+          <g stroke="currentColor" fill="none">
+            <line x1="40" y1="25" x2="40" y2="130"/>
+            <line x1="160" y1="25" x2="160" y2="130"/>
+            <line x1="220" y1="25" x2="220" y2="130"/>
+            <line x1="250" y1="25" x2="250" y2="130"/>
+            <line x1="20" y1="148" x2="300" y2="148" stroke-width="1"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="12">
+            <text x="26" y="18">40 V</text><text x="146" y="18">30 V</text><text x="206" y="18">20 V</text><text x="240" y="18">10 V</text>
+            <circle cx="100" cy="78" r="3.5"/><text x="96" y="70">A</text>
+            <circle cx="190" cy="78" r="3.5"/><text x="186" y="70">B</text>
+            <circle cx="235" cy="78" r="3.5"/><text x="231" y="70">C</text>
+            <text x="36" y="164">0</text><text x="152" y="164">2.0</text><text x="212" y="164">3.0</text><text x="242" y="164">3.5</text><text x="282" y="164">x (cm)</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="B">
+        <li>\(E_A = E_B = E_C\), pointing toward \(+x\)</li>
+        <li>\(E_C \gt E_B \gt E_A\), pointing toward \(+x\)</li>
+        <li>\(E_A \gt E_B \gt E_C\), pointing toward \(-x\)</li>
+        <li>\(E_C \gt E_B \gt E_A\), pointing toward \(-x\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Between each pair of neighboring lines, the potential changes by the same amount. What does the spacing tell you about how quickly \(V\) changes with position?</p></div>
+        <div class="hint"><p>The field magnitude is about \(|\Delta V|/\Delta x\). Estimate it near A, near B, and near C.</p></div>
+        <div class="hint"><p>Does the electric field point toward higher potential or toward lower potential?</p></div>
+        <div class="hint"><p>In this figure, which way is "toward lower potential"?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> \(E \approx |\Delta V|/\Delta x\): near A, \(10\ \text{V}/0.020\ \text{m} = 500\ \text{V/m}\); near B, \(1000\ \text{V/m}\); near C, \(2000\ \text{V/m}\). Closer lines mean a stronger field. The field points toward decreasing potential, which is \(+x\).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u9-05">
+      <div class="problem-head"><span class="num">Problem 5</span><span class="title">Two ways to arrange a square</span><span class="tag"><a href="../lessons/topic-9-1.html">Topic 9.1</a></span><span class="tag">Multiple choice</span></div>
+      <p>Four point charges, two \(+q\) and two \(-q\), are placed at the corners of a square of side \(s\). In arrangement A the signs alternate around the square. In arrangement B both positive charges are on the top edge and both negative charges are on the bottom edge. Taking \(U = 0\) when all charges are infinitely far apart, how do the system potential energies compare?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 320 150" width="320" role="img" aria-label="Arrangement A: alternating plus and minus around a square. Arrangement B: plus charges on top edge, minus charges on bottom edge.">
+          <g stroke="currentColor" fill="none" stroke-dasharray="4 4">
+            <rect x="40" y="30" width="80" height="80"/>
+            <rect x="200" y="30" width="80" height="80"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <circle cx="40" cy="30" r="5"/><text x="18" y="24">+q</text>
+            <circle cx="120" cy="30" r="5"/><text x="126" y="24">&#8722;q</text>
+            <circle cx="120" cy="110" r="5"/><text x="126" y="126">+q</text>
+            <circle cx="40" cy="110" r="5"/><text x="16" y="126">&#8722;q</text>
+            <circle cx="200" cy="30" r="5"/><text x="178" y="24">+q</text>
+            <circle cx="280" cy="30" r="5"/><text x="286" y="24">+q</text>
+            <circle cx="280" cy="110" r="5"/><text x="286" y="126">&#8722;q</text>
+            <circle cx="200" cy="110" r="5"/><text x="176" y="126">&#8722;q</text>
+            <text x="58" y="146">Arrangement A</text><text x="218" y="146">Arrangement B</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="C">
+        <li>\(U_A = U_B\)</li>
+        <li>\(U_B \lt U_A \lt 0\)</li>
+        <li>\(U_A \lt U_B \lt 0\)</li>
+        <li>\(U_A \lt 0 \lt U_B\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>How many distinct pairs does a system of four charges have? Which pairs lie along edges (distance \(s\)) and which along diagonals (distance \(s\sqrt2\))?</p></div>
+        <div class="hint"><p>In arrangement A, which pairs are like-charged and which are opposite? Answer the same question for arrangement B.</p></div>
+        <div class="hint"><p>Each pair contributes \(\pm kq^2/r\). Add the six terms for each arrangement, writing the results as multiples of \(kq^2/s\).</p></div>
+        <div class="hint"><p>A more negative \(U\) means a more tightly bound system. Which arrangement puts opposite charges next to each other more often?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> Arrangement A: four edge pairs, all opposite, give \(-4kq^2/s\); two diagonal pairs, both like, give \(+2kq^2/(s\sqrt2) = +\sqrt2\,kq^2/s\). \(U_A = (-4+\sqrt2)\,kq^2/s \approx -2.59\,kq^2/s\).</p>
+        <p>Arrangement B: edges give one \(++\), one \(--\), and two \(+-\) pairs, which sum to zero; both diagonals are \(+-\), giving \(-\sqrt2\,kq^2/s\). \(U_B \approx -1.41\,kq^2/s\). So \(U_A \lt U_B \lt 0\).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u9-06">
+      <div class="problem-head"><span class="num">Problem 6</span><span class="title">Ring versus half-ring</span><span class="tag"><a href="../lessons/topic-9-2.html">Topic 9.2</a></span><span class="tag">Multiple choice</span></div>
+      <p>Object 1 is a thin ring of radius \(R\) carrying charge \(+Q\) uniformly. Object 2 is a thin semicircular arc of the same radius \(R\) carrying the same charge \(+Q\) uniformly. Which correctly compares the potentials \(V_1, V_2\) and the field magnitudes \(E_1, E_2\) at the centers of the two objects? (Take \(V = 0\) at infinity.)</p>
+      <ol class="choices" data-answer="D">
+        <li>\(V_1 = V_2\), and \(E_1 = E_2 = 0\)</li>
+        <li>\(V_1 \gt V_2\), and \(E_1 = 0\) while \(E_2 \ne 0\)</li>
+        <li>\(V_1 \lt V_2\), and \(E_1 = E_2 \ne 0\)</li>
+        <li>\(V_1 = V_2\), and \(E_1 = 0\) while \(E_2 \ne 0\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>For the potential, each piece contributes \(k\,dq/r\). In both objects, how far from the center is every piece of charge?</p></div>
+        <div class="hint"><p>Does potential care about direction? Then does it matter whether the charge is spread around a full circle or half of one?</p></div>
+        <div class="hint"><p>For the field, in the full ring every piece has a partner directly across the center. What happens to their two fields? Does every piece of the semicircle have such a partner?</p></div>
+        <div class="hint"><p>Which quantity depends on the shape of the distribution, and which depends only on charge and distance?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> Every piece of charge is a distance \(R\) from the center in both objects, so \(V = kQ/R\) for both. For the full ring, opposite pieces cancel and \(E_1 = 0\). For the semicircle, the components along the diameter cancel but the perpendicular components add, giving \(E_2 = 2kQ/\pi R^2\).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u9-07">
+      <div class="problem-head"><span class="num">Problem 7</span><span class="title">Releasing two protons</span><span class="tag"><a href="../lessons/topic-9-3.html">Topic 9.3</a></span><span class="tag">Multiple choice</span></div>
+      <p>Two protons, each of mass \(m\) and charge \(e\), are held at rest a distance \(r_0\) apart and then released. Long after release, what is the speed of each proton? (Here \(k = 1/4\pi\varepsilon_0\).)</p>
+      <ol class="choices" data-answer="A">
+        <li>\(\sqrt{\dfrac{ke^2}{mr_0}}\)</li>
+        <li>\(\sqrt{\dfrac{2ke^2}{mr_0}}\)</li>
+        <li>\(\sqrt{\dfrac{ke^2}{2mr_0}}\)</li>
+        <li>\(\sqrt{\dfrac{4ke^2}{mr_0}}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>What kind of energy does the two-proton system have at the start? What kind long after release, when the protons are very far apart?</p></div>
+        <div class="hint"><p>The system starts with zero total momentum, and no external forces act. How do the two final speeds compare?</p></div>
+        <div class="hint"><p>Write the energy equation: the initial potential energy becomes the total kinetic energy of both protons.</p></div>
+        <div class="hint"><p>Solve for \(v\). Which choice would you get if you gave all the energy to just one proton?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> By momentum conservation the protons move apart with equal speeds. Energy: \(\dfrac{ke^2}{r_0} = 2\cdot\tfrac12mv^2\), so \(v = \sqrt{\dfrac{ke^2}{mr_0}}\).</p>
+        <p>Common trap: B gives all of the potential energy to a single proton.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 3 ===================== -->
+  <section class="level-section" data-level="3" id="level-3">
+    <h2>Level 3: Exam level</h2>
+    <p class="level-note">Energy ratios, and moving between \(V(x)\) and \(E_x\) with derivatives.</p>
+
+    <article class="problem" id="u9-08">
+      <div class="problem-head"><span class="num">Problem 8</span><span class="title">Speeding away</span><span class="tag"><a href="../lessons/topic-9-3.html">Topic 9.3</a></span><span class="tag">Multiple choice</span></div>
+      <p>A small sphere with charge \(+q\) and mass \(m\) is released from rest a distance \(r_0\) from a fixed point charge \(+Q\) and is repelled. What is the ratio of its speed at a distance \(4r_0\) to its speed at a distance \(2r_0\)?</p>
+      <ol class="choices" data-answer="A">
+        <li>\(\sqrt{\dfrac32}\)</li>
+        <li>\(\dfrac32\)</li>
+        <li>\(\sqrt2\)</li>
+        <li>\(2\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>As the sphere moves away, which form of energy is converted into kinetic energy?</p></div>
+        <div class="hint"><p>Write \(U(r) = kQq/r\) and call \(U_0 = U(r_0)\). How much potential energy has been converted by the time the sphere reaches \(2r_0\)? By \(4r_0\)? Express each as a fraction of \(U_0\).</p></div>
+        <div class="hint"><p>The kinetic energy at each point equals the potential energy lost so far. What is \(K(4r_0)/K(2r_0)\)?</p></div>
+        <div class="hint"><p>Speed depends on the square root of kinetic energy.</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> \(K(2r_0) = U_0 - \tfrac12U_0 = \tfrac12U_0\) and \(K(4r_0) = U_0 - \tfrac14U_0 = \tfrac34U_0\). The kinetic energy ratio is \(\tfrac32\), so the speed ratio is \(\sqrt{3/2} \approx 1.22\).</p>
+        <p>Common traps: B forgets the square root. D compares the distances, or the potential energies at the two points, instead of the energy <em>lost</em>.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u9-09">
+      <div class="problem-head"><span class="num">Problem 9</span><span class="title">Field from a potential function</span><span class="tag"><a href="../lessons/topic-9-2.html">Topic 9.2</a></span><span class="tag">Multiple choice</span></div>
+      <p>In a region of space, the electric potential along the x-axis is \(V(x) = \alpha x^2 - \beta x^3\), where \(\alpha\) and \(\beta\) are positive constants. An electron is placed at \(x = \alpha/\beta\). Which gives the x-component of the electric field at that point and the direction of the electric force on the electron?</p>
+      <ol class="choices" data-answer="D">
+        <li>\(E_x = 0\); no force</li>
+        <li>\(E_x = -\alpha^2/\beta\); force toward \(+x\)</li>
+        <li>\(E_x = \alpha^2/\beta\); force toward \(+x\)</li>
+        <li>\(E_x = \alpha^2/\beta\); force toward \(-x\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>How is \(E_x\) related to \(V(x)\)? Pay attention to the sign.</p></div>
+        <div class="hint"><p>Differentiate \(V(x)\) with respect to \(x\).</p></div>
+        <div class="hint"><p>Evaluate at \(x = \alpha/\beta\). Is \(E_x\) positive or negative there? (Notice also what \(V\) itself equals at that point.)</p></div>
+        <div class="hint"><p>For an electron, does the force point along \(\vec E\) or opposite to it?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> \(E_x = -\dfrac{dV}{dx} = -(2\alpha x - 3\beta x^2)\). At \(x = \alpha/\beta\): \(E_x = -\left(\dfrac{2\alpha^2}{\beta} - \dfrac{3\alpha^2}{\beta}\right) = \dfrac{\alpha^2}{\beta}\), pointing toward \(+x\). The electron is negative, so the force points toward \(-x\).</p>
+        <p>Note that \(V = 0\) at this point, yet the field is not zero (choice A is the trap).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u9-10">
+      <div class="problem-head"><span class="num">Problem 10</span><span class="title">Where is the ring's field strongest?</span><span class="tag"><a href="../lessons/topic-9-2.html">Topic 9.2</a></span><span class="tag">Multiple choice</span></div>
+      <p>The potential on the axis of a uniformly charged thin ring of charge \(Q\) and radius \(R\) is \(V(x) = \dfrac{kQ}{\sqrt{x^2 + R^2}}\), where \(x\) is the distance from the center of the ring along its axis. At what distance \(x\) is the magnitude of the electric field on the axis greatest?</p>
+      <ol class="choices" data-answer="C">
+        <li>\(x = 0\)</li>
+        <li>\(x = R/2\)</li>
+        <li>\(x = R/\sqrt2\)</li>
+        <li>\(x = R\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>How do you get \(E_x\) from \(V(x)\)?</p></div>
+        <div class="hint"><p>Differentiate. You should get \(E_x = \dfrac{kQx}{(x^2+R^2)^{3/2}}\). What is the field at the center? Very far away?</p></div>
+        <div class="hint"><p>The field is zero at the center and approaches zero far away, so it must peak in between. How do you locate the maximum of a function?</p></div>
+        <div class="hint"><p>Set \(dE_x/dx = 0\). Clearing the denominator leaves a short equation in \(x\) and \(R\).</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> \(E_x = -\dfrac{dV}{dx} = \dfrac{kQx}{(x^2+R^2)^{3/2}}\). Then \(\dfrac{dE_x}{dx} = kQ\,\dfrac{(x^2+R^2) - 3x^2}{(x^2+R^2)^{5/2}} = 0\) gives \(R^2 = 2x^2\), so \(x = R/\sqrt2\).</p>
+        <p>Common trap: A. The potential is largest at the center, but the field there is zero because \(V(x)\) has zero slope at \(x = 0\).</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 4 ===================== -->
+  <section class="level-section" data-level="4" id="level-4">
+    <h2>Level 4: Challenge</h2>
+    <p class="level-note">Potential built from field integrals across several regions, and from a continuous distribution.</p>
+
+    <article class="problem" id="u9-11">
+      <div class="problem-head"><span class="num">Problem 11</span><span class="title">Sphere inside a charged shell</span><span class="tag"><a href="../lessons/topic-9-2.html">Topic 9.2</a></span><span class="tag">Free response</span></div>
+      <p>A solid insulating sphere of radius \(a\) carries charge \(+Q\) distributed uniformly throughout its volume. It is concentric with a thick conducting spherical shell of inner radius \(b\) and outer radius \(c\). The shell carries a net charge of \(-2Q\). Take \(V = 0\) at infinity and \(k = 1/4\pi\varepsilon_0\).</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 220 220" width="220" role="img" aria-label="Cross-section: insulating sphere of radius a inside a conducting shell from radius b to c.">
+          <g stroke="currentColor">
+            <circle cx="110" cy="110" r="95" fill="currentColor" fill-opacity="0.15"/>
+            <circle cx="110" cy="110" r="70" style="fill: var(--bg)"/>
+            <circle cx="110" cy="110" r="35" fill="currentColor" fill-opacity="0.35"/>
+          </g>
+          <g stroke="currentColor" stroke-width="1">
+            <line x1="110" y1="110" x2="145" y2="110"/>
+            <line x1="110" y1="110" x2="110" y2="40"/>
+            <line x1="110" y1="110" x2="43" y2="177"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="124" y="104">a</text><text x="114" y="64">b</text><text x="64" y="150">c</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li>Find the charge on the inner surface and on the outer surface of the shell.</li>
+        <li>Find the electric field magnitude and direction for \(r \lt a\), \(a \lt r \lt b\), \(b \lt r \lt c\), and \(r \gt c\).</li>
+        <li>Find the potential at \(r = c\) and at \(r = b\).</li>
+        <li>Find the potential at the center, \(r = 0\).</li>
+        <li>If \(a = R\), \(b = 2R\), and \(c = 3R\), is the potential at the center positive, negative, or zero?</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Start with the conductor. What is \(E\) inside the metal of the shell? Draw a Gaussian sphere entirely inside the metal: what net charge must it enclose, and what does that force onto the inner surface?</p></div>
+        <div class="hint"><p>The shell's total charge is \(-2Q\). Once you know the inner surface's share, what is left for the outer surface?</p></div>
+        <div class="hint"><p>For each region, draw a concentric Gaussian sphere and count the enclosed charge. Inside the insulating sphere, what fraction of \(Q\) is enclosed at radius \(r\)?</p></div>
+        <div class="hint"><p>For potential, start at infinity, where \(V = 0\), and work inward one region at a time using \(\Delta V = -\int \vec E\cdot d\vec r\). From outside, the whole system looks like a point charge of what value?</p></div>
+        <div class="hint"><p>Since \(E = 0\) in the metal, how does \(V(b)\) compare with \(V(c)\)? Then continue inward across the gap and through the insulating sphere, adding each region's change.</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) A Gaussian sphere inside the metal encloses zero net charge, so the inner surface carries \(-Q\). The outer surface carries \(-2Q - (-Q) = -Q\).</p>
+        <p>(b) \(r \lt a\): \(E = \dfrac{kQr}{a^3}\), outward. \(a \lt r \lt b\): \(E = \dfrac{kQ}{r^2}\), outward. \(b \lt r \lt c\): \(E = 0\). \(r \gt c\): \(E = \dfrac{kQ}{r^2}\), inward (net enclosed charge is \(-Q\)).</p>
+        <p>(c) Outside, the system acts like a point charge \(-Q\): \(V(c) = -\dfrac{kQ}{c}\). The conductor is an equipotential, so \(V(b) = -\dfrac{kQ}{c}\).</p>
+        <p>(d) Across the gap: \(V(a) - V(b) = -\displaystyle\int_b^a \frac{kQ}{r^2}dr = kQ\left(\frac1a - \frac1b\right)\). Inside the sphere: \(V(0) - V(a) = \displaystyle\int_0^a \frac{kQr}{a^3}dr = \frac{kQ}{2a}\). Total: \(V(0) = kQ\left(\dfrac{3}{2a} - \dfrac1b - \dfrac1c\right)\).</p>
+        <p>(e) \(V(0) = \dfrac{kQ}{R}\left(\dfrac32 - \dfrac12 - \dfrac13\right) = \dfrac{2kQ}{3R}\): positive, even though the system's net charge is negative.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u9-12">
+      <div class="problem-head"><span class="num">Problem 12</span><span class="title">Potential above the end of a rod</span><span class="tag"><a href="../lessons/topic-9-2.html">Topic 9.2</a></span><span class="tag">Free response</span></div>
+      <p>A thin rod of length \(L\) lies on the x-axis from \(x = 0\) to \(x = L\) and carries total charge \(+Q\) distributed uniformly. Point P is at \((0, d)\), a distance \(d\) directly above the left end of the rod. Take \(V = 0\) at infinity.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 300 140" width="300" role="img" aria-label="Rod from x equals 0 to L, point P a distance d above the left end.">
+          <g stroke="currentColor" fill="none">
+            <line x1="50" y1="110" x2="260" y2="110" stroke-width="6" opacity="0.75"/>
+            <line x1="50" y1="110" x2="50" y2="30" stroke-dasharray="4 4"/>
+            <line x1="170" y1="110" x2="50" y2="30" stroke-dasharray="2 3" opacity="0.6"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <circle cx="50" cy="30" r="4"/><text x="58" y="28">P</text>
+            <text x="34" y="74">d</text>
+            <text x="46" y="130">0</text><text x="254" y="130">L</text>
+            <circle cx="170" cy="110" r="2.5"/><text x="166" y="130">x</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li>Write an integral that gives the potential at P.</li>
+        <li>Evaluate the integral.</li>
+        <li>Show that when \(d \gg L\) your result approaches \(kQ/d\).</li>
+        <li>Can you find the x-component of the electric field at P from your answer to part (b) alone? Explain.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Pick a piece of charge \(dq = \lambda\,dx\) at position \(x\). How far is it from P?</p></div>
+        <div class="hint"><p>Potential is a scalar. Do you need components? Write \(dV = k\,dq/r\) and set the limits.</p></div>
+        <div class="hint"><p>The integral \(\int dx/\sqrt{x^2+d^2}\) is in the calculus toolkit on this site's formula sheet. Apply the limits \(0\) to \(L\).</p></div>
+        <div class="hint"><p>For \(d \gg L\): how does \(\sqrt{L^2 + d^2}\) compare with \(d\)? Then use \(\ln(1+\varepsilon) \approx \varepsilon\) for small \(\varepsilon\).</p></div>
+        <div class="hint"><p>For part (d): \(E_x = -\partial V/\partial x\). Does your result tell you how \(V\) changes if P moves sideways?</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) With \(\lambda = Q/L\): \(V = k\lambda\displaystyle\int_0^L \frac{dx}{\sqrt{x^2+d^2}}\).</p>
+        <p>(b) \(V = \dfrac{kQ}{L}\ln\!\left(\dfrac{L + \sqrt{L^2+d^2}}{d}\right)\).</p>
+        <p>(c) For \(d \gg L\), \(\sqrt{L^2+d^2} \approx d\), so the argument of the log is about \(1 + L/d\). Then \(\ln(1 + L/d) \approx L/d\) and \(V \approx \dfrac{kQ}{L}\cdot\dfrac{L}{d} = \dfrac{kQ}{d}\), as for a point charge.</p>
+        <p>(d) No. Part (b) gives \(V\) only along the line \(x = 0\) as a function of \(d\), so it gives \(E_y = -dV/dd\) but says nothing about how \(V\) changes when P moves in \(x\). To get \(E_x\) you need \(V\) at general \((x, y)\), or you must integrate the field components directly.</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

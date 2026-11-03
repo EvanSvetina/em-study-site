@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.1 Electric Potential Energy | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on electric potential energy: U = kq1q2/r, systems of charges, work and path independence, and the cases where you must integrate the force yourself.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 9 / Topic 9.1</p>
+  <h1>9.1 Electric Potential Energy</h1>
+  <p class="lede">Electric potential energy is energy stored in the arrangement of a group of charges. Most problems need only \(U = kq_1q_2/r\) and a sum over pairs. This lesson shows where that formula comes from (an integral of the force), and exactly which problems make you do that integral yourself. The general method is on <a href="integrals.html">Start Here: Integrals in E&amp;M</a>.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Deriving the two-charge formula</a></li>
+      <li><a href="#ex2">Example 2: Work near a long line of charge</a></li>
+      <li><a href="#ex3">Example 3: Assembling three charges one at a time</a></li>
+      <li><a href="#ex4">Example 4: Two paths, one answer</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>The electric force between charges is <strong>conservative</strong>: the work it does on a charge depends only on where the charge starts and where it ends, not on the path in between. That is what lets you define a potential energy \(U\) for any group of charges, using the same rule as for gravity or a spring:</p>
+  \[\Delta U = -W_{\text{field}} = -\int_i^f \vec F\cdot d\vec r\]
+  <p>For two point charges you do this integral once (Example 1) and get \(U = \dfrac{kq_1q_2}{r}\), with \(U = 0\) when the charges are infinitely far apart. After that, for point charges, you never integrate again. You plug in.</p>
+  <p>Three facts carry most problems:</p>
+  <ul>
+    <li><strong>\(U\) belongs to the system (for two charges, the pair), not to one charge.</strong> When a problem says "the potential energy of \(q\)," it means the energy \(q\) adds to the system by being there. Like charges give \(U \gt 0\): someone had to push them together. Opposite charges give \(U \lt 0\): they pulled themselves together, and you would have to add energy to pull them apart.</li>
+    <li><strong>\(U\) is a scalar.</strong> For several charges, add the pair energies as signed numbers. No components, no angles.</li>
+    <li><strong>Work and energy.</strong> The field always does \(W_{\text{field}} = -\Delta U\). An outside agent who moves a charge slowly (no change in kinetic energy) does \(W_{\text{ext}} = +\Delta U\).</li>
+  </ul>
+  <div class="callout key">
+    <p><strong>When do you integrate in this topic?</strong> Only when you know the force (or the field) as a function of position but have no ready \(U\) formula for that source. A long line of charge is the standard case (Example 2). For point charges and for spheres seen from outside, the formula already contains the integral.</p>
+  </div>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Two point charges (or small charged spheres) whose separation changes</td><td>Use \(U = kq_1q_2/r\) at the start and at the end, then subtract. <strong>No integral, no components, no angles</strong>: \(U\) depends only on the separation \(r\). Keep the signs of the charges.</td></tr>
+    <tr><td>Three or more point charges: energy of the system, or work to assemble it from far apart</td><td>Add \(kq_iq_j/r_{ij}\) over every pair, each pair once. \(N\) charges have \(N(N-1)/2\) pairs (3 charges: 3 pairs; 4 charges: 6). Work to assemble slowly from far apart \(= U_{\text{system}}\). See Example 3.</td></tr>
+    <tr><td>Adding one charge to charges that are already in place, or removing one</td><td>Only the pairs that include the moving charge change. Let \(V\) be the potential the others make at that spot. Bringing the charge in slowly from far away: \(W_{\text{ext}} = +qV\) (the sum of the new pairs). Taking it away to far away: \(W_{\text{ext}} = -qV\). See Example 3, step 4 and part (b).</td></tr>
+    <tr><td>Asked for the work done <em>by the field</em> versus <em>by you</em></td><td>\(W_{\text{field}} = -\Delta U\) always. \(W_{\text{ext}} = +\Delta U\) only if the charge is moved slowly (\(\Delta K = 0\)); otherwise \(W_{\text{ext}} = \Delta U + \Delta K\).</td></tr>
+    <tr><td>Charge moved along a curved or complicated path</td><td><strong>Never integrate along the path.</strong> Path independence: only the endpoints matter. Along a circle centered on a point charge (or along any equipotential), the work is zero. See Example 4.</td></tr>
+    <tr><td>Charge moved in a uniform field (between large parallel plates)</td><td>\(\Delta U = -qE\,\Delta x\) for a displacement \(\Delta x\) along \(\vec E\); zero for motion perpendicular to \(\vec E\). The force is constant, so no integral.</td></tr>
+    <tr><td>The problem says "derive" the potential energy of two point charges</td><td>Integrate the Coulomb force from \(\infty\) to \(r\) and use \(\Delta U = -W_{\text{field}}\). See Example 1.</td></tr>
+    <tr><td>Source is an infinitely long line or cylinder, or the force is given as a function \(F(x)\)</td><td><strong>Integrate the force</strong> between the real start and end points: \(W = \int \vec F\cdot d\vec r\). There is no \(kq_1q_2/r\) formula for these. For a line (force \(\propto 1/r\)) you get a logarithm, and infinity cannot be the reference. See Example 2. (An infinite sheet makes a uniform field: use the uniform-field row above.)</td></tr>
+    <tr><td>Source is a finite rod, ring, arc, or disk</td><td>Find the potential \(V\) at the start and end first (Topic <a href="topic-9-2.html">9.2</a>, \(V = \int k\,dq/r\)), then \(\Delta U = q\,\Delta V\). That one integral is for \(V\), not for the force.</td></tr>
+  </table>
+  <p class="note">If a problem says "derive" or "using integral calculus," show the integral even when you know the result. The setup steps follow the <a href="integrals.html#recipe">eight-step recipe</a>; the integrals themselves are in the <a href="integrals.html#evaluate">evaluation table</a>.</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Definition (any conservative force)</td><td>\(\Delta U = -W_{\text{field}} = -\displaystyle\int_i^f \vec F\cdot d\vec r\)</td></tr>
+    <tr><td>Two point charges, zero at infinite separation <span class="note">(derive)</span></td><td>\(U = \dfrac{kq_1q_2}{r}\)</td></tr>
+    <tr><td>System of point charges</td><td>\(U_{\text{system}} = \displaystyle\sum_{\text{pairs}}\frac{kq_iq_j}{r_{ij}}\), each pair counted once</td></tr>
+    <tr><td>External agent, slow move (\(\Delta K = 0\))</td><td>\(W_{\text{ext}} = \Delta U = -W_{\text{field}}\)</td></tr>
+    <tr><td>Energy a charge \(q\) adds to the system at a point of potential \(V\) (Topic <a href="topic-9-2.html">9.2</a>)</td><td>\(U = qV\), so \(\Delta U = q\,\Delta V\)</td></tr>
+    <tr><td>Uniform field, displacement \(\Delta x\) along \(\vec E\)</td><td>\(\Delta U = -qE\,\Delta x\)</td></tr>
+    <tr><td>Charge \(q\) near an infinite line \(\lambda\), from \(r_i\) to \(r_f\) <span class="note">(derive)</span></td><td>\(\Delta U = -2k\lambda q\ln\!\left(\dfrac{r_f}{r_i}\right)\)</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Deriving the two-charge formula</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Charge \(q_1\) is fixed in place. Charge \(q_2\) starts very far away and is brought in along a straight radial line until it is a distance \(r\) from \(q_1\). Starting from Coulomb's law and \(\Delta U = -W_{\text{field}}\), derive the potential energy of the pair, taking \(U = 0\) when the charges are infinitely far apart.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 115" width="320" role="img" aria-label="Charge q1 fixed at the left. Charge q2, a distance r prime from q1, moves leftward toward q1 from far away on the right, while the repulsive force on it points rightward, away from q1.">
+        <line x1="40" y1="62" x2="310" y2="62" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="40" cy="62" r="7" fill="currentColor"/>
+        <circle cx="190" cy="62" r="7" fill="currentColor"/>
+        <line x1="199" y1="62" x2="241" y2="62" stroke="currentColor" stroke-width="2"/><polygon points="248,62 241,65.5 241,58.5" fill="currentColor"/>
+        <line x1="305" y1="30" x2="212" y2="30" stroke="currentColor" stroke-width="1.5"/><polygon points="205,30 212,26.5 212,33.5" fill="currentColor"/>
+        <line x1="40" y1="92" x2="190" y2="92" stroke="currentColor" stroke-width="1"/><line x1="40" y1="88" x2="40" y2="96" stroke="currentColor" stroke-width="1"/><line x1="190" y1="88" x2="190" y2="96" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13"><text x="26" y="47">q₁</text><text x="10" y="84">fixed</text><text x="183" y="47">q₂</text><text x="219" y="53">F</text><text x="140" y="20">q₂ moves in from far away</text><text x="110" y="109">r′</text></g>
+      </svg>
+      <figcaption>\(q_2\) moves inward, so every \(dr'\) is negative; for like charges the force points outward, against the motion.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Recognize why an integral is needed.</span><p>The force on \(q_2\) is \(kq_1q_2/r'^2\), and it changes at every point of the trip: at half the distance it is four times as strong. "Work = force \(\times\) distance" only works for a constant force. So chop the trip into tiny steps \(dr'\), each short enough that the force is constant during it, and add up the work of all the steps. That sum is the integral.</p></li>
+      <li><span class="step-title">Name two different distances.</span><p>\(r\) is the <em>final</em> separation, a fixed number that will be a limit. \(r'\) is the <em>running</em> separation during the trip, the integration variable. Using the same letter for both is the most common way this derivation goes wrong (it is the same trap as the Gaussian radius in <a href="integrals.html#gauss">Start Here, section 7</a>).</p></li>
+      <li><span class="step-title">Write the force with a sign.</span><p>Call "away from \(q_1\)" the positive direction. Coulomb's law then gives the radial component \(F_r = +\dfrac{kq_1q_2}{r'^2}\). Do not use absolute values: leave the signs of the charges in. If \(q_1\) and \(q_2\) have the same sign, \(F_r \gt 0\) (outward push); if opposite, \(F_r \lt 0\) (inward pull). The algebra will handle both cases at once.</p></li>
+      <li><span class="step-title">Write the work for one step.</span><p>On a radial path every step is along the radial direction, so \(\vec F\cdot d\vec r = F_r\,dr'\):</p>
+        \[dW = \frac{kq_1q_2}{r'^2}\,dr'\]</li>
+      <li><span class="step-title">Set the limits in the direction of travel.</span><p>The lower limit is where the trip starts, the upper limit is where it ends: \(r' = \infty\) to \(r' = r\). Do not swap them to make the integral "go from small to large." The order of the limits is what records that \(q_2\) is moving inward (each \(dr'\) is negative).</p></li>
+      <li><span class="step-title">Integrate.</span><p>The integrand is a power, \(r'^{-2}\), so use the power rule: \(\int r'^{-2}\,dr' = -1/r'\).</p>
+        \[\begin{aligned}
+W_{\text{field}} &= \int_\infty^r \frac{kq_1q_2}{r'^2}\,dr' \\
+&= kq_1q_2\left[-\frac{1}{r'}\right]_\infty^r \\
+&= kq_1q_2\left(-\frac1r + \frac{1}{\infty}\right) \\
+&= -\frac{kq_1q_2}{r}
+\end{aligned}\]
+        <p>using \(1/\infty = 0\).</p></li>
+      <li><span class="step-title">Turn the work into potential energy.</span><p>\(\Delta U = U(r) - U(\infty) = -W_{\text{field}} = +\dfrac{kq_1q_2}{r}\). With the reference \(U(\infty) = 0\):</p>
+        \[U(r) = \frac{kq_1q_2}{r}\]</li>
+      <li><span class="step-title">Check the sign with physics.</span><p><strong>Like charges:</strong> the field pushes outward while \(q_2\) moves inward, so the field does negative work and \(U\) ends positive. The agent had to push the whole way: \(W_{\text{ext}} = +kq_1q_2/r\). <strong>Opposite charges:</strong> \(q_1q_2 \lt 0\), the field pulls \(q_2\) in and does positive work, and \(U\) ends negative.</p>
+        <p><strong>Why infinity works as the reference here:</strong> \(1/r' \to 0\) as \(r' \to \infty\), so the integral starting at infinity is a finite number. That is a property of the \(1/r^2\) force. It fails for a line of charge, which is Example 2.</p>
+        <p><strong>Why the path does not matter:</strong> we chose a radial path to make \(\vec F\cdot d\vec r\) simple. Any other path gives the same answer (Example 4), so this formula is true however the charges got there.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Work near a long line of charge</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A very long straight wire carries uniform charge \(\lambda = +5.0\ \text{nC/m}\). A small bead with charge \(q = +2.0\ \text{nC}\) is moved slowly along a line perpendicular to the wire, from \(9.0\ \text{cm}\) to \(3.0\ \text{cm}\) from it. (a) How much work does the external agent do? (b) Explain why you cannot get this from \(U = kq_1q_2/r\), and why you cannot take \(U = 0\) at infinity.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 128" width="320" role="img" aria-label="A long vertical line of charge at the left. A bead is moved slowly from 9.0 cm to 3.0 cm from the line.">
+        <line x1="30" y1="6" x2="30" y2="122" stroke="currentColor" stroke-width="5" opacity="0.4"/>
+        <circle cx="255" cy="46" r="5" fill="currentColor"/>
+        <circle cx="105" cy="46" r="5" fill="none" stroke="currentColor" stroke-dasharray="2 2"/>
+        <line x1="246" y1="46" x2="122" y2="46" stroke="currentColor" stroke-width="1.5"/><polygon points="115,46 122,42.5 122,49.5" fill="currentColor"/>
+        <line x1="30" y1="80" x2="105" y2="80" stroke="currentColor" stroke-width="1"/><line x1="30" y1="76" x2="30" y2="84" stroke="currentColor" stroke-width="1"/><line x1="105" y1="76" x2="105" y2="84" stroke="currentColor" stroke-width="1"/>
+        <line x1="30" y1="106" x2="255" y2="106" stroke="currentColor" stroke-width="1"/><line x1="30" y1="102" x2="30" y2="110" stroke="currentColor" stroke-width="1"/><line x1="255" y1="102" x2="255" y2="110" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12"><text x="40" y="20">λ</text><text x="264" y="50">q</text><text x="140" y="37">moved slowly</text><text x="49" y="75">3.0 cm</text><text x="124" y="101">9.0 cm</text><text x="244" y="30">start</text><text x="95" y="30">end</text></g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide: formula or integral?</span><p>\(U = kq_1q_2/r\) is for two <em>point</em> charges. The wire is not a point: its pieces are at many different distances from the bead, and there is no single \(r\) to plug in. But you do know the field, from Gauss's law (Topic <a href="topic-8-6.html">8.6</a>): \(E = \dfrac{2k\lambda}{r}\), pointing straight away from the wire. Known force, no \(U\) formula: <strong>integrate the force</strong>.</p></li>
+      <li><span class="step-title">Write the force as a function of distance.</span><p>With "away from the wire" as positive and \(r'\) the running distance: \(F_r = qE = \dfrac{2k\lambda q}{r'}\). It is positive (outward) because the bead and wire are both positive.</p></li>
+      <li><span class="step-title">Write the work for one step.</span><p>The bead moves straight toward the wire, along the force line, so \(dW_{\text{field}} = F_r\,dr' = \dfrac{2k\lambda q}{r'}\,dr'\).</p></li>
+      <li><span class="step-title">Set the limits from start to end.</span><p>Start \(r_i = 0.090\ \text{m}\), end \(r_f = 0.030\ \text{m}\). The lower limit is the larger number because the bead moves inward.</p></li>
+      <li><span class="step-title">Integrate.</span><p>This time the force goes as \(1/r'\), not \(1/r'^2\), so the power rule does not apply (\(n = -1\)). The integral of \(1/r'\) is a logarithm:</p>
+        \[\begin{aligned}
+W_{\text{field}} &= 2k\lambda q\int_{r_i}^{r_f}\frac{dr'}{r'} \\
+&= 2k\lambda q\Big[\ln r'\Big]_{r_i}^{r_f} \\
+&= 2k\lambda q\ln\!\left(\frac{r_f}{r_i}\right) \\
+&= 2k\lambda q\ln\!\left(\frac13\right) \\
+&= -2k\lambda q\ln 3
+\end{aligned}\]
+        <p>Negative, as it should be: the field pushes the bead outward while it moves inward.</p></li>
+      <li><span class="step-title">Convert to the agent's work.</span><p>\(\Delta U = -W_{\text{field}} = 2k\lambda q\ln 3\), and for a slow move \(W_{\text{ext}} = \Delta U\). The constant in front is \(2k\lambda q = 2(9.0\times10^9)(5.0\times10^{-9})(2.0\times10^{-9}) = 1.8\times10^{-7}\ \text{J}\), so</p>
+        \[\begin{aligned}
+W_{\text{ext}} &= (1.8\times10^{-7}\ \text{J})\ln 3 \\
+&= (1.8\times10^{-7}\ \text{J})(1.10) \\
+&= 2.0\times10^{-7}\ \text{J}
+\end{aligned}\]
+        <p>Positive: the agent pushes the positive bead toward the positive wire, against the repulsion.</p></li>
+      <li><span class="step-title">(b) Why the point-charge formula and infinity both fail.</span><p><strong>The formula:</strong> \(U = kq_1q_2/r\) is what you get by integrating a \(1/r^2\) force (Example 1). The wire's force is \(1/r\), a different function, so its integral is a different function. Whenever the force is not the point-charge \(1/r^2\), redo the integral for the force you actually have.</p>
+        <p><strong>Infinity:</strong> try starting the bead at \(r_i = \infty\). You would need \(\ln(r_f/\infty)\), which is infinite. A \(1/r\) force falls off too slowly to add up to a finite amount of work, because an infinitely long line holds an infinite amount of charge. So for a line (or an infinite sheet) there is no "\(U = 0\) at infinity." You can only find differences between two finite distances, or choose a finite reference distance \(r_0\) where you declare \(U = 0\).</p></li>
+      <li><span class="step-title">Check.</span><p>The answer depends only on the <strong>ratio</strong> \(r_f/r_i\). Moving the bead from \(3.0\ \text{cm}\) to \(1.0\ \text{cm}\) costs the same \(2.0\times10^{-7}\ \text{J}\) again. Compare a point charge, where \(U\) depends on \(1/r_f - 1/r_i\), and the last centimeter costs far more than the first.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Assembling three charges one at a time</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Three small charges are placed at the corners of a right triangle: \(q_A = +4.0\ \text{nC}\) at the right angle, \(q_B = -2.0\ \text{nC}\) a distance \(0.30\ \text{m}\) from A, and \(q_C = +3.0\ \text{nC}\) a distance \(0.40\ \text{m}\) from A (so B and C are \(0.50\ \text{m}\) apart). All three start very far from each other. (a) How much work must an agent do to assemble the arrangement, bringing in one charge at a time? (b) Then A and B are held in place. How much work must the agent do to move C slowly back to very far away?</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 206" width="320" role="img" aria-label="Right triangle with A at the right angle, B 0.30 m to the right of A, C 0.40 m above A; B to C is 0.50 m.">
+        <polygon points="110,182 230,182 110,22" fill="none" stroke="currentColor" stroke-width="1"/>
+        <polyline points="110,172 120,172 120,182" fill="none" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12"><circle cx="110" cy="182" r="6"/><circle cx="230" cy="182" r="6"/><circle cx="110" cy="22" r="6"/><text x="28" y="187">A  +4.0 nC</text><text x="242" y="187">B  &#8722;2.0 nC</text><text x="122" y="18">C  +3.0 nC</text><text x="150" y="201">0.30 m</text><text x="58" y="106">0.40 m</text><text x="180" y="98">0.50 m</text></g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide: formula or integral?</span><p>All point charges, so <strong>no integral</strong>. The total is the sum over pairs. Building the arrangement one charge at a time shows <em>why</em> the pair sum is right and why each pair is counted exactly once.</p></li>
+      <li><span class="step-title">Bring in A.</span><p>No other charges exist yet, so there is no force on A and no work: \(W_1 = 0\).</p></li>
+      <li><span class="step-title">Bring in B.</span><p>Only A is present, so this is a two-charge problem. The product is \(kq_Aq_B = (9.0\times10^9)(4.0\times10^{-9})(-2.0\times10^{-9}) = -7.2\times10^{-8}\ \text{N}{\cdot}\text{m}^2\), so</p>
+        \[\begin{aligned}
+W_2 &= \frac{kq_Aq_B}{r_{AB}} = \frac{-7.2\times10^{-8}}{0.30} \\
+&= -2.4\times10^{-7}\ \text{J}
+\end{aligned}\]
+        <p>Negative: A attracts B, so the agent holds B back on the way in.</p></li>
+      <li><span class="step-title">Bring in C.</span><p>Now A and B are both in place and both act on C. The work is \(q_C\) times the potential that A and B together make at C's corner (potential from Topic <a href="topic-9-2.html">9.2</a>; just signed numbers):</p>
+        \[\begin{aligned}
+V_{\text{at C}} &= \frac{kq_A}{0.40} + \frac{kq_B}{0.50} \\
+&= 90\ \text{V} - 36\ \text{V} \\
+&= 54\ \text{V} \\
+W_3 &= q_CV \\
+&= (3.0\times10^{-9})(54) \\
+&= 1.62\times10^{-7}\ \text{J}
+\end{aligned}\]
+        <p>This is exactly the two <em>new</em> pairs, AC and BC. The AB pair does not change, because A and B do not move.</p></li>
+      <li><span class="step-title">Add the steps.</span>
+        \[\begin{aligned}
+W_{\text{total}} &= 0 - 2.4\times10^{-7} + 1.62\times10^{-7} \\
+&= -7.8\times10^{-8}\ \text{J}
+\end{aligned}\]</li>
+      <li><span class="step-title">Check with the pair sum.</span><p>\(U_{AB} = -2.4\times10^{-7}\ \text{J}\), \(U_{AC} = \dfrac{kq_Aq_C}{0.40} = +2.7\times10^{-7}\ \text{J}\), \(U_{BC} = \dfrac{kq_Bq_C}{0.50} = -1.08\times10^{-7}\ \text{J}\). Total: \(-7.8\times10^{-8}\ \text{J}\). Same answer.</p>
+        <p>The order does not matter: bring in C, then A, then B, and the total is the same. Each pair is counted once, at the moment its second member arrives. That is why the system formula says "each pair once," with no factor of 2.</p></li>
+      <li><span class="step-title">Interpret the sign.</span><p>\(U_{\text{system}} \lt 0\): the attractions win overall. While building it, the field did a net \(+7.8\times10^{-8}\ \text{J}\) of work and the agent did \(-7.8\times10^{-8}\ \text{J}\) (it held back more than it pushed).</p></li>
+      <li><span class="step-title">(b) Remove C.</span><p>Only the pairs that include C change; both go to zero:</p>
+        \[\begin{aligned}
+W_{\text{ext}} &= \Delta U \\
+&= 0 - (U_{AC} + U_{BC}) \\
+&= -(2.7\times10^{-7} - 1.08\times10^{-7}) \\
+&= -1.62\times10^{-7}\ \text{J}
+\end{aligned}\]
+        <p>Negative because \(U_{AC} + U_{BC} \gt 0\): the field does positive work as C leaves, so the agent holds it back. If C were simply released instead, the field would give it \(1.62\times10^{-7}\ \text{J}\) of kinetic energy by the time it was far away (Topic <a href="topic-9-3.html">9.3</a>).</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Two paths, one answer</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A charge \(Q = +4.0\ \text{nC}\) is fixed at the origin. A small charge \(q = +2.0\ \text{nC}\) moves from A \(= (0.20\ \text{m}, 0)\) to B \(= (0, 0.10\ \text{m})\). Find the work done by the electric field along path 1 (the quarter circle of radius \(0.20\ \text{m}\) from A to C \(= (0, 0.20\ \text{m})\), then straight in from C to B) and along path 2 (the straight line from A to B).</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 180" width="320" role="img" aria-label="Charge Q at the origin. Path 1: a quarter-circle arc of radius 0.20 m from A on the x-axis to C on the y-axis, then straight down the y-axis to B at 0.10 m. Path 2: a dashed straight line from A to B.">
+        <line x1="60" y1="160" x2="300" y2="160" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+        <line x1="60" y1="160" x2="60" y2="10" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+        <path d="M 180 160 A 120 120 0 0 0 60 40" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="60" y1="40" x2="60" y2="100" stroke="currentColor" stroke-width="2"/>
+        <line x1="180" y1="160" x2="60" y2="100" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <polygon points="144.9,75.1 152.3,77.6 147.3,82.6" fill="currentColor"/>
+        <polygon points="60,74 56.5,67 63.5,67" fill="currentColor"/>
+        <polygon points="120,130 127.8,130 124.7,136.3" fill="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13"><circle cx="60" cy="160" r="6"/><circle cx="180" cy="160" r="3.5"/><circle cx="60" cy="100" r="3.5"/><circle cx="60" cy="40" r="3.5"/><text x="40" y="176">Q</text><text x="176" y="176">A</text><text x="44" y="44">C</text><text x="44" y="104">B</text><text x="150" y="64">path 1</text><text x="100" y="150">path 2</text></g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide: what kind of integral would this be?</span><p>Along both paths the force changes in size and in direction, so in general \(W = \int\vec F\cdot d\vec r\) is a real line integral. But the electric force is conservative, so \(W_{\text{field}} = -\Delta U\) depends only on A and B. The point of this example is to see the long way give the same answer, so you can trust the short way.</p></li>
+      <li><span class="step-title">Path 1, the arc: zero work.</span><p>On a circle centered on \(Q\), the force points along the radius and every step of the path points along the circle. They are perpendicular, so \(\vec F\cdot d\vec r = 0\) for every step: \(W_{\text{arc}} = 0\). Same conclusion from energy: \(r\) never changes, so \(U\) never changes. A circle around a point charge is an equipotential.</p></li>
+      <li><span class="step-title">Path 1, the straight-in leg: the Example 1 integral.</span><p>From C to B the motion is radial, from \(r' = 0.20\) to \(r' = 0.10\ \text{m}\). Here \(kQq = (9.0\times10^9)(4.0\times10^{-9})(2.0\times10^{-9}) = 7.2\times10^{-8}\ \text{N}{\cdot}\text{m}^2\):</p>
+        \[\begin{aligned}
+W_{CB} &= \int_{0.20}^{0.10}\frac{kQq}{r'^2}\,dr' \\
+&= kQq\left[-\frac{1}{r'}\right]_{0.20}^{0.10} \\
+&= (7.2\times10^{-8})(-10 + 5) \\
+&= -3.6\times10^{-7}\ \text{J}
+\end{aligned}\]
+        <p>So path 1 gives \(W = 0 + (-3.6\times10^{-7}) = -3.6\times10^{-7}\ \text{J}\).</p></li>
+      <li><span class="step-title">Path 2, the straight line: the hard way.</span><p>Along the dashed line, both the distance to \(Q\) and the angle between \(\vec F\) and the path change from point to point. Work it out once, so you can see it agree.</p>
+        <p><strong>Describe the line with one variable.</strong> Let \(t\) run from 0 (at A) to 1 (at B): \(x = 0.20 - 0.20t\) and \(y = 0.10t\), so \(dx = -0.20\,dt\), \(dy = 0.10\,dt\), and \(r^2 = x^2 + y^2 = 0.04 - 0.08t + 0.05t^2\).</p>
+        <p><strong>Write \(\vec F\cdot d\vec r\).</strong> The force points straight away from \(Q\), so \(\vec F = \dfrac{kQq}{r^3}(x, y)\) and</p>
+        \[\begin{aligned}
+\vec F\cdot d\vec r &= \frac{kQq}{r^3}\left(x\,dx + y\,dy\right) \\
+&= \frac{kQq\,(-0.04 + 0.05t)\,dt}{r^3}
+\end{aligned}\]
+        <p><strong>Substitute \(u = r^2\).</strong> Then \(du = (-0.08 + 0.10t)\,dt = 2(-0.04 + 0.05t)\,dt\), which is twice the numerator, and \(r^3 = u^{3/2}\). The limits become \(u = 0.04\) at A and \(u = 0.01\) at B:</p>
+        \[\begin{aligned}
+W_{\text{field}} &= \frac{kQq}{2}\int_{0.04}^{0.01}u^{-3/2}\,du \\
+&= kQq\Big[-u^{-1/2}\Big]_{0.04}^{0.01} \\
+&= kQq(-10 + 5) \\
+&= -3.6\times10^{-7}\ \text{J}
+\end{aligned}\]
+        <p>Same as path 1. The substitution worked because \(x\,dx + y\,dy = \tfrac12\,d(r^2)\) is just the change in distance from \(Q\): only the radial part of each step does work, which is path independence in one line. Along the way the charge passes within \(0.089\ \text{m}\) of \(Q\), at \((0.04, 0.08)\ \text{m}\), closer than B. So the field does \(-4.45\times10^{-7}\ \text{J}\) and then \(+0.85\times10^{-7}\ \text{J}\); the endpoints still decide the total.</p></li>
+      <li><span class="step-title">The short way, for any path.</span><p>Use the endpoints only: \(r_A = 0.20\ \text{m}\) and \(r_B = 0.10\ \text{m}\).</p>
+        \[\begin{aligned}
+W_{\text{field}} &= -\Delta U \\
+&= -kQq\left(\frac{1}{r_B} - \frac{1}{r_A}\right) \\
+&= -(7.2\times10^{-8})(10 - 5) \\
+&= -3.6\times10^{-7}\ \text{J}
+\end{aligned}\]
+        <p>One line, valid for path 1, path 2, or any wiggly path between A and B.</p></li>
+      <li><span class="step-title">Interpret.</span><p>The field does negative work because \(q\) ends up closer to the charge that repels it. An agent moving \(q\) slowly does \(W_{\text{ext}} = +3.6\times10^{-7}\ \text{J}\) along any path. Around any closed loop that returns to A, the field does zero total work.</p></li>
+    </ol>
+    <p><strong>Lesson from this example:</strong> if you ever find yourself setting up \(\int\vec F\cdot d\vec r\) along a slanted or curved path near point charges, stop. Find \(U\) at the two ends instead.</p>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Using \(r^2\) in the energy.</strong> Force goes as \(1/r^2\); potential energy goes as \(1/r\). \(kq_1q_2/r^2\) is a force, not an energy.</p>
+    <p><strong>Dropping the signs.</strong> Put the signs of the charges into \(kq_1q_2/r\). A negative \(U\) is meaningful: the pair is bound.</p>
+    <p><strong>Counting pairs twice, or missing pairs.</strong> List the pairs (AB, AC, BC, ...) before computing. \(N\) charges have \(N(N-1)/2\) of them.</p>
+    <p><strong>Mixing up \(W_{\text{field}}\) and \(W_{\text{ext}}\).</strong> They have opposite signs, and \(W_{\text{ext}} = \Delta U\) is true only when the charge is moved slowly.</p>
+    <p><strong>Using \(kq_1q_2/r\) for a line, rod, or sheet.</strong> It is only for two point charges (or spheres seen from outside). For a line, integrate the force; for a sheet, the field is uniform, so \(\Delta U = -qE\,\Delta x\); for a rod, ring, or disk, find \(V\) first.</p>
+    <p><strong>Taking \(U = 0\) at infinity for an infinite line or sheet.</strong> The work from infinity is infinite. Use two finite distances.</p>
+    <p><strong>One letter for two jobs.</strong> If \(r\) is the final distance, the integration variable must be \(r'\). And keep the limits in the order start \(\to\) end; that order carries the sign.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>Three identical charges \(+q\) sit at the corners of an equilateral triangle of side \(s\). How much work did it take to assemble them from far apart? How much more work does it take to bring a fourth \(+q\) from far away to the center of the triangle?</summary>
+    <p>Three pairs, each at distance \(s\): \(U = 3kq^2/s\). The center is \(s/\sqrt3\) from each corner, so the fourth charge forms three new pairs, each \(kq^2/(s/\sqrt3) = \sqrt3\,kq^2/s\). Extra work: \(3\sqrt3\,kq^2/s \approx 5.2\,kq^2/s\). The original three pairs do not change.</p>
+  </details>
+  <details class="check">
+    <summary>In Example 2, how much work does it take to move the bead from \(6.0\ \text{cm}\) to \(3.0\ \text{cm}\)? From \(2.0\ \text{cm}\) to \(1.0\ \text{cm}\)? Why are these equal?</summary>
+    <p>Both are \(2k\lambda q\ln 2 = (1.8\times10^{-7}\ \text{J})(0.693) = 1.2\times10^{-7}\ \text{J}\). The agent's work is \(2k\lambda q\ln(r_i/r_f)\) (the field's is \(2k\lambda q\ln(r_f/r_i)\)), which depends only on the ratio of the distances, and both moves halve the distance.</p>
+  </details>
+  <details class="check">
+    <summary>The electric field does \(+5.0\ \mu\text{J}\) of work on a charge as it moves from P to Q. What is \(\Delta U\)? If an agent then moves the charge slowly back from Q to P along a different path, how much work does the agent do?</summary>
+    <p>\(\Delta U = -W_{\text{field}} = -5.0\ \mu\text{J}\) from P to Q. Going back, \(\Delta U = +5.0\ \mu\text{J}\), so the agent does \(+5.0\ \mu\text{J}\). The path does not matter, because the electric force is conservative.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-9.html#u9-01">Unit 9, Problem 1</a>: work to bring a charge in from far away, and its sign (Level 1)</li>
+    <li><a href="../practice/unit-9.html#u9-05">Unit 9, Problem 5</a>: system energy of four charges on a square in two arrangements (Level 2)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-8-6.html">Previous: 8.6 Gauss's Law</a>
+    <a href="topic-9-2.html">Next: 9.2 Electric Potential</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

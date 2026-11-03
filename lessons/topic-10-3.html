@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.3 Capacitors | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on capacitance: one four-step procedure for any geometry, parallel-plate, cylindrical, and isolated-sphere capacitors, stored energy with fixed charge or fixed voltage, and the energy-density integral.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 10 / Topic 10.3</p>
+  <h1>10.3 Capacitors</h1>
+  <p class="lede">A capacitor is two conductors holding equal and opposite charge. This lesson gives one four-step procedure that finds the capacitance of any shape, shows exactly when that procedure needs an integral (when the field between the conductors is not uniform), and shows how to find the stored energy, either from a formula or by integrating the energy density.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Parallel plates (no integral needed)</a></li>
+      <li><a href="#ex2">Example 2: Cylindrical capacitor (a logarithm)</a></li>
+      <li><a href="#ex3">Example 3: An isolated sphere</a></li>
+      <li><a href="#ex4">Example 4: Energy in a cylindrical capacitor, by integration</a></li>
+      <li><a href="#ex5">Example 5: Moving the plates, battery on or off</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>Put charge \(+Q\) on one conductor and \(-Q\) on another. There is now a field between them, and a potential difference \(\Delta V\). Double \(Q\) and every field doubles (superposition), so \(\Delta V\) doubles too. The ratio stays the same:</p>
+  \[C = \frac{Q}{\Delta V}\]
+  <p>Because \(Q\) cancels out of the ratio, \(C\) depends only on the <strong>geometry</strong> (sizes, shapes, separation) and on the material between the conductors (<a href="topic-10-4.html">10.4</a>). It does not depend on how much charge is on the capacitor or on which battery charged it. Here \(Q\) is the charge on <em>one</em> conductor (the total is zero) and \(\Delta V\) is the size of the potential difference between them. The unit is the farad: \(1\ \text{F} = 1\ \text{C/V}\). Real capacitors are usually picofarads to microfarads.</p>
+
+  <h3>The four-step procedure for any capacitor</h3>
+  <ol class="steps">
+    <li><span class="step-title">Put \(+Q\) on one conductor and \(-Q\) on the other.</span><p>You choose \(Q\); it will cancel at the end. Say which conductor is positive, because that sets the direction of the field.</p></li>
+    <li><span class="step-title">Find \(E\) between the conductors with Gauss's law.</span><p>Use a Gaussian surface that matches the symmetry: a pillbox for plates, a coaxial cylinder for cylinders, a concentric sphere for spheres. Place it <em>between</em> the conductors and write \(E\) as a function of position there. You need the field only in the gap: inside the metal it is zero, and outside it does not affect the potential difference between the conductors.</p></li>
+    <li><span class="step-title">Integrate \(E\) from one conductor to the other to get \(\Delta V\).</span>
+      \[\Delta V = V_+ - V_- = -\int_{-}^{+}\vec E\cdot d\vec r = \int_{+}^{-} E\,dr\]
+      <p>In words: integrate the field <em>along its own direction</em>, from the surface of the positive conductor to the surface of the negative one. Every piece \(E\,dr\) is then positive, so \(\Delta V\) comes out positive. The limits are the two conductors' surfaces (for example \(r = a\) to \(r = b\)), not 0 and not infinity (unless the other conductor is at infinity, as for the isolated sphere, Example 3). If \(E\) is the same everywhere in the gap, the integral is just \(E\) times the gap: no calculus.</p></li>
+    <li><span class="step-title">Divide: \(C = Q/\Delta V\).</span><p>\(Q\) must cancel. If it does not, something above is wrong. Check the units: every capacitance is \(\varepsilon_0\) times a length.</p></li>
+  </ol>
+
+  <h3>Where the energy formula comes from</h3>
+  <p>Charging a capacitor takes work, because each new bit of charge \(dq\) must be carried against the potential difference that the charge already there creates. With charge \(q\) already on, that potential difference is \(q/C\), so the work for the next bit is \(dW = (q/C)\,dq\). The potential difference grows as you go, which is why this is an integral:</p>
+  \[U = \int_0^Q \frac{q}{C}\,dq = \frac{Q^2}{2C} = \tfrac12 C(\Delta V)^2 = \tfrac12 Q\,\Delta V\]
+  <p>That energy is stored in the electric field, with energy density \(u_E = \tfrac12\varepsilon_0E^2\) (joules per cubic meter). For parallel plates, \(\tfrac12C(\Delta V)^2 = \tfrac12\dfrac{\varepsilon_0A}{d}(Ed)^2 = \tfrac12\varepsilon_0E^2\cdot(Ad)\): energy density times the volume between the plates. When \(E\) changes with position, the total is \(U = \int u_E\,dV\) (Example 4).</p>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Parallel plates, and the problem does not say "derive"</td><td>\(C = \varepsilon_0A/d\). No integral.</td></tr>
+    <tr><td>Derive \(C\) for parallel plates</td><td>The four steps, but Step 3 is only a multiplication, \(\Delta V = Ed\), because \(E\) is uniform in the gap. See Example 1.</td></tr>
+    <tr><td>Derive \(C\) for coaxial cylinders, concentric spheres, an isolated sphere, or any other shape with enough symmetry for Gauss's law</td><td>The four steps with a <strong>real integral</strong> in Step 3, because \(E\) changes between the conductors (\(\propto 1/r\) for cylinders, \(\propto 1/r^2\) for spheres). See Examples 2 and 3; the spherical capacitor is <a href="../practice/unit-10.html#u10-11">Practice Problem 11</a>.</td></tr>
+    <tr><td>Energy of an <strong>isolated</strong> capacitor (disconnected, so \(Q\) is fixed)</td><td>Use \(U = \dfrac{Q^2}{2C}\). It contains only the fixed \(Q\) and the \(C\) you get from the geometry.</td></tr>
+    <tr><td>Energy of a capacitor <strong>connected to a battery</strong> (\(\Delta V\) fixed)</td><td>Use \(U = \tfrac12C(\Delta V)^2\). It contains only the fixed \(\Delta V\) and \(C\).</td></tr>
+    <tr><td>Energy when you already know both \(Q\) and \(\Delta V\)</td><td>\(U = \tfrac12Q\,\Delta V\). All three forms give the same number; the choice only matters when something changes and you must avoid a quantity that changed.</td></tr>
+    <tr><td>Energy when \(E\) varies with position, or energy in only part of the gap</td><td><strong>Integral:</strong> \(U = \int \tfrac12\varepsilon_0E^2\,dV\) with a shell volume element (\(2\pi rL\,dr\) for cylinders, \(4\pi r^2\,dr\) for spheres). See Example 4. For a uniform field: \(u_E\times\) volume, no integral.</td></tr>
+    <tr><td>Geometry changes (plates moved, slab inserted)</td><td>First decide what is fixed (battery on: \(\Delta V\); battery off: \(Q\)), then find the new \(C\), then use the energy form with the fixed quantity. See Example 5.</td></tr>
+    <tr><td>Several capacitors joined together</td><td>Series and parallel rules from the formula sheet. They are used heavily in Unit 11 (circuits).</td></tr>
+  </table>
+  <p class="note">If a problem says "derive" or "using Gauss's law," show all four steps even for parallel plates.</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Capacitance (definition)</td><td>\(C = \dfrac{Q}{\Delta V}\)</td></tr>
+    <tr><td>Parallel plates</td><td>\(C = \dfrac{\varepsilon_0A}{d}\); \(E = \dfrac{\sigma}{\varepsilon_0} = \dfrac{\Delta V}{d}\) in the gap</td></tr>
+    <tr><td>Cylindrical (coaxial), radii \(a \lt b\), length \(L\) <span class="note">(derive)</span></td><td>\(C = \dfrac{2\pi\varepsilon_0L}{\ln(b/a)}\)</td></tr>
+    <tr><td>Spherical, radii \(a \lt b\) <span class="note">(derive)</span></td><td>\(C = 4\pi\varepsilon_0\dfrac{ab}{b-a}\)</td></tr>
+    <tr><td>Isolated sphere <span class="note">(derive)</span></td><td>\(C = 4\pi\varepsilon_0R\)</td></tr>
+    <tr><td>Stored energy</td><td>\(U = \dfrac{Q^2}{2C} = \tfrac12C(\Delta V)^2 = \tfrac12Q\,\Delta V\)</td></tr>
+    <tr><td>Energy density <span class="note">(derive)</span></td><td>\(u_E = \tfrac12\varepsilon_0E^2\); \(U = \displaystyle\int u_E\,dV\)</td></tr>
+    <tr><td>Parallel combination</td><td>\(C_p = \sum C_i\) (same \(\Delta V\), charges add)</td></tr>
+    <tr><td>Series combination</td><td>\(\dfrac{1}{C_s} = \sum\dfrac{1}{C_i}\) (same \(Q\), voltages add)</td></tr>
+  </table>
+  <p class="note">The series and parallel rules are on the formula sheet. They follow from 10.2: capacitors in parallel have their plates joined, so they share one \(\Delta V\); in series, each capacitor's plates carry \(\pm Q\), and the joined inner plates form an isolated conductor that stays neutral. They are formally part of Topic 11.8; previewed here.</p>
+
+  <h2 id="ex1">Example 1: Parallel plates (no integral needed)</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two parallel metal plates, each of area \(A\), are a distance \(d\) apart, with \(d\) much smaller than the plates' width. (a) Derive the capacitance. (b) For \(A = 0.010\ \text{m}^2\) and \(d = 0.50\ \text{mm}\), connected to a \(12\ \text{V}\) battery, find \(C\), \(Q\), \(E\), and \(U\).</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 110" width="320" role="img" aria-label="Parallel-plate capacitor: top plate plus Q, bottom plate minus Q, separation d, uniform field E pointing down between the plates.">
+      <line x1="60" y1="25" x2="250" y2="25" stroke="currentColor" stroke-width="4"/>
+      <line x1="60" y1="95" x2="250" y2="95" stroke="currentColor" stroke-width="4"/>
+      <line x1="90" y1="30" x2="90" y2="82" stroke="currentColor" stroke-width="1.5"/><polygon points="90,89 86.5,82 93.5,82" fill="currentColor"/>
+      <line x1="135" y1="30" x2="135" y2="82" stroke="currentColor" stroke-width="1.5"/><polygon points="135,89 131.5,82 138.5,82" fill="currentColor"/>
+      <line x1="180" y1="30" x2="180" y2="82" stroke="currentColor" stroke-width="1.5"/><polygon points="180,89 176.5,82 183.5,82" fill="currentColor"/>
+      <line x1="225" y1="30" x2="225" y2="82" stroke="currentColor" stroke-width="1.5"/><polygon points="225,89 221.5,82 228.5,82" fill="currentColor"/>
+      <line x1="280" y1="25" x2="280" y2="95" stroke="currentColor"/>
+      <line x1="275" y1="25" x2="285" y2="25" stroke="currentColor"/>
+      <line x1="275" y1="95" x2="285" y2="95" stroke="currentColor"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+      <text x="30" y="30">+Q</text>
+      <text x="30" y="100">&#8722;Q</text>
+      <text x="232" y="64">E</text>
+      <text x="288" y="64">d</text>
+      <text x="155" y="15" text-anchor="middle" font-size="12">plate area A</text>
+      </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Charges.</span><p>Put \(+Q\) on the top plate and \(-Q\) on the bottom. From <a href="topic-10-2.html#ex4">10.2, Example 4</a>, all of it sits on the facing (inner) faces, with \(\sigma = Q/A\) on each.</p></li>
+      <li><span class="step-title">Field between the plates.</span><p>Each face is a large sheet with field \(\sigma/2\varepsilon_0\). Between the plates both fields point from \(+\) to \(-\), so they add: \(E = \sigma/\varepsilon_0 = Q/\varepsilon_0A\). Outside they point opposite ways and cancel. (A pillbox with one face in the metal gives the same result directly.) This field is <strong>uniform</strong>: it has the same value at every point in the gap, away from the edges.</p></li>
+      <li><span class="step-title">\(\Delta V\), and why no integral is needed.</span><p>Formally, \(\Delta V = \int_0^d E\,dx\), with \(x\) measured from the positive plate toward the negative one. But \(E\) does not depend on \(x\), so it comes straight out of the integral:</p>
+        \[\Delta V = E\int_0^d dx = Ed = \frac{Qd}{\varepsilon_0A}\]
+        <p>This is the whole reason parallel plates need no calculus: the field is uniform. Every other vacuum geometry (cylinders, spheres) has a field that changes between the conductors.</p></li>
+      <li><span class="step-title">Divide.</span>
+        \[C = \frac{Q}{\Delta V} = \frac{\varepsilon_0A}{d}\]
+        <p>\(Q\) cancelled. Bigger plates give more capacitance (more room for charge at the same \(\Delta V\)). Closer plates give more capacitance (the field acts over a shorter distance, so the same \(Q\) makes a smaller \(\Delta V\)).</p></li>
+      <li><span class="step-title">(b) Numbers.</span>
+        \[\begin{aligned}
+C &= \frac{(8.85\times10^{-12})(0.010)}{0.50\times10^{-3}} \\
+&= 1.77\times10^{-10}\ \text{F} \\
+&= 177\ \text{pF}
+\end{aligned}\]
+        <p>\(Q = C\Delta V = (1.77\times10^{-10})(12) = 2.1\times10^{-9}\ \text{C}\). \(E = \Delta V/d = 12/(0.50\times10^{-3}) = 2.4\times10^4\ \text{V/m}\). The battery fixes \(\Delta V\), so use \(U = \tfrac12C(\Delta V)^2 = \tfrac12(1.77\times10^{-10})(12)^2 = 1.3\times10^{-8}\ \text{J}\).</p></li>
+      <li><span class="step-title">Check with energy density.</span><p>\(u_E = \tfrac12\varepsilon_0E^2 = \tfrac12(8.85\times10^{-12})(2.4\times10^4)^2 = 2.55\times10^{-3}\ \text{J/m}^3\). The volume between the plates is \(Ad = 5.0\times10^{-6}\ \text{m}^3\), so \(U = 1.3\times10^{-8}\ \text{J}\). It matches. With a uniform field, energy is density times volume, no integral.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Cylindrical capacitor (a logarithm)</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A long conducting cylinder of radius \(a\) is surrounded by a coaxial thin conducting shell of radius \(b\). Both have length \(L\), with \(L\) much larger than \(b\). The inner conductor carries \(+Q\) and the outer carries \(-Q\). Derive the capacitance, then evaluate the capacitance per meter for a cable with \(a = 0.50\ \text{mm}\) and \(b = 2.0\ \text{mm}\).</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 180" width="320" role="img" aria-label="Cross-section of a cylindrical capacitor: inner conductor radius a with plus Q, thin outer shell radius b with minus Q, and a dashed Gaussian cylinder of radius r between them.">
+      <circle cx="92" cy="90" r="22" fill="currentColor" fill-opacity="0.25" stroke="currentColor"/>
+      <circle cx="92" cy="90" r="70" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="92" cy="90" r="46" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+      <line x1="92" y1="90" x2="70" y2="90" stroke="currentColor"/>
+      <line x1="92" y1="90" x2="57" y2="29.4" stroke="currentColor"/>
+      <line x1="92" y1="90" x2="129.7" y2="116.4" stroke="currentColor"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+      <text x="80" y="85" text-anchor="middle">a</text>
+      <text x="55.1" y="46" text-anchor="middle">b</text>
+      <text x="123.4" y="105" text-anchor="middle">r</text>
+      <text x="182" y="40" font-size="12">inner: +Q, radius a</text>
+      <text x="182" y="60" font-size="12">outer: &#8722;Q, radius b</text>
+      <text x="182" y="90" font-size="12">dashed: Gaussian</text>
+      <text x="182" y="105" font-size="12">cylinder, radius r</text>
+      <text x="182" y="135" font-size="12">length L, into page</text>
+      </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Charges.</span><p>\(+Q\) on the inner cylinder's surface, \(-Q\) on the outer shell. Per unit length, \(\lambda = Q/L\).</p></li>
+      <li><span class="step-title">Field between, by Gauss's law.</span><p>Draw a coaxial Gaussian cylinder of radius \(r\) (with \(a \lt r \lt b\)) and length \(\ell\). The field is radial, so only the curved side has flux: \(E(2\pi r\ell)\). It encloses \(\lambda\ell\):</p>
+        \[\begin{aligned}
+E(2\pi r\ell) &= \frac{\lambda\ell}{\varepsilon_0} \\
+E &= \frac{\lambda}{2\pi\varepsilon_0r} = \frac{Q}{2\pi\varepsilon_0Lr}
+\end{aligned}\]
+        <p>The field points radially outward.</p></li>
+      <li><span class="step-title">Recognize why an integral is needed now.</span><p>\(E \propto 1/r\): strong next to the inner conductor, weak next to the outer one. There is no single value of \(E\) to multiply by the gap, so \(\Delta V = E(b - a)\) is wrong. Each thin step \(dr\) has its own field, and you add up \(E\,dr\) over all of them: an integral.</p></li>
+      <li><span class="step-title">Set the limits and the sign.</span><p>The inner conductor is positive and the field points outward, from \(+\) to \(-\). Integrating along the field, from the inner surface \(r = a\) to the outer conductor \(r = b\):</p>
+        \[\begin{aligned}
+\Delta V &= V_a - V_b \\
+&= -\int_b^a E\,dr \\
+&= \int_a^b \frac{Q}{2\pi\varepsilon_0Lr}\,dr
+\end{aligned}\]
+        <p>Not from \(0\): inside the inner conductor \(E = 0\), and that region is not between the conductors. Not to \(\infty\): the field outside \(b\) is zero and does not matter.</p></li>
+      <li><span class="step-title">Integrate.</span><p>Pull the constants out; what remains is \(\int dr/r\):</p>
+        \[\begin{aligned}
+\Delta V &= \frac{Q}{2\pi\varepsilon_0L}\int_a^b\frac{dr}{r} \\
+&= \frac{Q}{2\pi\varepsilon_0L}\Big[\ln r\Big]_a^b \\
+&= \frac{Q}{2\pi\varepsilon_0L}\ln\frac{b}{a}
+\end{aligned}\]
+        <p>It is positive because \(b \gt a\), as it should be: the inner (positive) conductor is at the higher potential.</p></li>
+      <li><span class="step-title">Divide.</span>
+        \[C = \frac{Q}{\Delta V} = \frac{2\pi\varepsilon_0L}{\ln(b/a)}\]
+        <p>\(Q\) cancelled. The capacitance per length, \(C/L = 2\pi\varepsilon_0/\ln(b/a)\), depends only on the <em>ratio</em> \(b/a\).</p></li>
+      <li><span class="step-title">Numbers.</span><p>\(b/a = 4.0\), so \(\dfrac{C}{L} = \dfrac{2\pi(8.85\times10^{-12})}{\ln 4.0} = \dfrac{5.56\times10^{-11}}{1.39} = 4.0\times10^{-11}\ \text{F/m}\), or \(40\ \text{pF}\) per meter. (Real cables have plastic between the conductors, which raises this; see <a href="topic-10-4.html">10.4</a>.)</p></li>
+      <li><span class="step-title">Check: a very thin gap.</span><p>Let \(b = a + d\) with \(d \ll a\). Then \(\ln(b/a) = \ln(1 + d/a) \approx d/a\), so \(C \approx \dfrac{2\pi\varepsilon_0La}{d} = \dfrac{\varepsilon_0(2\pi aL)}{d}\). That is the parallel-plate result with plate area \(2\pi aL\), the cylinder's surface. A thin gap looks flat. The spherical capacitor passes the same test (<a href="../practice/unit-10.html#u10-11">Practice Problem 11</a>, part e).</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: An isolated sphere</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Find the capacitance of an isolated conducting sphere of radius \(R\). Evaluate it for a sphere of radius \(10\ \text{cm}\) and for the Earth (\(R = 6.37\times10^6\ \text{m}\)).</p>
+    <ol class="steps">
+      <li><span class="step-title">Where is the other conductor?</span><p>"Isolated" means the \(-Q\) is infinitely far away. Think of it as a shell of radius \(b \to \infty\). So \(\Delta V\) is between the sphere and infinity: the sphere's potential, with \(V(\infty) = 0\).</p></li>
+      <li><span class="step-title">Charges and field.</span><p>\(+Q\) on the sphere's surface. Outside, a Gaussian sphere gives \(E = kQ/r^2\), outward, for \(R \lt r \lt \infty\).</p></li>
+      <li><span class="step-title">Integrate from the sphere to infinity.</span><p>Again \(E\) changes with \(r\), so this is an integral. Along the field, from the positive conductor outward:</p>
+        \[\begin{aligned}
+\Delta V &= V(R) - V(\infty) \\
+&= \int_R^\infty \frac{kQ}{r^2}\,dr \\
+&= kQ\left[-\frac1r\right]_R^\infty \\
+&= \frac{kQ}{R}
+\end{aligned}\]
+        <p>The same \(kQ/R\) as the walk-in from infinity in <a href="integrals.html#potential">Start Here, section 8</a>.</p></li>
+      <li><span class="step-title">Divide.</span>
+        \[C = \frac{Q}{kQ/R} = \frac{R}{k} = 4\pi\varepsilon_0R\]</li>
+      <li><span class="step-title">Numbers.</span><p>For \(R = 0.10\ \text{m}\): \(C = 4\pi(8.85\times10^{-12})(0.10) = 1.1\times10^{-11}\ \text{F} = 11\ \text{pF}\). For the Earth: \(C = 4\pi(8.85\times10^{-12})(6.37\times10^6) = 7.1\times10^{-4}\ \text{F}\), less than a millifarad. A whole planet has the capacitance of a capacitor that fits in your hand. Large capacitance comes mostly from a large facing area very close together, not from one big object.</p></li>
+      <li><span class="step-title">Check against the spherical capacitor.</span><p>Practice Problem 11 derives \(C = 4\pi\varepsilon_0\dfrac{ab}{b-a}\). Let \(b \to \infty\): \(\dfrac{ab}{b - a} \to a\), so \(C \to 4\pi\varepsilon_0a\). The isolated sphere is the spherical capacitor with its outer shell sent to infinity.</p></li>
+      <li><span class="step-title">Connection to 10.2.</span><p>Each sphere's potential is \(V = q/C\) with \(C \propto R\). Two spheres joined by a wire reach the same \(V\), so they hold charge in proportion to their capacitance: \(q \propto R\), exactly the rule in <a href="topic-10-2.html#ex1">10.2</a>.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Energy in a cylindrical capacitor, by integration</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> For the cylindrical capacitor of Example 2, find the stored energy by integrating the energy density, and show that it equals \(Q^2/2C\). When \(b = 4a\), what fraction of the energy is stored between \(r = a\) and \(r = 2a\)?</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 180" width="320" role="img" aria-label="Cross-section of a cylindrical capacitor with a thin cylindrical shell of radius r and thickness dr highlighted between the conductors.">
+      <circle cx="92" cy="90" r="22" fill="currentColor" fill-opacity="0.25" stroke="currentColor"/>
+      <circle cx="92" cy="90" r="70" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="92" cy="90" r="46" fill="none" stroke="currentColor" stroke-width="8" stroke-opacity="0.35"/>
+      <line x1="99.3" y1="131.4" x2="100.7" y2="139.2" stroke="currentColor"/>
+      <line x1="102.7" y1="130.8" x2="95.8" y2="132" stroke="currentColor"/>
+      <line x1="104.1" y1="138.6" x2="97.2" y2="139.8" stroke="currentColor"/>
+      <line x1="92" y1="90" x2="70" y2="90" stroke="currentColor"/>
+      <line x1="92" y1="90" x2="57" y2="29.4" stroke="currentColor"/>
+      <line x1="92" y1="90" x2="129.7" y2="116.4" stroke="currentColor"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+      <text x="80" y="85" text-anchor="middle">a</text>
+      <text x="55.1" y="46" text-anchor="middle">b</text>
+      <text x="123.4" y="105" text-anchor="middle">r</text>
+      <text x="103.2" y="152.1" text-anchor="middle" font-size="12">dr</text>
+      <text x="182" y="40" font-size="12">thin shell: radius r,</text>
+      <text x="182" y="55" font-size="12">thickness dr,</text>
+      <text x="182" y="70" font-size="12">length L</text>
+      <text x="182" y="100" font-size="12">dV = 2πrL dr</text>
+      <text x="182" y="130" font-size="12">field here:</text>
+      <text x="182" y="145" font-size="12">E = Q/(2πε₀Lr)</text>
+      </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Recognize why an integral is needed.</span><p>\(u_E = \tfrac12\varepsilon_0E^2\) and \(E \propto 1/r\), so the energy density is different at every radius. "Density times volume" does not work. Instead, cut the gap into pieces in which \(E\) is the same: thin cylindrical shells. Every point on one shell is the same distance from the axis, so it has the same \(E\) (<a href="integrals.html#dq">Start Here, the \(dq\) menu</a>).</p></li>
+      <li><span class="step-title">The piece.</span><p>A shell of radius \(r\), thickness \(dr\), and length \(L\). Its volume is (side area) \(\times\) (thickness):</p>
+        \[dV = 2\pi rL\,dr\]
+        <p>Here \(dV\) is a small <em>volume</em>, not a potential difference.</p></li>
+      <li><span class="step-title">Energy in the piece.</span><p>Multiply the energy density at radius \(r\) by the shell's volume, using \(E = \dfrac{Q}{2\pi\varepsilon_0Lr}\) from Example 2:</p>
+        \[\begin{aligned}
+dU &= \tfrac12\varepsilon_0\left(\frac{Q}{2\pi\varepsilon_0Lr}\right)^2 2\pi rL\,dr \\
+&= \frac{Q^2}{4\pi\varepsilon_0L}\,\frac{dr}{r}
+\end{aligned}\]
+        <p>Two powers of \(r\) from \(E^2\), one from the shell's area: a single \(1/r\) is left.</p></li>
+      <li><span class="step-title">Limits.</span><p>The field, and so the energy, exists only between the conductors: \(r\) from \(a\) to \(b\).</p></li>
+      <li><span class="step-title">Integrate.</span>
+        \[U = \frac{Q^2}{4\pi\varepsilon_0L}\int_a^b\frac{dr}{r} = \frac{Q^2}{4\pi\varepsilon_0L}\ln\frac ba\]</li>
+      <li><span class="step-title">Compare with \(Q^2/2C\).</span><p>With \(C = \dfrac{2\pi\varepsilon_0L}{\ln(b/a)}\): \(\dfrac{Q^2}{2C} = \dfrac{Q^2\ln(b/a)}{4\pi\varepsilon_0L}\). The same. The energy "stored in the capacitor" is exactly the energy stored in its field.</p></li>
+      <li><span class="step-title">Where the energy is.</span><p>Stopping the integral at radius \(r\) instead of \(b\) gives the energy between \(a\) and \(r\):</p>
+        \[U(r) = \frac{Q^2}{4\pi\varepsilon_0L}\int_a^r\frac{dr'}{r'} = \frac{Q^2}{4\pi\varepsilon_0L}\ln\frac ra\]
+        <p>Dividing by the total gives the fraction \(\dfrac{\ln(r/a)}{\ln(b/a)}\). For \(b = 4a\) and \(r = 2a\): \(\dfrac{\ln 2}{\ln 4} = \dfrac12\). Half the energy sits between \(a\) and \(2a\), even though that region holds only \(\dfrac{(2a)^2 - a^2}{(4a)^2 - a^2} = \dfrac15\) of the volume. The field is strongest next to the inner conductor, and energy density goes as \(E^2\).</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: Moving the plates, battery on or off</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A \(20\ \text{pF}\) parallel-plate capacitor is charged by a \(100\ \text{V}\) battery. The plates are then moved slowly together until their separation is half the original. Find the new charge, potential difference, and stored energy (a) if the battery stays connected, and (b) if the battery is disconnected before the plates move. In each case, how much work does the person moving the plates do?</p>
+    <ol class="steps">
+      <li><span class="step-title">First question, every time: what is fixed?</span><p>(a) Battery connected: \(\Delta V = 100\ \text{V}\) is fixed. (b) Battery disconnected: \(Q\) is fixed, at \(Q_0 = C_0\Delta V_0 = (20\ \text{pF})(100\ \text{V}) = 2.0\ \text{nC}\). Starting energy in both cases: \(U_0 = \tfrac12C_0(\Delta V_0)^2 = \tfrac12(20\times10^{-12})(100)^2 = 1.0\times10^{-7}\ \text{J}\).</p></li>
+      <li><span class="step-title">New capacitance (the same in both cases).</span><p>\(C = \varepsilon_0A/d\), so halving \(d\) doubles \(C\): \(C = 40\ \text{pF}\). Capacitance depends on geometry only, not on whether a battery is attached.</p></li>
+      <li><span class="step-title">(a) Battery on: charge and energy.</span><p>\(Q = C\Delta V = (40\ \text{pF})(100\ \text{V}) = 4.0\ \text{nC}\): the battery pushed on \(2.0\ \text{nC}\) more. \(\Delta V\) is fixed, so use \(U = \tfrac12C(\Delta V)^2 = \tfrac12(40\times10^{-12})(100)^2 = 2.0\times10^{-7}\ \text{J}\). The energy doubled.</p></li>
+      <li><span class="step-title">(a) Who did the work?</span><p>The battery moved \(\Delta Q = 2.0\ \text{nC}\) through \(100\ \text{V}\): \(W_{\text{battery}} = (2.0\times10^{-9})(100) = 2.0\times10^{-7}\ \text{J}\), twice the increase in stored energy. Energy conservation (slow motion: no kinetic energy, negligible heat in the wires): \(W_{\text{battery}} + W_{\text{person}} = \Delta U\), so</p>
+        \[\begin{aligned}
+W_{\text{person}} &= 1.0\times10^{-7} - 2.0\times10^{-7} \\
+&= -1.0\times10^{-7}\ \text{J}
+\end{aligned}\]
+        <p>Negative: the oppositely charged plates attract, so the person holds them back as they come together.</p></li>
+      <li><span class="step-title">(b) Battery off: charge and energy.</span><p>\(Q\) stays \(2.0\ \text{nC}\). \(\Delta V = Q/C = (2.0\ \text{nC})/(40\ \text{pF}) = 50\ \text{V}\): halved. \(Q\) is fixed, so use \(U = \dfrac{Q^2}{2C} = \dfrac{(2.0\times10^{-9})^2}{2(40\times10^{-12})} = 5.0\times10^{-8}\ \text{J}\). The energy halved.</p></li>
+      <li><span class="step-title">(b) Who did the work?</span><p>No battery, so the person's work is the whole change: \(W_{\text{person}} = \Delta U = 5.0\times10^{-8} - 1.0\times10^{-7} = -5.0\times10^{-8}\ \text{J}\). Negative again: the plates still attract.</p></li>
+      <li><span class="step-title">Check with the field.</span><p>(a) \(E = \Delta V/d\) doubles, so \(u_E\) is four times larger in half the volume: \(U\) doubles. (b) \(E = \sigma/\varepsilon_0\) is unchanged (same \(Q\), same \(A\)), so \(u_E\) is unchanged in half the volume: \(U\) halves. Both agree.</p></li>
+      <li><span class="step-title">The trap.</span><p>In (b), using \(\tfrac12C(\Delta V)^2\) with the old \(100\ \text{V}\) gives "the energy doubles," which is wrong, because \(\Delta V\) changed. Always use the form that contains the quantity that stayed fixed.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>\(\Delta V = E(b - a)\) for cylinders or spheres.</strong> Multiplying a field by a distance only works for a uniform field. When \(E\) depends on \(r\), integrate.</p>
+    <p><strong>Wrong limits.</strong> Integrate from one conductor's surface to the other's (\(a\) to \(b\)). Not from 0, and not to infinity, except for the isolated sphere, whose other conductor <em>is</em> at infinity.</p>
+    <p><strong>A negative capacitance.</strong> Integrate along the field, from \(+\) to \(-\), and every piece is positive. A negative answer means the limits are swapped.</p>
+    <p><strong>Thinking \(C\) depends on \(Q\) or \(\Delta V\).</strong> Doubling the battery voltage doubles \(Q\), not \(C\). Only the geometry and the material change \(C\).</p>
+    <p><strong>Choosing the energy form with a quantity that changed.</strong> Fixed \(Q\): \(Q^2/2C\). Fixed \(\Delta V\): \(\tfrac12C(\Delta V)^2\).</p>
+    <p><strong>\(dV = dr\) in the energy integral.</strong> The shell volume is \(2\pi rL\,dr\) (cylinder) or \(4\pi r^2\,dr\) (sphere).</p>
+    <p><strong>Using the net charge, zero, as \(Q\).</strong> \(Q\) in \(C = Q/\Delta V\) is the charge on one conductor.</p>
+    <p><strong>Assuming the battery's work all ends up stored.</strong> When a battery charges an uncharged capacitor, the battery supplies \(Q\,\Delta V\); the capacitor ends up storing \(\tfrac12Q\,\Delta V\). The rest goes to heat in the wires or to mechanical work.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>A coaxial cable has \(b/a = e^2\) (about 7.4) with vacuum between the conductors. What is its capacitance per meter?</summary>
+    <p>\(\ln(b/a) = 2\), so \(C/L = \dfrac{2\pi\varepsilon_0}{2} = \pi\varepsilon_0 = 2.8\times10^{-11}\ \text{F/m}\), about \(28\ \text{pF/m}\).</p>
+  </details>
+  <details class="check">
+    <summary>A parallel-plate capacitor stays connected to a battery while its plate separation is tripled. By what factors do \(C\), \(Q\), and \(U\) change? Where does the charge go?</summary>
+    <p>\(C \to C/3\). \(\Delta V\) is fixed, so \(Q = C\Delta V \to Q/3\) and \(U = \tfrac12C(\Delta V)^2 \to U/3\). Two-thirds of the charge flows back through the battery. (Compare <a href="../practice/unit-10.html#u10-01">Practice Problem 1</a>, where the same change on an isolated capacitor <em>triples</em> \(U\).)</p>
+  </details>
+  <details class="check">
+    <summary>In Example 4, for general \(a\) and \(b\), at what radius is half of the energy stored inside and half outside?</summary>
+    <p>Set \(\dfrac{\ln(r/a)}{\ln(b/a)} = \dfrac12\): \(\ln(r/a) = \tfrac12\ln(b/a)\), so \(r/a = \sqrt{b/a}\) and \(r = \sqrt{ab}\), the geometric mean of the radii.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-10.html#u10-01">Unit 10, Problem 1</a>: pulling the plates of an isolated capacitor apart; what happens to \(Q\) and \(U\) (Level 1)</li>
+    <li><a href="../practice/unit-10.html#u10-06">Unit 10, Problem 6</a>: an uncharged metal slab in the gap of an isolated capacitor; the new \(\Delta V\) (Level 2)</li>
+    <li><a href="../practice/unit-10.html#u10-07">Unit 10, Problem 7</a>: sharing charge between two capacitors, and the fraction of energy kept (Level 2)</li>
+    <li><a href="../practice/unit-10.html#u10-11">Unit 10, Problem 11</a>: the spherical capacitor from Gauss's law through the energy-density integral (Level 4)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-10-2.html">Previous: 10.2 Redistribution of Charge between Conductors</a>
+    <a href="topic-10-4.html">Next: 10.4 Dielectrics</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

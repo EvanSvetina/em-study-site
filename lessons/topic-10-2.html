@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.2 Redistribution of Charge between Conductors | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on how charge redistributes when conductors are connected, touched, or grounded: equal potentials, spheres of different sizes, successive contacts, grounding, and the charges on the faces of parallel plates.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 10 / Topic 10.2</p>
+  <h1>10.2 Redistribution of Charge between Conductors</h1>
+  <p class="lede">What happens when conductors are joined by a wire, touched together, or connected to the ground. One rule does all the work: connected conductors end at the same potential. The arithmetic is algebra, not calculus. The one formula you borrow, \(V = kq/R\) for a sphere, came from an integral (<a href="integrals.html#potential">Start Here, section 8</a>), and this lesson explains when it is safe to use.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Two spheres of different sizes joined by a wire</a></li>
+      <li><a href="#ex2">Example 2: Identical spheres and successive contacts</a></li>
+      <li><a href="#ex3">Example 3: Grounding a shell around a charge</a></li>
+      <li><a href="#ex4">Example 4: Charges on the faces of two parallel plates</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>When two conductors are joined by a wire, or touch, they become one conductor. From <a href="topic-10-1.html">10.1</a>, one conductor in equilibrium is one equipotential. So charge flows through the connection until <strong>the potentials are equal</strong>, and then it stops. Two rules give every answer:</p>
+  <div class="callout key">
+    <p><strong>Rule 1 (equilibrium):</strong> every connected conductor ends at the same potential: \(V_1 = V_2\).</p>
+    <p><strong>Rule 2 (conservation):</strong> the total charge of the connected conductors does not change: \(q_1 + q_2 = q_{1,i} + q_{2,i}\). The one exception is a connection to ground, which can supply or absorb any amount.</p>
+  </div>
+  <p>Two unknowns, two equations. Notice what the rules do <em>not</em> say: they do not say the charges end up equal. Equal charges are guaranteed for identical spheres that touch, or identical conductors joined by a long wire while far apart: then nothing distinguishes the two, so equal charges give equal potentials.</p>
+  <p>Positive charge flows from higher potential to lower potential. (In a metal it is really electrons moving the other way, but the bookkeeping comes out the same.) Flow stops when there is no potential difference left to drive it.</p>
+  <p><strong>Ground</strong> is the Earth, a very large conductor. Its capacitance (about \(7\times10^{-4}\ \text{F}\), <a href="topic-10-3.html#ex3">10.3</a>) is tens of millions of times a lab sphere's, so lab-sized charge transfers change its potential negligibly (\(10\ \text{nC}\): about \(14\ \mu\text{V}\)). Take that potential as zero, the same zero as at infinity. Connecting a conductor to ground forces the conductor to \(V = 0\), and the Earth supplies or absorbs whatever charge that takes.</p>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Two identical spheres touch, or two identical conductors are joined by a long wire while far apart</td><td>Share equally: each ends with \(\tfrac12(q_1 + q_2)\), signs included. Nothing distinguishes the two, so equal potentials need equal charges. No integral.</td></tr>
+    <tr><td>Two spheres of radii \(R_1\), \(R_2\), far apart, joined by a long thin wire</td><td>Set \(kq_1/R_1 = kq_2/R_2\) and use conservation. Result: \(q \propto R\). Pure algebra, no integral. See Example 1.</td></tr>
+    <tr><td>Several contacts, one after another</td><td>Do one contact at a time with a running table of charges. Each contact involves only the two objects touching. See Example 2.</td></tr>
+    <tr><td>A conductor connected to ground</td><td>Set that conductor's potential to zero and find the charge that makes it so. No integral when the potentials come from known formulas (spheres, shells). See Example 3.</td></tr>
+    <tr><td>Charges on the faces of large parallel plates</td><td>Superposition of sheet fields \(\sigma/2\varepsilon_0\), with \(E = 0\) inside each plate, or the shortcut. No integral. See Example 4.</td></tr>
+    <tr><td>Spheres of different sizes that are close together or touching</td><td>\(V = kq/R\) is no longer accurate, because each sphere's charge is pushed around by the other's. AP asks only qualitative questions here: charge still flows toward equal potential, and the larger sphere still ends with more charge.</td></tr>
+    <tr><td>Capacitors whose plates are joined by wires</td><td>The same two rules: joined plates end at the same potential, and charge is conserved on each isolated set of joined plates (<a href="topic-10-3.html">10.3</a>).</td></tr>
+  </table>
+  <div class="callout key">
+    <p><strong>Where is the integral?</strong> There is none in the redistribution step itself. Once you know how each conductor's potential depends on its charge, the rest is algebra.</p>
+    <p>But \(V = kq/R\) for a sphere came from an integral. Either \(V = \int k\,dq/r\) evaluated at the center, where every piece of surface charge is the same distance \(R\) away (the sphere is one equipotential, <a href="topic-10-1.html">10.1</a>, so its surface has the same value; this is the same no-calculus integral as a ring at its center, <a href="topic-9-2.html#decide">9.2</a>), or \(V = -\int_\infty^R E\,dr\) with \(E = kq/r^2\) (<a href="integrals.html#potential">Start Here, section 8</a>). The field route assumed uniform charge (to use \(E = kq/r^2\)); both routes assumed no other charge nearby, and with nothing nearby the charge is uniform automatically.</p>
+    <p><strong>"Far apart" is what makes both assumptions true.</strong> The other sphere then adds only about \(kq_{\text{other}}/D\) to each sphere's potential, which is negligible when the distance \(D\) is much larger than the radii. It is also too far away to push the charge into a lopsided arrangement.</p>
+  </div>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Connected conductors, in equilibrium</td><td>\(V_1 = V_2\)</td></tr>
+    <tr><td>Charge conservation (no ground connection)</td><td>\(q_1 + q_2 = q_{1,i} + q_{2,i}\)</td></tr>
+    <tr><td>Isolated sphere <span class="note">(derive)</span></td><td>\(V = \dfrac{kq}{R}\)</td></tr>
+    <tr><td>Far-apart spheres joined by a wire <span class="note">(derive)</span></td><td>\(\dfrac{q_1}{R_1} = \dfrac{q_2}{R_2}\), so \(q_1 = Q_{\text{tot}}\dfrac{R_1}{R_1 + R_2}\)</td></tr>
+    <tr><td>Surface density and surface field of joined spheres</td><td>\(\sigma = \dfrac{q}{4\pi R^2} \propto \dfrac1R\); \(E_{\text{surface}} = \dfrac{\sigma}{\varepsilon_0} = \dfrac{V}{R} \propto \dfrac1R\)</td></tr>
+    <tr><td>Identical conductors</td><td>Each gets \(\tfrac12(q_1 + q_2)\)</td></tr>
+    <tr><td>Grounded conductor</td><td>\(V = 0\); the Earth supplies or absorbs charge</td></tr>
+    <tr><td>Large parallel plates <span class="note">(derive)</span></td><td>The two outermost faces each carry \(\tfrac12Q_{\text{total}}\); facing faces carry equal and opposite charges</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Two spheres of different sizes joined by a wire</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Metal sphere A has radius \(5.0\ \text{cm}\) and charge \(+30\ \text{nC}\). Metal sphere B has radius \(20\ \text{cm}\) and charge \(-5.0\ \text{nC}\). They are far apart. A long, thin wire is connected between them. Find (a) the final charge on each sphere, (b) their common potential, (c) which way charge flowed and how much, and (d) the ratio of their surface fields.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 135" width="320" role="img" aria-label="Small sphere A, radius 5.0 centimeters with plus 30 nanocoulombs, joined by a long thin wire to large sphere B, radius 20 centimeters with minus 5.0 nanocoulombs.">
+      <circle cx="50" cy="60" r="12" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+      <circle cx="230" cy="60" r="48" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+      <line x1="62" y1="60" x2="182" y2="60" stroke="currentColor" stroke-width="1.5"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+      <text x="50" y="40" text-anchor="middle">A</text>
+      <text x="230" y="64" text-anchor="middle">B</text>
+      <text x="122" y="53" text-anchor="middle" font-size="12">wire</text>
+      <text x="50" y="94" text-anchor="middle" font-size="12">5.0 cm, +30 nC</text>
+      <text x="230" y="126" text-anchor="middle" font-size="12">20 cm, &#8722;5.0 nC</text>
+      </g>
+      </svg>
+      <figcaption>Not to scale: the spheres are far apart compared with their radii.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Write what is fixed and what becomes equal.</span><p>Total charge is fixed: \(q_A + q_B = 30 + (-5.0) = 25\ \text{nC}\). Keep the sign of B's charge. At the end, \(V_A = V_B\).</p></li>
+      <li><span class="step-title">Write each potential.</span><p>Far apart, each sphere's potential comes from its own charge only: \(V_A = kq_A/R_A\) and \(V_B = kq_B/R_B\). The wire is thin, so the charge on the wire itself is negligible.</p></li>
+      <li><span class="step-title">Set the potentials equal.</span>
+        \[\frac{kq_A}{5.0\ \text{cm}} = \frac{kq_B}{20\ \text{cm}} \quad\Longrightarrow\quad q_B = 4q_A\]
+        <p>The bigger sphere holds four times the charge because its radius is four times as large. (<a href="topic-8-2.html#ex5">8.2, Example 5</a> used this rule without proof; here is why it holds.)</p></li>
+      <li><span class="step-title">Solve with conservation.</span><p>\(q_A + 4q_A = 25\ \text{nC}\), so \(q_A = 5.0\ \text{nC}\) and \(q_B = 20\ \text{nC}\).</p></li>
+      <li><span class="step-title">(b) The common potential.</span>
+        \[\begin{aligned}
+V &= \frac{kq_A}{R_A} \\
+&= \frac{(9.0\times10^9)(5.0\times10^{-9})}{0.050} \\
+&= 900\ \text{V}
+\end{aligned}\]
+        <p>Check with B: \(\dfrac{(9.0\times10^9)(20\times10^{-9})}{0.20} = 900\ \text{V}\). Equal, as required.</p></li>
+      <li><span class="step-title">(c) Which way, and how much.</span><p>Before the connection, \(V_A = \dfrac{(9.0\times10^9)(30\times10^{-9})}{0.050} = 5400\ \text{V}\) and \(V_B = \dfrac{(9.0\times10^9)(-5.0\times10^{-9})}{0.20} = -225\ \text{V}\). Positive charge flows from high potential to low, so from A to B. A went from \(+30\) to \(+5.0\ \text{nC}\), so \(25\ \text{nC}\) moved from A to B. (Physically, electrons worth \(25\ \text{nC}\) moved from B to A.) B even changed sign, from negative to positive.</p></li>
+      <li><span class="step-title">(d) Surface fields.</span><p>Just outside a sphere, \(E = \sigma/\varepsilon_0 = kq/R^2 = V/R\). Both spheres have the same \(V\), so \(E \propto 1/R\):</p>
+        \[\begin{aligned}
+\frac{E_A}{E_B} &= \frac{R_B}{R_A} = 4 \\
+E_A &= \frac{900}{0.050} = 1.8\times10^4\ \text{V/m} \\
+E_B &= \frac{900}{0.20} = 4.5\times10^3\ \text{V/m}
+\end{aligned}\]
+        <p>The small sphere has less charge but four times the surface charge density and surface field. This is the sharp-point rule from <a href="topic-10-1.html#ex4">10.1</a>: a tightly curved part of a conductor acts like a small sphere at the same potential.</p></li>
+      <li><span class="step-title">Going further: stored energy is not conserved.</span><p>Charging a sphere means carrying each \(dq\) in from infinity (\(V = 0\)) up to its current potential \(kq'/R\):</p>
+        \[U = \int_0^q\frac{kq'}{R}\,dq' = \frac{kq^2}{2R} = \tfrac12qV\]
+        <p>(In <a href="topic-10-3.html#ex3">10.3, Example 3</a>, this is a capacitor with \(C = R/k\).) Far apart, the interaction energy \(\approx kq_Aq_B/D\) is negligible. Before: \(\tfrac12(30\ \text{nC})(5400\ \text{V}) + \tfrac12(-5.0\ \text{nC})(-225\ \text{V}) \approx 81.6\ \mu\text{J}\). After: \(\tfrac12(25\ \text{nC})(900\ \text{V}) \approx 11.3\ \mu\text{J}\). About \(86\%\) of the stored energy became heat in the wire (and radiation) while the charge flowed. Charge is conserved; stored energy is not.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Identical spheres and successive contacts</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Three identical metal spheres A, B, and C carry \(+10\ \text{nC}\), \(-4.0\ \text{nC}\), and \(0\). A touches B and they are separated. Then B touches C and they are separated. Then C touches A and they are separated. Each contact happens far from the third sphere. Find the final charges. Would the answer change if all three were joined at once by long wires while far apart?</p>
+    <ol class="steps">
+      <li><span class="step-title">The rule for identical spheres.</span><p>Two identical spheres in contact are mirror images of each other, so at equal potential they carry equal charge. Each contact splits the pair's current total in half.</p></li>
+      <li><span class="step-title">Keep a running table, one row per contact.</span>
+        <table class="formula-table">
+          <tr><th>After</th><th>A (nC)</th><th>B (nC)</th><th>C (nC)</th></tr>
+          <tr><td>Start</td><td>\(+10\)</td><td>\(-4.0\)</td><td>\(0\)</td></tr>
+          <tr><td>A touches B</td><td>\(+3.0\)</td><td>\(+3.0\)</td><td>\(0\)</td></tr>
+          <tr><td>B touches C</td><td>\(+3.0\)</td><td>\(+1.5\)</td><td>\(+1.5\)</td></tr>
+          <tr><td>C touches A</td><td>\(+2.25\)</td><td>\(+1.5\)</td><td>\(+2.25\)</td></tr>
+        </table></li>
+      <li><span class="step-title">Contact 1: keep the signs.</span><p>\(\tfrac12\big(10 + (-4.0)\big) = 3.0\ \text{nC}\) each. Sharing \(+10\) and \(-4.0\) gives a total of \(+6.0\), not \(14\).</p></li>
+      <li><span class="step-title">Contact 2: use the current charges.</span><p>B now has \(+3.0\ \text{nC}\), not its original \(-4.0\). Always read from the most recent row: \(\tfrac12(3.0 + 0) = 1.5\ \text{nC}\) each.</p></li>
+      <li><span class="step-title">Contact 3.</span><p>\(\tfrac12(1.5 + 3.0) = 2.25\ \text{nC}\) each for C and A. B is not involved, so it keeps \(1.5\ \text{nC}\).</p></li>
+      <li><span class="step-title">Check conservation.</span><p>\(2.25 + 1.5 + 2.25 = 6.0\ \text{nC}\), equal to \(10 - 4.0 + 0\). Do this check on every row; it catches sign slips immediately.</p></li>
+      <li><span class="step-title">All three at once.</span><p>Joined by wires while far apart, all three reach one potential. They are identical, so they share equally: \(6.0/3 = 2.0\ \text{nC}\) each. That is why the problem says long wires, far apart. Three identical spheres touching in a row do not share equally: the middle one is crowded by both neighbors and ends with about \(25\%\) of the total, versus about \(37\%\) for each end. Three spheres all touching one another in a triangle are symmetric and do share equally. The step-by-step answer is different (and would change again in a different order) because each contact shares between only two spheres, and the third keeps what it had.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Grounding a shell around a charge</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A thick metal shell (inner radius \(b\), outer radius \(c\)) carries net charge \(+2q\). A point charge \(+q\) is held at its center. (a) Find the charge on each surface of the shell and the shell's potential. (b) The shell is connected to ground. What charge flows, which way, and what are the new surface charges? (c) The ground wire is removed, and then the point charge is pulled out through a tiny hole without touching the metal and taken far away. What is the shell's charge now, and where is it?</p>
+    <div class="fig-row">
+      <figure>
+        <svg viewBox="0 0 150 128" width="150" role="img" aria-label="Shell with plus q at the center: four minus signs on the cavity wall and twelve plus signs on the outer surface.">
+        <circle cx="75" cy="62" r="48" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+        <circle cx="75" cy="62" r="30" stroke="currentColor" style="fill: var(--bg)"/>
+        <circle cx="75" cy="62" r="3.5" fill="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle">
+        <text x="75" y="79">+q</text>
+        <text x="92" y="49">&#8722;</text>
+        <text x="58" y="49">&#8722;</text>
+        <text x="58" y="83">&#8722;</text>
+        <text x="92" y="83">&#8722;</text>
+        <text x="128.1" y="51.8">+</text>
+        <text x="113.9" y="27.1">+</text>
+        <text x="89.2" y="12.9">+</text>
+        <text x="60.8" y="12.9">+</text>
+        <text x="36.1" y="27.1">+</text>
+        <text x="21.9" y="51.8">+</text>
+        <text x="21.9" y="80.2">+</text>
+        <text x="36.1" y="104.9">+</text>
+        <text x="60.8" y="119.1">+</text>
+        <text x="89.2" y="119.1">+</text>
+        <text x="113.9" y="104.9">+</text>
+        <text x="128.1" y="80.2">+</text>
+        </g>
+        </svg>
+        <figcaption>(a) Wall \(-q\), outer \(+3q\)</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 150 140" width="150" role="img" aria-label="Same shell connected to ground: minus charge remains on the cavity wall, no charge on the outer surface.">
+        <circle cx="75" cy="62" r="48" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+        <circle cx="75" cy="62" r="30" stroke="currentColor" style="fill: var(--bg)"/>
+        <circle cx="75" cy="62" r="3.5" fill="currentColor"/>
+        <line x1="75" y1="110" x2="75" y2="128" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="62.0" y1="128" x2="88.0" y2="128" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="66.5" y1="133" x2="83.5" y2="133" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="71.0" y1="138" x2="79.0" y2="138" stroke="currentColor" stroke-width="1.5"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle">
+        <text x="75" y="79">+q</text>
+        <text x="92" y="49">&#8722;</text>
+        <text x="58" y="49">&#8722;</text>
+        <text x="58" y="83">&#8722;</text>
+        <text x="92" y="83">&#8722;</text>
+        </g>
+        </svg>
+        <figcaption>(b) Grounded: wall \(-q\), outer 0</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 150 128" width="150" role="img" aria-label="Shell after the ground wire and the center charge are removed: minus charge spread evenly on the outer surface, none on the cavity wall.">
+        <circle cx="75" cy="62" r="48" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+        <circle cx="75" cy="62" r="30" stroke="currentColor" style="fill: var(--bg)"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle">
+        <text x="128.1" y="51.8">&#8722;</text>
+        <text x="60.8" y="12.9">&#8722;</text>
+        <text x="21.9" y="80.2">&#8722;</text>
+        <text x="89.2" y="119.1">&#8722;</text>
+        </g>
+        </svg>
+        <figcaption>(c) Wire off, charge out: outer \(-q\)</figcaption>
+      </figure>
+    </div>
+    <ol class="steps">
+      <li><span class="step-title">(a) Before grounding: Gaussian surface in the metal.</span><p>A Gaussian sphere inside the metal encloses zero net charge, so the wall carries \(-q\). Conservation: the outer surface carries \(+2q - (-q) = +3q\).</p></li>
+      <li><span class="step-title">(a) The shell's potential.</span><p>From outside, everything looks like a point charge equal to the total, \(q + 2q = 3q\), at the center. So \(V(c) = \dfrac{k(3q)}{c}\), and the whole shell is at that potential.</p></li>
+      <li><span class="step-title">(b) What grounding fixes.</span><p>Ground fixes the shell's <strong>potential</strong> at zero. It does not fix the shell's charge; the Earth supplies or absorbs whatever is needed.</p></li>
+      <li><span class="step-title">Which surface can change.</span><p>A Gaussian surface in the metal still encloses zero, and \(+q\) is still in the cavity, so the wall must still carry \(-q\). Only the outer surface can change.</p></li>
+      <li><span class="step-title">Find the outer charge from \(V = 0\).</span><p>For \(r \ge c\), the enclosed charge is \(q + (-q) + q_{\text{outer}} = q_{\text{outer}}\), so the shell's potential is \(V = kq_{\text{outer}}/c\). Set it to zero:</p>
+        \[\frac{kq_{\text{outer}}}{c} = 0 \quad\Longrightarrow\quad q_{\text{outer}} = 0\]</li>
+      <li><span class="step-title">What flowed.</span><p>The outer surface went from \(+3q\) to \(0\): a charge of \(+3q\) flowed from the shell to the Earth (really, electrons flowed up from the Earth and cancelled it). The shell's net charge is now \(-q\), all on the wall. Outside, \(E = 0\) and \(V = 0\): the grounded shell completely hides the inner charge. Compare the ungrounded shell in <a href="topic-10-1.html#ex3">10.1, Example 3</a>, which still showed \(+q\) to the outside.</p></li>
+      <li><span class="step-title">(c) Remove the wire first.</span><p>The shell is already at \(V = 0\), so disconnecting the ground moves no charge. The shell keeps its net \(-q\).</p></li>
+      <li><span class="step-title">(c) Then remove the point charge.</span><p>Nothing in the cavity is holding the wall's \(-q\) in place anymore. Excess charge on a conductor goes to its outer surface, and on a sphere it spreads uniformly. Final: \(-q\) on the outer surface, \(0\) on the wall, and the shell's potential is \(-kq/c\).</p></li>
+      <li><span class="step-title">Why the order matters.</span><p>If the point charge were removed <em>while</em> the shell was still grounded, the cavity would be empty (wall charge 0) and \(V = 0\) would still force the outer charge to 0. The \(-q\) would escape to the Earth and the shell would end neutral. This is charging by induction: disconnect the ground first, then remove the charge that did the inducing. The final charge is opposite in sign to the inducing charge.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Charges on the faces of two parallel plates</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two large, parallel metal plates, each of area \(A\), face each other a small distance apart. The left plate carries net charge \(+3Q\) and the right plate carries \(-Q\). Find the charge on each of the four faces, and the field to the left of both plates, between them, and to the right of both.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 165" width="320" role="img" aria-label="Two large parallel metal plates seen edge-on, left with net charge plus 3Q and right with minus Q. Faces are labeled sigma 1 to sigma 4 from left to right. Points P1 and P2 are inside the left and right plates. An arrow shows rightward as positive.">
+      <rect x="115" y="30" width="20" height="110" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+      <rect x="185" y="30" width="20" height="110" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+      <circle cx="125" cy="122" r="3" fill="currentColor"/>
+      <circle cx="195" cy="122" r="3" fill="currentColor"/>
+      <line x1="20" y1="152" x2="51" y2="152" stroke="currentColor" stroke-width="1"/><polygon points="58,152 51,155.5 51,148.5" fill="currentColor"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+      <text x="125" y="22" text-anchor="middle">+3Q</text>
+      <text x="195" y="22" text-anchor="middle">&#8722;Q</text>
+      <text x="111" y="90" text-anchor="end">σ₁</text>
+      <text x="139" y="90">σ₂</text>
+      <text x="181" y="90" text-anchor="end">σ₃</text>
+      <text x="209" y="90">σ₄</text>
+      <text x="125" y="158" text-anchor="middle" font-size="12">P₁</text>
+      <text x="195" y="158" text-anchor="middle" font-size="12">P₂</text>
+      <text x="20" y="144" font-size="12">positive</text>
+      </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Name the unknowns.</span><p>Label the face charge densities \(\sigma_1\) to \(\sigma_4\) from left to right. Each plate's charge is shared between its two faces:</p>
+        \[\sigma_1 + \sigma_2 = \frac{3Q}{A}, \qquad \sigma_3 + \sigma_4 = -\frac{Q}{A}\]
+        <p>Two more equations are needed. They come from \(E = 0\) inside each plate.</p></li>
+      <li><span class="step-title">The field of one face.</span><p>Each face is a large flat sheet of charge, so it makes a uniform field of size \(\sigma/2\varepsilon_0\) on both sides, pointing away from it if positive. Why \(\sigma/2\varepsilon_0\) and not \(\sigma/\varepsilon_0\): here you are adding up all four sheets yourself, so each one gets the bare-sheet field. The \(\sigma/\varepsilon_0\) from 10.1 is the <em>total</em> field next to a conductor, which already includes every sheet.</p></li>
+      <li><span class="step-title">\(E = 0\) at P\(_1\), inside the left plate.</span><p>Take rightward as positive. Face 1 is to the left of P\(_1\), so (if positive) it pushes right: \(+\sigma_1/2\varepsilon_0\). Faces 2, 3, and 4 are to the right, so they push left. The total must be zero:</p>
+        \[\sigma_1 - \sigma_2 - \sigma_3 - \sigma_4 = 0\]</li>
+      <li><span class="step-title">\(E = 0\) at P\(_2\), inside the right plate.</span><p>Now faces 1, 2, and 3 are to the left and face 4 is to the right:</p>
+        \[\sigma_1 + \sigma_2 + \sigma_3 - \sigma_4 = 0\]</li>
+      <li><span class="step-title">Solve.</span><p>Add the equations of Steps 3 and 4: \(2\sigma_1 - 2\sigma_4 = 0\), so \(\sigma_1 = \sigma_4\). Subtract them: \(2\sigma_2 + 2\sigma_3 = 0\), so \(\sigma_3 = -\sigma_2\). Put these into Step 1: \(\sigma_1 + \sigma_2 = 3Q/A\) and \(-\sigma_2 + \sigma_1 = -Q/A\). Adding gives \(2\sigma_1 = 2Q/A\). So</p>
+        \[\begin{aligned}
+\sigma_1 &= \sigma_4 = \frac{Q}{A} \\
+\sigma_2 &= \frac{2Q}{A} \\
+\sigma_3 &= -\frac{2Q}{A}
+\end{aligned}\]
+        <p>The faces carry \(+Q\), \(+2Q\), \(-2Q\), \(+Q\). The right plate is negative overall, but its outer face is positive.</p></li>
+      <li><span class="step-title">The fields.</span><p><strong>Between:</strong> faces 1 and 2 (positive, to the left) push right; face 3 (negative, to the right) pulls right; face 4 (positive, to the right) pushes left. So \(E =\dfrac{\sigma_1 + \sigma_2 - \sigma_3 - \sigma_4}{2\varepsilon_0} = \dfrac{2Q}{\varepsilon_0A}\), pointing right. <strong>Outside:</strong> \(E = \dfrac{\sigma_1 + \sigma_2 + \sigma_3 + \sigma_4}{2\varepsilon_0} = \dfrac{Q}{\varepsilon_0A}\), pointing away from the plates on each side. Check with the conductor rule \(E = \sigma/\varepsilon_0\): next to face 1 it gives \(Q/\varepsilon_0A\), and next to face 2 it gives \(2Q/\varepsilon_0A\). Both agree.</p></li>
+      <li><span class="step-title">The shortcut, and why it works.</span><p>For any number of large parallel plates: the two outermost faces each carry half the total charge (here \(\tfrac12(3Q - Q) = Q\)), and facing faces carry equal and opposite charges. The first part: just outside face 1, the conductor rule gives \(E = \sigma_1/\varepsilon_0\); adding sheets, all four faces are on one side, so \(E = Q_{\text{total}}/2\varepsilon_0A\). So face 1 carries \(\tfrac12Q_{\text{total}}\); the same for the last face. The second part is Gauss's law: a pillbox with one end inside each plate has zero flux (no field in either metal, and the field runs along its side walls), so it encloses zero: \(\sigma_2 + \sigma_3 = 0\). For a capacitor (\(+Q\) and \(-Q\)), the total is zero, so the outer faces carry nothing and all the charge sits on the facing faces.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Equal charges instead of equal potentials.</strong> Only identical conductors share equally. Spheres of different sizes share in proportion to their radii.</p>
+    <p><strong>Dropping a sign when sharing.</strong> \(+10\ \text{nC}\) and \(-4.0\ \text{nC}\) share \(+6.0\ \text{nC}\), not \(14\).</p>
+    <p><strong>Using original charges in a later contact.</strong> Each contact uses the charges as they are right then.</p>
+    <p><strong>"Grounded means zero charge."</strong> Grounded means zero <em>potential</em>. A grounded shell around \(+q\) keeps \(-q\) on its wall.</p>
+    <p><strong>Removing the inducing charge before disconnecting the ground.</strong> The induced charge escapes to the Earth and the object ends neutral.</p>
+    <p><strong>Using \(q \propto R\) for spheres that are close together.</strong> It needs "far apart," so that each sphere's potential is \(kq/R\) from its own charge alone.</p>
+    <p><strong>Splitting a plate's charge equally between its two faces.</strong> The faces usually carry different charges. Use \(E = 0\) inside each plate, or the shortcut.</p>
+    <p><strong>Giving the larger sphere the stronger surface field.</strong> The larger sphere has more charge, but the smaller one has the larger \(\sigma\) and the stronger field.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>Metal spheres of radii \(1.0\ \text{cm}\) and \(9.0\ \text{cm}\), far apart, share a total charge of \(50\ \text{nC}\) through a wire. How much charge is on each, and what is the ratio of the small sphere's surface field to the large sphere's?</summary>
+    <p>\(q \propto R\): the small sphere gets \(50\cdot\dfrac{1}{10} = 5.0\ \text{nC}\) and the large one \(45\ \text{nC}\). Same potential, so \(E = V/R\) and the ratio is \(9.0/1.0 = 9\), in favor of the small sphere.</p>
+  </details>
+  <details class="check">
+    <summary>A positively charged rod is held near, but not touching, a neutral metal sphere. The sphere is briefly connected to ground, the ground connection is removed, and then the rod is taken away. What is the sign of the sphere's final charge, and what flowed while it was grounded?</summary>
+    <p>Negative. While grounded, the rod's positive charge raised the sphere's potential, so electrons flowed up from the Earth to bring it back to zero (they gather on the side near the rod). With the ground removed, they are trapped; when the rod leaves, they spread evenly over the sphere.</p>
+  </details>
+  <details class="check">
+    <summary>Two large parallel plates carry \(+4Q\) and \(+2Q\). What charge is on each of the four faces, and what is the field between the plates?</summary>
+    <p>Outer faces: half the total each, \(\tfrac12(6Q) = 3Q\). Left plate: \(3Q\) outside, so \(4Q - 3Q = +Q\) on its inner face. Right plate: \(-Q\) on its inner face (equal and opposite), \(3Q\) outside. Field between: \(\sigma_2/\varepsilon_0 = \dfrac{Q}{\varepsilon_0A}\), pointing from the left plate toward the right plate.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-10.html#u10-04">Unit 10, Problem 4</a>: two spheres, one wire; radii \(R\) and \(3R\) with charges \(+4Q\) and \(-Q\) (Level 2)</li>
+    <li><a href="../practice/unit-10.html#u10-07">Unit 10, Problem 7</a>: sharing charge between two capacitors, and the energy lost while it flows (Level 2)</li>
+    <li><a href="../practice/unit-10.html#u10-09">Unit 10, Problem 9</a>: three spheres connected in sequence; ranking the final potentials (Level 3)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-10-1.html">Previous: 10.1 Electrostatics with Conductors</a>
+    <a href="topic-10-3.html">Next: 10.3 Capacitors</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

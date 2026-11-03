@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.4 Electric Fields of Charge Distributions | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on electric fields of continuous charge distributions: rods, rings, arcs, disks, and nonuniform densities, with step-by-step integrals.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 8 / Topic 8.4</p>
+  <h1>8.4 Electric Fields of Charge Distributions</h1>
+  <p class="lede">How to find the field of charge that is spread out along a rod, around a ring or arc, or over a disk. This is the topic where integrals matter most, so the method from <a href="integrals.html">Start Here: Integrals in E&amp;M</a> is applied here to every standard shape.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Rod, point on its own axis</a></li>
+      <li><a href="#ex2">Example 2: Arc, point at its center</a></li>
+      <li><a href="#ex3">Example 3: Ring, point on its axis</a></li>
+      <li><a href="#ex4">Example 4: Disk, built from rings</a></li>
+      <li><a href="#ex5">Example 5: Rod with a nonuniform density</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>A continuous charge distribution is superposition with infinitely many point charges. Break the object into pieces \(dq\), write the point-charge field of one piece, keep only the components that do not cancel, and add up the pieces with an integral:</p>
+  \[\vec E = \int \frac{k\,dq}{r^2}\,\hat r \qquad \text{(one component at a time)}\]
+  <p>The shape of the object decides which piece to use (segment, arc element, ring) and which components survive. Symmetry is what makes these integrals manageable: on a symmetry axis, all but one component cancels.</p>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Uniform rod, point on the rod's own line</td><td>One simple integral (power rule), no components: every piece's field points the same way. Known result: \(E = \dfrac{kQ}{a(a+L)}\), with \(a\) the distance from P to the near end. See Example 1.</td></tr>
+    <tr><td>Uniform rod, point on its perpendicular bisector</td><td>Integrate <strong>one</strong> component (the components along the rod cancel in pairs). Needs the table integral \(\int dx/(x^2+y^2)^{3/2}\).</td></tr>
+    <tr><td>Uniform rod, point anywhere else (for example above one end)</td><td>Integrate <strong>both</strong> components; nothing cancels. Worked in full on <a href="integrals.html#example">Start Here</a>.</td></tr>
+    <tr><td>Ring, point on its axis</td><td>Almost no calculus: every piece is the same distance away and the axial fraction is constant, so the integral is just \(\int dq = Q\). See Example 3.</td></tr>
+    <tr><td>Arc of any angle, point at its center</td><td>Integrate over the angle \(\theta\) with \(dq = \lambda R\,d\theta\). The distance is constant (\(R\)); only the direction changes. See Example 2.</td></tr>
+    <tr><td>Disk, point on its axis</td><td>Build the disk from rings and integrate the ring formula over \(r\). See Example 4.</td></tr>
+    <tr><td>Any shape with a nonuniform \(\lambda(x)\)</td><td>Always an integral, even on the rod's axis. Substitute \(\lambda(x)\) into \(dq\). See Example 5.</td></tr>
+    <tr><td>Infinitely long line, infinite sheet, sphere, long cylinder</td><td><strong>Do not integrate.</strong> Use Gauss's law (<a href="topic-8-6.html">8.6</a>); it is faster and the AP exam expects it.</td></tr>
+    <tr><td>Point far from the object (distance much larger than its size)</td><td>Treat the whole object as a point charge: \(E \approx kQ/r^2\) (if its net charge is not zero; a neutral object's field falls off faster).</td></tr>
+  </table>
+  <p class="note">If a problem says "derive" or "using integral calculus," show the integral even when you know the result.</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Field of a continuous distribution</td><td>\(\vec E = \displaystyle\int \frac{k\,dq}{r^2}\,\hat r\), with \(dq = \lambda\,dx\), \(\lambda R\,d\theta\), \(\sigma\,dA\), or \(\rho\,dV\)</td></tr>
+    <tr><td>Component of one piece's field</td><td>\(dE_y = \dfrac{k\,dq}{r^2}\cdot\dfrac{\Delta y}{r}\), and similarly for \(x\)</td></tr>
+    <tr><td>Uniform rod, on its axis, distance \(a\) from the near end <span class="note">(derive)</span></td><td>\(E = \dfrac{kQ}{a(a+L)}\)</td></tr>
+    <tr><td>Uniform rod, perpendicular bisector, distance \(y\) <span class="note">(derive)</span></td><td>\(E = \dfrac{kQ}{y\sqrt{y^2 + L^2/4}}\)</td></tr>
+    <tr><td>Arc of total angle \(2\alpha\), at its center <span class="note">(derive)</span></td><td>\(E = \dfrac{2k\lambda}{R}\sin\alpha\), along the arc's symmetry axis, away from a positive arc; semicircle (\(\alpha = \pi/2\)): \(\dfrac{2k\lambda}{R}\)</td></tr>
+    <tr><td>Ring, on its axis <span class="note">(derive)</span></td><td>\(E = \dfrac{kQx}{(x^2+R^2)^{3/2}}\)</td></tr>
+    <tr><td>Disk, on its axis <span class="note">(derive)</span></td><td>\(E = \dfrac{\sigma}{2\varepsilon_0}\left(1 - \dfrac{x}{\sqrt{x^2+R^2}}\right)\)</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Rod, point on its own axis</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A thin rod of length \(L\) carries charge \(+Q\) uniformly. Point P is on the line of the rod, a distance \(a\) beyond its left end. Find the field at P.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 90" width="320" role="img" aria-label="Rod from 0 to L on the x-axis, point P at x equals minus a, a piece dx at position x.">
+        <line x1="10" y1="50" x2="310" y2="50" stroke="currentColor" stroke-width="1"/>
+        <line x1="120" y1="50" x2="290" y2="50" stroke="currentColor" stroke-width="6" opacity="0.4"/>
+        <line x1="200" y1="50" x2="212" y2="50" stroke="currentColor" stroke-width="8"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <circle cx="50" cy="50" r="4"/><text x="44" y="38">P</text>
+          <text x="38" y="74">&#8722;a</text><text x="116" y="74">0</text><text x="284" y="74">L</text>
+          <text x="196" y="38">dq</text><text x="202" y="74">x</text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Coordinates.</span><p>Origin at the rod's left end, rod from \(x = 0\) to \(x = L\), so P is at \(x = -a\).</p></li>
+      <li><span class="step-title">The piece.</span><p>A segment \(dx\) at position \(x\), with \(dq = \lambda\,dx\) and \(\lambda = Q/L\).</p></li>
+      <li><span class="step-title">The distance.</span><p>From the piece at \(x\) to P at \(-a\): \(r = x - (-a) = x + a\). Check with an easy piece: the left end (\(x = 0\)) is a distance \(a\) away. Correct.</p></li>
+      <li><span class="step-title">Symmetry and direction.</span><p>Every piece is to the right of P and positive, so every \(dE\) points left (toward \(-x\)). They all point the same way, so we can add magnitudes directly. No component factor is needed.</p></li>
+      <li><span class="step-title">One piece's field.</span><p>\(dE = \dfrac{k\lambda\,dx}{(x+a)^2}\), pointing toward \(-x\).</p></li>
+      <li><span class="step-title">Limits.</span><p>The charge runs from \(x = 0\) to \(x = L\).</p></li>
+      <li><span class="step-title">Integrate.</span>
+        \[\begin{aligned}
+E &= k\lambda\int_0^L \frac{dx}{(x+a)^2} \\
+&= k\lambda\left[-\frac{1}{x+a}\right]_0^L \\
+&= k\lambda\left(\frac1a - \frac1{a+L}\right) \\
+&= \frac{k\lambda L}{a(a+L)} \\
+&= \frac{kQ}{a(a+L)}
+\end{aligned}\]
+        <p>Direction: toward \(-x\), away from the rod.</p></li>
+      <li><span class="step-title">Check.</span><p><strong>Far away</strong> (\(a \gg L\)): \(a(a+L) \approx a^2\), so \(E \to kQ/a^2\), a point charge. <strong>Touching</strong> (\(a \to 0\)): \(E\) blows up, as it should next to charge.</p>
+        <p>Compare with the tempting shortcut "point charge at the center": \(kQ/(a + L/2)^2\). Since \((a+L/2)^2 = a^2 + aL + L^2/4 \gt a(a+L)\), the shortcut always gives a field that is too small. The near half of the rod contributes more than the far half loses.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Arc, point at its center</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A thin arc of radius \(R\) carries charge \(+Q\) uniformly. The arc is centered on the \(+y\) axis and spans a total angle \(2\alpha\) (from \(\tfrac\pi2 - \alpha\) to \(\tfrac\pi2 + \alpha\), measured from the \(+x\) axis). Find the field at the center C.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 240 150" width="240" role="img" aria-label="Arc of radius R above center C, symmetric about the vertical axis, with a piece at angle theta.">
+        <path d="M 52.8 62.8 A 95 95 0 0 1 187.2 62.8" fill="none" stroke="currentColor" stroke-width="5" opacity="0.4"/>
+        <path d="M 158.6 43.2 A 95 95 0 0 1 167.5 47.7" fill="none" stroke="currentColor" stroke-width="7"/>
+        <line x1="120" y1="130" x2="163.1" y2="45.4" stroke="currentColor" stroke-width="1"/>
+        <line x1="120" y1="130" x2="220" y2="130" stroke="currentColor" stroke-dasharray="3 3"/>
+        <line x1="120" y1="130" x2="120" y2="40" stroke="currentColor" stroke-dasharray="3 3"/>
+        <line x1="120" y1="130" x2="52.8" y2="62.8" stroke="currentColor" stroke-dasharray="1 3"/>
+        <line x1="120" y1="130" x2="187.2" y2="62.8" stroke="currentColor" stroke-dasharray="1 3"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <circle cx="120" cy="130" r="3.5"/><text x="104" y="146">C</text>
+          <text x="166" y="36">dq</text><text x="156" y="76">R</text><text x="146" y="122">&#952;</text>
+          <text x="98" y="82">&#945;</text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Coordinates.</span><p>Origin at C. A piece at angle \(\theta\) sits at \((R\cos\theta,\ R\sin\theta)\).</p></li>
+      <li><span class="step-title">The piece.</span><p>An arc element of length \(R\,d\theta\), so \(dq = \lambda R\,d\theta\), with \(\lambda = \dfrac{Q}{\text{arc length}} = \dfrac{Q}{2\alpha R}\).</p></li>
+      <li><span class="step-title">The distance.</span><p>Every piece is exactly \(R\) from C. The distance is constant; only the direction changes from piece to piece. That is why we use \(\theta\) as the variable instead of \(x\).</p></li>
+      <li><span class="step-title">Symmetry.</span><p>For each piece on the right of the \(y\)-axis there is a mirror piece on the left. Their x-components cancel; their y-components add. So \(E_x = 0\) and we need only \(E_y\).</p></li>
+      <li><span class="step-title">The surviving component.</span><p>The field of a positive piece points from the piece toward C and beyond, which is direction \((-\cos\theta, -\sin\theta)\). So</p>
+        \[dE_y = -\frac{k\,dq}{R^2}\sin\theta = -\frac{k\lambda}{R}\sin\theta\,d\theta\]</li>
+      <li><span class="step-title">Limits.</span><p>From \(\theta = \tfrac\pi2 - \alpha\) to \(\theta = \tfrac\pi2 + \alpha\), in radians.</p></li>
+      <li><span class="step-title">Integrate.</span>
+        \[\begin{aligned}
+E_y &= -\frac{k\lambda}{R}\int_{\pi/2-\alpha}^{\pi/2+\alpha}\sin\theta\,d\theta \\
+&= -\frac{k\lambda}{R}\Big[-\cos\theta\Big]_{\pi/2-\alpha}^{\pi/2+\alpha} \\
+&= -\frac{2k\lambda}{R}\sin\alpha
+\end{aligned}\]
+        <p>(using \(\cos(\tfrac\pi2 - \alpha) = \sin\alpha\) and \(\cos(\tfrac\pi2 + \alpha) = -\sin\alpha\)). The field at C has magnitude \(\dfrac{2k\lambda}{R}\sin\alpha\) and points straight down, away from the arc.</p></li>
+      <li><span class="step-title">Check.</span><p><strong>Semicircle</strong> (\(\alpha = \pi/2\)): \(E = 2k\lambda/R\). With \(\lambda = Q/\pi R\), that is \(\dfrac{2kQ}{\pi R^2}\), less than the \(kQ/R^2\) of a point charge at distance \(R\), because the sideways components cancelled. <strong>Full ring</strong> (\(\alpha = \pi\)): \(\sin\pi = 0\), so \(E = 0\). Correct by symmetry.</p>
+        <p>A useful consequence: \(\sin\alpha = \sin(\pi - \alpha)\), so two arcs with the same \(\lambda\) and \(R\) whose half-angles add to \(\pi\) (for example \(60^\circ\) and \(300^\circ\) total) have the <em>same</em> field at the center. The extra part of the bigger arc cancels itself out.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Ring, point on its axis</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A thin ring of radius \(R\) carries charge \(+Q\) uniformly. Find the field at a point P on the ring's axis, a distance \(x\) from its center.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 150" width="320" role="img" aria-label="Ring of radius R seen from the side, axis horizontal, point P on the axis a distance x away; a piece dq at the top and its partner at the bottom, with their fields at P whose perpendicular parts cancel.">
+        <ellipse cx="70" cy="75" rx="14" ry="55" fill="none" stroke="currentColor" stroke-width="3" opacity="0.5"/>
+        <line x1="30" y1="75" x2="310" y2="75" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+        <line x1="70" y1="75" x2="70" y2="20" stroke="currentColor" stroke-width="1"/>
+        <line x1="70" y1="20" x2="240" y2="75" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
+        <line x1="70" y1="130" x2="240" y2="75" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.5"/>
+        <line x1="240" y1="75" x2="283" y2="88.9" stroke="currentColor" stroke-width="1.5"/>
+        <polygon points="287.6,90.4 280.2,91.4 282.4,84.7" fill="currentColor"/>
+        <line x1="240" y1="75" x2="283" y2="61.1" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
+        <polygon points="287.6,59.6 282.4,65.3 280.2,58.6" fill="currentColor" opacity="0.5"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <circle cx="70" cy="20" r="4"/><circle cx="70" cy="130" r="4" opacity="0.5"/>
+          <circle cx="240" cy="75" r="3.5"/><text x="232" y="66">P</text>
+          <text x="78" y="16">dq</text><text x="78" y="146">partner</text>
+          <text x="56" y="52">R</text><text x="150" y="90">x</text><text x="150" y="40">r</text>
+          <text x="282" y="108">dE</text>
+        </g>
+      </svg>
+      <figcaption>Each piece's field at P has a part along the axis and a part perpendicular to it. The partner across the ring cancels the perpendicular part.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Coordinates.</span><p>Ring in the yz-plane centered at the origin; P at distance \(x\) along the axis.</p></li>
+      <li><span class="step-title">The piece.</span><p>Any small piece \(dq\) of the ring.</p></li>
+      <li><span class="step-title">The distance.</span><p>Every piece is \(r = \sqrt{x^2 + R^2}\) from P (Pythagoras: \(x\) along the axis, \(R\) out to the ring). The same for all pieces.</p></li>
+      <li><span class="step-title">Symmetry.</span><p>Each piece has a partner directly across the ring. Their components perpendicular to the axis cancel; their axial components add. Only \(E_x\) survives.</p></li>
+      <li><span class="step-title">The surviving component.</span><p>The axial fraction is \(x/r\): \(dE_x = \dfrac{k\,dq}{r^2}\cdot\dfrac{x}{r} = \dfrac{k\,x\,dq}{(x^2+R^2)^{3/2}}\).</p></li>
+      <li><span class="step-title">Limits.</span><p>"Over the whole ring." No variable is needed, because nothing in \(dE_x\) except \(dq\) changes from piece to piece.</p></li>
+      <li><span class="step-title">Integrate.</span><p>Everything except \(dq\) is constant and comes out:</p>
+        \[E_x = \frac{kx}{(x^2+R^2)^{3/2}}\int dq = \frac{kQx}{(x^2+R^2)^{3/2}}\]</li>
+      <li><span class="step-title">Check.</span><p>At the center (\(x = 0\)), \(E = 0\). Far away (\(x \gg R\)), \(E \to kQ/x^2\). In between, the field rises and falls; it is largest at \(x = R/\sqrt2\).</p></li>
+    </ol>
+    <p><strong>Lesson from this example:</strong> when the distance and the component fraction are the same for every piece, the "integral" is just \(\int dq = Q\). Look for this before doing any calculus.</p>
+  </div>
+
+  <h2 id="ex4">Example 4: Disk, built from rings</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A thin disk of radius \(R\) has uniform surface charge density \(+\sigma\). Find the field on its axis a distance \(x\) from the center.</p>
+    <ol class="steps">
+      <li><span class="step-title">Choose a piece you already know.</span><p>Instead of point pieces, cut the disk into thin <strong>rings</strong>. Every point on one ring is the same distance from P, and you already know a ring's field from Example 3. This turns a two-dimensional problem into a one-variable integral.</p></li>
+      <li><span class="step-title">The piece.</span><p>A ring of radius \(r\) and width \(dr\). Its area is (circumference)\(\times\)(width) \(= 2\pi r\,dr\), so \(dq = \sigma\,2\pi r\,dr\).</p></li>
+      <li><span class="step-title">The ring's field.</span><p>From Example 3 with \(R \to r\) and \(Q \to dq\): \(dE = \dfrac{k\,x\,dq}{(x^2+r^2)^{3/2}}\), along the axis. All rings push the same way, so we add directly.</p></li>
+      <li><span class="step-title">Limits.</span><p>The rings run from the center, \(r = 0\), to the edge, \(r = R\). Here \(x\) is a constant and \(r\) is the variable.</p></li>
+      <li><span class="step-title">Integrate.</span><p>The \(r\) on top signals the substitution \(u = x^2 + r^2\):</p>
+        \[\begin{aligned}
+E &= 2\pi k\sigma x\int_0^R \frac{r\,dr}{(x^2+r^2)^{3/2}} \\
+&= 2\pi k\sigma x\left[-\frac{1}{\sqrt{x^2+r^2}}\right]_0^R \\
+&= 2\pi k\sigma\left(1 - \frac{x}{\sqrt{x^2+R^2}}\right)
+\end{aligned}\]
+        <p>Since \(2\pi k = \dfrac{1}{2\varepsilon_0}\), this is \(E = \dfrac{\sigma}{2\varepsilon_0}\left(1 - \dfrac{x}{\sqrt{x^2+R^2}}\right)\).</p></li>
+      <li><span class="step-title">Check.</span><p><strong>Huge disk</strong> (\(R \to \infty\)): the fraction goes to 0 and \(E \to \sigma/2\varepsilon_0\), the infinite-sheet result from Gauss's law. <strong>Far away</strong> (\(x \gg R\)): \(1 - x/\sqrt{x^2+R^2} \approx R^2/2x^2\), so \(E \approx \dfrac{\sigma\pi R^2}{4\pi\varepsilon_0x^2} = \dfrac{kQ}{x^2}\). Both limits work.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: Rod with a nonuniform density</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A rod lies on the x-axis from \(x = d\) to \(x = 2d\). Its charge density is \(\lambda(x) = \lambda_0\,\dfrac{x}{d}\), where \(\lambda_0\) is a positive constant. Find (a) the rod's total charge and (b) the field at the origin.</p>
+    <ol class="steps">
+      <li><span class="step-title">Recognize why an integral is needed.</span><p>Two reasons at once: the density changes along the rod, and the distance to the origin changes along the rod. You cannot write \(Q = \lambda L\), and you cannot use a point-charge formula.</p></li>
+      <li><span class="step-title">The piece, with the density substituted.</span><p>\(dq = \lambda(x)\,dx = \lambda_0\dfrac{x}{d}\,dx\).</p></li>
+      <li><span class="step-title">(a) Total charge: add up \(dq\).</span>
+        \[\begin{aligned}
+Q &= \int_d^{2d}\lambda_0\frac{x}{d}\,dx \\
+&= \frac{\lambda_0}{d}\cdot\frac{(2d)^2 - d^2}{2} \\
+&= \frac{3}{2}\lambda_0 d
+\end{aligned}\]</li>
+      <li><span class="step-title">(b) Distance and direction.</span><p>A piece at \(x\) is a distance \(r = x\) from the origin. Every piece is positive and to the right of the origin, so every \(dE\) points toward \(-x\). No components to worry about.</p></li>
+      <li><span class="step-title">Write and integrate.</span>
+        \[\begin{aligned}
+E &= \int_d^{2d}\frac{k\,\lambda_0 (x/d)\,dx}{x^2} \\
+&= \frac{k\lambda_0}{d}\int_d^{2d}\frac{dx}{x} \\
+&= \frac{k\lambda_0}{d}\ln 2
+\end{aligned}\]
+        <p>pointing toward \(-x\). The \(x\) from the density cancelled one power of \(x\) from the distance, leaving \(\int dx/x\), a logarithm.</p></li>
+      <li><span class="step-title">Check.</span><p>A point charge \(Q\) at the rod's center (\(1.5d\)) would give \(\dfrac{k(1.5\lambda_0d)}{(1.5d)^2} \approx 0.67\,\dfrac{k\lambda_0}{d}\), close to but not equal to \(\ln2 \approx 0.69\). Close makes sense: the rod is not very long compared with its distance. Not equal confirms the point-charge shortcut is only approximate.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Treating the object as a point at its center.</strong> \(kQ/(\text{distance to center})^2\) is wrong for rods, arcs, and disks. It is only approximately right when P is far away.</p>
+    <p><strong>Adding magnitudes for an arc or a rod seen from the side.</strong> The pieces' fields point in different directions. Integrate the one component that survives.</p>
+    <p><strong>Using \(x/r\) when you need \(y/r\).</strong> The component fraction is the leg <em>along the direction you keep</em> divided by \(r\).</p>
+    <p><strong>Forgetting the density is nonuniform.</strong> If \(\lambda = \alpha x\), the \(\alpha x\) belongs inside the integral. Pulling "\(\lambda\)" out as a constant is wrong.</p>
+    <p><strong>Wrong arc length.</strong> \(\lambda = Q/(R\cdot\text{angle in radians})\). A semicircle has length \(\pi R\), not \(2\pi R\).</p>
+    <p><strong>Integrating an infinite line or plane.</strong> It can be done, but Gauss's law gets the answer in two lines. Save the integral for shapes Gauss cannot handle.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>A semicircle and a quarter circle have the same \(\lambda\) and the same radius \(R\). What is the ratio of the field at the center of the semicircle to the field at the center of the quarter circle?</summary>
+    <p>Use \(E = \dfrac{2k\lambda}{R}\sin\alpha\) with half-angles \(\alpha = \pi/2\) and \(\pi/4\): the ratio is \(\dfrac{\sin 90^\circ}{\sin 45^\circ} = \sqrt2\). Doubling the arc does not double the field, because the added pieces point partly sideways.</p>
+  </details>
+  <details class="check">
+    <summary>A uniform rod of length \(L\) has charge density \(\lambda\). P is a distance \(y\) from its midpoint, on the perpendicular bisector. Write the integral for the field at P, and explain where each factor comes from.</summary>
+    <p>With the rod from \(-L/2\) to \(L/2\): \(E_y = \displaystyle\int_{-L/2}^{L/2}\frac{k\lambda\,dx}{x^2+y^2}\cdot\frac{y}{\sqrt{x^2+y^2}} = k\lambda y\int_{-L/2}^{L/2}\frac{dx}{(x^2+y^2)^{3/2}}\). \(\lambda\,dx\) is the piece's charge, \(x^2 + y^2\) is \(r^2\), and \(y/r\) keeps only the perpendicular component, because the components along the rod cancel in pairs.</p>
+  </details>
+  <details class="check">
+    <summary>On the axis of a uniformly charged disk of radius \(R\), at what distance \(x\) is the field half of its value at the center (\(\sigma/2\varepsilon_0\))?</summary>
+    <p>Set \(1 - \dfrac{x}{\sqrt{x^2+R^2}} = \dfrac12\), so \(\dfrac{x}{\sqrt{x^2+R^2}} = \dfrac12\). Squaring gives \(4x^2 = x^2 + R^2\), so \(x = R/\sqrt3\).</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-8.html#u8-12">Unit 8, Problem 12</a>: a ring made of two oppositely charged halves (Level 3)</li>
+    <li><a href="../practice/unit-8.html#u8-15">Unit 8, Problem 15</a>: rod with \(\lambda = \alpha x\), choosing the integral (Level 3)</li>
+    <li><a href="../practice/unit-8.html#u8-18">Unit 8, Problem 18</a>: rod's perpendicular bisector, full derivation (Level 4)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-8-3.html">Previous: 8.3 Electric Fields</a>
+    <a href="topic-8-5.html">Next: 8.5 Electric Flux</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

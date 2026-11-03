@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.2 Electric Potential | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on electric potential: when to add kq/r, when to integrate k dq/r, when to integrate the field region by region, and when to differentiate V to get E, with step-by-step worked examples.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 9 / Topic 9.2</p>
+  <h1>9.2 Electric Potential</h1>
+  <p class="lede">Electric potential is potential energy per unit charge, a single number attached to every point in space. This is the main integral topic of Unit 9: you will build \(V\) by adding up pieces of charge, build it by integrating a field, or turn it back into a field by differentiating. The table below tells you which one a problem needs. The general method is on <a href="integrals.html">Start Here: Integrals in E&amp;M</a>.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Rod, point on its own axis</a></li>
+      <li><a href="#ex2">Example 2: Disk, built from rings</a></li>
+      <li><a href="#ex3">Example 3: Thick spherical shell, region by region</a></li>
+      <li><a href="#ex4">Example 4: Field from a potential function</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>The potential at a point is the potential energy per coulomb that a test charge placed there adds to the system: \(V = U/q\), measured in volts (\(1\ \text{V} = 1\ \text{J/C}\)). The source charges set \(V\); a charge \(q\) placed there just multiplies it, \(U = qV\).</p>
+  <p>Field and potential are two descriptions of the same thing, and each can be found from the other:</p>
+  \[\begin{aligned}
+\Delta V &= V_B - V_A = -\int_A^B \vec E\cdot d\vec r \\
+E_x &= -\frac{\partial V}{\partial x}
+\end{aligned}\]
+  <p class="note">(\(\partial\) means "differentiate with respect to \(x\) only"; when \(V\) depends on \(x\) alone it is the ordinary \(dV/dx\). See Example 4.)</p>
+  <p>Because \(V\) is a scalar, finding it is usually <em>easier</em> than finding \(\vec E\): no components, no cancellation by direction, only signed numbers added up. There are three routes, and choosing the right one is most of the work.</p>
+  <div class="callout key">
+    <p><strong>Route 1. You know where the charges are.</strong> Add up \(kq/r\): a sum for point charges, \(V = \int k\,dq/r\) for continuous charge. Examples 1 and 2.</p>
+    <p><strong>Route 2. You know \(\vec E\)</strong> (usually from Gauss's law). Integrate \(\Delta V = -\int\vec E\cdot d\vec r\), starting from a point where you know \(V\). Example 3.</p>
+    <p><strong>Route 3. You know \(V\) as a function of position.</strong> Differentiate: \(E_x = -\partial V/\partial x\). No integral. Example 4.</p>
+  </div>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Point charges, or charged spheres with the point outside them</td><td>Route 1 as a sum: \(V = \sum kq_i/r_i\). Signed numbers, <strong>no components, no angles</strong>. Contrast the field, where you must add vectors by components.</td></tr>
+    <tr><td>Ring or arc of any angle, point at its center; ring, point on its axis</td><td>Route 1, but <strong>no calculus</strong>: every piece is the same distance away, so the integral is just \(\int dq = Q\). Center: \(V = kQ/R\). Axis: \(V = kQ/\sqrt{x^2+R^2}\). See the box below.</td></tr>
+    <tr><td>Finite rod (on its axis or off it), disk on its axis, any nonuniform \(\lambda(x)\)</td><td>Route 1 as an integral: \(V = \int k\,dq/r\). One integral, no components: skip step 4 of the <a href="integrals.html#recipe">recipe</a>, and in step 5 write \(dV = k\,dq/r\) instead of a field component. Examples 1 and 2.</td></tr>
+    <tr><td>Sphere, spherical shell, or thick shell (uniform or \(\rho(r)\)), point <em>inside</em> the charge or between layers</td><td>Route 2. Find \(E\) in every region with Gauss's law (for \(\rho(r)\), \(Q_{\text{enc}}\) is itself an integral: <a href="integrals.html#gauss">Start Here, section 7</a>), then walk in from infinity with \(\Delta V = -\int\vec E\cdot d\vec r\), one region at a time. Example 3. (Outside all of a spherical distribution, \(V = kQ_{\text{total}}/r\) directly.)</td></tr>
+    <tr><td>Infinite line, long cylinder, infinite sheet</td><td>Route 2, but infinity cannot be the reference: integrate between two finite points. Line: \(V(r) - V(r_0) = -2k\lambda\ln(r/r_0)\).</td></tr>
+    <tr><td>Uniform field (between large parallel plates)</td><td>\(\Delta V = -E\,d\) for a displacement \(d\) along \(\vec E\); \(\Delta V = 0\) perpendicular to \(\vec E\). The field is constant, so no integral.</td></tr>
+    <tr><td>Given a graph of \(E_x\) versus \(x\)</td><td>\(V(x_2) - V(x_1) = -\)(signed area under the curve from \(x_1\) to \(x_2\)), with area below the axis counted as negative. This is the integral done geometrically.</td></tr>
+    <tr><td>Given \(V(x)\), \(V(x, y)\), or \(V(r)\) as a formula</td><td>Route 3: <strong>differentiate, do not integrate</strong>. \(E_x = -\partial V/\partial x\), \(E_y = -\partial V/\partial y\), \(E_r = -dV/dr\). Example 4.</td></tr>
+    <tr><td>Given a graph of \(V\) versus \(x\)</td><td>\(E_x = -(\text{slope})\). Steepest part, strongest field. Flat part: \(E_x = 0\), even if \(V\) itself is not zero there.</td></tr>
+    <tr><td>Given a map of equipotential lines</td><td>\(\vec E\) is perpendicular to the lines and points from higher to lower \(V\), with \(E \approx |\Delta V|/(\text{spacing})\). Closer lines mean a stronger field.</td></tr>
+    <tr><td>You know \(V\) only along one line (for example, on an axis)</td><td>You can get only the field component along that line. That is the whole field only if symmetry makes the other components zero, as on a symmetry axis (Example 1, step 9).</td></tr>
+  </table>
+  <div class="callout key">
+    <p><strong>Why a ring or arc at its center is easy for \(V\) but not for \(\vec E\).</strong> Every piece of an arc is the same distance \(R\) from its center. For the potential, each piece adds \(k\,dq/R\), a plain positive number with no direction, so the pieces simply add up: \(V = \dfrac{k}{R}\displaystyle\int dq = \dfrac{kQ}{R}\). That holds for a full ring, a semicircle, or a thin sliver: only \(Q\) and \(R\) matter.</p>
+    <p>For the field, each piece adds a <em>vector</em> \(k\,dq/R^2\) pointing away from that piece, and pieces at different angles point different ways. You have to keep one component, write it with \(\sin\theta\), and integrate over \(\theta\) (<a href="topic-8-4.html#ex2">8.4, Example 2</a>). A full ring even gives \(\vec E = 0\) at its center while \(V = kQ/R \ne 0\) there.</p>
+  </div>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Definition</td><td>\(V = \dfrac{U}{q}\), so \(\Delta U = q\,\Delta V\)</td></tr>
+    <tr><td>Point charges (zero at infinity)</td><td>\(V = \displaystyle\sum\frac{kq_i}{r_i}\)</td></tr>
+    <tr><td>Continuous charge (zero at infinity)</td><td>\(V = \displaystyle\int\frac{k\,dq}{r}\), with \(dq = \lambda\,dx\), \(\sigma\,dA\), or \(\rho\,d\mathcal{V}\) (\(d\mathcal{V}\) is a volume element such as \(4\pi r^2\,dr\), not the potential \(dV\))</td></tr>
+    <tr><td>Potential from field</td><td>\(V_B - V_A = -\displaystyle\int_A^B\vec E\cdot d\vec r\); uniform field: \(\Delta V = -E\,d\)</td></tr>
+    <tr><td>Field from potential</td><td>\(E_x = -\dfrac{\partial V}{\partial x}\), \(E_y = -\dfrac{\partial V}{\partial y}\); spherical symmetry: \(E_r = -\dfrac{dV}{dr}\)</td></tr>
+    <tr><td>Ring or arc, at its center <span class="note">(derive)</span></td><td>\(V = \dfrac{kQ}{R}\)</td></tr>
+    <tr><td>Ring, on its axis <span class="note">(derive)</span></td><td>\(V = \dfrac{kQ}{\sqrt{x^2+R^2}}\)</td></tr>
+    <tr><td>Uniform rod, on its axis, distance \(a\) from the near end <span class="note">(derive)</span></td><td>\(V = \dfrac{kQ}{L}\ln\!\left(\dfrac{a+L}{a}\right)\)</td></tr>
+    <tr><td>Uniform disk, on its axis <span class="note">(derive)</span></td><td>\(V = \dfrac{\sigma}{2\varepsilon_0}\left(\sqrt{x^2+R^2} - x\right)\)</td></tr>
+    <tr><td>Uniform solid sphere, inside <span class="note">(derive)</span></td><td>\(V = \dfrac{kQ\left(3R^2 - r^2\right)}{2R^3}\)</td></tr>
+    <tr><td>Infinite line, relative to \(r_0\) <span class="note">(derive)</span></td><td>\(V(r) - V(r_0) = -2k\lambda\ln\!\left(\dfrac{r}{r_0}\right)\)</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Rod, point on its own axis</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A thin rod of length \(L\) carries charge \(+Q\) uniformly. Point P is on the line of the rod, a distance \(a\) beyond its left end. (a) Find the potential at P (\(V = 0\) at infinity). (b) Evaluate it for \(Q = 8.0\ \text{nC}\), \(L = 0.40\ \text{m}\), \(a = 0.10\ \text{m}\), and compare with treating the rod as a point charge at its center. (c) Use your result to find the field at P.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 104" width="320" role="img" aria-label="Rod from 0 to L on the x-axis, point P at x equals minus a, a piece dx at position x a distance x plus a from P.">
+        <line x1="10" y1="50" x2="310" y2="50" stroke="currentColor" stroke-width="1"/>
+        <line x1="120" y1="50" x2="290" y2="50" stroke="currentColor" stroke-width="6" opacity="0.4"/>
+        <line x1="200" y1="50" x2="212" y2="50" stroke="currentColor" stroke-width="8"/>
+        <line x1="50" y1="84" x2="206" y2="84" stroke="currentColor" stroke-width="1"/><line x1="50" y1="80" x2="50" y2="88" stroke="currentColor" stroke-width="1"/><line x1="206" y1="80" x2="206" y2="88" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13"><circle cx="50" cy="50" r="4"/><text x="44" y="38">P</text><text x="38" y="72">&#8722;a</text><text x="116" y="72">0</text><text x="284" y="72">L</text><text x="196" y="38">dq</text><text x="202" y="72">x</text><text x="98" y="100">r = x + a</text></g>
+      </svg>
+      <figcaption>The same setup as <a href="topic-8-4.html#ex1">8.4, Example 1</a>, so you can compare the field and potential integrals side by side.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide: Route 1, as an integral.</span><p>Different pieces of the rod are at different distances from P, so no single \(r\) works and you need \(\int k\,dq/r\). But potential is a scalar: there is no symmetry or component step. It is the <a href="integrals.html#recipe">recipe</a> with step 4 skipped, and in step 5 you write \(dV = k\,dq/r\) instead of a field component.</p></li>
+      <li><span class="step-title">Coordinates.</span><p>Origin at the rod's left end, rod from \(x = 0\) to \(x = L\), so P is at \(x = -a\).</p></li>
+      <li><span class="step-title">The piece.</span><p>A segment \(dx\) at position \(x\), with \(dq = \lambda\,dx\) and \(\lambda = Q/L\).</p></li>
+      <li><span class="step-title">The distance.</span><p>From the piece at \(x\) to P at \(-a\): \(r = x + a\). Test it on the ends: the left end (\(x = 0\)) is \(a\) away, the right end is \(a + L\) away. Both correct.</p></li>
+      <li><span class="step-title">One piece's potential.</span><p>\(dV = \dfrac{k\,dq}{r} = \dfrac{k\lambda\,dx}{x+a}\). There is no direction to keep track of: every piece is positive, so every piece adds a positive amount.</p></li>
+      <li><span class="step-title">Limits.</span><p>The charge runs from \(x = 0\) to \(x = L\).</p></li>
+      <li><span class="step-title">Integrate.</span><p>\(\dfrac{1}{x+a}\) integrates to a logarithm (substitute \(u = x + a\), \(du = dx\)):</p>
+        \[\begin{aligned}
+V &= k\lambda\int_0^L\frac{dx}{x+a} \\
+&= k\lambda\Big[\ln(x+a)\Big]_0^L \\
+&= k\lambda\big(\ln(a+L) - \ln a\big) \\
+&= \frac{kQ}{L}\ln\!\left(\frac{a+L}{a}\right)
+\end{aligned}\]
+        <p>Compare the field integral in 8.4: there the denominator was \((x+a)^2\) and the result was a power. One fewer power of distance turns the answer into a log.</p></li>
+      <li><span class="step-title">(b) Numbers, and the point-charge shortcut.</span><p>\(\dfrac{kQ}{L} = \dfrac{(9.0\times10^9)(8.0\times10^{-9})}{0.40} = 180\ \text{V}\) and \(\ln\dfrac{0.50}{0.10} = \ln 5 = 1.61\), so \(V = 290\ \text{V}\).</p>
+        <p>A point charge at the rod's center, \(0.30\ \text{m}\) from P, would give \(\dfrac{kQ}{0.30} = 240\ \text{V}\): about 17% too small. The near half of the rod counts for more than the far half, because \(1/r\) is bigger up close.</p></li>
+      <li><span class="step-title">(c) The field, by Route 3.</span><p>As \(a\) increases, P moves away from the rod, so the field component pointing away from the rod is \(E = -dV/da\):</p>
+        \[\begin{aligned}
+E &= -\frac{d}{da}\left[\frac{kQ}{L}\big(\ln(a+L) - \ln a\big)\right] \\
+&= -\frac{kQ}{L}\left(\frac{1}{a+L} - \frac1a\right) \\
+&= \frac{kQ}{a(a+L)}
+\end{aligned}\]
+        <p>Positive, so it points away from the rod: exactly the 8.4 answer, with no vector integral. This is allowed here because P is on the rod's axis, a symmetry line, where the sideways components are zero. For a point off the axis (like <a href="../practice/unit-9.html#u9-12">practice Problem 12</a>), \(V\) along one line cannot give you the sideways component.</p></li>
+      <li><span class="step-title">Check.</span><p><strong>Far away</strong> (\(a \gg L\)): \(\ln(1 + L/a) \approx L/a\), so \(V \to \dfrac{kQ}{L}\cdot\dfrac{L}{a} = \dfrac{kQ}{a}\), a point charge. <strong>Units:</strong> \(kQ/L\) has the form \(k\times\)charge/length, like \(kQ/r\): volts. The log is a pure number. Good.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Disk, built from rings</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A thin disk of radius \(R\) has uniform surface charge density \(+\sigma\). Find the potential at a point P on its axis, a distance \(x\) from the center (\(V = 0\) at infinity). Check the result far away and for a very large disk, then use it to find the field.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 150" width="320" role="img" aria-label="Disk of radius R seen at an angle, with a thin ring of radius r highlighted. Point P is on the axis a distance x from the center; the distance from the ring to P is the square root of x squared plus r squared.">
+        <ellipse cx="80" cy="75" rx="20" ry="62" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+        <ellipse cx="80" cy="75" rx="12" ry="37" fill="none" stroke="currentColor" stroke-width="3.5"/>
+        <line x1="80" y1="75" x2="310" y2="75" stroke="currentColor" stroke-width="1"/>
+        <line x1="80" y1="75" x2="80" y2="38" stroke="currentColor" stroke-width="1"/>
+        <line x1="80" y1="75" x2="80" y2="137" stroke="currentColor" stroke-width="1" stroke-dasharray="2 2"/>
+        <line x1="80" y1="38" x2="265" y2="75" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13"><circle cx="265" cy="75" r="4"/><text x="261" y="65">P</text><text x="72" y="62">r</text><text x="96" y="126">R</text><text x="178" y="92">x</text><text x="150" y="46">√(x² + r²)</text><text x="40" y="18">σ</text></g>
+      </svg>
+      <figcaption>A thin ring of radius \(r\) and width \(dr\). Every point on that ring is the same distance from P.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide: Route 1, with a smart piece.</span><p>Parts of the disk are at many different distances from P, so you need \(\int k\,dq/r\). Point-sized pieces would need a double integral. Instead, cut the disk into thin <strong>rings</strong>: every point on one ring is the same distance from P, and you already know a ring's potential on its axis. That makes it a single integral (see the <a href="integrals.html#dq">\(dq\) menu</a>).</p></li>
+      <li><span class="step-title">The piece.</span><p>A ring of radius \(r\) and width \(dr\). Its area is (circumference) \(\times\) (width) \(= 2\pi r\,dr\), so \(dq = \sigma\,2\pi r\,dr\).</p></li>
+      <li><span class="step-title">The ring's potential.</span><p>Every point of the ring is \(\sqrt{x^2+r^2}\) from P, so</p>
+        \[dV = \frac{k\,dq}{\sqrt{x^2+r^2}} = \frac{2\pi k\sigma\,r\,dr}{\sqrt{x^2+r^2}}\]
+        <p>Here \(x\) is a constant (P does not move) and \(r\) is the variable.</p></li>
+      <li><span class="step-title">Limits.</span><p>The rings run from the center, \(r = 0\), to the edge, \(r = R\).</p></li>
+      <li><span class="step-title">Integrate.</span><p>The \(r\) on top signals the substitution \(u = x^2 + r^2\), \(du = 2r\,dr\), which gives \(\displaystyle\int\frac{r\,dr}{\sqrt{x^2+r^2}} = \sqrt{x^2+r^2}\) (<a href="integrals.html#evaluate">evaluation table</a>):</p>
+        \[\begin{aligned}
+V &= 2\pi k\sigma\int_0^R\frac{r\,dr}{\sqrt{x^2+r^2}} \\
+&= 2\pi k\sigma\Big[\sqrt{x^2+r^2}\Big]_0^R \\
+&= 2\pi k\sigma\left(\sqrt{x^2+R^2} - x\right)
+\end{aligned}\]
+        <p>The lower limit gave \(\sqrt{x^2} = x\) (for \(x \gt 0\)). Since \(2\pi k = \dfrac{1}{2\varepsilon_0}\): \(V = \dfrac{\sigma}{2\varepsilon_0}\left(\sqrt{x^2+R^2} - x\right)\).</p></li>
+      <li><span class="step-title">Check far away (\(x \gg R\)).</span><p>Write \(\sqrt{x^2+R^2} = x\sqrt{1 + R^2/x^2} \approx x\left(1 + \dfrac{R^2}{2x^2}\right) = x + \dfrac{R^2}{2x}\). Then</p>
+        \[V \approx 2\pi k\sigma\cdot\frac{R^2}{2x} = \frac{k(\sigma\pi R^2)}{x} = \frac{kQ}{x}\]
+        <p>a point charge. Good.</p></li>
+      <li><span class="step-title">Check a huge disk (\(R \gg x\)).</span><p>Now \(\sqrt{x^2+R^2} \approx R\), so \(V \approx 2\pi k\sigma(R - x)\). Two lessons. The constant \(2\pi k\sigma R\) grows without limit as \(R \to \infty\): that is why an infinite sheet cannot have \(V = 0\) at infinity. But the part that changes with \(x\) is \(-2\pi k\sigma x = -\dfrac{\sigma}{2\varepsilon_0}x\), a potential falling in a straight line: exactly \(\Delta V = -Ed\) for the sheet's uniform field \(E = \sigma/2\varepsilon_0\).</p></li>
+      <li><span class="step-title">Recover the field by Route 3.</span><p>P is on the symmetry axis, so the field is entirely along the axis and</p>
+        \[\begin{aligned}
+E_x &= -\frac{dV}{dx} \\
+&= -2\pi k\sigma\left(\frac{x}{\sqrt{x^2+R^2}} - 1\right) \\
+&= \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{x}{\sqrt{x^2+R^2}}\right)
+\end{aligned}\]
+        <p>the answer of <a href="topic-8-4.html#ex4">8.4, Example 4</a>. The field integral needed the ring's field and its \(x/r\) component factor; the potential integral needed only distances.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Thick spherical shell, region by region</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A thick spherical shell made of insulating material has inner radius \(R\) and outer radius \(2R\). Charge \(+Q\) is spread uniformly through the material; the hollow center (\(r \lt R\)) contains no charge. Find \(V(r)\) in all three regions, with \(V = 0\) at infinity.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 200 200" width="200" role="img" aria-label="Cross-section of a thick insulating shell: material from radius R to radius 2R carries charge plus Q; the hollow center has no charge.">
+        <circle cx="100" cy="100" r="84" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/>
+        <circle cx="100" cy="100" r="42" style="fill: var(--bg)" stroke="currentColor"/>
+        <line x1="100" y1="100" x2="142" y2="100" stroke="currentColor" stroke-width="1"/>
+        <line x1="100" y1="100" x2="40.6" y2="40.6" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13"><circle cx="100" cy="100" r="2.5"/><text x="116" y="94">R</text><text x="57" y="49">2R</text><text x="80" y="128">hollow</text><text x="130" y="150">+Q</text></g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide: Route 2.</span><p>The charge fills a volume. Route 1 can work if you cut it into thin spherical shells, but you then need each shell's potential, which is different at points inside and outside that shell (the center is the easy case; see the fourth check in step 8). Route 2 is more direct: the charge is spherically symmetric, so Gauss's law gives \(E\) easily in every region. Get \(E\) first, then integrate it. This is the method of <a href="integrals.html#potential">Start Here, section 8</a>, and the one AP problems expect.</p></li>
+      <li><span class="step-title">Find \(E\) in each region with Gauss's law.</span><p>A concentric Gaussian sphere of radius \(r\) gives \(E\,(4\pi r^2) = Q_{\text{enc}}/\varepsilon_0\), so \(E = kQ_{\text{enc}}/r^2\), pointing outward.</p>
+        <p><strong>Outside</strong> (\(r \ge 2R\)): all the charge is enclosed, \(E = \dfrac{kQ}{r^2}\).</p>
+        <p><strong>In the material</strong> (\(R \le r \le 2R\)): the material's volume is \(\tfrac43\pi\left[(2R)^3 - R^3\right] = \tfrac43\pi(7R^3)\), and the part inside radius \(r\) is \(\tfrac43\pi(r^3 - R^3)\). The density is uniform, so the enclosed fraction is the volume fraction:</p>
+        \[\begin{aligned}
+Q_{\text{enc}} &= Q\,\frac{r^3 - R^3}{7R^3} \\
+E &= \frac{kQ\left(r^3 - R^3\right)}{7R^3\,r^2}
+\end{aligned}\]
+        <p><strong>In the hollow</strong> (\(r \le R\)): nothing is enclosed, \(E = 0\).</p></li>
+      <li><span class="step-title">Plan the walk.</span><p>Start where you know \(V\): at infinity, \(V = 0\). Walk inward through the outside region to \(r = 2R\), then through the material to \(r = R\), then into the hollow. The value you reach at each boundary is the starting value for the next region. \(V\) has no jumps at the boundaries (the field is finite), so the pieces must join up.</p></li>
+      <li><span class="step-title">Get the sign logic straight before integrating.</span><p>The rule is \(V(\text{end}) = V(\text{start}) - \displaystyle\int_{\text{start}}^{\text{end}}E\,dr'\), with \(r'\) as the running radius. Walking inward, each \(dr'\) is negative and \(E\) points outward, so \(-E\,dr'\) is positive, or zero where \(E = 0\): <strong>walking against the field, \(V\) never decreases, and it rises wherever \(E \ne 0\)</strong>. Use that to check every result.</p>
+        <p>The easy way to write it: swapping the limits flips the sign, so for an inward walk \(V(\text{inner}) = V(\text{outer}) + \displaystyle\int_{\text{inner}}^{\text{outer}}E\,dr'\). A positive field integrated from smaller to larger \(r'\) gives a positive number, which you add. This is the same start \(\to\) end integral as in <a href="topic-9-1.html#ex1">9.1, Example 1</a>, rewritten; the swap is legal only because the minus sign flips with it. If unsure, keep start \(\to\) end and the minus sign.</p></li>
+      <li><span class="step-title">Region 1, outside (\(r \ge 2R\)).</span>
+        \[\begin{aligned}
+V(r) &= 0 + \int_r^\infty\frac{kQ}{r'^2}\,dr' \\
+&= kQ\left[-\frac{1}{r'}\right]_r^\infty \\
+&= \frac{kQ}{r}
+\end{aligned}\]
+        <p>Outside a spherical distribution, the potential is that of a point charge. At the outer surface: \(V(2R) = \dfrac{kQ}{2R}\).</p></li>
+      <li><span class="step-title">Region 2, in the material (\(R \le r \le 2R\)).</span><p>Start from \(V(2R)\) and walk in to a general radius \(r\). Split the field's fraction first, \(\dfrac{r'^3 - R^3}{r'^2} = r' - \dfrac{R^3}{r'^2}\), so each term is a power rule:</p>
+        \[\begin{aligned}
+V(r) &= \frac{kQ}{2R} \\
+&\quad + \frac{kQ}{7R^3}\int_r^{2R}\left(r' - \frac{R^3}{r'^2}\right)dr'
+\end{aligned}\]
+        \[\begin{aligned}
+&\int_r^{2R}\left(r' - \frac{R^3}{r'^2}\right)dr' \\
+&\quad= \left[\frac{r'^2}{2} + \frac{R^3}{r'}\right]_r^{2R} \\
+&\quad= \left(2R^2 + \frac{R^2}{2}\right) - \left(\frac{r^2}{2} + \frac{R^3}{r}\right) \\
+&\quad= \frac{5R^2}{2} - \frac{r^2}{2} - \frac{R^3}{r}
+\end{aligned}\]
+        <p>Multiply out, writing \(\tfrac{kQ}{7R^3}\) as \(\tfrac{kQ}{14R^3}\cdot 2\):</p>
+        \[\begin{aligned}
+V(r) &= \frac{kQ}{2R} \\
+&\quad + \frac{kQ}{14R^3}\left(5R^2 - r^2 - \frac{2R^3}{r}\right)
+\end{aligned}\]
+        <p>Now add \(\tfrac{kQ}{2R} = \tfrac{kQ}{14R^3}\cdot 7R^2\) inside the bracket:</p>
+        \[V(r) = \frac{kQ}{14R^3}\left(12R^2 - r^2 - \frac{2R^3}{r}\right)\]
+        <p>Test the ends. At \(r = 2R\): \(\tfrac{kQ}{14R^3}(12 - 4 - 1)R^2 = \tfrac{kQ}{2R}\), matching region 1. At the inner surface \(r = R\): \(V(R) = \tfrac{kQ}{14R^3}(12 - 1 - 2)R^2 = \dfrac{9kQ}{14R}\).</p></li>
+      <li><span class="step-title">Region 3, the hollow (\(r \le R\)).</span><p>\(E = 0\), so the integral adds nothing: \(V(r) = V(R) = \dfrac{9kQ}{14R}\) everywhere in the hollow. <strong>Zero field means constant potential, not zero potential.</strong> No work is done moving a charge around inside the hollow, but the hollow still sits \(9kQ/14R\) above infinity.</p></li>
+      <li><span class="step-title">Check four ways.</span><p><strong>Sign:</strong> \(V\) never decreased walking inward: \(0.50\,kQ/R\) at the outer surface, \(0.64\,kQ/R\) at the inner surface, then constant where \(E = 0\).</p>
+        <p><strong>Differentiate back:</strong> \(-\dfrac{dV}{dr} = -\dfrac{kQ}{14R^3}\left(-2r + \dfrac{2R^3}{r^2}\right) = \dfrac{kQ}{7R^3}\left(r - \dfrac{R^3}{r^2}\right)\), which is the region-2 field. Good.</p>
+        <p><strong>Compare:</strong> \(9/14 \approx 0.64\) lies between a thin shell of radius \(2R\) (\(kQ/2R\), 0.50) and the center of a solid sphere of radius \(2R\) (\(3kQ/4R\), 0.75). Sensible: this charge sits closer to the center than a thin shell at \(2R\), but farther out on average than the charge of a solid sphere, which reaches all the way in to \(r = 0\).</p>
+        <p><strong>Route 1 at the center:</strong> cut the material into thin shells, \(dq = \rho\,4\pi r'^2\,dr'\) with \(\rho = \dfrac{Q}{\tfrac43\pi(7R^3)} = \dfrac{3Q}{28\pi R^3}\). Every piece of a shell is exactly \(r'\) from the center, so</p>
+        \[\begin{aligned}
+V(0) &= \int_R^{2R}\frac{k\rho\,4\pi r'^2\,dr'}{r'} \\
+&= 4\pi k\rho\int_R^{2R}r'\,dr' \\
+&= 4\pi k\rho\cdot\frac{3R^2}{2} \\
+&= \frac{9kQ}{14R}
+\end{aligned}\]
+        <p>The same number by a completely different route.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 320 148" width="320" role="img" aria-label="Two graphs. Left: E is zero for r less than R, rises through the material to a peak of kQ over 4 R squared at 2R, then falls as 1 over r squared. Right: V is constant at 9kQ over 14R for r less than R, decreases through the material to kQ over 2R at 2R, and falls as 1 over r outside.">
+        <line x1="44" y1="128" x2="141.6" y2="128" stroke="currentColor" stroke-width="1"/><polygon points="147.6,128 141.6,131 141.6,125" fill="currentColor"/>
+        <line x1="44" y1="128" x2="44" y2="30" stroke="currentColor" stroke-width="1"/><polygon points="44,24 47,30 41,30" fill="currentColor"/>
+        <line x1="70" y1="128" x2="70" y2="36" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"/>
+        <line x1="96" y1="128" x2="96" y2="36" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"/>
+        <line x1="44" y1="40" x2="96" y2="40" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
+        <polyline points="44,128 45,128 46.1,128 47.1,128 48.2,128 49.2,128 50.2,128 51.3,128 52.3,128 53.4,128 54.4,128 55.4,128 56.5,128 57.5,128 58.6,128 59.6,128 60.6,128 61.7,128 62.7,128 63.8,128 64.8,128 65.8,128 66.9,128 67.9,128 69,128 70,128 70,128 71,122.2 72.1,116.8 73.1,111.8 74.2,107 75.2,102.6 76.2,98.3 77.3,94.3 78.3,90.5 79.4,86.8 80.4,83.3 81.4,79.8 82.5,76.5 83.5,73.3 84.6,70.2 85.6,67.2 86.6,64.2 87.7,61.3 88.7,58.5 89.8,55.7 90.8,53 91.8,50.3 92.9,47.7 93.9,45.1 95,42.5 96,40 96,40 97,43.4 98.1,46.6 99.1,49.7 100.2,52.6 101.2,55.3 102.2,57.8 103.3,60.3 104.3,62.6 105.4,64.8 106.4,66.9 107.4,68.9 108.5,70.8 109.5,72.6 110.6,74.3 111.6,75.9 112.6,77.5 113.7,79 114.7,80.4 115.8,81.8 116.8,83.1 117.8,84.4 118.9,85.6 119.9,86.7 121,87.8 122,88.9 123,89.9 124.1,90.9 125.1,91.8 126.2,92.7 127.2,93.6 128.2,94.5 129.3,95.3 130.3,96.1 131.4,96.8 132.4,97.6 133.4,98.3 134.5,98.9 135.5,99.6 136.6,100.2 137.6,100.8" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="11"><text x="66" y="142">R</text><text x="88" y="142">2R</text><text x="139.6" y="142">r</text><text x="50" y="32">E</text><text x="40" y="44" text-anchor="end">kQ/4R²</text></g>
+        <line x1="212" y1="128" x2="309.6" y2="128" stroke="currentColor" stroke-width="1"/><polygon points="315.6,128 309.6,131 309.6,125" fill="currentColor"/>
+        <line x1="212" y1="128" x2="212" y2="30" stroke="currentColor" stroke-width="1"/><polygon points="212,24 215,30 209,30" fill="currentColor"/>
+        <line x1="238" y1="128" x2="238" y2="36" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"/>
+        <line x1="264" y1="128" x2="264" y2="36" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity="0.6"/>
+        <line x1="212" y1="59.6" x2="264" y2="59.6" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2"/>
+        <polyline points="212,40 213,40 214.1,40 215.1,40 216.2,40 217.2,40 218.2,40 219.3,40 220.3,40 221.4,40 222.4,40 223.4,40 224.5,40 225.5,40 226.6,40 227.6,40 228.6,40 229.7,40 230.7,40 231.8,40 232.8,40 233.8,40 234.9,40 235.9,40 237,40 238,40 238,40 239,40 240.1,40.2 241.1,40.4 242.2,40.7 243.2,41 244.2,41.5 245.3,42 246.3,42.5 247.4,43.1 248.4,43.8 249.4,44.5 250.5,45.3 251.5,46.1 252.6,47 253.6,47.9 254.6,48.9 255.7,49.9 256.7,51 257.8,52.1 258.8,53.2 259.8,54.4 260.9,55.6 261.9,56.9 263,58.2 264,59.6 264,59.6 265,60.9 266.1,62.2 267.1,63.4 268.2,64.6 269.2,65.8 270.2,66.9 271.3,68 272.3,69 273.4,70 274.4,71 275.4,71.9 276.5,72.8 277.5,73.7 278.6,74.5 279.6,75.4 280.6,76.1 281.7,76.9 282.7,77.7 283.8,78.4 284.8,79.1 285.8,79.8 286.9,80.5 287.9,81.1 289,81.8 290,82.4 291,83 292.1,83.6 293.1,84.1 294.2,84.7 295.2,85.2 296.2,85.8 297.3,86.3 298.3,86.8 299.4,87.3 300.4,87.7 301.4,88.2 302.5,88.7 303.5,89.1 304.6,89.5 305.6,90" fill="none" stroke="currentColor" stroke-width="2"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="11"><text x="234" y="142">R</text><text x="256" y="142">2R</text><text x="307.6" y="142">r</text><text x="218" y="32">V</text><text x="208" y="44" text-anchor="end">9kQ/14R</text><text x="208" y="63.6" text-anchor="end">kQ/2R</text></g>
+      </svg>
+          <figcaption>Left: \(E(r)\). Right: \(V(r)\). Where \(E = 0\), \(V\) is flat; where \(E\) is large, \(V\) is steep.</figcaption>
+        </figure></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Field from a potential function</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> In a certain region the potential is \(V(x, y) = A\left(3x^2y - y^3\right)\), with \(A = 2.0\ \text{V/m}^3\) and \(x\), \(y\) in meters. (a) Find \(E_x\) and \(E_y\) at P \(= (1.0\ \text{m}, 2.0\ \text{m})\), and the magnitude and direction of \(\vec E\). (b) What force acts on an electron at P? (c) In which directions can the electron be moved a short distance from P with no work done?</p>
+    <ol class="steps">
+      <li><span class="step-title">Decide: Route 3.</span><p>You already have \(V\) as a function of position, so there is <strong>no integral</strong>. Each field component is one derivative.</p></li>
+      <li><span class="step-title">Know what a partial derivative means.</span><p>\(\partial V/\partial x\) is the ordinary derivative with respect to \(x\) while \(y\) is held constant (treat \(y\) like a number). It answers: "how fast does \(V\) change if I step in the \(x\) direction only?" Likewise for \(\partial V/\partial y\) with \(x\) held constant.</p></li>
+      <li><span class="step-title">Find \(E_x\).</span><p>Holding \(y\) fixed, \(3x^2y\) differentiates to \(6xy\) and \(-y^3\) (no \(x\) in it) differentiates to 0. So \(\dfrac{\partial V}{\partial x} = 6Axy\) and</p>
+        \[\begin{aligned}
+E_x &= -6Axy \\
+&= -6(2.0)(1.0)(2.0) \\
+&= -24\ \text{V/m}
+\end{aligned}\]</li>
+      <li><span class="step-title">Find \(E_y\).</span><p>Holding \(x\) fixed, \(3x^2y\) differentiates to \(3x^2\) and \(-y^3\) to \(-3y^2\). So \(\dfrac{\partial V}{\partial y} = A(3x^2 - 3y^2)\) and</p>
+        \[\begin{aligned}
+E_y &= -3A\left(x^2 - y^2\right) \\
+&= -3(2.0)(1.0 - 4.0) \\
+&= +18\ \text{V/m}
+\end{aligned}\]</li>
+      <li><span class="step-title">Combine.</span><p>\(E = \sqrt{24^2 + 18^2} = 30\ \text{V/m}\). The field points toward \(-x\) and \(+y\), at \(\tan^{-1}(18/24) = 37^\circ\) above the \(-x\) direction.</p></li>
+      <li><span class="step-title">Sanity check: the value of \(V\) does not matter, its slope does.</span><p>At P, \(V = 2.0(6.0 - 8.0) = -4.0\ \text{V}\). That negative number tells you nothing about \(\vec E\). Check the direction instead: a small step \(ds\) along \(\vec E\), in direction \((-0.8, 0.6)\), changes \(V\) by \(\dfrac{\partial V}{\partial x}dx + \dfrac{\partial V}{\partial y}dy = (24)(-0.8\,ds) + (-18)(0.6\,ds) = -30\,ds\). The potential falls along \(\vec E\) at \(30\ \text{V/m}\), as it should.</p></li>
+      <li><span class="step-title">(b) Force on the electron.</span><p>\(\vec F = q\vec E\) with \(q = -e\): \(F_x = (-1.6\times10^{-19})(-24) = +3.8\times10^{-18}\ \text{N}\) and \(F_y = (-1.6\times10^{-19})(18) = -2.9\times10^{-18}\ \text{N}\). Magnitude \(4.8\times10^{-18}\ \text{N}\), pointing opposite to \(\vec E\) (toward \(+x\) and \(-y\)).</p></li>
+      <li><span class="step-title">(c) No-work directions.</span><p>No work means no change in \(V\): moving along an equipotential, which is perpendicular to \(\vec E\). \(\vec E\) is along \((-24, 18)\), proportional to \((-4, 3)\), so the perpendicular directions are \((3, 4)\) and \((-3, -4)\): \(53^\circ\) above the \(+x\) axis, or the opposite way. Check: \(\vec E\cdot(3, 4) = (-24)(3) + (18)(4) = 0\), so \(dV = 0\).</p></li>
+    </ol>
+    <p><strong>Exam note:</strong> AP items are usually one-dimensional (\(E_x = -dV/dx\)); here the same rule is applied one coordinate at a time.</p>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Treating potential as a vector.</strong> No components, no \(\cos\theta\), no cancellation by direction. Add \(kq/r\) as signed numbers.</p>
+    <p><strong>Dropping the sign of a negative charge.</strong> In \(\sum kq_i/r_i\), a negative charge makes a negative contribution.</p>
+    <p><strong>"\(V = 0\), so \(E = 0\)" (or the reverse).</strong> Midway between \(+q\) and \(-q\), \(V = 0\) but \(E \ne 0\). Inside a hollow shell, \(E = 0\) but \(V \ne 0\) (Example 3). The field depends on how \(V\) <em>changes</em>.</p>
+    <p><strong>Using \(kQ/r\) inside a charge distribution.</strong> It is valid only outside a spherical distribution. Inside, build \(V\) region by region.</p>
+    <p><strong>Sign errors in \(-\int\vec E\cdot d\vec r\).</strong> Walking against \(\vec E\), \(V\) must go up. If your result goes down, a limit or the minus sign is wrong.</p>
+    <p><strong>Using \(r\) as the integration variable when \(r\) is also a limit.</strong> Write \(r'\) inside the integral.</p>
+    <p><strong>\(V = 0\) at infinity for an infinite line or sheet.</strong> It gives infinity. Use two finite points.</p>
+    <p><strong>Forgetting the minus sign in \(E_x = -\partial V/\partial x\).</strong> The field points toward <em>lower</em> potential.</p>
+    <p><strong>\(dq = \sigma\,dr\) for a disk.</strong> A ring's area is \(2\pi r\,dr\), so \(dq = \sigma\,2\pi r\,dr\).</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>Two concentric rings lie in the same plane: radius \(R\) with charge \(+Q\) and radius \(2R\) with charge \(-Q\), both uniform. What are \(V\) and \(E\) at their common center?</summary>
+    <p>\(V = \dfrac{kQ}{R} + \dfrac{k(-Q)}{2R} = \dfrac{kQ}{2R}\), with no integral since every piece of each ring is at that ring's radius. \(E = 0\): each full ring gives zero field at its own center by symmetry.</p>
+  </details>
+  <details class="check">
+    <summary>A uniform rod of length \(L\) has charge density \(\lambda\). P is a distance \(y\) from its midpoint, on the perpendicular bisector. Write the integral for \(V\) at P. Why is there no \(y/r\) factor, as there was for the field?</summary>
+    <p>With the rod from \(-L/2\) to \(L/2\): \(V = \displaystyle\int_{-L/2}^{L/2}\frac{k\lambda\,dx}{\sqrt{x^2+y^2}} = 2k\lambda\ln\!\left(\frac{L/2 + \sqrt{L^2/4 + y^2}}{y}\right)\). The \(y/r\) factor in the field picks out one component of a vector. Potential has no direction, so there is no component to pick.</p>
+  </details>
+  <details class="check">
+    <summary>Along the x-axis, \(V = 0\) at \(x = 0\), rises in a straight line to \(12\ \text{V}\) at \(x = 4.0\ \text{cm}\), and stays at \(12\ \text{V}\) beyond that. Find \(E_x\) in each region.</summary>
+    <p>For \(0 \lt x \lt 4.0\ \text{cm}\): \(E_x = -\text{slope} = -\dfrac{12\ \text{V}}{0.040\ \text{m}} = -300\ \text{V/m}\) (pointing toward \(-x\), toward lower potential). Beyond \(4.0\ \text{cm}\): \(E_x = 0\), even though \(V = 12\ \text{V}\) there.</p>
+  </details>
+  <details class="check">
+    <summary>In Example 3, find \(V\) at \(r = 1.5R\) by walking in from the outer surface.</summary>
+    <p>Start at \(V(2R) = kQ/2R\) and add the region-2 field integrated from \(1.5R\) to \(2R\): \(V(1.5R) = \dfrac{kQ}{2R} + \dfrac{kQ}{7R^3}\left[\dfrac{r'^2}{2} + \dfrac{R^3}{r'}\right]_{1.5R}^{2R} = \dfrac{kQ}{2R} + \dfrac{kQ}{7R^3}\cdot\dfrac{17R^2}{24} = \dfrac{101}{168}\,\dfrac{kQ}{R} \approx 0.60\,\dfrac{kQ}{R}\). It lies between \(0.50\) (outer surface) and \(0.64\) (inner surface), as it must. Putting \(r = 1.5R\) into the region-2 formula gives the same value.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-9.html#u9-02">Unit 9, Problem 2</a>: a point where \(V = 0\) between two charges but \(\vec E \ne 0\) (Level 1)</li>
+    <li><a href="../practice/unit-9.html#u9-04">Unit 9, Problem 4</a>: reading field strength and direction from equipotential spacing (Level 2)</li>
+    <li><a href="../practice/unit-9.html#u9-06">Unit 9, Problem 6</a>: ring versus semicircle, potential and field at the center (Level 2)</li>
+    <li><a href="../practice/unit-9.html#u9-09">Unit 9, Problem 9</a>: field and force from \(V(x) = \alpha x^2 - \beta x^3\) (Level 3)</li>
+    <li><a href="../practice/unit-9.html#u9-10">Unit 9, Problem 10</a>: where the field on a ring's axis is strongest, from \(-dV/dx\) (Level 3)</li>
+    <li><a href="../practice/unit-9.html#u9-11">Unit 9, Problem 11</a>: insulating sphere inside a charged conducting shell, \(V\) region by region (Level 4)</li>
+    <li><a href="../practice/unit-9.html#u9-12">Unit 9, Problem 12</a>: potential above the end of a rod by integration (Level 4)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-9-1.html">Previous: 9.1 Electric Potential Energy</a>
+    <a href="topic-9-3.html">Next: 9.3 Conservation of Electric Energy</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

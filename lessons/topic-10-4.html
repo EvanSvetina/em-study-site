@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.4 Dielectrics | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on dielectrics in capacitors: polarization and bound charge, fixed charge versus fixed voltage, partial filling in series or parallel, and the two different integrals for a dielectric constant that varies across the gap or across the plates.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 10 / Topic 10.4</p>
+  <h1>10.4 Dielectrics</h1>
+  <p class="lede">What an insulator between the plates does to a capacitor, and why. The key skills are deciding whether the charge or the voltage is fixed, deciding whether a partial filling acts in series or in parallel, and, when the dielectric constant changes with position, choosing the right integral. There are two different integrals, depending on which direction the dielectric constant changes.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Bound charge in a filled capacitor</a></li>
+      <li><a href="#ex2">Example 2: Partial filling, series and parallel together</a></li>
+      <li><a href="#ex3">Example 3: \(\kappa\) that varies across the gap</a></li>
+      <li><a href="#ex4">Example 4: \(\kappa\) that varies across the plates</a></li>
+      <li><a href="#ex5">Example 5: Inserting a slab, battery on or off</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>A dielectric is an insulator. Its charges cannot flow, but they can shift a little. In an electric field, each molecule's positive and negative charge are pulled slightly apart, or molecules that are already polar rotate to line up with the field. The material is <strong>polarized</strong>.</p>
+  <p>Deep inside a uniform material, the shifted charges still cancel each other. At the two faces they do not: a thin layer of negative charge appears on the face next to the positive plate, and positive charge on the face next to the negative plate. This is <strong>bound charge</strong>. It belongs to the dielectric's molecules and cannot move onto the plates. The charge on the plates is called <strong>free charge</strong>.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 320 140" width="320" role="img" aria-label="Parallel plates with a dielectric slab between them. Free positive charge on the top plate faces a layer of negative bound charge on the slab's top surface; free negative charge on the bottom plate faces positive bound charge on the slab's bottom surface. Molecules inside are stretched into dipoles.">
+    <line x1="20" y1="22" x2="220" y2="22" stroke="currentColor" stroke-width="4"/>
+    <line x1="20" y1="128" x2="220" y2="128" stroke="currentColor" stroke-width="4"/>
+    <rect x="20" y="44" width="200" height="62" fill="currentColor" fill-opacity="0.15"/>
+    <ellipse cx="40" cy="75" rx="5" ry="9" fill="none" stroke="currentColor"/>
+    <ellipse cx="60" cy="75" rx="5" ry="9" fill="none" stroke="currentColor"/>
+    <ellipse cx="80" cy="75" rx="5" ry="9" fill="none" stroke="currentColor"/>
+    <ellipse cx="100" cy="75" rx="5" ry="9" fill="none" stroke="currentColor"/>
+    <ellipse cx="120" cy="75" rx="5" ry="9" fill="none" stroke="currentColor"/>
+    <ellipse cx="140" cy="75" rx="5" ry="9" fill="none" stroke="currentColor"/>
+    <ellipse cx="160" cy="75" rx="5" ry="9" fill="none" stroke="currentColor"/>
+    <ellipse cx="180" cy="75" rx="5" ry="9" fill="none" stroke="currentColor"/>
+    <ellipse cx="200" cy="75" rx="5" ry="9" fill="none" stroke="currentColor"/>
+    <g fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle">
+    <text x="40" y="38">+</text>
+    <text x="40" y="58">&#8722;</text>
+    <text x="40" y="102">+</text>
+    <text x="40" y="121">&#8722;</text>
+    <text x="60" y="38">+</text>
+    <text x="60" y="58">&#8722;</text>
+    <text x="60" y="102">+</text>
+    <text x="60" y="121">&#8722;</text>
+    <text x="80" y="38">+</text>
+    <text x="80" y="58">&#8722;</text>
+    <text x="80" y="102">+</text>
+    <text x="80" y="121">&#8722;</text>
+    <text x="100" y="38">+</text>
+    <text x="100" y="58">&#8722;</text>
+    <text x="100" y="102">+</text>
+    <text x="100" y="121">&#8722;</text>
+    <text x="120" y="38">+</text>
+    <text x="120" y="58">&#8722;</text>
+    <text x="120" y="102">+</text>
+    <text x="120" y="121">&#8722;</text>
+    <text x="140" y="38">+</text>
+    <text x="140" y="58">&#8722;</text>
+    <text x="140" y="102">+</text>
+    <text x="140" y="121">&#8722;</text>
+    <text x="160" y="38">+</text>
+    <text x="160" y="58">&#8722;</text>
+    <text x="160" y="102">+</text>
+    <text x="160" y="121">&#8722;</text>
+    <text x="180" y="38">+</text>
+    <text x="180" y="58">&#8722;</text>
+    <text x="180" y="102">+</text>
+    <text x="180" y="121">&#8722;</text>
+    <text x="200" y="38">+</text>
+    <text x="200" y="58">&#8722;</text>
+    <text x="200" y="102">+</text>
+    <text x="200" y="121">&#8722;</text>
+    </g>
+    <g fill="currentColor" font-family="sans-serif" font-size="12">
+    <text x="230" y="38">free charge</text>
+    <text x="230" y="58">bound charge</text>
+    <text x="230" y="79">dielectric</text>
+    <text x="230" y="102">bound charge</text>
+    <text x="230" y="121">free charge</text>
+    </g>
+    </svg>
+    <figcaption>Each layer of bound charge faces free charge of the opposite sign, so it cancels part of the free charge's field. In the examples the slab fills the gap; it is drawn thinner only to make room for the labels.</figcaption>
+  </figure>
+  <p>Because the bound charge faces the free charge with the opposite sign, it cancels part of the free charge's field. A material's <strong>dielectric constant</strong> \(\kappa\) says by how much: for the same free charge, the field in the material is smaller by a factor of \(\kappa\):</p>
+  \[E = \frac{E_0}{\kappa} = \frac{\sigma_f}{\kappa\varepsilon_0}\]
+  <p>A smaller field means a smaller \(\Delta V = Ed\) for the same \(Q\), so \(C = Q/\Delta V\) is larger by the same factor: \(C = \kappa C_0\). Vacuum has \(\kappa = 1\) exactly; air is so close to 1 that you treat it as vacuum; plastics and glass are roughly 2 to 10; water is about 80.</p>
+  <div class="callout key">
+    <p>For a slab that fills the gap:</p>
+    <p><strong>Isolated (\(Q\) fixed):</strong> the free charge cannot change. The bound charge cancels part of its field, so \(E\) drops to \(E_0/\kappa\) and \(\Delta V\) drops to \(\Delta V_0/\kappa\).</p>
+    <p><strong>Battery connected (\(\Delta V\) fixed):</strong> \(E = \Delta V/d\) cannot change. The battery pushes extra free charge onto the plates until it exactly makes up for the bound charge: \(Q\) rises to \(\kappa Q_0\), and \(E\) is unchanged.</p>
+  </div>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Uniform dielectric fills the whole gap</td><td>\(C = \kappa C_0\). No integral. Then decide: isolated (\(Q\) fixed) or battery (\(\Delta V\) fixed).</td></tr>
+    <tr><td>Slabs stacked between the plates, each covering the full plate area (boundaries parallel to the plates)</td><td><strong>Series.</strong> Every layer sees the same free charge density \(\sigma_f\) from the plates; their voltages add: \(\dfrac1C = \displaystyle\sum\frac{d_i}{\kappa_i\varepsilon_0A}\). No integral for a few uniform layers.</td></tr>
+    <tr><td>Regions side by side, each spanning the full gap (boundaries perpendicular to the plates)</td><td><strong>Parallel.</strong> Every region has the same \(\Delta V\); their charges add: \(C = \displaystyle\sum\frac{\kappa_i\varepsilon_0A_i}{d}\). No integral.</td></tr>
+    <tr><td>How to tell series from parallel</td><td>Follow field lines from one plate to the other. If <em>every</em> line crosses the same sequence of materials: series. If <em>different</em> lines cross different materials: parallel. For a mix, split into side-by-side columns first, then treat each column as layers in series. Columns first, because a plane at a fixed height is generally not an equipotential across different columns (Example 2).</td></tr>
+    <tr><td>\(\kappa\) changes with distance \(x\) <strong>across the gap</strong> (from one plate toward the other)</td><td><strong>Integral, series form.</strong> Infinitely many thin layers, each seeing the same free charge density \(\sigma_f\) from the plates: \(E(x) = \dfrac{\sigma_f}{\kappa(x)\varepsilon_0}\), \(\Delta V = \displaystyle\int_0^d E(x)\,dx\), then \(C = Q/\Delta V\). See Example 3.</td></tr>
+    <tr><td>\(\kappa\) changes with position \(y\) <strong>across the plate area</strong> (side to side)</td><td><strong>Integral, parallel form.</strong> Infinitely many thin strips, each spanning the whole gap: \(dC = \dfrac{\kappa(y)\varepsilon_0\,(L\,dy)}{d}\), then \(C = \displaystyle\int dC\). See Example 4.</td></tr>
+    <tr><td>Energy change when a slab is inserted</td><td>Slab filling the gap. \(Q\) fixed: \(U = Q^2/2C\), so \(U\) drops by a factor of \(\kappa\). \(\Delta V\) fixed: \(U = \tfrac12C(\Delta V)^2\), so \(U\) rises by a factor of \(\kappa\). See Example 5.</td></tr>
+  </table>
+  <p class="note">The same \(\kappa\) function gives a different integral, and a different answer, depending on its direction. Always ask first: does \(\kappa\) change <em>along</em> the field (across the gap, series) or <em>perpendicular</em> to it (across the plates, parallel)?</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Gap filled with \(\kappa\)</td><td>\(C = \kappa C_0 = \dfrac{\kappa\varepsilon_0A}{d}\)</td></tr>
+    <tr><td>Field in the dielectric, free charge density \(\sigma_f\)</td><td>\(E = \dfrac{\sigma_f}{\kappa\varepsilon_0}\)</td></tr>
+    <tr><td>Bound surface charge density <span class="note">(derive)</span></td><td>\(\sigma_b = \sigma_f\left(1 - \dfrac1\kappa\right)\)</td></tr>
+    <tr><td>Isolated (\(Q\) fixed), gap filled</td><td>\(\Delta V \to \Delta V_0/\kappa\), \(E \to E_0/\kappa\), \(U \to U_0/\kappa\)</td></tr>
+    <tr><td>Battery (\(\Delta V\) fixed), gap filled</td><td>\(Q \to \kappa Q_0\), \(E\) unchanged, \(U \to \kappa U_0\)</td></tr>
+    <tr><td>Layers stacked across the gap (series) <span class="note">(derive)</span></td><td>\(\dfrac1C = \displaystyle\sum\frac{d_i}{\kappa_i\varepsilon_0A}\)</td></tr>
+    <tr><td>Regions side by side (parallel) <span class="note">(derive)</span></td><td>\(C = \displaystyle\sum\frac{\kappa_i\varepsilon_0A_i}{d}\)</td></tr>
+    <tr><td>\(\kappa(x)\) across the gap <span class="note">(derive)</span></td><td>\(\dfrac1C = \dfrac{1}{\varepsilon_0A}\displaystyle\int_0^d\frac{dx}{\kappa(x)}\)</td></tr>
+    <tr><td>\(\kappa(y)\) across plates of depth \(L\), width \(W\) <span class="note">(derive)</span></td><td>\(C = \dfrac{\varepsilon_0L}{d}\displaystyle\int_0^W\kappa(y)\,dy\)</td></tr>
+    <tr><td>Energy density in a dielectric <span class="note">(derive)</span></td><td>\(u_E = \tfrac12\kappa\varepsilon_0E^2\)</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Bound charge in a filled capacitor</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> An isolated parallel-plate capacitor has plate area \(0.020\ \text{m}^2\), separation \(2.0\ \text{mm}\), and charges \(\pm4.0\ \text{nC}\). A slab with \(\kappa = 2.5\) is slid in, filling the gap. Find the field and the potential difference before and after, the capacitance after, and the bound charge on each face of the slab.</p>
+    <ol class="steps">
+      <li><span class="step-title">What is fixed.</span><p>Isolated, so the free charge stays \(4.0\ \text{nC}\): \(\sigma_f = \dfrac{Q}{A} = \dfrac{4.0\times10^{-9}}{0.020} = 2.0\times10^{-7}\ \text{C/m}^2\).</p></li>
+      <li><span class="step-title">Before.</span><p>\(E_0 = \dfrac{\sigma_f}{\varepsilon_0} = \dfrac{2.0\times10^{-7}}{8.85\times10^{-12}} = 2.26\times10^4\ \text{V/m}\), and \(\Delta V_0 = E_0d = (2.26\times10^4)(2.0\times10^{-3}) = 45.2\ \text{V}\).</p></li>
+      <li><span class="step-title">After: field and potential difference.</span><p>Same free charge, so the field drops by a factor of \(\kappa\): \(E = \dfrac{2.26\times10^4}{2.5} = 9.04\times10^3\ \text{V/m}\), and \(\Delta V = Ed = 18.1\ \text{V}\) (which is \(45.2/2.5\)).</p></li>
+      <li><span class="step-title">Capacitance.</span><p>\(C_0 = \dfrac{\varepsilon_0A}{d} = 88.5\ \text{pF}\), so \(C = \kappa C_0 = 221\ \text{pF}\). Check: \(Q/\Delta V = (4.0\ \text{nC})/(18.1\ \text{V}) = 221\ \text{pF}\).</p></li>
+      <li><span class="step-title">Derive the bound charge.</span><p>Use a Gaussian pillbox with one face inside the positive plate's metal (\(E = 0\)) and the other inside the dielectric. It encloses \(+\sigma_fA_p\) on the plate and \(-\sigma_bA_p\) on the slab's face, and flux leaves only through the face in the dielectric: \(EA_p = (\sigma_f - \sigma_b)A_p/\varepsilon_0\), so \(E = (\sigma_f - \sigma_b)/\varepsilon_0\). (Equivalently, all four sheets, \(\pm\sigma_f\) and \(\mp\sigma_b\), act like a vacuum capacitor with density \(\sigma_f - \sigma_b\); compare <a href="topic-10-3.html#ex1">10.3, Example 1</a>.) Set that equal to \(\sigma_f/\kappa\varepsilon_0\):</p>
+        \[\sigma_f - \sigma_b = \frac{\sigma_f}{\kappa} \quad\Longrightarrow\quad \sigma_b = \sigma_f\left(1 - \frac1\kappa\right)\]</li>
+      <li><span class="step-title">Numbers.</span><p>\(\sigma_b = (2.0\times10^{-7})(1 - 0.40) = 1.2\times10^{-7}\ \text{C/m}^2\), so the bound charge is \(\sigma_bA = 2.4\ \text{nC}\): \(-2.4\ \text{nC}\) on the face next to the positive plate and \(+2.4\ \text{nC}\) on the face next to the negative plate. The field "sees" a net \(4.0 - 2.4 = 1.6\ \text{nC}\), which is \(4.0/2.5\). Consistent.</p></li>
+      <li><span class="step-title">Check the limits.</span><p>\(\kappa = 1\) (vacuum): \(\sigma_b = 0\), no polarization. \(\kappa \to \infty\): \(\sigma_b \to \sigma_f\) and \(E \to 0\), exactly like a metal slab in the gap (<a href="../practice/unit-10.html#u10-06">Practice Problem 6</a>). The bound charge can approach the free charge but never exceed it.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Partial filling, series and parallel together</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A parallel-plate capacitor has plate area \(A\), separation \(d\), and air capacitance \(C_0 = \varepsilon_0A/d\). The left half of the plate area is filled completely, plate to plate, with \(\kappa = 6\). In the right half, a slab with \(\kappa = 2\) fills the bottom half of the gap, and the rest is air. The plates are much wider than \(d\). Find \(C\) in terms of \(C_0\). Ignore edge effects at the boundaries between regions.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 140" width="320" role="img" aria-label="Parallel-plate capacitor: the left half of the area is filled top to bottom with kappa equals 6; in the right half, the bottom half of the gap holds kappa equals 2 and the top half is air.">
+      <rect x="60" y="27" width="100" height="86" fill="currentColor" fill-opacity="0.35"/>
+      <rect x="160" y="70" width="100" height="43" fill="currentColor" fill-opacity="0.15"/>
+      <line x1="160" y1="27" x2="160" y2="113" stroke="currentColor" stroke-dasharray="3 3"/>
+      <line x1="60" y1="25" x2="260" y2="25" stroke="currentColor" stroke-width="3"/>
+      <line x1="60" y1="115" x2="260" y2="115" stroke="currentColor" stroke-width="3"/>
+      <line x1="280" y1="25" x2="280" y2="115" stroke="currentColor"/>
+      <line x1="275" y1="25" x2="285" y2="25" stroke="currentColor"/>
+      <line x1="275" y1="115" x2="285" y2="115" stroke="currentColor"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="13" text-anchor="middle">
+      <text x="110" y="74">κ = 6</text>
+      <text x="210" y="96">κ = 2</text>
+      <text x="210" y="52">air</text>
+      <text x="110" y="133" font-size="12">area A/2</text>
+      <text x="210" y="133" font-size="12">area A/2</text>
+      <text x="292" y="74">d</text>
+      </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide the structure by following field lines.</span><p>Field lines run straight from the top plate to the bottom plate. A line on the left crosses only \(\kappa = 6\). A line on the right crosses air and then \(\kappa = 2\). Different lines cross different materials, so the left and right columns are in <strong>parallel</strong>. Within the right column, every line crosses the same two layers, so those layers are in <strong>series</strong>.</p></li>
+      <li><span class="step-title">Left column.</span><p>Area \(A/2\), full gap \(d\), \(\kappa = 6\): \(C_L = \dfrac{6\varepsilon_0(A/2)}{d} = 3C_0\).</p></li>
+      <li><span class="step-title">Right column: two layers.</span><p>Each layer has area \(A/2\) and thickness \(d/2\). Air layer: \(C_{\text{air}} = \dfrac{\varepsilon_0(A/2)}{d/2} = C_0\). Dielectric layer: \(C_\kappa = 2C_0\).</p></li>
+      <li><span class="step-title">Combine the layers in series.</span><p>Each layer sees the same free charge density \(\sigma_f\) from that part of the plates, and their voltages add up to the plates' \(\Delta V\). That is series:</p>
+        \[\begin{aligned}
+\frac{1}{C_R} &= \frac{1}{C_0} + \frac{1}{2C_0} = \frac{3}{2C_0} \\
+C_R &= \tfrac23C_0
+\end{aligned}\]</li>
+      <li><span class="step-title">Combine the columns in parallel.</span><p>Both columns sit between the same two plates, so they share the same \(\Delta V\), and their charges add:</p>
+        \[\begin{aligned}
+C &= C_L + C_R \\
+&= 3C_0 + \tfrac23C_0 \\
+&= \tfrac{11}{3}C_0 \approx 3.7\,C_0
+\end{aligned}\]</li>
+      <li><span class="step-title">Why columns first, not layers first.</span><p>Layers-first assumes the half-height plane is one equipotential across the whole width. It is not: measured from the bottom plate, it sits at \(\tfrac12\Delta V\) in the left column but at \(\tfrac13\Delta V\) in the right column (the air layer carries \(\tfrac23\) of the voltage). Columns-first is wrong only within about \(d\) of the column boundary. That strip is what "ignore edge effects" discards, so for plates much wider than \(d\) the answer is very close to \(\tfrac{11}{3}C_0\) (the exact value is slightly larger).</p></li>
+      <li><span class="step-title">Check with bounds.</span><p>All air would give \(C_0\); all \(\kappa = 6\) would give \(6C_0\). The answer is in between. Also look at the right column alone: all air would be \(\tfrac12C_0\), and adding the \(\kappa = 2\) layer raised it only to \(\tfrac23C_0\). In series, the remaining air layer limits what the dielectric can do.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: \(\kappa\) that varies across the gap</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A parallel-plate capacitor (area \(A\), separation \(d\)) holds free charge \(+Q\) on the bottom plate and \(-Q\) on the top plate. The gap is filled with a material whose dielectric constant increases with distance \(x\) from the bottom plate: \(\kappa(x) = 1 + 2x/d\), so \(\kappa\) runs from 1 to 3. Find \(E(x)\), \(\Delta V\), and \(C\). Compare with a uniform filling of \(\kappa = 2\), the average value.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 152" width="320" role="img" aria-label="Capacitor gap shaded in horizontal layers that darken from the bottom plate, where kappa is 1, to the top plate, where kappa is 3. One thin layer of thickness dx is outlined.">
+      <rect x="70" y="117.4" width="180" height="10.6" fill="currentColor" fill-opacity="0.07"/>
+      <rect x="70" y="106.8" width="180" height="10.6" fill="currentColor" fill-opacity="0.11"/>
+      <rect x="70" y="96.2" width="180" height="10.6" fill="currentColor" fill-opacity="0.15"/>
+      <rect x="70" y="85.6" width="180" height="10.6" fill="currentColor" fill-opacity="0.19"/>
+      <rect x="70" y="75" width="180" height="10.6" fill="currentColor" fill-opacity="0.23"/>
+      <rect x="70" y="64.4" width="180" height="10.6" fill="currentColor" fill-opacity="0.27"/>
+      <rect x="70" y="53.8" width="180" height="10.6" fill="currentColor" fill-opacity="0.31"/>
+      <rect x="70" y="43.2" width="180" height="10.6" fill="currentColor" fill-opacity="0.35"/>
+      <rect x="70" y="32.6" width="180" height="10.6" fill="currentColor" fill-opacity="0.39"/>
+      <rect x="70" y="22" width="180" height="10.6" fill="currentColor" fill-opacity="0.43"/>
+      <rect x="70" y="65.7" width="180" height="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="70" y1="20" x2="250" y2="20" stroke="currentColor" stroke-width="3"/>
+      <line x1="70" y1="130" x2="250" y2="130" stroke="currentColor" stroke-width="3"/>
+      <line x1="30" y1="130" x2="30" y2="29" stroke="currentColor" stroke-width="1"/><polygon points="30,22 33.5,29 26.5,29" fill="currentColor"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+      <text x="18" y="79" text-anchor="middle">x</text>
+      <text x="40" y="134">0</text>
+      <text x="40" y="28">d</text>
+      <text x="258" y="34" font-size="12">κ = 3</text>
+      <text x="258" y="73.7" font-size="12">dx</text>
+      <text x="258" y="124" font-size="12">κ = 1</text>
+      <text x="160" y="147" text-anchor="middle">+Q</text>
+      <text x="160" y="14" text-anchor="middle">&#8722;Q</text>
+      </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Which way does \(\kappa\) change?</span><p>Along \(x\), perpendicular to the plates: the same direction as the field. So the slices of constant \(\kappa\) are thin <strong>layers parallel to the plates</strong>, stacked from one plate to the other. Stacked layers are in series, so this is the series-form integral.</p></li>
+      <li><span class="step-title">The piece.</span><p>One layer, from \(x\) to \(x + dx\). It is so thin that \(\kappa\) is constant across it, equal to \(\kappa(x)\).</p></li>
+      <li><span class="step-title">The field in that layer.</span><p>By symmetry, every plane of constant \(x\) is an equipotential, so you could slip an uncharged, infinitely thin metal foil into every boundary between layers without changing anything. Then each layer is its own small capacitor whose "plates" carry \(\pm Q\): every layer sees \(\sigma_f = Q/A\). For a layer with dielectric constant \(\kappa(x)\):</p>
+        \[E(x) = \frac{\sigma_f}{\kappa(x)\varepsilon_0} = \frac{Q}{\varepsilon_0A\,(1 + 2x/d)}\]
+        <p>The field is strongest at the bottom plate (\(Q/\varepsilon_0A\) at \(x = 0\)) and three times weaker at the top. It changes across the gap, so \(\Delta V = E\cdot d\) does not work.</p></li>
+      <li><span class="step-title">Where is the bound charge?</span><p>Each thin layer has bound charge \(\sigma_f(1 - 1/\kappa)\) on its faces, but neighboring layers have different \(\kappa\), so their face charges do not cancel. This material has bound charge spread through its volume (\(-\tfrac23Q\) in total), \(+\tfrac23Q\) on its top face, and none on the bottom face, where \(\kappa = 1\). You never need to calculate it: \(E(x) = \sigma_f/\kappa(x)\varepsilon_0\) already includes all of it and is exact.</p></li>
+      <li><span class="step-title">The voltage across one layer.</span><p>Within the thin layer the field is uniform, so the layer's share of the potential difference is \(E(x)\,dx\). The total \(\Delta V\) adds up all the layers' shares.</p></li>
+      <li><span class="step-title">Limits and integral.</span><p>From the bottom plate (\(x = 0\)) to the top plate (\(x = d\)), along the field:</p>
+        \[\Delta V = \int_0^d \frac{Q\,dx}{\varepsilon_0A\,(1 + 2x/d)}\]
+        <p>Substitute \(u = 1 + 2x/d\). Then \(du = (2/d)\,dx\), so \(dx = (d/2)\,du\), and the limits become \(u = 1\) to \(u = 3\):</p>
+        \[\Delta V = \frac{Q}{\varepsilon_0A}\cdot\frac d2\int_1^3\frac{du}{u} = \frac{Qd}{2\varepsilon_0A}\ln 3\]</li>
+      <li><span class="step-title">Divide.</span>
+        \[C = \frac{Q}{\Delta V} = \frac{2}{\ln 3}\cdot\frac{\varepsilon_0A}{d} \approx 1.82\,C_0\]</li>
+      <li><span class="step-title">Compare with uniform \(\kappa = 2\).</span><p>A uniform \(\kappa = 2\) gives \(2C_0\), more than \(1.82C_0\). In series, \(1/C\) adds up \(\int dx/\kappa\), so the low-\(\kappa\) layers, where the field is strongest, carry most of the voltage. The bottom half of the gap alone carries \(\ln 2/\ln 3 \approx 63\%\) of \(\Delta V\). The effective \(\kappa\) is a <em>harmonic</em> average, which is never larger than the ordinary average.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: \(\kappa\) that varies across the plates</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> The same material, turned 90 degrees. A parallel-plate capacitor has rectangular plates of width \(W\) and depth \(L\) (so \(A = WL\)) and separation \(d\). Now \(\kappa\) changes across the width: \(\kappa(y) = 1 + 2y/W\), where \(y\) is measured from the left edge. Each vertical strip has the same \(\kappa\) all the way from plate to plate. Find \(C\), and find where the free charge is concentrated.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 158" width="320" role="img" aria-label="Capacitor seen from the side with vertical strips that darken from the left edge, where kappa is 1, to the right edge, where kappa is 3. One thin strip of width dy spans the whole gap d.">
+      <rect x="50" y="32" width="20" height="86" fill="currentColor" fill-opacity="0.07"/>
+      <rect x="70" y="32" width="20" height="86" fill="currentColor" fill-opacity="0.11"/>
+      <rect x="90" y="32" width="20" height="86" fill="currentColor" fill-opacity="0.15"/>
+      <rect x="110" y="32" width="20" height="86" fill="currentColor" fill-opacity="0.19"/>
+      <rect x="130" y="32" width="20" height="86" fill="currentColor" fill-opacity="0.23"/>
+      <rect x="150" y="32" width="20" height="86" fill="currentColor" fill-opacity="0.27"/>
+      <rect x="170" y="32" width="20" height="86" fill="currentColor" fill-opacity="0.31"/>
+      <rect x="190" y="32" width="20" height="86" fill="currentColor" fill-opacity="0.35"/>
+      <rect x="210" y="32" width="20" height="86" fill="currentColor" fill-opacity="0.39"/>
+      <rect x="230" y="32" width="20" height="86" fill="currentColor" fill-opacity="0.43"/>
+      <rect x="170" y="32" width="8" height="86" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="50" y1="30" x2="250" y2="30" stroke="currentColor" stroke-width="3"/>
+      <line x1="50" y1="120" x2="250" y2="120" stroke="currentColor" stroke-width="3"/>
+      <line x1="50" y1="134" x2="261" y2="134" stroke="currentColor" stroke-width="1"/><polygon points="268,134 261,137.5 261,130.5" fill="currentColor"/>
+      <line x1="275" y1="30" x2="275" y2="120" stroke="currentColor"/>
+      <line x1="270" y1="30" x2="280" y2="30" stroke="currentColor"/>
+      <line x1="270" y1="120" x2="280" y2="120" stroke="currentColor"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+      <text x="50" y="22" font-size="12">κ = 1</text>
+      <text x="250" y="22" text-anchor="end" font-size="12">κ = 3</text>
+      <text x="174" y="22" text-anchor="middle" font-size="12">dy</text>
+      <text x="50" y="150" text-anchor="middle">0</text>
+      <text x="250" y="150" text-anchor="middle">W</text>
+      <text x="274" y="138">y</text>
+      <text x="284" y="79">d</text>
+      <text x="42" y="34" text-anchor="end">+Q</text>
+      <text x="42" y="124" text-anchor="end">&#8722;Q</text>
+      </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Which way does \(\kappa\) change?</span><p>Along \(y\), parallel to the plates and perpendicular to the field. So the slices of constant \(\kappa\) are thin <strong>vertical strips</strong>, each spanning the full gap from plate to plate. Side-by-side regions are in parallel, so this is the parallel-form integral.</p></li>
+      <li><span class="step-title">The piece.</span><p>One strip, from \(y\) to \(y + dy\). Its share of the plate area is \(dA = L\,dy\) (depth times width). It spans the whole gap \(d\) and is filled with \(\kappa(y)\).</p></li>
+      <li><span class="step-title">The capacitance of one strip.</span><p>A strip is a skinny parallel-plate capacitor:</p>
+        \[dC = \frac{\kappa(y)\,\varepsilon_0\,dA}{d} = \frac{\kappa(y)\,\varepsilon_0L\,dy}{d}\]</li>
+      <li><span class="step-title">Why you add capacitances, not \(1/C\).</span><p>Every strip touches both plates, so every strip has the same \(\Delta V\). Capacitors with the same \(\Delta V\) are in parallel, and parallel capacitances add. Infinitely many strips: \(C = \int dC\).</p></li>
+      <li><span class="step-title">Limits and integral.</span><p>The strips run from the left edge (\(y = 0\)) to the right edge (\(y = W\)):</p>
+        \[\begin{aligned}
+C &= \frac{\varepsilon_0L}{d}\int_0^W\left(1 + \frac{2y}{W}\right)dy \\
+&= \frac{\varepsilon_0L}{d}\left[y + \frac{y^2}{W}\right]_0^W \\
+&= \frac{\varepsilon_0L}{d}(W + W) \\
+&= \frac{2\varepsilon_0A}{d} \\
+&= 2C_0
+\end{aligned}\]</li>
+      <li><span class="step-title">Field and free charge.</span><p>Every strip has the same \(\Delta V\) across the same \(d\), so \(E = \Delta V/d\) is the <strong>same everywhere</strong> in the gap, the opposite of Example 3. What varies is the free charge: \(\sigma_f(y) = \kappa(y)\varepsilon_0E\), three times larger at the right edge than at the left. The plates are conductors, so free charge slides along them to where the dielectric lets more of it pack in.</p></li>
+      <li><span class="step-title">Compare with Example 3.</span><p>Same material, same range of \(\kappa\), different direction:</p>
+        <table class="formula-table">
+          <tr><th></th><th>\(\kappa\) across the gap (Ex. 3)</th><th>\(\kappa\) across the plates (Ex. 4)</th></tr>
+          <tr><td>Slices</td><td>Thin layers, in series</td><td>Thin strips, in parallel</td></tr>
+          <tr><td>Same in every slice</td><td>Free charge density \(\sigma_f\) seen from the plates</td><td>\(\Delta V\) and \(E\)</td></tr>
+          <tr><td>Varies from slice to slice</td><td>\(E(x) = \sigma_f/\kappa(x)\varepsilon_0\)</td><td>\(\sigma_f(y) = \kappa(y)\varepsilon_0E\)</td></tr>
+          <tr><td>What you integrate</td><td>Voltages: \(\Delta V = \int E\,dx\)</td><td>Capacitances: \(C = \int dC\)</td></tr>
+          <tr><td>Result</td><td>\(\dfrac{2}{\ln 3}C_0 \approx 1.82\,C_0\)</td><td>\(2C_0\)</td></tr>
+        </table>
+        <p>Across the plates, you get the ordinary average of \(\kappa\). Across the gap, you get the harmonic average, which is smaller.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: Inserting a slab, battery on or off</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A \(40\ \text{pF}\) air-filled parallel-plate capacitor is charged to \(50\ \text{V}\). A slab with \(\kappa = 2.5\) is then slid in slowly until it fills the gap. Find the charge, the potential difference, the field (as a fraction of the original), and the stored energy afterward, (a) if the battery stays connected, and (b) if the battery was disconnected before the slab went in. Account for the energy in each case.</p>
+    <ol class="steps">
+      <li><span class="step-title">Starting values (the same for both cases).</span><p>\(Q_0 = C_0\Delta V_0 = (40\ \text{pF})(50\ \text{V}) = 2.0\ \text{nC}\). \(U_0 = \tfrac12C_0(\Delta V_0)^2 = \tfrac12(40\times10^{-12})(50)^2 = 5.0\times10^{-8}\ \text{J} = 50\ \text{nJ}\). New capacitance in both cases: \(C = \kappa C_0 = 100\ \text{pF}\).</p></li>
+      <li><span class="step-title">(a) Battery on: \(\Delta V\) stays \(50\ \text{V}\).</span><p>\(Q = C\Delta V = (100\ \text{pF})(50\ \text{V}) = 5.0\ \text{nC}\). \(E = \Delta V/d\): unchanged (factor 1). \(\Delta V\) is fixed, so use \(U = \tfrac12C(\Delta V)^2 = \tfrac12(100\times10^{-12})(50)^2 = 125\ \text{nJ}\), up by a factor of \(\kappa\).</p></li>
+      <li><span class="step-title">(a) Energy accounting.</span><p>The battery pushed \(\Delta Q = 3.0\ \text{nC}\) through \(50\ \text{V}\): \(W_{\text{battery}} = (3.0\times10^{-9})(50) = 150\ \text{nJ}\). Stored energy rose by only \(75\ \text{nJ}\). Energy conservation, \(W_{\text{battery}} + W_{\text{hand}} = \Delta U\), gives</p>
+        \[W_{\text{hand}} = 75\ \text{nJ} - 150\ \text{nJ} = -75\ \text{nJ}\]
+        <p>Negative: the capacitor pulls the slab in, and the hand holds it back so it does not speed up.</p></li>
+      <li><span class="step-title">(b) Battery off: \(Q\) stays \(2.0\ \text{nC}\).</span><p>\(\Delta V = Q/C = (2.0\ \text{nC})/(100\ \text{pF}) = 20\ \text{V}\). \(E = \Delta V/d\) drops to \(20/50 = 0.40\) of the original (that is, \(1/\kappa\)). \(Q\) is fixed, so use \(U = \dfrac{Q^2}{2C} = \dfrac{(2.0\times10^{-9})^2}{2(100\times10^{-12})} = 20\ \text{nJ}\), down by a factor of \(\kappa\).</p></li>
+      <li><span class="step-title">(b) Energy accounting.</span><p>No battery, so the hand's work is the whole change: \(W_{\text{hand}} = 20 - 50 = -30\ \text{nJ}\). The slab is pulled in here too (<a href="../practice/unit-10.html#u10-10">Practice Problem 10</a> asks for this reasoning).</p></li>
+      <li><span class="step-title">Why "up by a factor of \(\kappa\)" and "down by a factor of \(\kappa\)" are both right.</span><p>With the battery, extra charge (and energy) comes in from the battery. Without it, nothing adds energy and the field gets weaker. The rule that keeps you safe: use the energy form containing the quantity that stayed fixed. Using \(\tfrac12C(\Delta V)^2\) in case (b) with the old \(50\ \text{V}\) would give \(125\ \text{nJ}\), wrong, because \(\Delta V\) dropped to \(20\ \text{V}\).</p></li>
+      <li><span class="step-title">Check with energy density.</span><p>\(u_E = \tfrac12\kappa\varepsilon_0E^2\) over the same volume. (a) \(E\) unchanged, so \(u_E\) rises by a factor of \(\kappa\): \(U = 2.5\times50 = 125\ \text{nJ}\). (b) \(E\) drops by a factor of \(\kappa\), so \(u_E\) changes by \(\kappa/\kappa^2 = 1/\kappa\): \(U = 50/2.5 = 20\ \text{nJ}\). Both agree.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Using \(C = \kappa C_0\) for a partly filled gap.</strong> It holds only when the dielectric fills the entire gap. Otherwise, break the capacitor into series layers or parallel regions.</p>
+    <p><strong>Calling stacked layers "parallel."</strong> Layers stacked one above the other between the plates look parallel to the plates, but they are in <em>series</em>. Use the field-line test, not the word.</p>
+    <p><strong>Averaging \(\kappa\) across the gap.</strong> For \(\kappa(x)\), the capacitance comes from \(\int dx/\kappa\), not from the average \(\kappa\).</p>
+    <p><strong>Saying the field drops with the battery connected (slab filling the gap).</strong> With \(\Delta V\) fixed, \(E = \Delta V/d\) is unchanged; the battery adds free charge instead. With a partial slab, the field in the remaining air actually rises.</p>
+    <p><strong>Leaving out the strip's depth in the parallel integral.</strong> \(dA = L\,dy\), not \(dy\). Check units: \(C\) must come out as \(\varepsilon_0\) times a length.</p>
+    <p><strong>Using \(\sigma_f/\varepsilon_0\) inside the dielectric.</strong> In the material, \(E = \sigma_f/\kappa\varepsilon_0\).</p>
+    <p><strong>Treating bound charge as charge on the plates.</strong> Bound charge stays in the dielectric. The \(Q\) in \(C = Q/\Delta V\) is the free charge on a plate.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>A slab with \(\kappa = 4\) covers the full plate area and fills the bottom half of the gap of an isolated capacitor; the top half is air. What fraction of the plate-to-plate \(\Delta V\) is across the air layer?</summary>
+    <p>The layers are in series, so both see the same \(\sigma_f\) from the plates. \(E_{\text{air}} = \sigma_f/\varepsilon_0\) and \(E_{\text{slab}} = \sigma_f/4\varepsilon_0\), over equal thicknesses. The voltages are in the ratio \(4:1\), so \(\tfrac45 = 80\%\) is across the air.</p>
+  </details>
+  <details class="check">
+    <summary>With the battery connected, the dielectric's bound charge still opposes the field of the free charge. So why does \(E\) not change?</summary>
+    <p>The battery fixes \(\Delta V = Ed\). As the bound charge starts to weaken the field, \(\Delta V\) would drop below the battery's value, so the battery pushes more free charge onto the plates until \(E\) is back to \(\Delta V/d\). The free charge rises by a factor of \(\kappa\), and free minus bound stays at the original \(\sigma_0\).</p>
+  </details>
+  <details class="check">
+    <summary>Write and evaluate the integral for \(C\) if \(\kappa\) varies across the gap as \(\kappa(x) = \kappa_0e^{x/d}\), with \(x\) measured from one plate.</summary>
+    <p>Series form: \(\dfrac1C = \dfrac{1}{\varepsilon_0A}\displaystyle\int_0^d\frac{e^{-x/d}}{\kappa_0}\,dx = \frac{d\,(1 - e^{-1})}{\kappa_0\varepsilon_0A}\). So \(C = \dfrac{\kappa_0\varepsilon_0A}{d\,(1 - 1/e)} \approx 1.58\,\kappa_0C_0\). That is less than the ordinary average of \(\kappa\), which is \((e - 1)\kappa_0 \approx 1.72\,\kappa_0\), as the harmonic-average rule predicts.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-10.html#u10-02">Unit 10, Problem 2</a>: a dielectric inserted with the battery attached; how charge and field change (Level 1)</li>
+    <li><a href="../practice/unit-10.html#u10-08">Unit 10, Problem 8</a>: half full two ways, half the area versus half the gap; parallel versus series (Level 3)</li>
+    <li><a href="../practice/unit-10.html#u10-10">Unit 10, Problem 10</a>: inserting a slab into an isolated capacitor; where the energy goes (Level 3)</li>
+    <li><a href="../practice/unit-10.html#u10-12">Unit 10, Problem 12</a>: a graded dielectric \(\kappa(x) = 1 + x/d\) across the gap, by integration (Level 4)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-10-3.html">Previous: 10.3 Capacitors</a>
+    <a href="../practice/unit-10.html">Next: Practice Unit 10</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

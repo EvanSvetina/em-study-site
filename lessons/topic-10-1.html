@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.1 Electrostatics with Conductors | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on conductors in electrostatic equilibrium: zero field inside, surface charge, equipotentials, cavities, shielding, sharp points, and finding the potential region by region with an integral.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 10 / Topic 10.1</p>
+  <h1>10.1 Electrostatics with Conductors</h1>
+  <p class="lede">What is true about a piece of metal once its charges stop moving, why it is true, and how to use it. Most conductor problems need no integral at all. The one that does is finding the potential through layers of metal and empty gap, which is done here region by region, using the method from <a href="integrals.html#potential">Start Here, section 8</a>.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Charges on every surface of nested conductors</a></li>
+      <li><a href="#ex2">Example 2: Potential everywhere, region by region</a></li>
+      <li><a href="#ex3">Example 3: A charge off-center in a cavity (shielding)</a></li>
+      <li><a href="#ex4">Example 4: Surface field, sparks, and sharp points</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>A conductor is full of charges that are free to move. If there is any electric field inside the metal, those charges feel a force \(q\vec E\) and move. They keep moving until they have arranged themselves so that no free charge feels a force. That final, motionless state is <strong>electrostatic equilibrium</strong>, and in a metal it is reached in far less than a microsecond. Everything in this topic follows from one sentence: <strong>in equilibrium, nothing inside the metal is being pushed.</strong></p>
+  <p>Four facts follow from that sentence. Learn each one together with its reason; free-response questions often ask for the reason.</p>
+  <ol>
+    <li><strong>\(\vec E = 0\) everywhere inside the metal.</strong> If it were not zero, free electrons there would feel a force and move, so the charges would not be in equilibrium. The surface charges arrange themselves so that their field exactly cancels any other field inside the metal.</li>
+    <li><strong>Any excess charge sits on the surfaces.</strong> Draw a Gaussian surface anywhere inside the metal, as close to the surface as you like. \(E = 0\) at every point on it, so the flux is zero, so \(Q_{\text{enc}} = 0\). No net charge can be inside the metal; it must all be on a surface (the outer surface, or the wall of a cavity).</li>
+    <li><strong>The whole conductor is one equipotential.</strong> Between any two points of the metal, take a path that stays in the metal. Then \(\Delta V = -\int \vec E\cdot d\vec r\) is the integral of zero. Every point in the metal, surface included, has the <em>same</em> potential. Same, not zero.</li>
+    <li><strong>Just outside, \(\vec E\) is perpendicular to the surface, with \(E = \sigma/\varepsilon_0\).</strong> A component along the surface would push the surface charges sideways, and they would move. The value \(\sigma/\varepsilon_0\) comes from a Gaussian pillbox (Example 4).</li>
+  </ol>
+  <p>Three consequences you will use constantly:</p>
+  <div class="callout key">
+    <p><strong>Cavities.</strong> A Gaussian surface drawn in the metal around a cavity encloses zero net charge. So the cavity wall carries exactly the opposite of whatever charge is inside the cavity. An empty cavity has no field inside and no charge anywhere on its wall, not just zero net (Gauss's law alone gives only the net; <a href="#check">Check yourself 3</a> gives the rest).</p>
+    <p><strong>Shielding.</strong> Charges outside a closed metal shell do not change the field inside its cavity, and the outside cannot tell where a charge inside the cavity is (Example 3).</p>
+    <p><strong>Sharp points.</strong> Charge density \(\sigma\), and so the field just outside, is largest where the surface curves most sharply outward (points and edges), and smallest in sharp inward dents (Example 4, and the two-sphere model in <a href="topic-10-2.html#ex1">10.2</a>).</p>
+  </div>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Field anywhere inside the metal</td><td><strong>Nothing to calculate:</strong> \(E = 0\). True for any shape, charged or neutral, with or without other charges nearby. No integral.</td></tr>
+    <tr><td>Potential anywhere inside the metal, or in an empty cavity</td><td>It equals the potential of the conductor's surface. Find that one value and you are done. No integral inside the metal.</td></tr>
+    <tr><td>Charge on a cavity wall or on the outer surface</td><td>Gaussian surface inside the metal (it encloses zero net charge), then charge conservation for the conductor. Bookkeeping only, no integral. See Example 1.</td></tr>
+    <tr><td>Field just outside a conductor's surface</td><td>\(E = \sigma/\varepsilon_0\), perpendicular to the surface. No integral (one pillbox). See Example 4.</td></tr>
+    <tr><td>Field between or outside concentric spheres or coaxial cylinders</td><td>Gauss's law. When every charge is centered and nothing is nearby outside, surface charges on concentric shapes are uniform (an off-center charge makes the wall's charge lopsided; Example 3), so \(Q_{\text{enc}}\) is a simple sum of the surface charges inside your Gaussian surface. No integral.</td></tr>
+    <tr><td>Potential of one conducting sphere, or at any point outside all the charge of a spherical arrangement</td><td>\(V = kQ/R\) on and inside the sphere, \(V = kQ_{\text{total}}/r\) outside. No integral now: outside, it is the walk-in from infinity in <a href="integrals.html#potential">Start Here, section 8</a> (\(V(R) = kQ/R\)); inside, \(E = 0\) keeps it flat, like the hollow in <a href="topic-9-2.html#ex3">9.2, Example 3</a>.</td></tr>
+    <tr><td>Potential at a point inside nested spherical conductors</td><td>Two methods that always agree. <strong>Shortcut:</strong> add the potential of each uniform shell of surface charge (\(kq_i/R_i\) if the point is inside that shell, \(kq_i/r\) if outside). <strong>Integral:</strong> \(\Delta V = -\int\vec E\cdot d\vec r\), region by region, inward from infinity. If the problem says "derive," "from the field," or "integrate," use the integral. See Example 2.</td></tr>
+    <tr><td>Potential difference between two conductors of any shape whose field you know</td><td><strong>Integral:</strong> \(\Delta V = -\int\vec E\cdot d\vec r\) across the gaps. Regions of metal contribute exactly zero. Coaxial cylinders always need this: there is no "add up each shell" shortcut, because one long cylinder's potential relative to infinity is infinite.</td></tr>
+    <tr><td>How charge spreads over an irregular conductor</td><td>Qualitative only: \(\sigma\) and \(E\) are largest at the sharpest points. AP does not ask you to calculate it.</td></tr>
+  </table>
+  <p class="note">Plainly: almost every conductor question needs no integral. You need one only when you must turn a known field into a potential (or potential difference) across one or more gaps, and then only the gaps contribute.</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Inside the metal, in equilibrium</td><td>\(\vec E = 0\); \(V = \text{constant} = V_{\text{surface}}\)</td></tr>
+    <tr><td>Just outside the surface <span class="note">(derive)</span></td><td>\(E = \dfrac{\sigma}{\varepsilon_0}\), perpendicular to the surface</td></tr>
+    <tr><td>Cavity wall (Gaussian surface in the metal)</td><td>\(q_{\text{wall}} = -q_{\text{cavity}}\)</td></tr>
+    <tr><td>Outer surface (charge conservation)</td><td>\(q_{\text{outer}} = Q_{\text{conductor}} - q_{\text{wall}} = Q_{\text{conductor}} + q_{\text{cavity}}\)</td></tr>
+    <tr><td>Conducting sphere with total charge \(Q\)</td><td>\(V = \dfrac{kQ}{R}\) for \(r \le R\); \(V = \dfrac{kQ}{r}\) and \(E = \dfrac{kQ}{r^2}\) for \(r \gt R\)</td></tr>
+    <tr><td>Potential from field</td><td>\(V_B - V_A = -\displaystyle\int_A^B \vec E\cdot d\vec r\); a region where \(E = 0\) adds nothing</td></tr>
+    <tr><td>Nested uniform spherical shells of charge \(q_i\), radius \(R_i\) <span class="note">(derive)</span></td><td>\(V(r) = \displaystyle\sum_{R_i \ge r}\frac{kq_i}{R_i} + \sum_{R_i \lt r}\frac{kq_i}{r}\)</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Charges on every surface of nested conductors</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A solid conducting sphere of radius \(a\) carries charge \(+3Q\). It is surrounded by a concentric thick conducting shell with inner radius \(b\) and outer radius \(c\); the shell's net charge is \(-Q\). The two conductors do not touch. Find (a) the charge on each of the three surfaces (\(r = a\), \(r = b\), \(r = c\)) and (b) the electric field in every region.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 210 200" width="210" role="img" aria-label="Solid conducting sphere of radius a with charge plus 3Q, inside a concentric thick conducting shell with inner radius b, outer radius c, and net charge minus Q.">
+      <circle cx="105" cy="100" r="84" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+      <circle cx="105" cy="100" r="56" stroke="currentColor" style="fill: var(--bg)"/>
+      <circle cx="105" cy="100" r="28" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+      <line x1="105" y1="100" x2="105" y2="128" stroke="currentColor"/>
+      <line x1="105" y1="100" x2="52.4" y2="80.8" stroke="currentColor"/>
+      <line x1="105" y1="100" x2="183.9" y2="71.3" stroke="currentColor"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+      <text x="105" y="86" text-anchor="middle">+3Q</text>
+      <text x="110" y="120">a</text>
+      <text x="59.7" y="79" text-anchor="middle">b</text>
+      <text x="174.7" y="69.4" text-anchor="middle">c</text>
+      <text x="105" y="173" text-anchor="middle" font-size="12">net &#8722;Q</text>
+      </g>
+      </svg>
+      <figcaption>Shaded regions are metal. The white region between them is an empty gap.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Start with the inner sphere.</span><p>Its \(+3Q\) is excess charge on a conductor, so it sits on its only surface, \(r = a\). Nothing breaks the spherical symmetry, so it spreads uniformly. Inside the sphere (\(r \lt a\)), \(E = 0\).</p></li>
+      <li><span class="step-title">Draw a Gaussian surface inside the shell's metal.</span><p>Take a sphere of radius \(r\) with \(b \lt r \lt c\). Every point on it is in metal, so \(E = 0\) there, the flux is zero, and \(Q_{\text{enc}} = 0\). It encloses the sphere's \(+3Q\) and the charge on the inner wall, so \(q_b + 3Q = 0\):</p>
+        \[q_b = -3Q\]
+        <p>Why this has to happen: the inner wall must cancel, as seen from the metal, everything inside the cavity. That is how the field in the metal becomes zero.</p></li>
+      <li><span class="step-title">Use charge conservation for the shell.</span><p>The shell's total is fixed at \(-Q\), and it has only two surfaces. So</p>
+        \[q_c = -Q - q_b = -Q - (-3Q) = +2Q\]
+        <p>The outer surface ends up positive even though the shell is negative overall. Electrons moved to the inner wall (attracted by the \(+3Q\)) and left positive charge behind on the outside.</p></li>
+      <li><span class="step-title">Field in the gap, \(a \lt r \lt b\).</span><p>A Gaussian sphere in the gap encloses only the \(+3Q\): \(E(4\pi r^2) = 3Q/\varepsilon_0\), so</p>
+        \[E = \frac{3kQ}{r^2}\ \text{outward}\]
+        <p>The shell's charges are outside this surface, so they add nothing here.</p></li>
+      <li><span class="step-title">Field in the shell's metal and outside.</span><p>In the metal (\(b \lt r \lt c\)), \(E = 0\); we used that in Step 2. Outside (\(r \gt c\)), a Gaussian sphere encloses \(3Q - 3Q + 2Q = 2Q\), so \(E = \dfrac{2kQ}{r^2}\), outward. From outside, the whole object looks like a point charge \(+2Q\) at the center: the total of everything.</p></li>
+      <li><span class="step-title">Check.</span><p>Total charge: \(3Q + (-3Q) + 2Q = 2Q\), which matches \(3Q + (-Q)\). Every Gaussian surface in metal encloses zero: inside the sphere (nothing), and inside the shell (\(3Q - 3Q = 0\)). Both checks pass.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Potential everywhere, region by region</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> For the conductors of Example 1, take \(a = R\), \(b = 2R\), \(c = 3R\), and \(V = 0\) at infinity. Starting from the fields and using \(\Delta V = -\int\vec E\cdot d\vec r\), find the potential of the outer shell, the potential of the inner sphere, and \(V(r)\) in the gap. Then sketch \(V(r)\).</p>
+    <ol class="steps">
+      <li><span class="step-title">Recognize why an integral is needed.</span><p>You know \(E\) in every region (Example 1) and want \(V\). Going from field to potential is always an integral. The field's formula changes at every boundary, so the integral must be split into regions and done one region at a time (<a href="integrals.html#potential">Start Here, section 8</a>).</p></li>
+      <li><span class="step-title">List the field in every region, with direction.</span><p>From Example 1, with radii \(R\), \(2R\), \(3R\), and all nonzero fields pointing outward:</p>
+        <table class="formula-table">
+          <tr><th>Region</th><th>Field \(E(r)\), outward</th></tr>
+          <tr><td>Outside, \(r \gt 3R\)</td><td>\(2kQ/r^2\)</td></tr>
+          <tr><td>Shell metal, \(2R \lt r \lt 3R\)</td><td>\(0\)</td></tr>
+          <tr><td>Gap, \(R \lt r \lt 2R\)</td><td>\(3kQ/r^2\)</td></tr>
+          <tr><td>Sphere metal, \(r \lt R\)</td><td>\(0\)</td></tr>
+        </table></li>
+      <li><span class="step-title">Start where you know \(V\), and set up the walk.</span><p>You know \(V(\infty) = 0\). Walk inward along a radius. Along a radial path, \(\vec E\cdot d\vec r = E\,dr\), where \(E\) is the outward component. The direction of travel is carried by the limits: walking inward, the upper limit is smaller than the lower one. Use \(r'\) as the integration variable, since \(r\) is the endpoint.</p>
+        \[V(r) - V(\infty) = -\int_\infty^{r} E\,dr'\]</li>
+      <li><span class="step-title">Region 1: outside, \(r \ge 3R\).</span>
+        \[\begin{aligned}
+V(r) &= -\int_\infty^{r}\frac{2kQ}{r'^2}\,dr' \\
+&= -\left[-\frac{2kQ}{r'}\right]_\infty^{r} \\
+&= \frac{2kQ}{r}
+\end{aligned}\]
+        <p>At the outer surface, \(V(3R) = \dfrac{2kQ}{3R}\). Sign check: walking inward, against an outward field, \(V\) should rise. It rose from 0 to a positive value.</p></li>
+      <li><span class="step-title">Region 2: through the shell's metal, \(2R \le r \le 3R\).</span>
+        \[V(r) - V(3R) = -\int_{3R}^{r} 0\,dr' = 0\]
+        <p>The potential does not change at all. This is fact 3 (the conductor is an equipotential) showing up as the integral of zero. The whole shell, inner wall included, is at \(V = \dfrac{2kQ}{3R}\). Do not put \(3kQ/r^2\) or \(2kQ/r^2\) here: there is no field in the metal, whatever charge is nearby.</p></li>
+      <li><span class="step-title">Region 3: the gap, \(R \le r \le 2R\).</span><p>Start from the value you just found at the inner wall, \(V(2R) = \dfrac{2kQ}{3R}\), and keep walking inward:</p>
+        \[\begin{aligned}
+V(r) &= V(2R) - \int_{2R}^{r}\frac{3kQ}{r'^2}\,dr' \\
+&= \frac{2kQ}{3R} - \left[-\frac{3kQ}{r'}\right]_{2R}^{r} \\
+&= \frac{2kQ}{3R} + 3kQ\left(\frac1r - \frac{1}{2R}\right)
+\end{aligned}\]
+        <p>Or swap the limits to absorb the minus sign, as in <a href="topic-9-2.html#ex3">9.2, Example 3</a>:</p>
+        \[\begin{aligned}
+V(r) &= V(2R) + \int_r^{2R}\frac{3kQ}{r'^2}\,dr' \\
+&= \frac{2kQ}{3R} + 3kQ\left(\frac1r - \frac{1}{2R}\right)
+\end{aligned}\]
+        <p>Every piece of this integral is positive, so \(V\) rises as you walk inward.</p>
+        <p>Simplified, in the gap and then at the sphere's surface:</p>
+        \[\begin{aligned}
+V(r) &= \frac{3kQ}{r} - \frac{5kQ}{6R} \\
+V(R) &= \frac{3kQ}{R} - \frac{5kQ}{6R} \\
+&= \frac{13kQ}{6R}
+\end{aligned}\]</li>
+      <li><span class="step-title">Region 4: inside the solid sphere, \(r \le R\).</span><p>Again \(E = 0\), so the integral adds nothing. \(V = \dfrac{13kQ}{6R}\) everywhere in the sphere, including its center.</p></li>
+      <li><span class="step-title">Check with superposition (no integral).</span><p>Each surface charge is a uniform spherical shell, and a shell contributes \(kq_i/R_i\) at any point inside it. At the center, all three shells enclose you:</p>
+        \[\begin{aligned}
+V &= \frac{k(3Q)}{R} + \frac{k(-3Q)}{2R} + \frac{k(2Q)}{3R} \\
+&= \frac{(18 - 9 + 4)\,kQ}{6R} \\
+&= \frac{13kQ}{6R}
+\end{aligned}\]
+        <p>Same answer. Use the shortcut to check; use the integral when the problem asks you to work from the field, or when the conductors are not spherical.</p></li>
+      <li><span class="step-title">Sketch and read the graph.</span><p>\(V(r)\) is flat in both pieces of metal and curves like \(1/r\) in the gap and outside. The slope of \(V(r)\) is \(-E\), so the graph is flat exactly where the field is zero.</p></li>
+    </ol>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 185" width="320" role="img" aria-label="Graph of potential V versus r: constant at 13kQ over 6R inside the sphere, falling like 1 over r across the gap from R to 2R, constant at 2kQ over 3R through the shell from 2R to 3R, then falling like 1 over r outside.">
+      <rect x="40" y="15" width="52" height="145" fill="currentColor" fill-opacity="0.1"/>
+      <rect x="144" y="15" width="52" height="145" fill="currentColor" fill-opacity="0.1"/>
+      <line x1="40" y1="160" x2="303" y2="160" stroke="currentColor" stroke-width="1"/><polygon points="310,160 303,163.5 303,156.5" fill="currentColor"/>
+      <line x1="40" y1="160" x2="40" y2="17" stroke="currentColor" stroke-width="1"/><polygon points="40,10 43.5,17 36.5,17" fill="currentColor"/>
+      <polyline points="40,30 92,30 94.6,38.6 97.2,46.4 99.8,53.5 102.4,60 105,66 107.6,71.5 110.2,76.7 112.8,81.4 115.4,85.9 118,90 120.6,93.9 123.2,97.5 125.8,100.9 128.4,104.1 131,107.1 133.6,110 136.2,112.7 138.8,115.3 141.4,117.7 144,120 196,120 201.2,121.3 206.4,122.5 211.6,123.6 216.8,124.7 222,125.7 227.2,126.7 232.4,127.6 237.6,128.4 242.8,129.2 248,130 253.2,130.7 258.4,131.4 263.6,132.1 268.8,132.7 274,133.3 279.2,133.9 284.4,134.5 289.6,135 294.8,135.5 300,136" fill="none" stroke="currentColor" stroke-width="2"/>
+      <line x1="92" y1="160" x2="92" y2="165" stroke="currentColor"/>
+      <line x1="144" y1="160" x2="144" y2="165" stroke="currentColor"/>
+      <line x1="196" y1="160" x2="196" y2="165" stroke="currentColor"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+      <text x="92" y="178" text-anchor="middle">R</text>
+      <text x="144" y="178" text-anchor="middle">2R</text>
+      <text x="196" y="178" text-anchor="middle">3R</text>
+      <text x="300" y="178" text-anchor="middle">r</text>
+      <text x="26" y="22" text-anchor="middle">V</text>
+      <text x="28" y="164" text-anchor="middle">0</text>
+      <text x="66" y="152" text-anchor="middle" font-size="12">metal</text>
+      <text x="170" y="152" text-anchor="middle" font-size="12">metal</text>
+      <text x="46" y="23" font-size="12">13kQ/6R</text>
+      <text x="148" y="113" font-size="12">2kQ/3R</text>
+      <text x="122" y="78" font-size="12">gap</text>
+      </g>
+      </svg>
+      <figcaption>\(V(r)\) for Example 2. Flat through the metal, falling like \(1/r\) where there is field.</figcaption>
+    </figure>
+    <p><strong>Look ahead:</strong> the potential difference between the two conductors is \(\dfrac{13kQ}{6R} - \dfrac{2kQ}{3R} = \dfrac{3kQ}{2R}\). It came only from the gap integral, and it depends only on the \(+3Q\) facing the gap. That idea, \(\Delta V\) proportional to the charge on the conductors, is capacitance (<a href="topic-10-3.html">10.3</a>).</p>
+  </div>
+
+  <h2 id="ex3">Example 3: A charge off-center in a cavity (shielding)</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A <em>neutral</em> thick spherical metal shell (inner radius \(b\), outer radius \(c\)) has a point charge \(+q\) in its cavity, placed off-center. (a) What charge is on the cavity wall and on the outer surface, and how is each spread out? (b) What is the field outside, a distance \(r\) from the shell's center? (c) The charge is moved to a different spot in the cavity. What changes outside? (d) Instead, a large charge is brought near the outside of the shell. What changes inside the cavity?</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 315 190" width="315" role="img" aria-label="Thick neutral spherical metal shell with a point charge plus q off-center in its cavity. Negative induced charge on the cavity wall is crowded on the side nearest the charge; positive charge on the outer surface is spread evenly.">
+      <circle cx="100" cy="95" r="80" fill="currentColor" fill-opacity="0.15" stroke="currentColor"/>
+      <circle cx="100" cy="95" r="50" stroke="currentColor" style="fill: var(--bg)"/>
+      <circle cx="113.9" cy="87" r="4" fill="currentColor"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle">
+      <text x="142.7" y="93.5">&#8722;</text>
+      <text x="140.3" y="84.1">&#8722;</text>
+      <text x="136.3" y="75.9">&#8722;</text>
+      <text x="130.5" y="68.7">&#8722;</text>
+      <text x="122.4" y="62.3">&#8722;</text>
+      <text x="110.3" y="57.3">&#8722;</text>
+      <text x="91.2" y="56.9">&#8722;</text>
+      <text x="63.7" y="76">&#8722;</text>
+      <text x="71.1" y="130.8">&#8722;</text>
+      <text x="118.1" y="138">&#8722;</text>
+      <text x="137.3" y="120.4">&#8722;</text>
+      <text x="142.5" y="105.3">&#8722;</text>
+      <text x="184" y="76.5">+</text>
+      <text x="161.5" y="37.5">+</text>
+      <text x="122.5" y="15">+</text>
+      <text x="77.5" y="15">+</text>
+      <text x="38.5" y="37.5">+</text>
+      <text x="16" y="76.5">+</text>
+      <text x="16" y="121.5">+</text>
+      <text x="38.5" y="160.5">+</text>
+      <text x="77.5" y="183">+</text>
+      <text x="122.5" y="183">+</text>
+      <text x="161.5" y="160.5">+</text>
+      <text x="184" y="121.5">+</text>
+      </g>
+      <g fill="currentColor" font-family="sans-serif" font-size="12">
+      <text x="105.9" y="91" text-anchor="end" font-size="13">+q</text>
+      <text x="196" y="28">outer surface: +q,</text>
+      <text x="196" y="43">spread evenly</text>
+      <text x="196" y="138">cavity wall: &#8722;q,</text>
+      <text x="196" y="153">crowded near +q</text>
+      </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Totals first: Gaussian surface in the metal.</span><p>As in Example 1, a Gaussian surface inside the metal encloses zero net charge, so the wall carries \(-q\). The shell is neutral, so the outer surface carries \(0 - (-q) = +q\). These totals do not depend on where the charge sits in the cavity.</p></li>
+      <li><span class="step-title">How the wall charge is spread: unevenly.</span><p>The wall's \(-q\) must cancel the field of \(+q\) at <em>every</em> point of the metal, not just on average. The part of the wall nearest the charge feels the strongest pull, so the induced negative charge crowds there and thins out on the far side. AP asks for this only qualitatively.</p></li>
+      <li><span class="step-title">How the outer charge is spread: uniformly.</span><p>In the metal, the \(+q\) and the wall's \(-q\) already cancel each other. (In fact they cancel everywhere outside the cavity: to anything beyond the wall, the pair acts like no charge at all.) So the outer charge must, on its own, make zero field in the metal. A uniform spherical shell of charge makes zero field everywhere inside itself, so spreading out uniformly does the job, and since equilibrium has only one arrangement, that is the one it takes (proving this takes math beyond AP; you are expected to state it). The outer charge "knows" nothing about where \(+q\) is.</p></li>
+      <li><span class="step-title">(b) Field outside.</span><p>A Gaussian sphere of radius \(r \gt c\) encloses \(q - q + q = +q\). The \(+q\) and the wall's \(-q\) make no field out here (Step 3), so the only field outside is that of the uniform outer \(+q\), which is symmetric about the shell's center. Gauss's law then gives</p>
+        \[E = \frac{kq}{r^2}\]
+        <p>It points radially outward from the shell's center, not from the charge's position. An observer outside can tell that \(+q\) is inside, but not where.</p></li>
+      <li><span class="step-title">(c) Moving the charge inside.</span><p>The wall's charge rearranges to follow it, but the wall's total stays \(-q\) and the outer surface stays a uniform \(+q\). Nothing outside changes. The metal hides the <em>position</em> of the inside charge, but not its <em>amount</em>. Grounding the shell hides the amount too (<a href="topic-10-2.html#ex3">10.2, Example 3</a>).</p></li>
+      <li><span class="step-title">(d) A charge outside.</span><p>The outer surface charge rearranges (crowding toward or away from the outside charge) until, together with that outside charge, it makes zero field in the metal. Now compare the cavity field after the outside charge arrives with the field before. Their difference has no source in the cavity (the same \(+q\) is in both), and the wall is an equipotential both times, so the difference of the two potentials has one value all over the wall. By the field-line argument of <a href="#check">Check yourself 3</a>, the difference is zero in the cavity. So the cavity field, and the wall's charge (\(\sigma = \varepsilon_0E\)), are exactly as before. This is a Faraday cage: a closed metal shell blocks outside fields from its interior.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Surface field, sparks, and sharp points</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> (a) Use a Gaussian pillbox to show that the field just outside a conductor is \(\sigma/\varepsilon_0\). (b) Air starts to conduct (sparks) when the field exceeds about \(3.0\times10^6\ \text{V/m}\). What are the largest charge and the largest potential an isolated metal sphere of radius \(10\ \text{cm}\) can hold? (c) Repeat for a sphere of radius \(1.0\ \text{mm}\), and explain what this says about sharp points.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 300 155" width="300" role="img" aria-label="A small Gaussian pillbox straddling the flat surface of a charged conductor. The field is zero in the metal below and perpendicular to the surface above, passing through only the top face.">
+      <rect x="10" y="95" width="280" height="55" fill="currentColor" fill-opacity="0.15"/>
+      <line x1="10" y1="95" x2="290" y2="95" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="120" y="62" width="60" height="62" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+      <line x1="150" y1="62" x2="150" y2="25" stroke="currentColor" stroke-width="1.5"/><polygon points="150,18 153.5,25 146.5,25" fill="currentColor"/>
+      <line x1="60" y1="84" x2="60" y2="47" stroke="currentColor" stroke-width="1.5"/><polygon points="60,40 63.5,47 56.5,47" fill="currentColor"/>
+      <line x1="240" y1="84" x2="240" y2="47" stroke="currentColor" stroke-width="1.5"/><polygon points="240,40 243.5,47 236.5,47" fill="currentColor"/>
+      <g fill="currentColor" font-family="sans-serif" font-size="12" text-anchor="middle">
+      <text x="30" y="91">+</text>
+      <text x="50" y="91">+</text>
+      <text x="70" y="91">+</text>
+      <text x="90" y="91">+</text>
+      <text x="110" y="91">+</text>
+      <text x="130" y="91">+</text>
+      <text x="150" y="91">+</text>
+      <text x="170" y="91">+</text>
+      <text x="190" y="91">+</text>
+      <text x="210" y="91">+</text>
+      <text x="230" y="91">+</text>
+      <text x="250" y="91">+</text>
+      <text x="270" y="91">+</text>
+      </g>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+      <text x="157" y="32">E</text>
+      <text x="188" y="72" font-size="12">pillbox</text>
+      <text x="18" y="128" font-size="12">metal: E = 0</text>
+      <text x="188" y="118" font-size="12">surface charge σ</text>
+      </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Draw the pillbox.</span><p>A short cylinder with its two flat faces (area \(A_p\) each) parallel to the surface: one face just outside, one just inside the metal. Make it small enough that the surface is flat across it and \(\sigma\) is the same everywhere on the patch it encloses.</p></li>
+      <li><span class="step-title">Flux through each part.</span><p><strong>Inside face:</strong> \(E = 0\) in the metal, so no flux. <strong>Side wall:</strong> inside the metal there is no field; outside, the field is perpendicular to the surface, so it runs along the wall, not through it. No flux. <strong>Outside face:</strong> the field is perpendicular to it, so the flux is \(EA_p\). Total: \(\Phi = EA_p\).</p></li>
+      <li><span class="step-title">Apply Gauss's law.</span><p>The enclosed charge is \(\sigma A_p\):</p>
+        \[EA_p = \frac{\sigma A_p}{\varepsilon_0} \quad\Longrightarrow\quad E = \frac{\sigma}{\varepsilon_0}\]
+        <p>Compare a lone nonconducting sheet, \(E = \sigma/2\varepsilon_0\): there the flux leaves through <em>both</em> faces. At a conductor, all of it leaves through the outside face, because the field in the metal is zero.</p></li>
+      <li><span class="step-title">(b) Charge limit for a 10 cm sphere.</span><p>Just outside a sphere, \(\sigma = Q/4\pi R^2\), so \(E = \sigma/\varepsilon_0 = kQ/R^2\) (the same as a point charge, as it should be). Set \(E = E_{\max}\) and solve:</p>
+        \[\begin{aligned}
+Q_{\max} &= \frac{E_{\max}R^2}{k} \\
+&= \frac{(3.0\times10^6)(0.10)^2}{9.0\times10^9} \\
+&= 3.3\times10^{-6}\ \text{C}
+\end{aligned}\]</li>
+      <li><span class="step-title">Potential limit.</span><p>\(V = \dfrac{kQ}{R}\) and \(E = \dfrac{kQ}{R^2}\), so \(V = ER\). At the limit:</p>
+        \[\begin{aligned}
+V_{\max} &= E_{\max}R \\
+&= (3.0\times10^6)(0.10) \\
+&= 3.0\times10^5\ \text{V}
+\end{aligned}\]
+        <p>The potential a sphere can reach is proportional to its radius.</p></li>
+      <li><span class="step-title">(c) A 1.0 mm sphere.</span><p>\(V_{\max} = (3.0\times10^6)(1.0\times10^{-3}) = 3.0\times10^3\ \text{V}\), and \(Q_{\max} = 3.3\times10^{-10}\ \text{C}\). The small sphere sparks at a potential 100 times lower. (Real millimeter-size spheres need a somewhat higher field before air breaks down, roughly \(7\times10^6\ \text{V/m}\), which raises this to about \(7\times10^3\ \text{V}\). The trend holds.)</p></li>
+      <li><span class="step-title">What this says about sharp points.</span><p>Turn \(V = ER\) around: at a given potential, the surface field is \(E = V/R\). Every part of one conductor is at the same \(V\), and a sharp tip behaves like a sphere with a tiny \(R\). So the field, and \(\sigma = \varepsilon_0E\), is largest at the sharpest point, and that is where air breaks down first. This is why corona discharge starts at sharp points, and why high-voltage equipment uses large, smooth, rounded electrodes.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>"\(E = 0\) inside, so \(V = 0\) inside."</strong> Zero field means the potential does not <em>change</em>. Its value is the surface potential, which is usually not zero.</p>
+    <p><strong>Putting all the charge on the outer surface when the cavity holds a charge.</strong> The cavity wall takes \(-q_{\text{cavity}}\) first; the outer surface gets whatever is left of the conductor's total.</p>
+    <p><strong>Integrating a nonzero field through metal.</strong> Inside metal the field is zero, no matter what charges are nearby. That region adds nothing to \(\Delta V\).</p>
+    <p><strong>Losing the sign while walking inward.</strong> Walking against an outward field, \(V\) increases. If your potential dropped as you moved toward positive charge, a limit or a sign is flipped.</p>
+    <p><strong>Using \(\sigma/2\varepsilon_0\) at a conductor's surface.</strong> That is a lone sheet with field on both sides. A conductor has field on one side only: \(\sigma/\varepsilon_0\).</p>
+    <p><strong>Centering the outside field on an off-center cavity charge.</strong> For a spherical outer surface, the outer charge is uniform and the field outside is centered on the sphere, when no other charges are outside the shell.</p>
+    <p><strong>Thinking \(E = 0\) inside only holds for neutral conductors.</strong> Charged or neutral, in equilibrium the field in the metal is zero.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>In Example 1, what net charge would the shell need for the field outside it to be zero? What would the potentials of the shell and of the inner sphere be then (with \(a = R\), \(b = 2R\))?</summary>
+    <p>The outer surface carries \(Q_{\text{shell}} + 3Q\). For zero field outside, that must be zero, so \(Q_{\text{shell}} = -3Q\). Then \(E = 0\) from infinity in to the shell, so the shell is at \(V = 0\). Only the gap integral remains: \(V_{\text{sphere}} = 3kQ\left(\dfrac1R - \dfrac1{2R}\right) = \dfrac{3kQ}{2R}\).</p>
+  </details>
+  <details class="check">
+    <summary>Why can the field just outside a conductor have no component along the surface? Give two different reasons.</summary>
+    <p>(1) The surface charges are free to slide along the surface; a parallel component would push them, so the charges would not be in equilibrium. (2) The surface is an equipotential, so moving a test charge along it takes no work; a parallel component of \(\vec E\) would do work on it.</p>
+  </details>
+  <details class="check">
+    <summary>A closed, uncharged metal box with an empty cavity is placed in a strong uniform external field. What is the field in the cavity, and how much charge is on the cavity walls?</summary>
+    <p>The field in the cavity is zero, and there is no charge anywhere on the cavity walls, not just zero in total. Suppose there were a field in the empty cavity. Follow one field line: with no charge in the cavity, it must start on the wall and end on the wall. \(V\) drops along a field line, so its ends would be at different potentials, but the whole wall is one equipotential. So there are no field lines: \(E = 0\) everywhere in the cavity, including just inside the wall. By the pillbox result, \(\sigma = \varepsilon_0E = 0\) at every point of the wall. All the induced charge is on the outer surface.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-10.html#u10-03">Unit 10, Problem 3</a>: a point charge in the cavity of a charged solid sphere; charges on the wall and the outer surface (Level 1)</li>
+    <li><a href="../practice/unit-10.html#u10-05">Unit 10, Problem 5</a>: sharp points and flat sides; potential and surface charge density on an irregular conductor (Level 2)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-9-3.html">Previous: 9.3 Conservation of Electric Energy</a>
+    <a href="topic-10-2.html">Next: 10.2 Redistribution of Charge between Conductors</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

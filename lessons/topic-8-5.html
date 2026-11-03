@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.5 Electric Flux | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on electric flux: when the formula EA cos(theta) is enough, when to integrate with strips, curved and closed surfaces, and point charges in cubes, step by step.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 8 / Topic 8.5</p>
+  <h1>8.5 Electric Flux</h1>
+  <p class="lede">Flux measures how much electric field passes through a surface. This lesson shows exactly when \(\Phi_E = EA\cos\theta\) is enough and when you have to integrate, using the strip method from <a href="integrals.html">Start Here: Integrals in E&amp;M</a>. Flux is the left side of Gauss's law, so everything here sets up <a href="topic-8-6.html">8.6</a>.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Tilted sheet, angle given from the plane</a></li>
+      <li><a href="#ex2">Example 2: A field that changes across a rectangle</a></li>
+      <li><a href="#ex3">Example 3: A dome in a uniform field, two ways</a></li>
+      <li><a href="#ex4">Example 4: A closed box in a field that grows with x</a></li>
+      <li><a href="#ex5">Example 5: A point charge and a cube</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>Electric flux \(\Phi_E\) measures how much field passes <em>through</em> a surface. In the field-line picture, flux is proportional to the net number of lines that cross the surface. A window facing the field catches many lines; the same window turned edge-on catches none.</p>
+  <p>To say which way a flat surface faces, use its <strong>area vector</strong> \(\vec A\). Its magnitude is the area, and it points along the <strong>normal</strong>, the direction perpendicular to the surface. For a uniform field and a flat surface, flux is the dot product of the field and the area vector:</p>
+  \[\Phi_E = \vec E\cdot\vec A = EA\cos\theta\]
+  <p>Here \(\theta\) is the angle between \(\vec E\) and the <strong>normal</strong>. Only the part of the field along the normal, \(E\cos\theta\), goes through the surface. The part along the surface just skims past it.</p>
+  <p>If the field changes from place to place, or the surface curves so that its normal keeps turning, there is no single \(E\) or \(\theta\) to use. Then you cut the surface into small pieces \(d\vec A\), find each piece's flux with the same dot product, and add the pieces up:</p>
+  \[\Phi_E = \int \vec E\cdot d\vec A = \int E\cos\theta\,dA\]
+  <div class="callout key">
+    <p><strong>Signs: open versus closed surfaces.</strong></p>
+    <p><strong>Open surface</strong> (a sheet, a window, a dome): it has two possible normals, one on each side. You, or the problem, pick one. Flipping the normal flips the sign of the flux, so say which one you used.</p>
+    <p><strong>Closed surface</strong> (a box, a sphere, a can with both lids): the normal always points <strong>outward</strong>. Field leaving the surface gives positive flux; field entering gives negative flux. The net flux is written \(\oint \vec E\cdot d\vec A\), and Gauss's law (<a href="topic-8-6.html">8.6</a>) says it equals \(Q_{\text{enc}}/\varepsilon_0\). With no charge inside, every field line that enters also leaves, so the net flux is zero.</p>
+  </div>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <p>One test settles it every time: <strong>is \(E\cos\theta\) (the part of the field along the normal) the same at every point of the surface?</strong> If yes, multiply it by the area. If no, cut the surface into pieces on which it <em>is</em> the same, and integrate. The table spells out what that means in each situation you will meet.</p>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Uniform field, flat surface</td><td>Formula: \(\Phi_E = EA\cos\theta\), with \(\theta\) measured from the <strong>normal</strong>. No integral. See Example 1.</td></tr>
+    <tr><td>Same, but the angle is given from the surface (the plane)</td><td>Convert first: \(\theta = 90^\circ - (\text{angle from the plane})\). Equivalently, \(\Phi_E = EA\sin(\text{angle from the plane})\). See Example 1.</td></tr>
+    <tr><td>Field along the normal, or field lying in the surface</td><td>Along the normal: \(\Phi_E = \pm EA\). Lying in the surface (parallel to it): \(\Phi_E = 0\). Nothing to compute.</td></tr>
+    <tr><td>Flat surface, field direction fixed, but its magnitude changes in one direction (\(E(x)\) or \(E(y)\))</td><td><strong>Integral, by strips.</strong> Cut the surface into thin strips that run <em>perpendicular</em> to the direction \(E\) changes in, so \(E\) is constant along each strip. Then \(d\Phi_E = E(\text{strip's position})\cos\theta\times(\text{strip length})\times(\text{strip width})\). See Example 2.</td></tr>
+    <tr><td>Same, and the field is <em>linear</em> in position (\(E = E_0 + \beta x\))</td><td>The strip integral still works. You may also use \(\Phi_E = E(\text{center})\times A\), with \(E\) taken at the center (the centroid) of the surface, because the average of a linear function over the surface equals its value at the centroid. For \(x^2\), exponentials, or anything else nonlinear, that shortcut is wrong.</td></tr>
+    <tr><td>Curved <em>open</em> surface in a <strong>uniform</strong> field, with its edge lying in a plane</td><td><strong>Do not integrate.</strong> Use the flat surface that shares its edge (the "cap"): \(\Phi_{\text{curved}} = \Phi_{\text{cap}}\), with the cap's normal pointing through the rim to the same side as the curved surface's normal. (With outward normals on both, as when you close the surface, \(\Phi_{\text{curved}} = -\Phi_{\text{cap,out}}\).) This works because curved surface plus cap is a closed surface with no charge inside. See Example 3.</td></tr>
+    <tr><td>Curved surface on which \(\vec E\) is perpendicular and the same size everywhere (sphere centered on a point charge, cylinder around a long line)</td><td>\(\Phi_E = E\times(\text{area})\). No integral: \(E\) and \(\theta = 0\) are the same on every piece. This is the case Gauss's law is built on.</td></tr>
+    <tr><td>Closed surface, and you know the field on each face</td><td>Do the faces one at a time, each with its outward normal, and add. Faces that the field lies along contribute zero. A face that sits at one value of \(x\) has a uniform field even if \(E(x)\) changes elsewhere. See Example 4.</td></tr>
+    <tr><td>Closed surface, and you know the charge inside</td><td>\(\Phi_E = Q_{\text{enc}}/\varepsilon_0\), for any shape and wherever the charges inside sit. Charges outside add zero net flux. See <a href="topic-8-6.html">8.6</a>.</td></tr>
+    <tr><td>Point charge at the center, a corner, or an edge of a cube</td><td>Symmetry, not an integral. At the center, the six identical faces share \(q/\varepsilon_0\) equally. At a corner or an edge, surround \(q\) with copies of the cube (8 for a corner, 4 for an edge): each copy gets an equal share of \(q/\varepsilon_0\), and faces that contain \(q\) get 0. See Example 5.</td></tr>
+    <tr><td>Field changes in two directions over the surface, no symmetry</td><td>That is a double integral, and the AP exam does not ask you to evaluate one. Look for a symmetry or closed-surface argument instead.</td></tr>
+  </table>
+  <p class="note">This is question Q6 of the <a href="integrals.html#decide">decision checklist</a>. The strip is the flux version of the "piece" from the <a href="integrals.html#dq">\(dq\) menu</a>: pick a piece on which everything is the same, write it, set limits, integrate.</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Flux, uniform field, flat surface</td><td>\(\Phi_E = \vec E\cdot\vec A = EA\cos\theta\), with \(\theta\) between \(\vec E\) and the normal</td></tr>
+    <tr><td>Angle \(\phi\) given from the plane of the surface</td><td>\(\theta = 90^\circ - \phi\), so \(\Phi_E = EA\sin\phi\)</td></tr>
+    <tr><td>Flux, general</td><td>\(\Phi_E = \displaystyle\int \vec E\cdot d\vec A = \int E\cos\theta\,dA\)</td></tr>
+    <tr><td>One strip (field depends only on \(y\), strips of length \(\ell\))</td><td>\(d\Phi_E = E(y)\cos\theta\;\ell\,dy\)</td></tr>
+    <tr><td>Net flux through a closed surface</td><td>\(\Phi_E = \displaystyle\oint \vec E\cdot d\vec A\), outward normal; equals \(Q_{\text{enc}}/\varepsilon_0\)</td></tr>
+    <tr><td>Point charge, any closed surface around it <span class="note">(derive)</span></td><td>\(\Phi_E = \dfrac{q}{\varepsilon_0}\)</td></tr>
+    <tr><td>Curved surface in a uniform field <span class="note">(derive)</span></td><td>\(\Phi_E = \vec E\cdot\vec A_{\text{cap}}\), for an edge lying in a plane, with \(\vec A_{\text{cap}}\) pointing to the same side as the curved surface's normal (with outward normals on both, \(\Phi_{\text{curved}} = -\Phi_{\text{cap,out}}\)); a dome of radius \(R\) with \(\vec E\) along its axis: \(\Phi_E = E\pi R^2\)</td></tr>
+    <tr><td>Point charge \(q\) and a cube <span class="note">(derive)</span></td><td>At the center: \(\dfrac{q}{6\varepsilon_0}\) per face. At a corner: \(\dfrac{q}{24\varepsilon_0}\) through each of the 3 far faces, 0 through the 3 faces that touch \(q\)</td></tr>
+    <tr><td>Units</td><td>\(\text{N}{\cdot}\text{m}^2/\text{C}\) (the same as \(\text{V}{\cdot}\text{m}\))</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Tilted sheet, angle given from the plane</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A flat rectangular sheet, \(0.50\ \text{m}\) by \(0.40\ \text{m}\), sits in a uniform electric field of \(250\ \text{N/C}\). The field makes an angle of \(20^\circ\) with the <em>plane</em> of the sheet. Find the flux through the sheet, taking the normal on the side the field comes out of (as in the figure).</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 310 180" width="310" role="img" aria-label="Edge-on view of a flat sheet tilted 20 degrees from a horizontal uniform field. The normal to the sheet makes 70 degrees with the field.">
+        <line x1="14" y1="34" x2="289.6" y2="34" stroke="currentColor" stroke-width="1" opacity="0.55"/><polygon points="296,34 288,38 288,30" fill="currentColor"/>
+        <line x1="14" y1="100" x2="289.6" y2="100" stroke="currentColor" stroke-width="1" opacity="0.55"/><polygon points="296,100 288,104 288,96" fill="currentColor"/>
+        <line x1="14" y1="166" x2="289.6" y2="166" stroke="currentColor" stroke-width="1" opacity="0.55"/><polygon points="296,166 288,170 288,162" fill="currentColor"/>
+        <line x1="76.7" y1="73.3" x2="223.3" y2="126.7" stroke="currentColor" stroke-width="5"/>
+        <line x1="150" y1="100" x2="167.6" y2="51.5" stroke="currentColor" stroke-width="1.6"/><polygon points="169.8,45.5 170.9,54.4 163.3,51.6" fill="currentColor"/>
+        <path d="M 180 100 A 30 30 0 0 0 160.3 71.8" fill="none" stroke="currentColor"/>
+        <path d="M 198.9 117.8 A 52 52 0 0 0 202 100" fill="none" stroke="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="184.8" y="81.1">70&#176;</text>
+          <text x="211.1" y="115.4">20&#176;</text>
+          <text x="175.8" y="49.5">normal</text>
+          <text x="189.3" y="148.7">sheet (edge-on)</text>
+          <text x="282" y="27">E</text>
+        </g>
+      </svg>
+      <figcaption>Edge-on view. The field makes \(20^\circ\) with the sheet but \(70^\circ\) with its normal. Flux uses the \(70^\circ\).</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide: formula or integral?</span><p>The field is uniform and the sheet is flat, so \(E\) and \(\theta\) are the same at every point of the sheet. The formula \(\Phi_E = EA\cos\theta\) is enough. No integral.</p></li>
+      <li><span class="step-title">Find the angle from the normal.</span><p>The \(20^\circ\) is measured from the plane. The normal is perpendicular to the plane, so the angle between the field and the normal is \(\theta = 90^\circ - 20^\circ = 70^\circ\). Always convert before you plug in; the formula only works with the angle from the normal.</p></li>
+      <li><span class="step-title">Find the area.</span><p>\(A = (0.50\ \text{m})(0.40\ \text{m}) = 0.20\ \text{m}^2\).</p></li>
+      <li><span class="step-title">Compute.</span>
+        \[\begin{aligned}
+\Phi_E &= EA\cos\theta \\
+&= (250)(0.20)\cos 70^\circ \\
+&= 17.1 \approx 17\ \text{N}{\cdot}\text{m}^2/\text{C}
+\end{aligned}\]</li>
+      <li><span class="step-title">Check that the size makes sense.</span><p>A field at only \(20^\circ\) to the sheet mostly skims along it, so the flux should be a small fraction of the maximum \(EA = 50\ \text{N}{\cdot}\text{m}^2/\text{C}\). About one third of the maximum fits. Using \(\cos 20^\circ\) by mistake gives \(47\ \text{N}{\cdot}\text{m}^2/\text{C}\), almost the maximum, which would describe a field nearly perpendicular to the sheet: the opposite of the picture.</p></li>
+      <li><span class="step-title">State the sign.</span><p>With the normal chosen on the side the field exits, the flux is positive. Had we chosen the other normal, the answer would be \(-17\ \text{N}{\cdot}\text{m}^2/\text{C}\). For an open sheet either choice is fine as long as you say which; for a closed surface there is no choice (outward).</p></li>
+      <li><span class="step-title">See it as a shadow.</span><p>\(A\cos\theta = 0.068\ \text{m}^2\) is the area of the sheet's "shadow" on a plane perpendicular to the field. Flux is \(E\) times the area the field meets head-on. Keep this picture; it is the reason the shortcut in Example 3 works.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: A field that changes across a rectangle</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A rectangle lies in the xy-plane with \(0 \le x \le a\) and \(0 \le y \le b\). The field is \(\vec E = E_0\,e^{-y/b}\,\hat z\): perpendicular to the rectangle, and weaker higher up. Find the flux through the rectangle, with the normal along \(+\hat z\).</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 182" width="320" role="img" aria-label="Rectangle of width a along x and height b along y. Field points out of the page and gets weaker higher up. A horizontal strip at height y with width dy is shaded; every point on it has the same field.">
+        <rect x="50" y="30" width="180" height="130" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="50" y="81.5" width="180" height="14" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1"/>
+        <line x1="50" y1="160" x2="253.6" y2="160" stroke="currentColor" stroke-width="1"/><polygon points="260,160 252,164 252,156" fill="currentColor"/>
+        <line x1="50" y1="160" x2="50" y2="18.4" stroke="currentColor" stroke-width="1"/><polygon points="50,12 54,20 46,20" fill="currentColor"/>
+        <line x1="46" y1="88.5" x2="54" y2="88.5" stroke="currentColor"/>
+        <line x1="46" y1="30" x2="54" y2="30" stroke="currentColor"/>
+        <circle cx="68" cy="147" r="5.6" fill="none" stroke="currentColor"/><circle cx="68" cy="147" r="1.3" fill="currentColor"/>
+        <circle cx="104" cy="147" r="5.6" fill="none" stroke="currentColor"/><circle cx="104" cy="147" r="1.3" fill="currentColor"/>
+        <circle cx="140" cy="147" r="5.6" fill="none" stroke="currentColor"/><circle cx="140" cy="147" r="1.3" fill="currentColor"/>
+        <circle cx="176" cy="147" r="5.6" fill="none" stroke="currentColor"/><circle cx="176" cy="147" r="1.3" fill="currentColor"/>
+        <circle cx="212" cy="147" r="5.6" fill="none" stroke="currentColor"/><circle cx="212" cy="147" r="1.3" fill="currentColor"/>
+        <circle cx="68" cy="117.8" r="4.5" fill="none" stroke="currentColor"/><circle cx="68" cy="117.8" r="1.3" fill="currentColor"/>
+        <circle cx="104" cy="117.8" r="4.5" fill="none" stroke="currentColor"/><circle cx="104" cy="117.8" r="1.3" fill="currentColor"/>
+        <circle cx="140" cy="117.8" r="4.5" fill="none" stroke="currentColor"/><circle cx="140" cy="117.8" r="1.3" fill="currentColor"/>
+        <circle cx="176" cy="117.8" r="4.5" fill="none" stroke="currentColor"/><circle cx="176" cy="117.8" r="1.3" fill="currentColor"/>
+        <circle cx="212" cy="117.8" r="4.5" fill="none" stroke="currentColor"/><circle cx="212" cy="117.8" r="1.3" fill="currentColor"/>
+        <circle cx="68" cy="88.5" r="3.6" fill="none" stroke="currentColor"/><circle cx="68" cy="88.5" r="1.3" fill="currentColor"/>
+        <circle cx="104" cy="88.5" r="3.6" fill="none" stroke="currentColor"/><circle cx="104" cy="88.5" r="1.3" fill="currentColor"/>
+        <circle cx="140" cy="88.5" r="3.6" fill="none" stroke="currentColor"/><circle cx="140" cy="88.5" r="1.3" fill="currentColor"/>
+        <circle cx="176" cy="88.5" r="3.6" fill="none" stroke="currentColor"/><circle cx="176" cy="88.5" r="1.3" fill="currentColor"/>
+        <circle cx="212" cy="88.5" r="3.6" fill="none" stroke="currentColor"/><circle cx="212" cy="88.5" r="1.3" fill="currentColor"/>
+        <circle cx="68" cy="59.2" r="2.9" fill="none" stroke="currentColor"/><circle cx="68" cy="59.2" r="1.3" fill="currentColor"/>
+        <circle cx="104" cy="59.2" r="2.9" fill="none" stroke="currentColor"/><circle cx="104" cy="59.2" r="1.3" fill="currentColor"/>
+        <circle cx="140" cy="59.2" r="2.9" fill="none" stroke="currentColor"/><circle cx="140" cy="59.2" r="1.3" fill="currentColor"/>
+        <circle cx="176" cy="59.2" r="2.9" fill="none" stroke="currentColor"/><circle cx="176" cy="59.2" r="1.3" fill="currentColor"/>
+        <circle cx="212" cy="59.2" r="2.9" fill="none" stroke="currentColor"/><circle cx="212" cy="59.2" r="1.3" fill="currentColor"/>
+        <circle cx="68" cy="35.2" r="2.4" fill="none" stroke="currentColor"/><circle cx="68" cy="35.2" r="1.3" fill="currentColor"/>
+        <circle cx="104" cy="35.2" r="2.4" fill="none" stroke="currentColor"/><circle cx="104" cy="35.2" r="1.3" fill="currentColor"/>
+        <circle cx="140" cy="35.2" r="2.4" fill="none" stroke="currentColor"/><circle cx="140" cy="35.2" r="1.3" fill="currentColor"/>
+        <circle cx="176" cy="35.2" r="2.4" fill="none" stroke="currentColor"/><circle cx="176" cy="35.2" r="1.3" fill="currentColor"/>
+        <circle cx="212" cy="35.2" r="2.4" fill="none" stroke="currentColor"/><circle cx="212" cy="35.2" r="1.3" fill="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="44" y="176">0</text>
+          <text x="226" y="176">a</text>
+          <text x="262" y="165">x</text>
+          <text x="34" y="35">b</text>
+          <text x="58" y="22">y</text>
+          <text x="34" y="93.5">y</text>
+          <text x="238" y="85.5">strip:</text>
+          <text x="238" y="101.5">area a dy</text>
+        </g>
+      </svg>
+      <figcaption>The field points out of the page and shrinks as \(y\) grows. All points of a horizontal strip have the same \(y\), so the same field.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Recognize why an integral is needed.</span><p>The field is perpendicular to the surface everywhere (\(\theta = 0\)), but its size changes: \(E_0\) along the bottom edge, \(E_0/e\) along the top edge. There is no single \(E\) to multiply by the area, so \(EA\) does not apply to the whole rectangle.</p></li>
+      <li><span class="step-title">Choose strips along which \(E\) is constant.</span><p>The field depends only on \(y\). Every point on a horizontal line has the same \(y\), so the same field. Cut the rectangle into thin <strong>horizontal</strong> strips: each one runs the full width \(a\), sits at height \(y\), and has width \(dy\). Inside one strip the simple formula works, which is the whole point of the strip.</p>
+        <p>If the field depended on \(x\) instead, you would use <em>vertical</em> strips (as in <a href="../practice/unit-8.html#u8-13">practice problem 13</a>). The rule: strips run perpendicular to the direction the field changes in.</p></li>
+      <li><span class="step-title">Write the strip's area.</span><p>Length times width: \(dA = a\,dy\).</p></li>
+      <li><span class="step-title">Write the strip's flux.</span><p>The field at the strip is \(E_0e^{-y/b}\), and it is along the normal (\(\cos 0 = 1\)):</p>
+        \[d\Phi_E = E(y)\,dA = E_0\,e^{-y/b}\,a\,dy\]</li>
+      <li><span class="step-title">Set the limits.</span><p>The strips run from the bottom edge, \(y = 0\), to the top edge, \(y = b\).</p></li>
+      <li><span class="step-title">Integrate.</span><p>Pull out the constants \(E_0\) and \(a\). Use \(\int e^{ky}\,dy = e^{ky}/k\) (from the <a href="../formulas.html#calculus">calculus toolkit</a>) with \(k = -1/b\):</p>
+        \[\begin{aligned}
+\Phi_E &= E_0 a\int_0^b e^{-y/b}\,dy \\
+&= E_0 a\Big[-b\,e^{-y/b}\Big]_0^b \\
+&= E_0ab\left(1 - e^{-1}\right) \approx 0.632\,E_0ab
+\end{aligned}\]</li>
+      <li><span class="step-title">Check.</span><p><strong>Bounds:</strong> the answer must lie between (weakest field)\(\times\)(area) \(= 0.368\,E_0ab\) and (strongest field)\(\times\)(area) \(= E_0ab\). It does. <strong>Units:</strong> field times area. Good.</p>
+        <p><strong>The tempting shortcut:</strong> field at the center times area gives \(E_0e^{-1/2}ab \approx 0.607\,E_0ab\). Close, but wrong. The center value equals the average only for a linear field. Here the field drops faster near the bottom than near the top, so you have to integrate.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: A dome in a uniform field, two ways</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> An open hemispherical dome of radius \(R\) sits with its circular rim in a horizontal plane. A uniform field \(E\) points straight up, along the dome's axis. Find the flux through the curved surface, with its normal pointing outward (away from the center).</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 192" width="320" role="img" aria-label="Side view of a hemispherical dome of radius R over a flat circular cap, with a uniform upward field. A thin band at angle theta from the axis is highlighted, with its outward normal.">
+        <line x1="90" y1="186" x2="90" y2="32.4" stroke="currentColor" stroke-width="1" opacity="0.5"/><polygon points="90,26 94,34 86,34" fill="currentColor"/>
+        <line x1="120" y1="186" x2="120" y2="32.4" stroke="currentColor" stroke-width="1" opacity="0.5"/><polygon points="120,26 124,34 116,34" fill="currentColor"/>
+        <line x1="150" y1="186" x2="150" y2="32.4" stroke="currentColor" stroke-width="1" opacity="0.5"/><polygon points="150,26 154,34 146,34" fill="currentColor"/>
+        <line x1="180" y1="186" x2="180" y2="32.4" stroke="currentColor" stroke-width="1" opacity="0.5"/><polygon points="180,26 184,34 176,34" fill="currentColor"/>
+        <line x1="210" y1="186" x2="210" y2="32.4" stroke="currentColor" stroke-width="1" opacity="0.5"/><polygon points="210,26 214,34 206,34" fill="currentColor"/>
+        <path d="M 60 150 A 90 90 0 0 1 240 150" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <line x1="60" y1="150" x2="240" y2="150" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <path d="M 214.2 86.9 A 90 90 0 0 1 223.3 97.7" fill="none" stroke="currentColor" stroke-width="7"/>
+        <path d="M 85.8 86.9 A 90 90 0 0 0 76.7 97.7" fill="none" stroke="currentColor" stroke-width="7"/>
+        <ellipse cx="150" cy="92.1" rx="68.9" ry="9" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>
+        <line x1="150" y1="150" x2="218.9" y2="92.1" stroke="currentColor"/>
+        <line x1="150" y1="150" x2="150" y2="54" stroke="currentColor" stroke-dasharray="2 3"/>
+        <path d="M 150 126 A 24 24 0 0 1 168.4 134.6" fill="none" stroke="currentColor"/>
+        <line x1="218.9" y1="92.1" x2="240.1" y2="74.4" stroke="currentColor" stroke-width="1.6"/><polygon points="245,70.3 241.4,78.5 236.3,72.4" fill="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="157" y="120">&#952;</text>
+          <text x="190.8" y="135.1">R</text>
+          <text x="248" y="72.3">normal</text>
+          <text x="204" y="166">flat cap</text>
+          <text x="14" y="94">dome</text>
+          <text x="216" y="24">E</text>
+          <text x="228.9" y="110.1">band</text>
+        </g>
+      </svg>
+      <figcaption>Side view. Every field line that enters through the flat cap leaves through the dome. On a thin band at angle \(\theta\), the normal makes the same angle \(\theta\) with \(\vec E\) all the way around.</figcaption>
+    </figure>
+    <p><strong>Way 1: the shortcut (no integral).</strong></p>
+    <ol class="steps">
+      <li><span class="step-title">Close the surface.</span><p>Add the flat disk that fills the rim (the "cap"). Dome plus cap is a closed surface: a half-ball. On a closed surface, both pieces use outward normals; on the cap, outward means <em>down</em>.</p></li>
+      <li><span class="step-title">Use "no charge inside, zero net flux."</span><p>A uniform field comes from charges far away, so the half-ball encloses no charge. Every field line that enters it must also leave it, so the net flux is zero:</p>
+        \[\Phi_{\text{dome}} + \Phi_{\text{cap}} = 0\]</li>
+      <li><span class="step-title">Find the cap's flux with the formula.</span><p>The cap is flat and the field is uniform, so Example 1's formula works. The outward normal points down and the field points up, so \(\theta = 180^\circ\):</p>
+        \[\Phi_{\text{cap}} = E(\pi R^2)\cos 180^\circ = -E\pi R^2\]</li>
+      <li><span class="step-title">Solve.</span><p>\(\Phi_{\text{dome}} = +E\pi R^2\). In words: the dome's flux equals \(E\) times the area of its shadow, the disk of radius \(R\).</p></li>
+    </ol>
+    <p><strong>Way 2: the integral (to see why it agrees).</strong></p>
+    <ol class="steps">
+      <li><span class="step-title">See why the formula fails on the dome itself.</span><p>\(E\) is uniform, but the dome's normal turns from point to point. At the top it is parallel to \(\vec E\) (\(\theta = 0\)); at the rim it is perpendicular (\(\theta = 90^\circ\)). Since \(\theta\) changes over the surface, you must integrate \(E\cos\theta\,dA\).</p></li>
+      <li><span class="step-title">Choose strips on which \(E\cos\theta\) is constant.</span><p>Locate a point on the dome by its angle \(\theta\) from the top (from the axis). All points with the same \(\theta\) form a horizontal ring around the axis, and on that ring the normal makes the same angle \(\theta\) with the vertical field. (The two angles match because a sphere's normal points along its radius, and that radius makes angle \(\theta\) with the axis, which is the direction of \(\vec E\).) So cut the dome into thin <strong>bands</strong>, one for each \(\theta\).</p></li>
+      <li><span class="step-title">Write the band's area.</span><p>The band is a ring of radius \(R\sin\theta\) (the horizontal distance from the axis), so its length around is \(2\pi R\sin\theta\). Its width, measured along the surface, is the arc length \(R\,d\theta\). Length times width:</p>
+        \[dA = (2\pi R\sin\theta)(R\,d\theta) = 2\pi R^2\sin\theta\,d\theta\]</li>
+      <li><span class="step-title">Write the band's flux.</span>
+        \[d\Phi_E = E\cos\theta\,dA = 2\pi R^2E\,\sin\theta\cos\theta\,d\theta\]</li>
+      <li><span class="step-title">Set the limits.</span><p>From the top, \(\theta = 0\), to the rim, \(\theta = \pi/2\). Radians, because \(d\theta\) came from an arc length.</p></li>
+      <li><span class="step-title">Integrate.</span><p>Substitute \(u = \sin\theta\), so \(du = \cos\theta\,d\theta\), and the limits become \(u = 0\) to \(u = 1\) (see <a href="integrals.html#evaluate">evaluating integrals</a>):</p>
+        \[\begin{aligned}
+\Phi_{\text{dome}} &= 2\pi R^2E\int_0^1 u\,du \\
+&= 2\pi R^2E\cdot\frac12 \\
+&= E\pi R^2
+\end{aligned}\]
+        <p>Same answer as the shortcut.</p></li>
+      <li><span class="step-title">Check against the tempting wrong answer.</span><p>The dome's curved area is \(2\pi R^2\), so "\(E\) times area" gives \(2E\pi R^2\), twice too big. That treats every band as if it faced the field head-on. Only the top does; near the rim the field skims past.</p></li>
+    </ol>
+    <p><strong>When to use which.</strong> The shortcut works for <em>any</em> curved open surface in a <em>uniform</em> field (a cone, a bowl, a crumpled sheet), as long as its edge lies in a plane, because adding the flat cap always makes a closed surface with no charge inside. It also handles a tilted field instantly: if \(\vec E\) makes angle \(\alpha\) with the axis, \(\Phi_{\text{dome}} = E\pi R^2\cos\alpha\), while the integral would become a double integral. Use the integral only if a problem says "by integration."</p>
+  </div>
+
+  <h2 id="ex4">Example 4: A closed box in a field that grows with x</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A cube of side \(a = 0.20\ \text{m}\) has one face at \(x = 0\), the opposite face at \(x = a\), and its other four faces parallel to the x-axis. The field is \(\vec E = E_0\left(1 + \dfrac{x}{a}\right)\hat x\) with \(E_0 = 500\ \text{N/C}\). Find the flux through each face, the net flux, and the charge inside the cube.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 155" width="320" role="img" aria-label="Side view of a cube from x equals 0 to x equals a. The field points in plus x with magnitude E0 at the left face and 2 E0 at the right face. Dashed arrows show the outward normals on the left and right faces.">
+        <rect x="110" y="30" width="100" height="100" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="74" y1="52" x2="103.6" y2="52" stroke="currentColor" stroke-width="1.6"/><polygon points="110,52 102,56 102,48" fill="currentColor"/>
+        <line x1="210" y1="52" x2="275.6" y2="52" stroke="currentColor" stroke-width="1.6"/><polygon points="282,52 274,56 274,48" fill="currentColor"/>
+        <line x1="74" y1="108" x2="103.6" y2="108" stroke="currentColor" stroke-width="1.6"/><polygon points="110,108 102,112 102,104" fill="currentColor"/>
+        <line x1="210" y1="108" x2="275.6" y2="108" stroke="currentColor" stroke-width="1.6"/><polygon points="282,108 274,112 274,104" fill="currentColor"/>
+        <line x1="110" y1="80" x2="86.4" y2="80" stroke="currentColor" stroke-dasharray="3 2"/><polygon points="80,80 88,76 88,84" fill="currentColor"/>
+        <line x1="210" y1="80" x2="233.6" y2="80" stroke="currentColor" stroke-dasharray="3 2"/><polygon points="240,80 232,84 232,76" fill="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="52" y="48">E&#8320;</text>
+          <text x="250" y="48">2E&#8320;</text>
+          <text x="22" y="84">out</text>
+          <text x="244" y="84">out</text>
+          <text x="96" y="148">x = 0</text>
+          <text x="196" y="148">x = a</text>
+          <text x="143" y="84">cube</text>
+        </g>
+      </svg>
+      <figcaption>Side view. The field points along \(+x\) and doubles from the left face to the right face. Dashed arrows are the outward normals.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Closed surface: outward normals.</span><p>List the six faces with their outward normals: left (\(x = 0\), normal \(-\hat x\)), right (\(x = a\), normal \(+\hat x\)), and four side faces with normals along \(\pm\hat y\) and \(\pm\hat z\).</p></li>
+      <li><span class="step-title">Ask, face by face: is \(E\cos\theta\) constant on it?</span><p>The field depends only on \(x\). The whole left face sits at \(x = 0\), so the field is \(E_0\) at every point of it. The whole right face sits at \(x = a\), so the field is \(2E_0\) at every point of it. On these two faces the formula works, even though the field is <em>not</em> uniform in space. What matters is whether it is constant over the face.</p></li>
+      <li><span class="step-title">The four side faces: zero, with no integral.</span><p>The field has only an x-component, and each side face's normal is along y or z. So \(\vec E\cdot\hat n = 0\) at every point: the field lies along these faces. Their flux is zero even though \(E\) changes across them, because the thing being integrated is zero everywhere.</p></li>
+      <li><span class="step-title">Left face.</span><p>Field along \(+\hat x\), outward normal along \(-\hat x\): \(\theta = 180^\circ\). Field enters, so the flux is negative:</p>
+        \[\begin{aligned}
+\Phi_{\text{left}} &= -E_0a^2 \\
+&= -(500)(0.20)^2 \\
+&= -20\ \text{N}{\cdot}\text{m}^2/\text{C}
+\end{aligned}\]</li>
+      <li><span class="step-title">Right face.</span><p>Field \(2E_0\) along \(+\hat x\), outward normal along \(+\hat x\): \(\theta = 0\).</p>
+        \[\Phi_{\text{right}} = +2E_0a^2 = +40\ \text{N}{\cdot}\text{m}^2/\text{C}\]</li>
+      <li><span class="step-title">Add the faces.</span><p>\(\Phi_{\text{net}} = -20 + 40 + 0 = +20\ \text{N}{\cdot}\text{m}^2/\text{C}\). More field leaves than enters.</p></li>
+      <li><span class="step-title">Find the charge inside.</span><p>Extra lines leaving a closed surface must start on positive charge inside it. Gauss's law (<a href="topic-8-6.html">8.6</a>) makes it exact:</p>
+        \[\begin{aligned}
+Q_{\text{enc}} &= \varepsilon_0\Phi_{\text{net}} \\
+&= (8.85\times10^{-12})(20) \\
+&= 1.8\times10^{-10}\ \text{C}
+\end{aligned}\]</li>
+      <li><span class="step-title">Check.</span><p>If the field were uniform (\(E_0\) everywhere), the left and right fluxes would cancel and the net flux would be zero: no charge inside. That is the same fact Example 3's shortcut used. A field like this one exists inside a thick slab of uniform density \(\rho = \varepsilon_0E_0/a = 2.2\times10^{-8}\ \text{C/m}^3\) centered at \(x = -a\) and thick enough to contain the cube (<a href="topic-8-6.html#ex4">Example 4 of 8.6</a> gives \(E = \rho(x + a)/\varepsilon_0\) there). Check: the charge in the cube is \(\rho a^3 = \varepsilon_0E_0a^2 = 1.8\times10^{-10}\ \text{C}\), matching Step 7.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: A point charge and a cube</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A point charge \(q = +4.0\ \text{nC}\) and a cube of side \(a\). (a) The charge sits at the center of the cube. Find the flux through one face. (b) The charge sits at one corner of the cube. Find the flux through each face and through the whole cube. (The answers do not depend on \(a\).)</p>
+    <div class="fig-row">
+      <figure>
+        <svg viewBox="0 0 150 140" width="150" role="img" aria-label="Cube with a point charge q at its center.">
+          <polygon points="22,46 104,46 104,128 22,128" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="22" y1="46" x2="54" y2="18" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="104" y1="46" x2="136" y2="18" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="104" y1="128" x2="136" y2="100" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="54" y1="18" x2="136" y2="18" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="136" y1="18" x2="136" y2="100" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="54" y1="100" x2="54" y2="18" stroke="currentColor" stroke-dasharray="3 3"/>
+          <line x1="54" y1="100" x2="136" y2="100" stroke="currentColor" stroke-dasharray="3 3"/>
+          <line x1="54" y1="100" x2="22" y2="128" stroke="currentColor" stroke-dasharray="3 3"/>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <circle cx="79" cy="73" r="4"/>
+            <text x="85" y="68">q</text>
+          </g>
+      </svg>
+        <figcaption>(a) \(q\) at the center</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 150 140" width="150" role="img" aria-label="Cube with a point charge q at one corner. The three faces that meet at that corner are shaded.">
+          <polygon points="22,46 104,46 104,128 22,128" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="22,46 104,46 136,18 54,18" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.5"/>
+          <polygon points="104,46 136,18 136,100 104,128" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="54" y1="100" x2="54" y2="18" stroke="currentColor" stroke-dasharray="3 3"/>
+          <line x1="54" y1="100" x2="136" y2="100" stroke="currentColor" stroke-dasharray="3 3"/>
+          <line x1="54" y1="100" x2="22" y2="128" stroke="currentColor" stroke-dasharray="3 3"/>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <circle cx="104" cy="46" r="4"/>
+            <text x="90" y="62">q</text>
+          </g>
+      </svg>
+        <figcaption>(b) \(q\) at a corner; shaded faces touch \(q\)</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 150 140" width="150" role="img" aria-label="Slice through the charge: it sits at the shared corner of a 2 by 2 block of cubes, with field lines spreading out in all directions. One cube is shaded.">
+          <rect x="75.0" y="10" width="60.0" height="60.0" fill="currentColor" fill-opacity="0.14"/>
+          <rect x="15" y="10" width="120" height="120" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="75" y1="10" x2="75" y2="130" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="15" y1="70" x2="135" y2="70" stroke="currentColor" stroke-width="1.5"/>
+          <line x1="91.6" y1="63.1" x2="115.7" y2="53.2" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+          <line x1="81.9" y1="53.4" x2="91.8" y2="29.3" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+          <line x1="68.1" y1="53.4" x2="58.2" y2="29.3" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+          <line x1="58.4" y1="63.1" x2="34.3" y2="53.2" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+          <line x1="58.4" y1="76.9" x2="34.3" y2="86.8" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+          <line x1="68.1" y1="86.6" x2="58.2" y2="110.7" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+          <line x1="81.9" y1="86.6" x2="91.8" y2="110.7" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+          <line x1="91.6" y1="76.9" x2="115.7" y2="86.8" stroke="currentColor" stroke-width="1" opacity="0.6"/>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <circle cx="75" cy="70" r="4"/>
+            <text x="80" y="85">q</text>
+            <text x="80" y="24" font-size="12">our cube</text>
+          </g>
+      </svg>
+        <figcaption>Slice: \(q\) is the shared corner of 8 cubes</figcaption>
+      </figure>
+    </div>
+    <ol class="steps">
+      <li><span class="step-title">Find the total flux out of any closed surface around \(q\).</span><p>Start with a sphere of radius \(r\) centered on \(q\). On it, \(E = kq/r^2\) at every point and the field is perpendicular to the surface (\(\theta = 0\)), so the simple formula works:</p>
+        \[\Phi_E = \frac{kq}{r^2}\,(4\pi r^2) = 4\pi kq = \frac{q}{\varepsilon_0}\]
+        <p>The \(r\) cancels: every sphere around \(q\) is crossed by the same field lines. A cube around \(q\) is crossed by those same lines too, so its total is also \(q/\varepsilon_0\) (this is Gauss's law):</p>
+        \[\begin{aligned}\Phi_{\text{cube}} = \frac{q}{\varepsilon_0} &= \frac{4.0\times10^{-9}}{8.85\times10^{-12}} \\ &= 4.5\times10^2\ \text{N}{\cdot}\text{m}^2/\text{C}\end{aligned}\]</li>
+      <li><span class="step-title">(a) Share by symmetry.</span><p>With \(q\) at the center, all six faces are the same size, the same distance away, and face \(q\) the same way. Nothing makes one face different from another, so they share the flux equally:</p>
+        \[\Phi_{\text{face}} = \frac{q}{6\varepsilon_0} = 75\ \text{N}{\cdot}\text{m}^2/\text{C}\]</li>
+      <li><span class="step-title">Why no integral.</span><p>Doing one face directly means integrating \(\dfrac{kq}{r^2}\cos\theta\) over a square on which both \(r\) and \(\theta\) change in two directions: a double integral well beyond the AP exam. Symmetry gives the exact answer in one line. Whenever identical faces surround a charge, divide; do not integrate.</p></li>
+      <li><span class="step-title">(b) The three faces that touch \(q\).</span><p>The charge lies in the plane of each of these faces. Its field points straight away from \(q\), so at every point of such a face the field lies along the face: \(\vec E\cdot\hat n = 0\). Each of the three touching faces has <strong>zero</strong> flux.</p></li>
+      <li><span class="step-title">Build a bigger cube around \(q\).</span><p>Stack eight identical cubes so that \(q\) sits at the center of a big cube of side \(2a\) (see the slice). By Step 1, the big cube's total is \(q/\varepsilon_0\). Its surface is 6 big faces, each made of 4 small faces: 24 small faces. Each is a far face of one small cube, and all 24 look identical from \(q\). So each gets</p>
+        \[\Phi_{\text{far face}} = \frac{q}{24\varepsilon_0} = 19\ \text{N}{\cdot}\text{m}^2/\text{C}\]</li>
+      <li><span class="step-title">Add up our cube.</span><p>Three far faces and three touching faces: \(3\cdot\dfrac{q}{24\varepsilon_0} + 3\cdot 0 = \dfrac{q}{8\varepsilon_0} = 56\ \text{N}{\cdot}\text{m}^2/\text{C}\).</p></li>
+      <li><span class="step-title">Check.</span><p>A corner is shared by eight cubes, so one cube catching \(\tfrac18\) of the field lines makes sense. Notice the answer is <em>not</em> \(q/\varepsilon_0\): the charge sits on the cube's surface, not inside it. Working face by face, as here, avoids having to decide whether a charge on the boundary counts as "enclosed." Another way to see it: if the charge were a tiny ball centered on the corner, exactly \(\tfrac18\) of the ball would be inside the cube, so \(Q_{\text{enc}} = q/8\) and Gauss's law gives the same \(q/8\varepsilon_0\).</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Using the angle from the surface.</strong> \(\theta\) in \(EA\cos\theta\) is measured from the normal. If the problem gives the angle with the plane, subtract it from \(90^\circ\) first.</p>
+    <p><strong>"Field times area" on a curved surface.</strong> In a uniform field along its axis, a hemisphere's flux is \(E\pi R^2\) (its shadow), not \(E\cdot 2\pi R^2\) (its curved area).</p>
+    <p><strong>Dropping the signs on a closed surface.</strong> Outward normals only. Field going in is negative flux. Forgetting this makes the net flux through a box in a uniform field look like \(2EA\) instead of 0.</p>
+    <p><strong>Field at the center times area, for a nonlinear field.</strong> Exact only when \(E\) is linear in position. For \(e^{-y/b}\), \(x^2\), and so on, integrate.</p>
+    <p><strong>Strips the wrong way.</strong> The field must be constant along each strip, so strips run perpendicular to the direction the field changes in. A strip along the direction of change has many different fields on it.</p>
+    <p><strong>Zero net flux means zero field.</strong> It does not. A closed box in a uniform field has zero net flux, but the field on its faces is \(E\). Flux counts lines in minus lines out.</p>
+    <p><strong>\(q/\varepsilon_0\) for a charge at a corner or on an edge.</strong> That is the flux through a surface that completely surrounds \(q\). A cube with \(q\) at a corner gets \(\tfrac18\) of it; on an edge, \(\tfrac14\).</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>A point charge \(q\) sits at the midpoint of one edge of a cube. What is the total flux through the cube, and which faces have zero flux?</summary>
+    <p>Four cubes share that edge, so by symmetry this cube catches \(\tfrac14\) of the lines: \(\dfrac{q}{4\varepsilon_0}\). The two faces that meet along that edge contain \(q\), so the field lies along them everywhere: zero flux through each. The other four faces share the \(q/4\varepsilon_0\), but <em>not equally</em>, because they do not look the same from \(q\): the two end faces get about \(0.074\,q/\varepsilon_0\) each, and the two faces parallel to the edge about \(0.051\,q/\varepsilon_0\) each.</p>
+  </details>
+  <details class="check">
+    <summary>A uniform field \(E\) points straight up. An open cone, point upward, stands on a circular rim of radius \(R\) in a horizontal plane. What is the magnitude of the flux through the cone's slanted surface? Does the cone's height matter?</summary>
+    <p>\(E\pi R^2\), the same as the flat disk that fills the rim, because cone plus disk is a closed surface with no charge inside. The height does not matter: a tall cone and a short one cast the same circular shadow.</p>
+  </details>
+  <details class="check">
+    <summary>The field \(\vec E = (E_0 + \beta x)\,\hat z\) passes through the square \(0 \le x \le s\), \(0 \le y \le s\) in the xy-plane (normal \(+\hat z\)). Find the flux with strips, then compare with (field at the center) \(\times\) (area).</summary>
+    <p>The field depends on \(x\), so use vertical strips, \(dA = s\,dx\): \(\Phi_E = \displaystyle\int_0^s (E_0 + \beta x)\,s\,dx = E_0s^2 + \tfrac12\beta s^3\). The center value \(E_0 + \tfrac12\beta s\) times \(s^2\) gives the same thing, because the field is linear. In Example 2 the same shortcut fails, because \(e^{-y/b}\) is not linear.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-8.html#u8-04">Unit 8, Problem 4</a>: flux through a tilted sheet when the angle is given from the plane (Level 1)</li>
+    <li><a href="../practice/unit-8.html#u8-13">Unit 8, Problem 13</a>: flux of the nonuniform field \(E_0(x/s)^2\), with vertical strips (Level 3)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-8-4.html">Previous: 8.4 Electric Fields of Charge Distributions</a>
+    <a href="topic-8-6.html">Next: 8.6 Gauss's Law</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

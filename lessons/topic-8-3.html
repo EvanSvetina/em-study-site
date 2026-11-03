@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.3 Electric Fields | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on the electric field: the definition E = F/q, point-charge fields and vector superposition, null points, field line rules, charged particles in uniform fields, and a charged pendulum.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 8 / Topic 8.3</p>
+  <h1>8.3 Electric Fields</h1>
+  <p class="lede">What the electric field is, how to find it for a handful of point charges by adding vectors, where it is zero, how to read field-line pictures, and how a uniform field moves a charged particle. Everything here uses point charges or uniform fields, so no integrals are needed. This lesson says exactly where that stops being true and sends you on to <a href="topic-8-4.html">8.4</a> or <a href="topic-8-6.html">8.6</a>.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Field from a measured force</a></li>
+      <li><a href="#ex2">Example 2: Two charges, point off the line (2D superposition)</a></li>
+      <li><a href="#ex3">Example 3: Where the field is zero</a></li>
+      <li><a href="#ex4">Example 4: An electron between charged plates</a></li>
+      <li><a href="#ex5">Example 5: A charged pendulum in a uniform field</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>The electric field at a point is the force per unit charge that a small positive test charge \(q_0\) would feel there:</p>
+  \[\vec E = \frac{\vec F}{q_0} \qquad \text{(units: N/C)}\]
+  <p>The field belongs to the <em>point in space</em>. It is made by the source charges and is there whether or not anything is placed at the point. Once you know \(\vec E\), the force on <em>any</em> charge \(q\) placed there is \(\vec F = q\vec E\): along \(\vec E\) for a positive charge, opposite to \(\vec E\) for a negative one.</p>
+  <p>This splits every problem into two smaller ones: (1) the source charges make a field, and (2) the field pushes on whatever charge sits in it. For a single point charge, the field has magnitude</p>
+  \[E = \frac{k\,|q|}{r^2}\]
+  <p>and points <strong>away</strong> from a positive charge and <strong>toward</strong> a negative one. Fields from several charges add as vectors, exactly as forces did in <a href="topic-8-1.html">8.1</a>.</p>
+
+  <h3>Field line rules</h3>
+  <figure class="diagram">
+      <svg viewBox="0 0 320 200" width="320" role="img" aria-label="Field lines of a charge plus 2q and a charge minus q. Twelve lines leave the plus 2q charge. The six that start on the side facing the minus q charge curve over and end on it; the other six head off toward infinity. Lines are crowded near each charge and spread out far away.">
+      <polyline fill="none" stroke="currentColor" stroke-width="1.1" points="138.6,97.2 141.5,96.4 144.4,95.6 147.3,94.9 150.3,94.2 153.2,93.5 156.1,92.8 159,92.2 162,91.6 164.9,91.1 167.9,90.7 170.9,90.4 173.9,90.1 176.9,90 179.9,90 182.9,90.1 185.9,90.4 188.8,90.8 191.8,91.3 194.7,92 197.6,92.7 200.5,93.6 203.3,94.5 206.2,95.5 208.1,96.2"/><polygon points="176.9,90 171,93 170.7,87.6" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.1" points="135.8,92.2 137.9,90.1 140.1,88 142.3,86 144.5,84 146.7,82 149,80 151.3,78.1 153.7,76.3 156.2,74.6 158.7,72.9 161.3,71.4 163.9,70 166.6,68.8 169.4,67.7 172.3,66.8 175.2,66.2 178.2,65.7 181.2,65.6 184.2,65.7 187.2,66.2 190.1,66.9 192.9,67.9 195.6,69.3 198.1,70.8 200.5,72.6 202.7,74.7 204.8,76.8 206.7,79.2 208.5,81.6 210.1,84.1 211.6,86.7 213,89.4 213.5,90.2"/><polygon points="179.2,65.5 173.7,69.1 172.8,63.8" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.1" points="130.8,89.4 131.7,86.5 132.5,83.6 133.4,80.7 134.2,77.9 135.2,75 136.2,72.2 137.2,69.4 138.3,66.6 139.4,63.8 140.6,61 141.9,58.3 143.2,55.6 144.7,53 146.2,50.4 147.7,47.8 149.4,45.3 151.1,42.9 152.9,40.5 154.8,38.2 156.8,35.9 158.9,33.7 161,31.7 163.2,29.7 165.6,27.8 168,26 170.5,24.3 173,22.7 175.7,21.3 178.4,20 181.2,18.9 184,17.9 186.9,17.2 189.8,16.5 192.8,16.1 195.8,15.9 198.8,15.9 201.8,16.1 204.8,16.5 207.7,17.2 210.5,18.1 213.3,19.2 216,20.6 218.5,22.2 220.9,24 223.1,26.1 225.1,28.3 226.9,30.7 228.5,33.2 229.9,35.9 231.1,38.6 232,41.5 232.7,44.4 233.3,47.4 233.6,50.3 233.7,53.3 233.7,56.3 233.5,59.3 233.1,62.3 232.6,65.3 232,68.2 231.2,71.1 230.3,74 229.3,76.8 228.3,79.6 227.1,82.4 225.9,85.1 224.6,87.8 223.2,90.5"/><polygon points="195.8,15.8 190.1,19.1 189.5,13.8" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.1" points="125.2,89.4 124.4,86.5 123.7,83.6 123,80.6 122.3,77.7 121.6,74.8 121,71.9 120.4,68.9 119.8,66 119.3,63 118.7,60.1 118.3,57.1 117.8,54.1 117.4,51.2 117,48.2 116.7,45.2 116.4,42.2 116.1,39.2 115.9,36.3 115.7,33.3 115.6,30.3 115.5,27.3 115.4,24.3 115.3,21.3 115.3,18.3 115.3,15.3 115.4,12.3 115.5,9.3 115.6,6.3 115.8,3.3 116,0.3 116.2,-2.7 116.5,-5.7 116.8,-8.7 117.1,-11.7 117.4,-14.6 117.8,-17.6 118.2,-20.6 118.7,-23.6 119.1,-26.5 119.6,-29.5 120.1,-32.4 120.7,-35.4 121.3,-38.3 121.7,-40.3"/><polygon points="116.6,44.2 120,49.9 114.6,50.5" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.1" points="120.2,92.2 118.1,90.1 116,87.9 113.9,85.8 111.8,83.6 109.8,81.5 107.7,79.3 105.6,77.1 103.6,74.9 101.6,72.7 99.6,70.5 97.5,68.2 95.6,66 93.6,63.8 91.6,61.5 89.6,59.2 87.7,56.9 85.8,54.7 83.8,52.4 81.9,50 80,47.7 78.1,45.4 76.2,43.1 74.4,40.7 72.5,38.4 70.7,36 68.8,33.6 67,31.2 65.2,28.9 63.4,26.5 61.6,24.1 59.8,21.7 58,19.2 56.2,16.8 54.5,14.4 52.7,12 51,9.5 49.2,7.1 47.5,4.6 45.8,2.2 44.1,-0.3 42.4,-2.8 40.7,-5.2 39,-7.7 37.3,-10.2 35.6,-12.7 33.9,-15.2 32.3,-17.7 30.6,-20.2 29,-22.7 27.3,-25.2 25.7,-27.7 24.1,-30.2 22.4,-32.8 20.8,-35.3 19.2,-37.8 17.6,-40.3"/><polygon points="89,58.5 94.9,61.2 90.9,64.8" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.1" points="117.4,97.2 114.5,96.4 111.6,95.6 108.7,94.8 105.8,94 102.9,93.2 100,92.4 97.1,91.6 94.2,90.8 91.3,90 88.5,89.2 85.6,88.3 82.7,87.5 79.8,86.7 76.9,85.8 74,85 71.2,84.2 68.3,83.3 65.4,82.4 62.5,81.6 59.7,80.7 56.8,79.9 53.9,79 51.1,78.1 48.2,77.3 45.3,76.4 42.4,75.5 39.6,74.6 36.7,73.7 33.9,72.8 31,71.9 28.1,71 25.3,70.1 22.4,69.2 19.5,68.3 16.7,67.4 13.8,66.5 11,65.6 8.1,64.7 5.3,63.7 2.4,62.8 -0.4,61.9 -3.3,61 -6.2,60 -9,59.1 -11.9,58.2 -14.7,57.2 -17.6,56.3 -20.4,55.3 -23.2,54.4 -26.1,53.5 -28.9,52.5 -31.8,51.6 -34.6,50.6 -37.5,49.6 -40.3,48.7"/><polygon points="73.1,84.7 79.6,83.8 78.1,89" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.1" points="117.4,102.8 114.5,103.6 111.6,104.4 108.7,105.2 105.8,106 102.9,106.8 100,107.6 97.1,108.4 94.2,109.2 91.3,110 88.5,110.8 85.6,111.7 82.7,112.5 79.8,113.3 76.9,114.2 74,115 71.2,115.8 68.3,116.7 65.4,117.6 62.5,118.4 59.7,119.3 56.8,120.1 53.9,121 51.1,121.9 48.2,122.7 45.3,123.6 42.4,124.5 39.6,125.4 36.7,126.3 33.9,127.2 31,128.1 28.1,129 25.3,129.9 22.4,130.8 19.5,131.7 16.7,132.6 13.8,133.5 11,134.4 8.1,135.3 5.3,136.3 2.4,137.2 -0.4,138.1 -3.3,139 -6.2,140 -9,140.9 -11.9,141.8 -14.7,142.8 -17.6,143.7 -20.4,144.7 -23.2,145.6 -26.1,146.5 -28.9,147.5 -31.8,148.4 -34.6,149.4 -37.5,150.4 -40.3,151.3"/><polygon points="73.1,115.3 78.1,111 79.6,116.2" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.1" points="120.2,107.8 118.1,109.9 116,112.1 113.9,114.2 111.8,116.4 109.8,118.5 107.7,120.7 105.6,122.9 103.6,125.1 101.6,127.3 99.6,129.5 97.5,131.8 95.6,134 93.6,136.2 91.6,138.5 89.6,140.8 87.7,143.1 85.8,145.3 83.8,147.6 81.9,150 80,152.3 78.1,154.6 76.2,156.9 74.4,159.3 72.5,161.6 70.7,164 68.8,166.4 67,168.8 65.2,171.1 63.4,173.5 61.6,175.9 59.8,178.3 58,180.8 56.2,183.2 54.5,185.6 52.7,188 51,190.5 49.2,192.9 47.5,195.4 45.8,197.8 44.1,200.3 42.4,202.8 40.7,205.2 39,207.7 37.3,210.2 35.6,212.7 33.9,215.2 32.3,217.7 30.6,220.2 29,222.7 27.3,225.2 25.7,227.7 24.1,230.2 22.4,232.8 20.8,235.3 19.2,237.8 17.6,240.3"/><polygon points="89,141.5 90.9,135.2 94.9,138.8" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.1" points="125.2,110.6 124.4,113.5 123.7,116.4 123,119.4 122.3,122.3 121.6,125.2 121,128.1 120.4,131.1 119.8,134 119.3,137 118.7,139.9 118.3,142.9 117.8,145.9 117.4,148.8 117,151.8 116.7,154.8 116.4,157.8 116.1,160.8 115.9,163.7 115.7,166.7 115.6,169.7 115.5,172.7 115.4,175.7 115.3,178.7 115.3,181.7 115.3,184.7 115.4,187.7 115.5,190.7 115.6,193.7 115.8,196.7 116,199.7 116.2,202.7 116.5,205.7 116.8,208.7 117.1,211.7 117.4,214.6 117.8,217.6 118.2,220.6 118.7,223.6 119.1,226.5 119.6,229.5 120.1,232.4 120.7,235.4 121.3,238.3 121.7,240.3"/><polygon points="116.6,155.8 114.6,149.5 120,150.1" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.1" points="130.8,110.6 131.7,113.5 132.5,116.4 133.4,119.3 134.2,122.1 135.2,125 136.2,127.8 137.2,130.6 138.3,133.4 139.4,136.2 140.6,139 141.9,141.7 143.2,144.4 144.7,147 146.2,149.6 147.7,152.2 149.4,154.7 151.1,157.1 152.9,159.5 154.8,161.8 156.8,164.1 158.9,166.3 161,168.3 163.2,170.3 165.6,172.2 168,174 170.5,175.7 173,177.3 175.7,178.7 178.4,180 181.2,181.1 184,182.1 186.9,182.8 189.8,183.5 192.8,183.9 195.8,184.1 198.8,184.1 201.8,183.9 204.8,183.5 207.7,182.8 210.5,181.9 213.3,180.8 216,179.4 218.5,177.8 220.9,176 223.1,173.9 225.1,171.7 226.9,169.3 228.5,166.8 229.9,164.1 231.1,161.4 232,158.5 232.7,155.6 233.3,152.6 233.6,149.7 233.7,146.7 233.7,143.7 233.5,140.7 233.1,137.7 232.6,134.7 232,131.8 231.2,128.9 230.3,126 229.3,123.2 228.3,120.4 227.1,117.6 225.9,114.9 224.6,112.2 223.2,109.5"/><polygon points="195.8,184.2 189.5,186.2 190.1,180.9" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.1" points="135.8,107.8 137.9,109.9 140.1,112 142.3,114 144.5,116 146.7,118 149,120 151.3,121.9 153.7,123.7 156.2,125.4 158.7,127.1 161.3,128.6 163.9,130 166.6,131.2 169.4,132.3 172.3,133.2 175.2,133.8 178.2,134.3 181.2,134.4 184.2,134.3 187.2,133.8 190.1,133.1 192.9,132.1 195.6,130.7 198.1,129.2 200.5,127.4 202.7,125.3 204.8,123.2 206.7,120.8 208.5,118.4 210.1,115.9 211.6,113.3 213,110.6 213.5,109.8"/><polygon points="179.2,134.5 172.8,136.2 173.7,130.9" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.1" points="138.6,102.8 141.5,103.6 144.4,104.4 147.3,105.1 150.3,105.8 153.2,106.5 156.1,107.2 159,107.8 162,108.4 164.9,108.9 167.9,109.3 170.9,109.6 173.9,109.9 176.9,110 179.9,110 182.9,109.9 185.9,109.6 188.8,109.2 191.8,108.7 194.7,108 197.6,107.3 200.5,106.4 203.3,105.5 206.2,104.5 208.1,103.8"/><polygon points="176.9,110 170.7,112.4 171,107" fill="currentColor"/><circle cx="128" cy="100" r="10" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M123 100H133M128 95V105" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="218" cy="100" r="10" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M213 100H223" stroke="currentColor" stroke-width="1.5" fill="none"/><g fill="currentColor" font-family="sans-serif" font-size="13"><text x="114" y="128" style="paint-order: stroke" stroke="var(--bg)" stroke-width="4">+2q</text><text x="210" y="128" style="paint-order: stroke" stroke="var(--bg)" stroke-width="4">&#8722;q</text></g>
+      </svg>
+    <figcaption>Field lines of \(+2q\) and \(-q\), computed from the actual field. Twelve lines leave \(+2q\); six of them end on \(-q\), and six go off to infinity.</figcaption>
+  </figure>
+  <ul>
+    <li><strong>Direction:</strong> the field at a point is tangent to the field line through that point, pointing the way the arrow points.</li>
+    <li><strong>Start and end:</strong> lines start on positive charges and end on negative charges, or run off to infinity.</li>
+    <li><strong>Count:</strong> the number of lines leaving or entering a charge is proportional to the size of the charge. Above, \(+2q\) has twice as many lines as \(-q\), so half of its lines have nowhere to end except infinity.</li>
+    <li><strong>Strength:</strong> where lines are close together the field is strong; where they spread apart it is weak.</li>
+    <li><strong>No crossing:</strong> two lines never cross, because the field has only one direction at each point.</li>
+    <li><strong>Not a path:</strong> a field line shows the direction of the <em>force</em>, which is the direction of the acceleration, not the velocity. A charge released from rest starts out along a line, but once it is moving it generally leaves the line (unless the line is straight).</li>
+  </ul>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <div class="callout key">
+    <p><strong>If you can count the charges, add vectors. If you cannot count them, it is <a href="topic-8-4.html">8.4</a> (integrate) or <a href="topic-8-6.html">8.6</a> (Gauss's law).</strong></p>
+    <p>"Count" means the problem gives you a list of point charges: two, three, four at the corners of a square. Then the field is a sum of a few \(kq/r^2\) vectors, and no calculus is involved. Charge "spread along," "distributed over," or "uniformly charged" cannot be counted; it is infinitely many tiny charges, and the sum becomes an integral (or Gauss's law, when the symmetry is high enough).</p>
+  </div>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>You know the force on a known charge at a point</td><td>\(\vec E = \vec F/q_0\). If \(q_0\) is negative, \(\vec E\) points opposite to \(\vec F\). See Example 1.</td></tr>
+    <tr><td>One point charge, or a uniformly charged sphere with the point outside it</td><td>\(E = k|q|/r^2\), away from positive, toward negative. For the sphere, \(r\) is measured from its center; this is exact.</td></tr>
+    <tr><td>A few point charges (you can count them), point anywhere</td><td><strong>Add vectors.</strong> Draw each field at the point, find each magnitude, split into components with distance ratios, cancel by symmetry, then add. See Example 2. No integral.</td></tr>
+    <tr><td>Point charges on one line, point on that line</td><td>One axis, signed sum. For "where is \(E = 0\)?", check the regions first, then use the square-root shortcut. See Example 3.</td></tr>
+    <tr><td>Charge spread along a rod, arc, or ring, or over a disk (you cannot count it)</td><td><strong>Integrate</strong>, one component at a time: <a href="topic-8-4.html">8.4</a> and the <a href="integrals.html#recipe">eight-step recipe</a>. The integral is the same vector sum as Example 2, with infinitely many pieces.</td></tr>
+    <tr><td>Charge spread over an infinite line or plane, a uniformly charged sphere, or a long cylinder</td><td><strong>Gauss's law</strong> (<a href="topic-8-6.html">8.6</a>). Faster than integrating, and expected on the exam.</td></tr>
+    <tr><td>Point far from a small charged object (distance much larger than the object)</td><td>Treat the object as a point charge \(Q\): \(E \approx kQ/r^2\) (if its net charge is not zero; a neutral pair like Example 2 falls off as \(1/r^3\)).</td></tr>
+    <tr><td>"Uniform field," "between large parallel plates"</td><td>\(\vec F = q\vec E\) is constant, so \(a = qE/m\) is constant. Use the constant-acceleration (projectile) equations, or \(\sum \vec F = 0\) for equilibrium. See Examples 4 and 5. No integral.</td></tr>
+    <tr><td>A charge moving through a <strong>nonuniform</strong> field (for example, released near a point charge)</td><td>The acceleration changes as it moves, so the constant-acceleration equations are <strong>wrong</strong>. Use energy conservation with potential (Unit 9): \(\Delta K = -q\,\Delta V\). If you know only \(E\), get \(\Delta V = -\int \vec E\cdot d\vec r\) (<a href="integrals.html#potential">Start Here, section 8</a>).</td></tr>
+    <tr><td>A field-line diagram</td><td>No calculation. Direction from the tangent, strength from the spacing, sign and relative size of each charge from the lines leaving or entering it.</td></tr>
+  </table>
+  <p class="note">This is the 8.3 view of the <a href="integrals.html#decide">decision checklist on Start Here</a>: Q1 (point charges, add vectors) covers the point-charge parts; in uniform-field problems (Examples 4 and 5) \(E\) is given. Q2 and Q4 are where you go when the charge cannot be counted.</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Definition of the field</td><td>\(\vec E = \dfrac{\vec F}{q_0}\), units \(\text{N/C}\)</td></tr>
+    <tr><td>Force on a charge in a field</td><td>\(\vec F = q\vec E\)</td></tr>
+    <tr><td>Point charge</td><td>\(E = \dfrac{k\,|q|}{r^2}\), away from \(+q\), toward \(-q\)</td></tr>
+    <tr><td>Superposition</td><td>\(\vec E = \sum \vec E_i\), with \(E_{ix} = E_i\,\dfrac{|\Delta x_i|}{r_i}\) and \(E_{iy} = E_i\,\dfrac{|\Delta y_i|}{r_i}\), signs from your sketch</td></tr>
+    <tr><td>\(+q\) and \(-q\) a distance \(2a\) apart, on the perpendicular bisector at distance \(y\) <span class="note">(derive)</span></td><td>\(E = \dfrac{2kqa}{(a^2 + y^2)^{3/2}}\), parallel to the line from \(+q\) to \(-q\)</td></tr>
+    <tr><td>Null point of two charges a distance \(d\) apart <span class="note">(derive)</span></td><td>Like signs: between them, a distance \(d\,\dfrac{\sqrt{|q_1|}}{\sqrt{|q_1|} + \sqrt{|q_2|}}\) from \(q_1\). Unlike signs, unequal sizes: outside, beyond the smaller charge \(q_s\), a distance \(d\,\dfrac{\sqrt{|q_s|}}{\sqrt{|q_b|} - \sqrt{|q_s|}}\) from it</td></tr>
+    <tr><td>Acceleration in a field</td><td>\(\vec a = \dfrac{q\vec E}{m}\)</td></tr>
+    <tr><td>Entering a uniform field at right angles, speed \(v_0\), field region of length \(L\) <span class="note">(derive)</span></td><td>\(t = \dfrac{L}{v_0}\), \(\ \Delta y = \dfrac12\,\dfrac{|q|E}{m}\,t^2\), \(\ v_y = \dfrac{|q|E}{m}\,t\)</td></tr>
+    <tr><td>Hanging charge in a horizontal uniform field <span class="note">(derive)</span></td><td>\(\tan\theta = \dfrac{|q|E}{mg}\), \(\ T = \sqrt{(mg)^2 + (qE)^2}\)</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Field from a measured force</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Some fixed charges (not shown) create a field. A small test charge \(q_0 = +2.0\ \text{nC}\) placed at point P feels a force of \(6.0\times10^{-5}\ \text{N}\) toward the west. (a) Find the field at P. (b) The test charge is replaced by a \(-5.0\ \text{nC}\) charge. Find the force on it. (c) An electron is placed at P instead. Find its acceleration. (d) What is the field at P when nothing is placed there?</p>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>The source charges are not given, so \(kq/r^2\) is no use. But the force on a known charge tells you the field directly, from the definition. No integral.</p></li>
+      <li><span class="step-title">(a) Divide force by charge.</span>
+        \[E = \frac{F}{q_0} = \frac{6.0\times10^{-5}\ \text{N}}{2.0\times10^{-9}\ \text{C}} = 3.0\times10^{4}\ \text{N/C}\]
+        <p>\(q_0\) is positive, so \(\vec E\) points the same way as \(\vec F\): <strong>west</strong>.</p></li>
+      <li><span class="step-title">(b) Multiply field by the new charge.</span><p>The field at P is set by the source charges, so it is still \(3.0\times10^4\ \text{N/C}\) west. The force on the new charge has magnitude \(|q|E = (5.0\times10^{-9})(3.0\times10^4) = 1.5\times10^{-4}\ \text{N}\). The charge is negative, so the force points opposite to \(\vec E\): <strong>east</strong>.</p></li>
+      <li><span class="step-title">(c) Force, then Newton's second law.</span><p>\(F = eE = (1.60\times10^{-19})(3.0\times10^4) = 4.8\times10^{-15}\ \text{N}\), east (negative charge). Then</p>
+        \[\begin{aligned}
+a &= \frac{F}{m_e} \\
+&= \frac{4.8\times10^{-15}}{9.11\times10^{-31}} \\
+&= 5.3\times10^{15}\ \text{m/s}^2, \text{ east}
+\end{aligned}\]
+        <p>The electron's weight, \(m_eg = 8.9\times10^{-30}\ \text{N}\), is about \(10^{-15}\) of the electric force. Ignore it.</p></li>
+      <li><span class="step-title">(d) Nothing at P.</span><p>Still \(3.0\times10^4\ \text{N/C}\) west. The field does not need a charge to be there; a test charge only <em>detects</em> it. (This assumes the test charges are small enough not to push the source charges around. That is what "test charge" means.)</p></li>
+      <li><span class="step-title">Check.</span><p>The ratio \(F/q\) comes out the same for every charge placed at P: \(\dfrac{6.0\times10^{-5}}{2.0\times10^{-9}} = \dfrac{1.5\times10^{-4}}{5.0\times10^{-9}} = 3.0\times10^4\ \text{N/C}\). That is what makes \(E\) a property of the point.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Two charges, point off the line (2D superposition)</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Charge \(+q\) is at \((-a,\ 0)\) and charge \(-q\) is at \((+a,\ 0)\). (a) Find the electric field at point P \(= (0,\ y)\), on the perpendicular bisector. (b) Evaluate it for \(q = 4.0\ \text{nC}\), \(a = 3.0\ \text{cm}\), and \(y = 4.0\ \text{cm}\).</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 174" width="320" role="img" aria-label="Charge plus q at distance a to the left of the origin and minus q at distance a to the right. Point P is a distance y above the origin, a distance r from each charge. At P, E-plus points up and to the right, away from plus q; E-minus points down and to the right, toward minus q. Their vertical components cancel, and the net field points straight to the right.">
+      <line x1="80" y1="142" x2="240" y2="142" stroke="currentColor" stroke-width="1" opacity="0.5"/><line x1="160" y1="142" x2="160" y2="34" stroke="currentColor" stroke-dasharray="4 4"/><line x1="100" y1="142" x2="160" y2="62" stroke="currentColor" stroke-dasharray="2 3"/><line x1="220" y1="142" x2="160" y2="62" stroke="currentColor" stroke-dasharray="2 3"/><line x1="160" y1="62" x2="191.2" y2="62" stroke="currentColor" stroke-width="1" stroke-dasharray="1 2"/><line x1="191.2" y1="62" x2="191.2" y2="20.4" stroke="currentColor" stroke-width="1" stroke-dasharray="1 2"/><line x1="191.2" y1="62" x2="191.2" y2="103.6" stroke="currentColor" stroke-width="1" stroke-dasharray="1 2"/><line x1="160" y1="62" x2="186.4" y2="26.8" stroke="currentColor" stroke-width="1.8"/><polygon points="191.2,20.4 189.3,29 183.5,24.6" fill="currentColor"/><line x1="160" y1="62" x2="186.4" y2="97.2" stroke="currentColor" stroke-width="1.8"/><polygon points="191.2,103.6 183.5,99.4 189.3,95" fill="currentColor"/><line x1="160" y1="62" x2="213.4" y2="62" stroke="currentColor" stroke-width="2.6"/><polygon points="222.4,62 213.4,66 213.4,58" fill="currentColor"/><circle cx="160" cy="62" r="3.5" fill="currentColor"/><circle cx="100" cy="142" r="9" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M95.5 142H104.5M100 137.5V146.5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="220" cy="142" r="9" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M215.5 142H224.5" stroke="currentColor" stroke-width="1.5" fill="none"/><g fill="currentColor" font-family="sans-serif" font-size="13"><text x="140" y="56">P</text><text x="195.2" y="24.4">E<tspan font-size="10" dy="3">+</tspan></text><text x="198.2" y="99.6">E<tspan font-size="10" dy="3">&#8722;</tspan></text><text x="228.4" y="67">E<tspan font-size="10" dy="3">net</tspan></text><text x="88" y="166">+q</text><text x="210" y="166">&#8722;q</text><text x="126" y="158">a</text><text x="186" y="158">a</text><text x="165" y="120">y</text><text x="114" y="102">r</text></g>
+      </svg>
+      <figcaption>Drawn to scale for part (b), where \(r = 5.0\ \text{cm}\). The dotted lines are the components of \(\vec E_+\) and \(\vec E_-\).</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>Two point charges: you can count them, so add two vectors. No integral. P is off the line of the charges, so the vectors point in different directions and you need components. This is the method for every 2D superposition problem.</p></li>
+      <li><span class="step-title">Draw each field at P, one at a time.</span><p>\(\vec E_+\) points <em>away from</em> \(+q\): along the line from \(+q\) through P, up and to the right. \(\vec E_-\) points <em>toward</em> \(-q\): from P toward \(-q\), down and to the right. Label which is which.</p>
+        <p>Why first: the sketch fixes every sign. You never need to trust a sign that comes out of a formula.</p></li>
+      <li><span class="step-title">Distances and magnitudes.</span><p>P is the same distance from both charges: \(r = \sqrt{a^2 + y^2}\). The charges have the same size, so the two fields have the same size:</p>
+        \[E_+ = E_- = \frac{kq}{r^2} = \frac{kq}{a^2 + y^2}\]</li>
+      <li><span class="step-title">Components, from distance ratios.</span><p>From \(+q\) to P the displacement is \((a,\ y)\), so \(\vec E_+\) has direction \((a/r,\ y/r)\). From P to \(-q\) the displacement is \((a,\ -y)\), so \(\vec E_-\) has direction \((a/r,\ -y/r)\):</p>
+        \[\begin{aligned}
+E_{+x} &= \frac{kq}{r^2}\cdot\frac{a}{r} \\
+E_{+y} &= +\frac{kq}{r^2}\cdot\frac{y}{r} \\
+E_{-x} &= \frac{kq}{r^2}\cdot\frac{a}{r} \\
+E_{-y} &= -\frac{kq}{r^2}\cdot\frac{y}{r}
+\end{aligned}\]
+        <p>Why ratios: the triangle's own sides give the cosine (\(a/r\)) and sine (\(y/r\)), so you never need the angle itself.</p></li>
+      <li><span class="step-title">Use symmetry to cancel.</span><p>The y-components are equal in size and opposite in sign, so they cancel. The x-components are equal and point the same way, so they add. Look for this before you calculate anything: it halves the work and catches sign errors.</p></li>
+      <li><span class="step-title">(a) Add what survives.</span>
+        \[E = E_{+x} + E_{-x} = 2\cdot\frac{kq}{r^2}\cdot\frac{a}{r} = \frac{2kqa}{(a^2 + y^2)^{3/2}}\]
+        <p>pointing in the \(+x\) direction, parallel to the line from \(+q\) to \(-q\). The power \(3/2\) comes from \(r^2\) in Coulomb's law times one more \(r\) from the component ratio, the same pattern you will see in every 8.4 integral.</p></li>
+      <li><span class="step-title">(b) Numbers.</span><p>\(r = \sqrt{3.0^2 + 4.0^2} = 5.0\ \text{cm}\). Each field: \(\dfrac{(9.0\times10^9)(4.0\times10^{-9})}{(0.050)^2} = 1.44\times10^4\ \text{N/C}\). Each x-component: \(1.44\times10^4\times\dfrac{3.0}{5.0} = 8.64\times10^3\ \text{N/C}\). Total: \(E = 1.7\times10^4\ \text{N/C}\) in the \(+x\) direction.</p></li>
+      <li><span class="step-title">Check.</span><p><strong>At the midpoint</strong> (\(y = 0\)): \(E = 2kq/a^2\). Correct, because there both fields point toward \(-q\) and each is \(kq/a^2\). <strong>Far away</strong> (\(y \gg a\)): \(E \approx 2kqa/y^3\), which falls off as \(1/y^3\), faster than a point charge. That makes sense: the net charge is zero, and from far away the two fields almost cancel.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Where the field is zero</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Charge \(+Q\) is at \(x = 0\) and charge \(-9Q\) is at \(x = d\). (a) Where on the x-axis, other than infinitely far away, is the net field zero? (b) Where is it zero if the \(-9Q\) is replaced by \(+9Q\)? (c) Could there be a point <em>off</em> the axis where the field of these two charges is zero?</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 158" width="320" role="img" aria-label="Number line with plus Q at 0 and minus 9Q at d. In each region, a solid arrow shows the direction of the field of plus Q and a dashed arrow shows the field of minus 9Q. Left of plus Q the two point opposite ways and can cancel; the null point is marked at minus d over 2. Between the charges both point right. Right of minus 9Q they point opposite ways, but minus 9Q is both closer and larger, so it always wins.">
+      <line x1="10" y1="76" x2="310" y2="76" stroke="currentColor" stroke-width="1"/><line x1="74" y1="26" x2="52" y2="26" stroke="currentColor" stroke-width="1.5"/><polygon points="46,26 52,23.3 52,28.7" fill="currentColor"/><line x1="46" y1="46" x2="68" y2="46" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 2"/><polygon points="74,46 68,48.7 68,43.3" fill="currentColor"/><line x1="166" y1="26" x2="188" y2="26" stroke="currentColor" stroke-width="1.5"/><polygon points="194,26 188,28.7 188,23.3" fill="currentColor"/><line x1="166" y1="46" x2="188" y2="46" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 2"/><polygon points="194,46 188,48.7 188,43.3" fill="currentColor"/><line x1="256" y1="26" x2="278" y2="26" stroke="currentColor" stroke-width="1.5"/><polygon points="284,26 278,28.7 278,23.3" fill="currentColor"/><line x1="284" y1="46" x2="262" y2="46" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 2"/><polygon points="256,46 262,43.3 262,48.7" fill="currentColor"/><circle cx="100.0" cy="76" r="4" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><circle cx="140" cy="76" r="8" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M136 76H144M140 72V80" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="220" cy="76" r="8" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M216 76H224" stroke="currentColor" stroke-width="1.5" fill="none"/><line x1="140" y1="12" x2="140" y2="64" stroke="currentColor" stroke-dasharray="2 3" opacity="0.6"/><line x1="220" y1="12" x2="220" y2="64" stroke="currentColor" stroke-dasharray="2 3" opacity="0.6"/><g fill="currentColor" font-family="sans-serif" font-size="13"><text x="130" y="102">+Q</text><text x="206" y="102">&#8722;9Q</text><text x="86.0" y="66" font-size="12">null</text><text x="136" y="118" font-size="12">0</text><text x="216" y="118" font-size="12">d</text><text x="86.0" y="102" font-size="12">&#8722;d/2</text><text x="22" y="136" font-size="12">opposite: can cancel</text><text x="156.0" y="136" font-size="12">same way</text><text x="232" y="136" font-size="12">opposite, but</text><text x="232" y="151" font-size="12">&#8722;9Q wins</text></g>
+      </svg>
+      <figcaption>Directions only (arrow lengths are not to scale). Solid arrow: field of \(+Q\). Dashed arrow: field of \(-9Q\).</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>Two point charges on a line, and you want points on that line: one axis, a region check, and the square-root shortcut. No integral.</p></li>
+      <li><span class="step-title">(a) Check every region before any algebra.</span><p><strong>Left of \(+Q\):</strong> the field of \(+Q\) points left (away from it) and the field of \(-9Q\) points right (toward it). Opposite, so they can cancel. <strong>Between:</strong> the field of \(+Q\) points right and the field of \(-9Q\) also points right. Same way, so they cannot cancel. <strong>Right of \(-9Q\):</strong> opposite directions, but every point there is closer to \(-9Q\), which is also the bigger charge, so its field always wins. Only the left region can work.</p></li>
+      <li><span class="step-title">Set the two magnitudes equal.</span><p>Call the point \(x = -s\), so it is \(s\) from \(+Q\) and \(s + d\) from \(-9Q\):</p>
+        \[\frac{kQ}{s^2} = \frac{k(9Q)}{(s + d)^2}\]</li>
+      <li><span class="step-title">Take square roots.</span>
+        \[\frac{1}{s} = \frac{3}{s + d} \quad\Rightarrow\quad s + d = 3s \quad\Rightarrow\quad s = \frac{d}{2}\]
+        <p>So the field is zero at \(x = -d/2\), on the far side of the smaller charge. Verify: \(+Q\) gives \(\dfrac{kQ}{(d/2)^2} = \dfrac{4kQ}{d^2}\) to the left, and \(-9Q\) gives \(\dfrac{9kQ}{(3d/2)^2} = \dfrac{4kQ}{d^2}\) to the right. They cancel.</p></li>
+      <li><span class="step-title">(b) Same signs: redo the region check.</span><p>With \(+9Q\), both fields point away from their charges. Between the charges they oppose; outside they point the same way. So the null point is <strong>between</strong>, closer to the smaller charge:</p>
+        \[\begin{aligned}
+\frac{kQ}{x^2} &= \frac{k(9Q)}{(d - x)^2} \\
+d - x &= 3x \\
+x &= \frac{d}{4}
+\end{aligned}\]</li>
+      <li><span class="step-title">(c) Off the axis: no.</span><p>At a point off the axis, the field of \(+Q\) lies along the line from \(+Q\) to that point, and the field of \(-9Q\) lies along the line from that point to \(-9Q\). Those two lines meet at an angle, so the two vectors can never be exactly opposite. Two point charges can only cancel on the line through them. (With three or more charges, a null point need not lie on any line through two of them: the center of an equilateral triangle of three equal charges is one.)</p></li>
+      <li><span class="step-title">The rules, so you can skip the region check next time.</span><p><strong>Like signs:</strong> the null point is between the charges, nearer the smaller one. <strong>Unlike signs, different sizes:</strong> outside, beyond the smaller one. <strong>Unlike signs, equal sizes:</strong> no null point at all, except infinitely far away.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: An electron between charged plates</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two horizontal parallel plates are \(4.0\ \text{cm}\) long and \(2.0\ \text{cm}\) apart. Between them is a uniform field of \(2.0\times10^4\ \text{N/C}\) pointing up (the bottom plate is positive). An electron enters midway between the plates, moving horizontally at \(2.0\times10^7\ \text{m/s}\). (a) Find its acceleration. (b) How far has it dropped when it leaves the plates, and does it hit a plate? (c) At what angle does it leave? Treat the field as uniform between the plates and zero outside them.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 172" width="320" role="img" aria-label="Two horizontal plates 4.0 cm long, the top one negative and the bottom one positive, with a uniform field E pointing up between them. An electron enters midway between the plates moving right with speed v0. Inside, its path curves downward in a parabola, toward the positive plate; after the plates it moves in a straight line. The drop delta y at the exit is marked.">
+      <line x1="60" y1="30" x2="260.0" y2="30" stroke="currentColor" stroke-width="4"/><line x1="60" y1="130.0" x2="260.0" y2="130.0" stroke="currentColor" stroke-width="4"/><path d="M68.5 20H75.5" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M68.5 140H75.5M72 136.5V143.5" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M103.7 20H110.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M103.7 140H110.7M107.2 136.5V143.5" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M138.9 20H145.9" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M138.9 140H145.9M142.4 136.5V143.5" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M174.1 20H181.1" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M174.1 140H181.1M177.6 136.5V143.5" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M209.3 20H216.3" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M209.3 140H216.3M212.8 136.5V143.5" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M244.5 20H251.5" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M244.5 140H251.5M248 136.5V143.5" stroke="currentColor" stroke-width="1.4" fill="none"/><line x1="95" y1="122" x2="95" y2="48" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><polygon points="95,42 97.7,48 92.3,48" fill="currentColor"/><line x1="165" y1="122" x2="165" y2="48" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><polygon points="165,42 167.7,48 162.3,48" fill="currentColor"/><line x1="235" y1="122" x2="235" y2="48" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><polygon points="235,42 237.7,48 232.3,48" fill="currentColor"/><polyline fill="none" stroke="currentColor" stroke-width="1.8" points="20,80 60,80 65,80 70,80.1 75,80.2 80,80.4 85,80.5 90,80.8 95,81.1 100,81.4 105,81.8 110,82.2 115,82.7 120,83.2 125,83.7 130,84.3 135,84.9 140,85.6 145,86.3 150,87.1 155,87.9 160,88.8 165,89.7 170,90.6 175,91.6 180,92.6 185,93.7 190,94.8 195,96 200,97.2 205,98.5 210,99.8 215,101.1 220,102.5 225,103.9 230,105.4 235,106.9 240,108.5 245,110.1 250,111.7 255,113.4 260,115.1 312,133.4"/><line x1="260.0" y1="80.0" x2="314" y2="80.0" stroke="currentColor" stroke-dasharray="2 3" opacity="0.6"/><line x1="24" y1="68" x2="46" y2="68" stroke="currentColor" stroke-width="1.4"/><polygon points="52,68 46,70.7 46,65.3" fill="currentColor"/><circle cx="34" cy="80.0" r="3.5" fill="currentColor"/><line x1="276.0" y1="80.0" x2="276.0" y2="115.1" stroke="currentColor" stroke-width="1"/><line x1="272.0" y1="115.1" x2="280.0" y2="115.1" stroke="currentColor"/><line x1="272.0" y1="80.0" x2="280.0" y2="80.0" stroke="currentColor"/><g fill="currentColor" font-family="sans-serif" font-size="13"><text x="22" y="62.0" font-size="12">v<tspan font-size="9" dy="3">0</tspan></text><text x="14" y="100.0" font-size="12">e<tspan dy="-5" font-size="9">&#8722;</tspan></text><text x="171" y="76.0" font-size="12">E</text><text x="282.0" y="102.6" font-size="12">&#916;y</text><text x="124.0" y="164.0" font-size="12">L = 4.0 cm</text><line x1="60" y1="152.0" x2="260.0" y2="152.0" stroke="currentColor" stroke-width="1"/><line x1="60" y1="148.0" x2="60" y2="156.0" stroke="currentColor"/><line x1="260.0" y1="148.0" x2="260.0" y2="156.0" stroke="currentColor"/></g>
+      </svg>
+      <figcaption>Drawn to scale: the electron drops \(7.0\ \text{mm}\) of the \(10\ \text{mm}\) between its entry line and the bottom plate.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>A uniform field gives a constant force, so the acceleration is constant: this is projectile motion, with the electric force playing the role of gravity. No integral. (Real plates have a weaker, curved "fringe" field near their edges; the problem tells you to ignore it.)</p></li>
+      <li><span class="step-title">Direction of the force, and whether gravity matters.</span><p>The electron is negative, so the force points opposite to \(\vec E\): <strong>down</strong>, toward the positive plate. Its weight is \(m_eg = 8.9\times10^{-30}\ \text{N}\), compared with \(eE = 3.2\times10^{-15}\ \text{N}\). Gravity is more than \(10^{14}\) times smaller, so ignore it.</p></li>
+      <li><span class="step-title">(a) Acceleration.</span>
+        \[\begin{aligned}
+a &= \frac{eE}{m_e} \\
+&= \frac{(1.60\times10^{-19})(2.0\times10^4)}{9.11\times10^{-31}} \\
+&= 3.5\times10^{15}\ \text{m/s}^2, \text{ downward}
+\end{aligned}\]</li>
+      <li><span class="step-title">Split the motion into two directions.</span><p>Horizontally there is no force, so the electron keeps \(v_0 = 2.0\times10^7\ \text{m/s}\). Vertically it starts from rest and has constant acceleration \(a\). Exactly like a ball thrown horizontally off a table.</p></li>
+      <li><span class="step-title">Time between the plates.</span><p>Use the horizontal motion: \(t = \dfrac{L}{v_0} = \dfrac{0.040}{2.0\times10^7} = 2.0\times10^{-9}\ \text{s}\).</p></li>
+      <li><span class="step-title">(b) Drop.</span>
+        \[\begin{aligned}
+\Delta y &= \tfrac12 a t^2 \\
+&= \tfrac12(3.5\times10^{15})(2.0\times10^{-9})^2 \\
+&= 7.0\times10^{-3}\ \text{m} \\
+&= 7.0\ \text{mm}
+\end{aligned}\]
+        <p>It entered \(1.0\ \text{cm} = 10\ \text{mm}\) above the bottom plate, so it clears the plate with \(3.0\ \text{mm}\) to spare.</p></li>
+      <li><span class="step-title">(c) Exit angle.</span><p>\(v_y = at = (3.5\times10^{15})(2.0\times10^{-9}) = 7.0\times10^6\ \text{m/s}\). The angle below horizontal is \(\tan^{-1}\!\left(\dfrac{7.0\times10^6}{2.0\times10^7}\right) = \tan^{-1}(0.35) = 19^\circ\). Past the plates there is no force, so it travels in a straight line at that angle.</p></li>
+      <li><span class="step-title">Check.</span><p>Combining the steps symbolically, \(\Delta y = \dfrac{eEL^2}{2m_ev_0^2}\). Doubling \(v_0\) cuts the drop to a quarter, because the electron spends half as long between the plates. Doubling \(E\) doubles the drop. Both make physical sense.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: A charged pendulum in a uniform field</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A small sphere of mass \(3.0\ \text{g}\) and charge \(+0.50\ \mu\text{C}\) hangs from an insulating thread in a uniform horizontal field of \(2.0\times10^4\ \text{N/C}\) pointing to the right. Find the angle the thread makes with the vertical and the tension in the thread.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 200" width="320" role="img" aria-label="A small positively charged sphere hangs from a thread in a uniform electric field E that points to the right. The thread makes angle theta with the vertical, tilted toward the right. Free-body diagram, to scale: tension T up and to the left along the thread, weight mg down, electric force qE to the right.">
+      <line x1="20" y1="60" x2="64" y2="60" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><polygon points="70,60 64,62.7 64,57.3" fill="currentColor"/><line x1="20" y1="110" x2="64" y2="110" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><polygon points="70,110 64,112.7 64,107.3" fill="currentColor"/><line x1="20" y1="160" x2="64" y2="160" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><polygon points="70,160 64,162.7 64,157.3" fill="currentColor"/><line x1="67" y1="20" x2="123" y2="20" stroke="currentColor" stroke-width="3"/><line x1="95" y1="20" x2="95" y2="157.1" stroke="currentColor" stroke-dasharray="3 3"/><line x1="95" y1="20" x2="136.9" y2="143.1" stroke="currentColor" stroke-width="1.3"/><path d="M 95 70 A 50 50 0 0 0 111.1 67.3" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="136.9" cy="143.1" r="8" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M132.9 143.1H140.9M136.9 139.1V147.1" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="250" cy="104" r="4" fill="currentColor"/><line x1="250" y1="104" x2="250" y2="166" stroke="currentColor" stroke-width="1.8"/><polygon points="250,174 246.4,166 253.6,166" fill="currentColor"/><line x1="250" y1="104" x2="265.8" y2="104" stroke="currentColor" stroke-width="1.8"/><polygon points="273.8,104 265.8,107.6 265.8,100.4" fill="currentColor"/><line x1="250" y1="104" x2="228.8" y2="41.6" stroke="currentColor" stroke-width="1.8"/><polygon points="226.2,34 232.2,40.4 225.4,42.7" fill="currentColor"/><line x1="250" y1="104" x2="250" y2="34" stroke="currentColor" stroke-dasharray="3 3"/><path d="M 250 64 A 40 40 0 0 0 237.1 66.1" fill="none" stroke="currentColor" stroke-width="1"/><g fill="currentColor" font-family="sans-serif" font-size="13"><text x="26" y="52" font-size="12">E</text><text x="100" y="88" font-size="12">θ</text><text x="148.9" y="148.1">q</text><text x="256" y="170">mg</text><text x="277.8" y="109">qE</text><text x="210.2" y="48">T</text><text x="253" y="60" font-size="12">θ</text></g>
+      </svg>
+      <figcaption>Left: the sphere at rest, drawn at the angle found below. Right: its free-body diagram, to scale.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>"Hangs" means equilibrium: \(\sum\vec F = 0\). The field is uniform, so the electric force is simply \(q\vec E\). No integral.</p></li>
+      <li><span class="step-title">List the forces.</span><p>Weight: \(mg = (3.0\times10^{-3})(9.8) = 0.0294\ \text{N}\), down. Electric force: \(qE = (0.50\times10^{-6})(2.0\times10^4) = 0.010\ \text{N}\), to the right (positive charge, so along \(\vec E\)). Tension \(T\), along the thread. Unlike the electron in Example 4, this sphere's weight is about three times the electric force, so gravity definitely matters.</p></li>
+      <li><span class="step-title">Write \(\sum F = 0\) in each direction.</span><p>Horizontal: \(T\sin\theta = qE\). Vertical: \(T\cos\theta = mg\). Divide to eliminate \(T\):</p>
+        \[\begin{aligned}
+\tan\theta &= \frac{qE}{mg} = \frac{0.010}{0.0294} \\
+&= 0.34 \\
+\theta &= 19^\circ
+\end{aligned}\]
+        <p>The thread tilts toward the right, the direction of the electric force.</p></li>
+      <li><span class="step-title">Tension.</span><p>The tension balances the other two forces together, so it equals the size of their sum:</p>
+        \[\begin{aligned}
+T &= \sqrt{(mg)^2 + (qE)^2} \\
+&= \sqrt{0.0294^2 + 0.010^2} \\
+&= 0.031\ \text{N}
+\end{aligned}\]</li>
+      <li><span class="step-title">Check.</span><p>\(T\) is a little more than \(mg\), as it must be: the thread now holds up the weight <em>and</em> resists the sideways push. A negative charge would give the same angle, tilted left. Doubling \(E\) doubles \(\tan\theta\) (not \(\theta\) itself).</p></li>
+    </ol>
+    <p><strong>Going further:</strong> the thread lines up with the combined "effective weight" \(m\vec g + q\vec E\). If the sphere is set swinging, it oscillates about this tilted line as if gravity were \(g_{\text{eff}} = \sqrt{g^2 + (qE/m)^2}\).</p>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Flipping the field for a negative test charge.</strong> The field at a point does not depend on what is placed there. Only the <em>force</em> flips for a negative charge.</p>
+    <p><strong>Including a charge's own field.</strong> A charge feels only the fields of <em>other</em> charges. When you find the field "at the location of \(q_3\)," leave \(q_3\) out.</p>
+    <p><strong>Adding magnitudes of fields that point different ways.</strong> Use components (Example 2).</p>
+    <p><strong>Measuring \(r\) from the origin.</strong> Each \(r\) runs from that charge to the point P.</p>
+    <p><strong>Looking for a null point in the wrong region.</strong> Not between unlike charges; not outside like charges. Do the region check first (Example 3).</p>
+    <p><strong>Using constant-acceleration equations in a nonuniform field.</strong> They only work when \(\vec E\) is uniform. Near a point charge, use energy (Unit 9).</p>
+    <p><strong>Getting gravity wrong.</strong> Ignore it for electrons and protons in lab-sized fields; keep it for oil drops, dust, and hanging spheres. When unsure, compare \(mg\) with \(qE\).</p>
+    <p><strong>Treating field lines as paths.</strong> They show the direction of the force, not of the velocity.</p>
+    <p><strong>Using \(kQ/r^2\) for a nearby rod or disk.</strong> If you cannot count the charges, integrate (<a href="topic-8-4.html">8.4</a>) or use Gauss's law (<a href="topic-8-6.html">8.6</a>).</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>Four equal charges \(+q\) sit at the corners of a square of side \(s\). What is the field at the center? Then one of them is replaced by \(-q\). What is the field at the center now?</summary>
+    <p>With four equal charges, opposite corners cancel in pairs, so \(E = 0\) at the center. Replacing one \(+q\) by \(-q\) is the same as leaving the original four in place and adding \(-2q\) at that corner. The original four still contribute zero, so the field is just that of \(-2q\) at a distance \(s/\sqrt2\): \(E = \dfrac{k(2q)}{s^2/2} = \dfrac{4kq}{s^2}\), pointing toward the \(-q\) corner.</p>
+  </details>
+  <details class="check">
+    <summary>Is there any point (other than infinitely far away) where the field of \(+Q\) and \(-Q\), a distance \(d\) apart, is zero?</summary>
+    <p>No. Between the charges both fields point toward \(-Q\), so they add. Outside, they point in opposite directions, but the nearer charge always gives the larger field, because the charges have equal size. Off the axis the two fields are never antiparallel. So there is no null point.</p>
+  </details>
+  <details class="check">
+    <summary>An electron and a proton are released from rest in the same uniform field. Compare the forces on them, their accelerations, and how far each has moved after the same time.</summary>
+    <p>The forces have the same magnitude \(eE\) and opposite directions. The accelerations are in the inverse ratio of the masses: the electron's is \(m_p/m_e \approx 1840\) times larger. Since both start from rest, \(d = \tfrac12at^2\), so in the same time the electron moves about 1840 times farther, in the opposite direction.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-8.html#u8-03">Unit 8, Problem 3</a>: the field that holds a negatively charged oil drop at rest (Level 1)</li>
+    <li><a href="../practice/unit-8.html#u8-06">Unit 8, Problem 6</a>: where the field of \(+4Q\) and \(-Q\) is zero (Level 2)</li>
+    <li><a href="../practice/unit-8.html#u8-11">Unit 8, Problem 11</a>: how moving one charge changes the field at a point (Level 3)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-8-2.html">Previous: 8.2 Conservation of Electric Charge and the Process of Charging</a>
+    <a href="topic-8-4.html">Next: 8.4 Electric Fields of Charge Distributions</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

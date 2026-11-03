@@ -5,6 +5,7 @@
   var STORE_PREFIX = 'apcem:solved:';
   var params = new URLSearchParams(window.location.search);
   var isEmbed = params.has('embed');
+  var ROOT = (document.body && document.body.getAttribute('data-root')) || '';
 
   /* ---------- storage helpers (storage can be blocked; never let it break the page) ---------- */
   var store = {
@@ -46,7 +47,7 @@
       drawer.hidden = true;
       drawer.innerHTML =
         '<div class="drawer-bar"><strong>Formula sheet</strong>' +
-        '<a href="formulas.html" target="_blank" rel="noopener">Open in new tab</a>' +
+        '<a href="' + ROOT + 'formulas.html" target="_blank" rel="noopener">Open in new tab</a>' +
         '<button type="button" class="drawer-close">Close</button></div>' +
         '<iframe title="Formula sheet" loading="lazy"></iframe>';
       document.body.appendChild(drawer);
@@ -56,7 +57,7 @@
     function open() {
       if (!drawer) build();
       var frame = drawer.querySelector('iframe');
-      if (!frame.getAttribute('src')) frame.setAttribute('src', 'formulas.html?embed=1');
+      if (!frame.getAttribute('src')) frame.setAttribute('src', ROOT + 'formulas.html?embed=1');
       drawer.hidden = false;
       document.body.classList.add('drawer-open');
       if (fab) fab.setAttribute('aria-expanded', 'true');

@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.2 Conservation of Electric Charge and the Process of Charging | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on charge conservation and quantization, and on charging by friction, conduction, and induction, step by step: what moves, where, and why, including grounding and polarization.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 8 / Topic 8.2</p>
+  <h1>8.2 Conservation of Electric Charge and the Process of Charging</h1>
+  <p class="lede">How objects become charged, told as a story about electrons: what moves, where it goes, and why. There are no integrals in this topic. The tools are bookkeeping (charge is never created or destroyed), sign reasoning (which way electrons are pushed), and symmetry (identical objects end up the same).</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Counting electrons after rubbing</a></li>
+      <li><a href="#ex2">Example 2: A sequence of contacts</a></li>
+      <li><a href="#ex3">Example 3: Induction by separating two spheres</a></li>
+      <li><a href="#ex4">Example 4: Induction with a ground wire</a></li>
+      <li><a href="#ex5">Example 5: Two different spheres joined by a wire</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p><strong>Charge is conserved.</strong> In an isolated system, the total charge never changes. Charging an object never creates charge; it moves charge from one place to another. If one object gains \(-5\ \text{nC}\), something else gained \(+5\ \text{nC}\).</p>
+  <p><strong>Charge is quantized.</strong> Every charge is a whole-number multiple of the elementary charge: \(q = ne\), with \(e = 1.60\times10^{-19}\ \text{C}\). An electron carries \(-e\) and a proton \(+e\).</p>
+  <p><strong>In solids, only electrons move.</strong> Protons are locked inside nuclei. A "positively charged" object is one that has <em>lost</em> electrons, and a negative object has <em>gained</em> them. In a <strong>conductor</strong> (a metal), some electrons are free to move through the whole object. In an <strong>insulator</strong>, every electron stays bound to its own atom or molecule; it can shift a tiny distance but cannot travel.</p>
+
+  <h3>The three ways to charge an object</h3>
+  <table class="formula-table">
+    <tr><th>Method</th><th>What moves, where, and why</th></tr>
+    <tr><td><strong>Friction</strong> (rubbing two different materials)</td><td>Electrons move from one material to the other, because the two materials hold their electrons with different strength. Their charges change by <strong>equal and opposite</strong> amounts, so two objects that start neutral end with equal and opposite charges. See Example 1.</td></tr>
+    <tr><td><strong>Conduction</strong> (contact)</td><td>A charged object touches a conductor, and electrons flow across the contact: off a negative object (its extra electrons repel each other and spread out) or onto a positive object (attracted by its electron shortage). The conductor ends with the <strong>same sign</strong> as the charging object. See Example 2.</td></tr>
+    <tr><td><strong>Induction</strong> (no contact)</td><td>A charged object is brought <em>near</em> a conductor, and electrons inside the conductor move toward it or away from it. While the charged object is still there, the conductor is split in two (Example 3) or connected to ground (Example 4), which traps the separated charge. The conductor (in Example 3, the piece nearest the charging object) ends with the <strong>opposite sign</strong>, and the charging object loses nothing.</td></tr>
+  </table>
+
+  <h3>Polarization: why neutral objects are attracted</h3>
+  <p>A charged rod held near a neutral object rearranges the object's charge without changing its total. How depends on the material:</p>
+  <div class="fig-row">
+    <figure>
+      <svg viewBox="0 0 160 120" width="160" role="img" aria-label="Positively charged rod to the left of a neutral metal sphere. Negative charge has gathered on the side of the sphere nearest the rod, and an equal positive charge is left on the far side.">
+      <rect x="8" y="22" width="14" height="76" rx="3" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M11.8 31.5H18.2M15 28.3V34.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M11.8 50.5H18.2M15 47.3V53.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M11.8 69.5H18.2M15 66.3V72.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M11.8 88.5H18.2M15 85.3V91.7" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="102" cy="60" r="40" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><path d="M74.3 39.4H80.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M68.7 49.1H75.1" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M66.8 60H73.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M68.7 70.9H75.1" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M74.3 80.6H80.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M123.3 80.6H129.7M126.5 77.4V83.8" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M128.9 70.9H135.3M132.1 67.7V74.1" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M130.8 60H137.2M134 56.8V63.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M128.9 49.1H135.3M132.1 45.9V52.3" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M123.3 39.4H129.7M126.5 36.2V42.6" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      </svg>
+      <figcaption>Conductor: electrons move across the whole object.</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 120" width="160" role="img" aria-label="Positively charged rod to the left of a neutral insulating block. Inside the block, each molecule is drawn as a small oval with its negative end shifted toward the rod and its positive end away from it.">
+      <rect x="8" y="22" width="14" height="76" rx="3" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M11.8 31.5H18.2M15 28.3V34.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M11.8 50.5H18.2M15 47.3V53.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M11.8 69.5H18.2M15 66.3V72.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M11.8 88.5H18.2M15 85.3V91.7" stroke="currentColor" stroke-width="1.4" fill="none"/><rect x="42" y="18" width="112" height="84" rx="6" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><ellipse cx="64" cy="36" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M54.9 36H60.1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M67.9 36H73.1M70.5 33.4V38.6" stroke="currentColor" stroke-width="1.3" fill="none"/><ellipse cx="64" cy="60" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M54.9 60H60.1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M67.9 60H73.1M70.5 57.4V62.6" stroke="currentColor" stroke-width="1.3" fill="none"/><ellipse cx="64" cy="84" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M54.9 84H60.1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M67.9 84H73.1M70.5 81.4V86.6" stroke="currentColor" stroke-width="1.3" fill="none"/><ellipse cx="98" cy="36" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M88.9 36H94.1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M101.9 36H107.1M104.5 33.4V38.6" stroke="currentColor" stroke-width="1.3" fill="none"/><ellipse cx="98" cy="60" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M88.9 60H94.1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M101.9 60H107.1M104.5 57.4V62.6" stroke="currentColor" stroke-width="1.3" fill="none"/><ellipse cx="98" cy="84" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M88.9 84H94.1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M101.9 84H107.1M104.5 81.4V86.6" stroke="currentColor" stroke-width="1.3" fill="none"/><ellipse cx="132" cy="36" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M122.9 36H128.1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M135.9 36H141.1M138.5 33.4V38.6" stroke="currentColor" stroke-width="1.3" fill="none"/><ellipse cx="132" cy="60" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M122.9 60H128.1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M135.9 60H141.1M138.5 57.4V62.6" stroke="currentColor" stroke-width="1.3" fill="none"/><ellipse cx="132" cy="84" rx="12" ry="6.5" fill="none" stroke="currentColor" stroke-width="1"/><path d="M122.9 84H128.1" stroke="currentColor" stroke-width="1.3" fill="none"/><path d="M135.9 84H141.1M138.5 81.4V86.6" stroke="currentColor" stroke-width="1.3" fill="none"/>
+      </svg>
+      <figcaption>Insulator: each molecule's charge shifts slightly.</figcaption>
+    </figure>
+  </div>
+  <p>In a <strong>conductor</strong>, free electrons travel to the side nearest a positive rod (or away from a negative rod), so one whole side becomes negative and the other side positive. In an <strong>insulator</strong>, electrons cannot leave their molecules, but each molecule's electron cloud shifts a little toward a positive rod. The inside stays neutral, and a small amount of charge appears on each surface.</p>
+  <p>Either way, the object's <strong>net charge is still zero</strong>, and the side nearest the rod has the <strong>opposite sign</strong> to the rod. Because that side is closer, its attraction is stronger than the far side's repulsion (force falls off as \(1/r^2\)). So a charged rod of <em>either</em> sign attracts a neutral object. Attraction does not prove an object is charged; only repulsion does.</p>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <div class="callout key">
+    <p><strong>This topic has no integrals.</strong> Nothing in 8.2 is calculated with calculus, and no AP question on charging asks for one. Three tools do the work instead:</p>
+    <p>(1) <strong>Conservation bookkeeping.</strong> Add up the charge before and after. The totals must match, every time.</p>
+    <p>(2) <strong>Sign reasoning.</strong> Ask which way the electrons are pushed. They are repelled by negative charge and attracted to positive charge, and in a metal they are the only thing that moves.</p>
+    <p>(3) <strong>Symmetry of identical objects.</strong> If nothing distinguishes two conductors, nothing can make one of them end with more charge than the other, so they split the total equally.</p>
+  </div>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>"How many electrons?" or "Is this charge possible?"</td><td>\(n = |q|/e\). \(n\) must be a whole number. See Example 1.</td></tr>
+    <tr><td>Two different materials rubbed together</td><td>Equal and opposite changes: \(\Delta q_A = -\Delta q_B\); if both start neutral, \(q_A = -q_B\). Decide which way electrons went from the final signs. See Example 1.</td></tr>
+    <tr><td>Two <strong>identical</strong> conductors touch</td><td>Each ends with half of the total: \(\dfrac{q_1 + q_2}{2}\). Symmetry plus bookkeeping. See Example 2.</td></tr>
+    <tr><td>Several identical conductors touched one pair at a time</td><td>Do one contact at a time and update a table after each. Only the two that touch share. If all \(n\) touch <em>at once</em>, each gets \(Q_{\text{total}}/n\). That is exact only for a symmetric arrangement (for example, three spheres each touching the other two). AP problems that say "touched together at the same time" intend equal shares, so use \(Q_{\text{total}}/n\). See Example 2.</td></tr>
+    <tr><td>Charged object touches a neutral conductor (conduction)</td><td>The conductor gets the <strong>same sign</strong> as the object. The total is conserved.</td></tr>
+    <tr><td>Charged rod near a conductor, no contact, no ground</td><td>Polarization only. Net charge stays zero; near side opposite to the rod. Removing the rod undoes everything.</td></tr>
+    <tr><td>Two touching conductors, rod nearby, then separated</td><td>Induction. Separate them <em>while the rod is present</em>. Near one: opposite sign to the rod. Far one: same sign. Equal magnitudes. See Example 3.</td></tr>
+    <tr><td>Conductor near a rod, connected to ground</td><td>Induction. Electrons flow to or from ground. Remove the ground <em>before</em> the rod. Final sign opposite to the rod. See Example 4.</td></tr>
+    <tr><td>A charged rod attracts an object. Is the object charged?</td><td>Not necessarily: polarization attracts neutral objects. Only repulsion proves charge.</td></tr>
+    <tr><td>Two conductors of <strong>different size</strong> touched or joined by a wire</td><td><strong>Not equal shares.</strong> Charge flows until the potentials are equal (<a href="topic-10-2.html">10.2</a>). For spheres far apart joined by a wire: \(q_1/R_1 = q_2/R_2\). See Example 5 and the warning below.</td></tr>
+  </table>
+  <div class="callout warn">
+    <p><strong>The one that looks like "split equally" but is not.</strong> Two metal spheres of <em>different radii</em> are touched or connected by a wire. It is tempting to give each half of the total, but the symmetry argument only works for <em>identical</em> objects, and these are not. Charge flows until both spheres are at the same potential, and the <strong>larger</strong> sphere ends with <strong>more</strong> charge. For spheres far apart joined by a thin wire, the charges are in the ratio of the radii (Example 5).</p>
+  </div>
+  <p class="note">8.2 questions never reach the <a href="integrals.html#decide">decision checklist on Start Here</a>: there is no field or force to compute, only charge to keep track of. If a question goes on to ask for the force between objects after they share charge, that part is 8.1 (point charges, Coulomb's law, still no integral).</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Quantization</td><td>\(q = ne\), \(n\) a whole number, \(e = 1.60\times10^{-19}\ \text{C}\)</td></tr>
+    <tr><td>Electron and proton</td><td>\(q_e = -e\), \(q_p = +e\); \(m_e = 9.11\times10^{-31}\ \text{kg}\)</td></tr>
+    <tr><td>Conservation (isolated system)</td><td>\(\sum q_{\text{before}} = \sum q_{\text{after}}\)</td></tr>
+    <tr><td>Charging by friction</td><td>\(\Delta q_A = -\Delta q_B\); if both start neutral, \(q_A = -q_B\)</td></tr>
+    <tr><td>Identical conductors in contact</td><td>Two: each gets \(\dfrac{q_1 + q_2}{2}\). \(n\) at once: each gets \(\dfrac{Q_{\text{total}}}{n}\) (exact only for a symmetric arrangement, such as three spheres each touching the other two; AP problems that say "at the same time" intend this)</td></tr>
+    <tr><td>Spheres of radii \(R_1\), \(R_2\), far apart, joined by a wire <span class="note">(derive, 10.2)</span></td><td>\(\dfrac{q_1}{R_1} = \dfrac{q_2}{R_2}\), so \(q_1 = Q_{\text{total}}\dfrac{R_1}{R_1 + R_2}\)</td></tr>
+    <tr><td>Signs at a glance</td><td>Conduction: same sign as the charging object. Induction: opposite sign. Friction: equal and opposite changes.</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Counting electrons after rubbing</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A rubber balloon is rubbed on a wool sweater. Afterward the balloon has a charge of \(-6.4\ \text{nC}\). (a) How many electrons moved, and in which direction? (b) What is the sweater's charge? (c) How much mass did the balloon gain? (d) Could the balloon have ended with a charge of \(-4.0\times10^{-19}\ \text{C}\) instead?</p>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>This is bookkeeping and quantization. There is no force or field to find, so no Coulomb's law and no integral.</p></li>
+      <li><span class="step-title">Which way did electrons move?</span><p>The balloon ended negative, so it <em>gained</em> electrons. Only electrons move, so they went from the sweater to the balloon. (Protons stayed where they were, in their nuclei.)</p></li>
+      <li><span class="step-title">(a) Count them.</span>
+        \[\begin{aligned}
+n &= \frac{|q|}{e} \\
+&= \frac{6.4\times10^{-9}\ \text{C}}{1.60\times10^{-19}\ \text{C}} \\
+&= 4.0\times10^{10}\ \text{electrons}
+\end{aligned}\]</li>
+      <li><span class="step-title">(b) Bookkeeping for the sweater.</span><p>Both objects started neutral, so the total is zero before and after. The sweater lost the electrons the balloon gained: its charge is \(+6.4\ \text{nC}\). Check: \(-6.4 + 6.4 = 0\).</p></li>
+      <li><span class="step-title">(c) Mass gained.</span><p>\(\Delta m = n\,m_e = (4.0\times10^{10})(9.11\times10^{-31}\ \text{kg}) = 3.6\times10^{-20}\ \text{kg}\). Charging really does change an object's mass, but by far too little to measure.</p></li>
+      <li><span class="step-title">(d) Is the charge allowed?</span><p>\(\dfrac{4.0\times10^{-19}}{1.60\times10^{-19}} = 2.5\). That is not a whole number, so no object can have this charge. Half an electron cannot be transferred.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: A sequence of contacts</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Three identical small metal spheres on insulating stands carry charges \(A = +8.0\ \text{nC}\), \(B = -4.0\ \text{nC}\), and \(C = +2.0\ \text{nC}\). First A touches C and they are separated. Then C touches B and they are separated. Finally, all three are touched together at the same time, each one touching the other two, and separated. Find every sphere's charge after each step, and the number of electrons that moved during the second contact.</p>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>The spheres are identical conductors, so any two that touch share their combined charge equally (symmetry), and the total never changes (conservation). No integrals, no forces.</p></li>
+      <li><span class="step-title">Find the total first.</span><p>\(8.0 - 4.0 + 2.0 = +6.0\ \text{nC}\). Every row of the table below must add up to this.</p></li>
+      <li><span class="step-title">A touches C.</span><p>Only A and C share. Their total is \(8.0 + 2.0 = 10.0\ \text{nC}\), so each ends with \(+5.0\ \text{nC}\). B is not involved and stays at \(-4.0\ \text{nC}\).</p></li>
+      <li><span class="step-title">C touches B.</span><p>Now C has \(+5.0\) and B has \(-4.0\). Their total is \(+1.0\ \text{nC}\), so each ends with \(+0.5\ \text{nC}\). A stays at \(+5.0\ \text{nC}\).</p></li>
+      <li><span class="step-title">Count the electrons in that contact.</span><p>B went from \(-4.0\) to \(+0.5\ \text{nC}\), a change of \(+4.5\ \text{nC}\). A charge can only rise by losing electrons, so B gave electrons to C. The number of electrons is</p>
+        \[\begin{aligned}
+n &= \frac{4.5\times10^{-9}}{1.60\times10^{-19}} \\
+&= 2.8\times10^{10}
+\end{aligned}\]
+        <p>Check from C's side: C went from \(+5.0\) to \(+0.5\ \text{nC}\), gaining \(-4.5\ \text{nC}\). The same electrons.</p></li>
+      <li><span class="step-title">All three touch at once.</span><p>Each sphere touches the other two, so no sphere is in a special position, and symmetry says they share the total equally: \(\dfrac{5.0 + 0.5 + 0.5}{3} = +2.0\ \text{nC}\) each.</p></li>
+      <li><span class="step-title">Check with the table.</span>
+        <table class="formula-table">
+          <tr><th>After</th><th>Charges of A, B, C, in nanocoulombs</th></tr>
+          <tr><td>Start</td><td>\(+8.0,\ -4.0,\ +2.0\); total \(+6.0\)</td></tr>
+          <tr><td>A touches C</td><td>\(+5.0,\ -4.0,\ +5.0\); total \(+6.0\)</td></tr>
+          <tr><td>C touches B</td><td>\(+5.0,\ +0.5,\ +0.5\); total \(+6.0\)</td></tr>
+          <tr><td>All three together</td><td>\(+2.0,\ +2.0,\ +2.0\); total \(+6.0\)</td></tr>
+        </table>
+        <p>The total is \(+6.0\ \text{nC}\) in every row. Note that the final answer does not depend on the earlier steps: when all three touch at once in a symmetric arrangement, only the total matters. (If they touched in a row, the middle sphere would end with less charge than the two end spheres. AP problems that say "touched together at the same time" intend equal shares, so use \(Q_{\text{total}}/n\).)</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Induction by separating two spheres</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two identical neutral metal spheres, A and B, sit on insulating stands, touching each other. A positively charged rod is brought close to A without touching it. While the rod is held there, B is pulled away from A. Then the rod is taken away. (a) What sign of charge ends up on each sphere? (b) If \(2.0\times10^{10}\) electrons moved, what is each sphere's final charge? (c) What would happen if the rod were removed <em>before</em> the spheres were separated?</p>
+    <div class="fig-row">
+      <figure>
+      <svg viewBox="0 0 150 110" width="150" role="img" aria-label="Stage 1: a positive rod is held to the left of two touching neutral metal spheres A and B. Negative charge gathers on the left side of A, and positive charge on the right side of B.">
+      <rect x="6" y="28" width="14" height="64" rx="3" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M9.8 36H16.2M13 32.8V39.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M9.8 52H16.2M13 48.8V55.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M9.8 68H16.2M13 64.8V71.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M9.8 84H16.2M13 80.8V87.2" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="50" cy="60" r="22" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><circle cx="94" cy="60" r="22" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><path d="M33.8 52.5H40.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M31.8 60H38.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M33.8 67.5H40.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M103.8 67.5H110.2M107 64.3V70.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M105.8 60H112.2M109 56.8V63.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M103.8 52.5H110.2M107 49.3V55.7" stroke="currentColor" stroke-width="1.4" fill="none"/><g fill="currentColor" font-family="sans-serif" font-size="12"><text x="46" y="98">A</text><text x="90" y="98">B</text></g>
+      </svg>
+        <figcaption>1. Rod near; charge separates.</figcaption>
+      </figure>
+      <figure>
+      <svg viewBox="0 0 150 110" width="150" role="img" aria-label="Stage 2: with the rod still in place, B is moved away. A keeps the negative charge, held near the rod; B keeps the positive charge, pushed to its far side.">
+      <rect x="6" y="28" width="14" height="64" rx="3" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M9.8 36H16.2M13 32.8V39.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M9.8 52H16.2M13 48.8V55.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M9.8 68H16.2M13 64.8V71.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M9.8 84H16.2M13 80.8V87.2" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="50" cy="60" r="22" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><circle cx="124" cy="60" r="22" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><path d="M33.8 52.5H40.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M31.8 60H38.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M33.8 67.5H40.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M133.8 67.5H140.2M137 64.3V70.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M135.8 60H142.2M139 56.8V63.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M133.8 52.5H140.2M137 49.3V55.7" stroke="currentColor" stroke-width="1.4" fill="none"/><g fill="currentColor" font-family="sans-serif" font-size="12"><text x="46" y="98">A</text><text x="120" y="98">B</text></g>
+      </svg>
+        <figcaption>2. B pulled away, rod still there.</figcaption>
+      </figure>
+      <figure>
+      <svg viewBox="0 0 150 110" width="150" role="img" aria-label="Stage 3: the rod is removed. A's negative charge and B's positive charge each spread out evenly over their spheres.">
+      <circle cx="50" cy="60" r="22" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><circle cx="124" cy="60" r="22" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><path d="M46.8 45H53.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M33.8 67.5H40.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M59.8 67.5H66.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M120.8 45H127.2M124 41.8V48.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M107.8 67.5H114.2M111 64.3V70.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M133.8 67.5H140.2M137 64.3V70.7" stroke="currentColor" stroke-width="1.4" fill="none"/><g fill="currentColor" font-family="sans-serif" font-size="12"><text x="46" y="98">A</text><text x="120" y="98">B</text></g>
+      </svg>
+        <figcaption>3. Rod removed.</figcaption>
+      </figure>
+    </div>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>Sign reasoning and bookkeeping. The rod never touches anything, so its charge stays on the rod, and the total charge of A and B together stays zero the whole time.</p></li>
+      <li><span class="step-title">Rod near: what moves, where, and why.</span><p>While touching, A and B form one conductor. The positive rod attracts free electrons, and they move toward it, onto the left side of A. The far side of B is left short of electrons, so it is positive. The pair is still neutral overall (panel 1).</p></li>
+      <li><span class="step-title">Separate while the rod is present.</span><p>Pulling B away breaks the only path between the spheres. The extra electrons on A cannot get back to B. A is now negative and B is positive, with equal magnitudes, because the pair's total is still zero. B's positive charge sits on its far side, still pushed away by the rod (panel 2).</p></li>
+      <li><span class="step-title">Remove the rod.</span><p>Nothing holds A's electrons on its left side any more. Like charges repel, so each sphere's charge spreads out evenly over its own surface. Charge cannot move between the spheres, because they no longer touch (panel 3).</p></li>
+      <li><span class="step-title">(a) and (b) Final charges.</span><p>A is negative and B is positive. \(2.0\times10^{10}\times1.60\times10^{-19}\ \text{C} = 3.2\times10^{-9}\ \text{C}\), so A has \(-3.2\ \text{nC}\) and B has \(+3.2\ \text{nC}\). Check: \(-3.2 + 3.2 = 0\).</p></li>
+      <li><span class="step-title">(c) The wrong order.</span><p>If the rod is removed while A and B still touch, nothing holds the electrons on A. They spread back over the whole pair, and both spheres end <strong>neutral</strong>. The rule: break the path for charge (separate the objects, or remove the ground wire) <em>before</em> you remove the rod.</p></li>
+      <li><span class="step-title">Check.</span><p>The sphere nearer the rod ended with the opposite sign to the rod, which is the signature of induction. The rod is exactly as charged as it was at the start.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Induction with a ground wire</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A neutral metal sphere sits on an insulating stand. A positively charged rod is held near the sphere without touching it. While the rod stays in place, a wire connects the bottom of the sphere to ground. The wire is then removed, and after that the rod is removed. Describe what moves at each stage, and give the sign of the sphere's final charge.</p>
+    <div class="fig-row">
+      <figure>
+      <svg viewBox="0 0 150 122" width="150" role="img" aria-label="Stage 1: a positive rod near a neutral metal sphere. Negative charge on the near side, positive on the far side.">
+      <rect x="10" y="22" width="14" height="56" rx="3" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M13.8 29H20.2M17 25.8V32.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M13.8 43H20.2M17 39.8V46.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M13.8 57H20.2M17 53.8V60.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M13.8 71H20.2M17 67.8V74.2" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="88" cy="50" r="28" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><path d="M68.4 38.5H74.8" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M64.8 50H71.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M68.4 61.5H74.8" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M101.2 61.5H107.6M104.4 58.3V64.7" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M104.8 50H111.2M108 46.8V53.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M101.2 38.5H107.6M104.4 35.3V41.7" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      </svg>
+        <figcaption>1. Rod near.</figcaption>
+      </figure>
+      <figure>
+      <svg viewBox="0 0 150 122" width="150" role="img" aria-label="Stage 2: a ground wire is connected to the bottom of the sphere. Electrons flow up the wire from the ground into the sphere. The sphere now has only negative charge, gathered on the side near the rod.">
+      <rect x="10" y="22" width="14" height="56" rx="3" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M13.8 29H20.2M17 25.8V32.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M13.8 43H20.2M17 39.8V46.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M13.8 57H20.2M17 53.8V60.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M13.8 71H20.2M17 67.8V74.2" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="88" cy="50" r="28" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><line x1="88" y1="78" x2="88" y2="104" stroke="currentColor" stroke-width="1.5"/><line x1="78" y1="104" x2="98" y2="104" stroke="currentColor" stroke-width="1.5"/><line x1="82" y1="108" x2="94" y2="108" stroke="currentColor" stroke-width="1.5"/><line x1="85.5" y1="112" x2="90.5" y2="112" stroke="currentColor" stroke-width="1.5"/><line x1="102" y1="100" x2="102" y2="90" stroke="currentColor" stroke-width="1.4"/><polygon points="102,84 104.7,90 99.3,90" fill="currentColor"/><g fill="currentColor" font-family="sans-serif" font-size="12"><text x="108" y="96">e<tspan dy="-5" font-size="9">&#8722;</tspan></text></g><path d="M68.4 38.5H74.8" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M64.8 50H71.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M68.4 61.5H74.8" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      </svg>
+        <figcaption>2. Ground connected.</figcaption>
+      </figure>
+      <figure>
+      <svg viewBox="0 0 150 122" width="150" role="img" aria-label="Stage 3: the ground wire is removed while the rod stays. The extra negative charge is trapped on the sphere.">
+      <rect x="10" y="22" width="14" height="56" rx="3" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="M13.8 29H20.2M17 25.8V32.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M13.8 43H20.2M17 39.8V46.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M13.8 57H20.2M17 53.8V60.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M13.8 71H20.2M17 67.8V74.2" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="88" cy="50" r="28" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><path d="M68.4 38.5H74.8" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M64.8 50H71.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M68.4 61.5H74.8" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      </svg>
+        <figcaption>3. Ground removed.</figcaption>
+      </figure>
+      <figure>
+      <svg viewBox="0 0 150 122" width="150" role="img" aria-label="Stage 4: the rod is removed. The negative charge spreads evenly over the sphere.">
+      <circle cx="88" cy="50" r="28" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.8"/><path d="M84.8 30H91.2" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M67.5 60H73.9" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M102.1 60H108.5" stroke="currentColor" stroke-width="1.4" fill="none"/>
+      </svg>
+        <figcaption>4. Rod removed.</figcaption>
+      </figure>
+    </div>
+    <p class="note">Signs are schematic: they show where charge sits, not how much.</p>
+    <ol class="steps">
+      <li><span class="step-title">Decide.</span><p>Sign reasoning. Think of the ground (Earth) as an enormous conductor that can give or take any number of electrons without noticing.</p></li>
+      <li><span class="step-title">Stage 1: rod near.</span><p>Exactly as in Example 3: electrons are attracted to the near side of the sphere, the far side is left positive, and the net charge is zero.</p></li>
+      <li><span class="step-title">Stage 2: ground connected. What moves, where, and why?</span><p>The sphere, the wire, and the Earth are now one huge conductor. The positive rod attracts electrons, so <strong>electrons flow from the Earth, up the wire, into the sphere</strong>. The sphere now has a net negative charge, gathered on the side near the rod.</p>
+        <p>The positive charge that was on the far side is gone. It was "positive" only because electrons were missing there, and electrons from the ground filled the gap. Another way to say it: the far side of this huge conductor is now somewhere in the Earth, far away. That is also why <strong>it does not matter where the wire is attached</strong>. The near side and the far side of the sphere give the same result.</p></li>
+      <li><span class="step-title">Stage 3: ground removed, rod still there.</span><p>Removing the wire closes the only exit. The extra electrons are trapped on the sphere, still held near the rod.</p></li>
+      <li><span class="step-title">Stage 4: rod removed.</span><p>The extra electrons repel each other and spread out evenly over the sphere. Final charge: <strong>negative</strong>, opposite in sign to the rod.</p></li>
+      <li><span class="step-title">The wrong order.</span><p>If the rod is removed while the ground is still connected, nothing attracts the extra electrons any more. They flow back down the wire to the Earth, and the sphere ends neutral. Remove the ground first, then the rod.</p></li>
+      <li><span class="step-title">Check.</span><p>Induction gave the opposite sign to the rod, as in Example 3. Bookkeeping: the sphere gained electrons, and the Earth lost exactly as many, so the total charge of sphere plus Earth is unchanged.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: Two different spheres joined by a wire</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A small metal sphere of radius \(2.0\ \text{cm}\) carries \(+10.0\ \text{nC}\). A large metal sphere of radius \(6.0\ \text{cm}\) carries \(-2.0\ \text{nC}\). The spheres are far apart. They are connected by a long, thin conducting wire. Find each sphere's final charge, and how many electrons moved, in which direction.</p>
+    <ol class="steps">
+      <li><span class="step-title">Decide: why "split equally" fails here.</span><p>The symmetry argument says identical conductors split the total equally. These spheres are <strong>not</strong> identical, so that argument says nothing. The real rule, which you will derive in <a href="topic-10-2.html">10.2</a>: charge flows through the wire until both spheres are at the <strong>same potential</strong>. Because the spheres are far apart, each one's potential is that of an isolated sphere, \(V = kq/R\).</p></li>
+      <li><span class="step-title">Bookkeeping: the total.</span><p>\(q_1 + q_2 = 10.0 + (-2.0) = +8.0\ \text{nC}\), before and after.</p></li>
+      <li><span class="step-title">Equal potentials.</span>
+        \[\frac{kq_1}{R_1} = \frac{kq_2}{R_2} \quad\Rightarrow\quad \frac{q_1}{q_2} = \frac{R_1}{R_2} = \frac{2.0}{6.0} = \frac13\]
+        <p>The charges are in the ratio of the radii: the big sphere takes three times as much.</p></li>
+      <li><span class="step-title">Solve.</span><p>Split \(+8.0\ \text{nC}\) in the ratio \(1 : 3\): the small sphere gets \(q_1 = +2.0\ \text{nC}\) and the large sphere gets \(q_2 = +6.0\ \text{nC}\).</p></li>
+      <li><span class="step-title">Which way did electrons move?</span><p>The small sphere went from \(+10.0\) to \(+2.0\ \text{nC}\). Its charge went down, so it gained electrons, \(8.0\ \text{nC}\) worth:</p>
+        \[\begin{aligned}
+n &= \frac{8.0\times10^{-9}}{1.60\times10^{-19}} \\
+&= 5.0\times10^{10}\ \text{electrons}
+\end{aligned}\]
+        <p>They came from the large sphere, through the wire. Check from the other side: the large sphere went from \(-2.0\) to \(+6.0\ \text{nC}\), losing \(8.0\ \text{nC}\) worth of electrons.</p></li>
+      <li><span class="step-title">Check the potentials.</span><p>Small: \(\dfrac{(9.0\times10^9)(2.0\times10^{-9})}{0.020} = 900\ \text{V}\). Large: \(\dfrac{(9.0\times10^9)(6.0\times10^{-9})}{0.060} = 900\ \text{V}\). Equal, so no more charge flows. The tempting answer, \(+4.0\ \text{nC}\) each, would put the small sphere at \(1800\ \text{V}\) and the large one at \(600\ \text{V}\), and charge would keep flowing.</p></li>
+      <li><span class="step-title">Be honest about the approximation.</span><p>\(q_1/R_1 = q_2/R_2\) assumes the spheres are far apart (so neither changes the other's potential) and that the thin wire holds negligible charge. If the spheres touch directly, the larger one still ends with more charge, but the split is not exactly the ratio of the radii. Identical spheres are the special case \(R_1 = R_2\), which is why "split equally" works for them.</p></li>
+    </ol>
+    <p><strong>Lesson from this example:</strong> the small sphere ends with <em>less</em> charge but a <em>larger</em> surface charge density. \(\sigma = q/4\pi R^2\), so \(\sigma_1/\sigma_2 = \dfrac{2.0}{6.0}\cdot\dfrac{6.0^2}{2.0^2} = 3\). This is why charge crowds onto sharp points of a conductor.</p>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>"Protons moved."</strong> In solids, only electrons move. A positive object has lost electrons; it did not gain protons.</p>
+    <p><strong>Splitting equally between conductors that are not identical.</strong> Different sizes mean unequal shares; the bigger one gets more (Example 5).</p>
+    <p><strong>Treating a sequence of contacts as one simultaneous contact</strong> (or the reverse). Only the objects that are touching at that moment share.</p>
+    <p><strong>Removing the rod before breaking the path.</strong> If the ground wire is still connected, or the spheres still touch, the separated charge flows back and the result is neutral.</p>
+    <p><strong>Thinking it matters where the ground wire touches.</strong> The sphere and the Earth become one conductor; the result is the same wherever the wire is attached.</p>
+    <p><strong>Mixing up the signs.</strong> Conduction gives the <em>same</em> sign as the charging object. Induction gives the <em>opposite</em> sign.</p>
+    <p><strong>"It was attracted, so it must be charged."</strong> Neutral objects are attracted by polarization. Only repulsion proves an object is charged.</p>
+    <p><strong>Expecting an insulator to share charge like a metal.</strong> Charge placed on an insulator stays near where it was put. An insulator cannot be charged by grounding, because charge cannot flow through it to the ground.</p>
+    <p><strong>"Rubbing creates charge."</strong> It separates charge: whatever one object gains, the other loses, so two neutral objects end equal and opposite.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>A plastic comb, rubbed so that it is negative, picks up small bits of neutral paper. Explain why. Would a positively charged comb also pick them up?</summary>
+    <p>Paper is an insulator, so it polarizes: in each molecule, the electrons shift slightly away from the negative comb. The side of each bit nearest the comb becomes slightly positive and the far side slightly negative, while the bit stays neutral overall. The positive side is closer, so its attraction beats the far side's repulsion, and the bit is pulled toward the comb. A positive comb works too: the shift reverses, but the near side is still the opposite sign to the comb. (Bits sometimes jump away after touching the comb: they pick up negative charge by contact and are then repelled.)</p>
+  </details>
+  <details class="check">
+    <summary>In Example 4, suppose the student removes the rod first and then the ground wire. What is the sphere's final charge, and why?</summary>
+    <p>Neutral. With the ground still connected, removing the rod removes the only thing holding the extra electrons on the sphere. They repel each other and flow back down the wire into the Earth until the sphere is neutral again. Taking the wire away afterward changes nothing.</p>
+  </details>
+  <details class="check">
+    <summary>A negatively charged rod <em>touches</em> a neutral metal sphere and is then removed. What sign is the sphere's charge? How does that compare with charging the same sphere by induction with the same rod?</summary>
+    <p>Negative. During contact, some of the rod's extra electrons, which repel one another, spread onto the sphere. Conduction gives the same sign as the charging object. Induction with the same negative rod (and a ground wire) would leave the sphere <em>positive</em>: the rod would push electrons off the sphere into the ground.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-8.html#u8-02">Unit 8, Problem 2</a>: three identical spheres touched in sequence (Level 1)</li>
+    <li><a href="../practice/unit-8.html#u8-07">Unit 8, Problem 7</a>: charging by induction with a negative rod and a ground wire (Level 2)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-8-1.html">Previous: 8.1 Electric Charge and Electric Force</a>
+    <a href="topic-8-3.html">Next: 8.3 Electric Fields</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

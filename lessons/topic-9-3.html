@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.3 Conservation of Electric Energy | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on conservation of energy with electric forces: accelerating charges through a potential difference, electron-volts, closest approach, two-body release, and the one case that needs an integral.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 9 / Topic 9.3</p>
+  <h1>9.3 Conservation of Electric Energy</h1>
+  <p class="lede">When only electric forces do work, kinetic plus electric potential energy stays constant. Almost every problem in this topic is algebra with \(U\) and \(V\) formulas you already have. The one time you need an integral is when no formula for \(V\) exists yet and you must build \(\Delta V\) from the field first. The general method is on <a href="integrals.html">Start Here: Integrals in E&amp;M</a>.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Electron accelerated between plates</a></li>
+      <li><a href="#ex2">Example 2: Closest approach to a fixed charge</a></li>
+      <li><a href="#ex3">Example 3: Two spheres released from rest</a></li>
+      <li><a href="#ex4">Example 4: Proton released inside a charged sphere</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>The electric force is conservative, so for a system where only electric forces do work,</p>
+  \[K_i + U_i = K_f + U_f\]
+  <p>When one charge \(q\) moves in the field of charges that stay fixed, the potential energy it adds to the system is \(U = qV\), and the equation becomes \(\Delta K = -q\,\Delta V\). Read the signs: a <strong>positive</strong> charge speeds up when it moves toward <strong>lower</strong> \(V\); a <strong>negative</strong> charge speeds up when it moves toward <strong>higher</strong> \(V\).</p>
+  <p><strong>Choose the system first.</strong> If the source charges are fixed, only the moving charge's \(K\) and the energy \(U = qV\) it shares with the fixed charges change. If two charges both move, the system is both of them: include both kinetic energies and the pair's \(U\). Energy then gives one equation for two unknown speeds, so you also need momentum conservation.</p>
+  <p><strong>The electron-volt.</strong> \(1\ \text{eV}\) is the energy a charge \(e\) gains moving through \(1\ \text{V}\): \(1\ \text{eV} = 1.60\times10^{-19}\ \text{J}\). For a particle of charge \(\pm e\), the change in kinetic energy in eV has the same size as the potential difference in volts; the sign comes from \(\Delta K = -q\,\Delta V\). For \(\pm 2e\) it is twice that. Work in eV, and convert to joules only when you need \(\tfrac12mv^2\) with a mass in kilograms.</p>
+  <div class="callout key">
+    <p><strong>When do you integrate in this topic?</strong> Only when you need \(\Delta V\) between two points and must build it yourself: inside a charged sphere or near a long line or cylinder (these are "derive" rows on this site's formula sheet), or when \(E(x)\) is given as a function. Then find \(E\) (usually by Gauss's law), integrate \(\Delta V = -\int\vec E\cdot d\vec r\) as in <a href="topic-9-2.html#ex3">9.2, Example 3</a>, and only then use energy conservation. Example 4 does this.</p>
+  </div>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Charge accelerated through a given potential difference (between plates, in an electron gun)</td><td>\(\Delta K = -q\,\Delta V\), so a charge that speeds up gains \(|q||\Delta V|\). <strong>No integral</strong>, and you do not need the field or the plate spacing. Example 1.</td></tr>
+    <tr><td>Uniform field and a distance are given instead of \(\Delta V\)</td><td>Get \(|\Delta V| = Ed\) first (or use \(W = qEd\) directly), then as above. The field is constant, so no integral.</td></tr>
+    <tr><td>Charge moving near fixed point charges (or charged spheres, from outside)</td><td>\(K_i + qV_i = K_f + qV_f\) with \(V = \sum kq/r\) at each position. No integral. \(V_i\) is generally not zero: compute it. Example 2.</td></tr>
+    <tr><td>Distance of closest approach, head-on, to a <em>fixed</em> charge</td><td>At the turning point \(K = 0\). Set \(K_i + U_i = U(r_{\min})\) and solve for \(r_{\min}\). Example 2.</td></tr>
+    <tr><td>Two charges, both free to move, released from rest</td><td>Momentum: \(m_Av_A = m_Bv_B\) (opposite directions). Energy: \(U_i - U_f = \tfrac12m_Av_A^2 + \tfrac12m_Bv_B^2\). Solve the two together. Example 3.</td></tr>
+    <tr><td>Two free charges, one fired straight at the other (head-on): closest approach</td><td>At closest approach they move with the <em>same</em> velocity, not zero. Momentum gives that velocity, then energy gives \(r_{\min}\). Check yourself, question 2.</td></tr>
+    <tr><td>Charge near a continuous object whose \(V\) formula you already have (ring or disk on its axis, sphere from outside)</td><td>Use the 9.2 formula at both points. No new integral.</td></tr>
+    <tr><td>Charge moving <em>inside</em> a charged sphere, near a long line or cylinder, or \(E(x)\) given as a function</td><td><strong>Integrate first</strong>: \(\Delta V = -\int\vec E\cdot d\vec r\) between the two points (with \(E\) from Gauss's law). Then use energy. (For a uniform sphere, quote the derive-row formula unless asked to derive it.) This is the only integral in this topic. Example 4.</td></tr>
+    <tr><td>Other forces act too (gravity, friction, an applied push)</td><td>Add their work: \(K_i + U_i + W_{\text{other}} = K_f + U_f\). Or include gravitational potential energy in \(U\).</td></tr>
+  </table>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Energy conservation (only conservative forces)</td><td>\(K_i + U_i = K_f + U_f\)</td></tr>
+    <tr><td>Charge moving through a potential difference</td><td>\(\Delta K = -\Delta U = -q\,\Delta V\)</td></tr>
+    <tr><td>Speed after starting from rest</td><td>\(v = \sqrt{\dfrac{2|q||\Delta V|}{m}}\)</td></tr>
+    <tr><td>Electron-volt</td><td>\(1\ \text{eV} = 1.60\times10^{-19}\ \text{J}\)</td></tr>
+    <tr><td>Two bodies released from rest (no external force)</td><td>\(m_Av_A = m_Bv_B\), so \(\dfrac{K_A}{K_B} = \dfrac{m_B}{m_A}\)</td></tr>
+    <tr><td>Head-on closest approach to a fixed point charge \(Q\), starting far away <span class="note">(derive)</span></td><td>\(r_{\min} = \dfrac{kQq}{K_i}\)</td></tr>
+    <tr><td>Inside a uniform solid sphere <span class="note">(derive)</span></td><td>\(V(r) - V(R) = \dfrac{kQ\left(R^2 - r^2\right)}{2R^3}\)</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Electron accelerated between plates</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two large parallel plates are \(1.5\ \text{cm}\) apart. The left plate is at \(0\ \text{V}\) and the right plate is at \(+600\ \text{V}\). An electron is released from rest at the left plate. (a) What is its kinetic energy when it reaches the right plate, in eV and in joules? (b) What is its speed there? (c) What is its speed halfway across?</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 140" width="320" role="img" aria-label="Two parallel plates 1.5 cm apart: left plate at 0 V, right plate at plus 600 V. An electron starts at the left plate; the force on it points right while the field points left.">
+        <rect x="60" y="24" width="6" height="88" fill="currentColor" opacity="0.6"/>
+        <rect x="250" y="24" width="6" height="88" fill="currentColor" opacity="0.6"/>
+        <circle cx="76" cy="58" r="5" fill="currentColor"/>
+        <line x1="84" y1="58" x2="133" y2="58" stroke="currentColor" stroke-width="2"/><polygon points="140,58 133,61.5 133,54.5" fill="currentColor"/>
+        <line x1="225" y1="92" x2="102" y2="92" stroke="currentColor" stroke-width="1.5"/><polygon points="95,92 102,88.5 102,95.5" fill="currentColor"/>
+        <line x1="66" y1="124" x2="250" y2="124" stroke="currentColor" stroke-width="1"/><line x1="66" y1="120" x2="66" y2="128" stroke="currentColor" stroke-width="1"/><line x1="250" y1="120" x2="250" y2="128" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12"><text x="48" y="16">0 V</text><text x="230" y="16">+600 V</text><text x="70" y="46">e&#8722;</text><text x="106" y="50">F</text><text x="154" y="86">E</text><text x="124" y="138">d = 1.5 cm</text></g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide: no integral.</span><p>The potential difference is given, so energy conservation applies directly. For (a) and (b) you do not even need the field or the \(1.5\ \text{cm}\).</p></li>
+      <li><span class="step-title">Get the signs right.</span><p>The electron goes from \(V_i = 0\) to \(V_f = +600\ \text{V}\), so \(\Delta V = +600\ \text{V}\), and its charge is \(q = -e\). Then \(\Delta U = q\,\Delta V = (-e)(+600\ \text{V}) = -600\ \text{eV}\). Potential energy falls, so kinetic energy rises: \(\Delta K = -\Delta U = +600\ \text{eV}\). A negative charge speeds up moving toward higher potential.</p></li>
+      <li><span class="step-title">(a) Convert to joules.</span><p>\(K = 600\ \text{eV}\times1.60\times10^{-19}\ \text{J/eV} = 9.6\times10^{-17}\ \text{J}\).</p></li>
+      <li><span class="step-title">(b) Speed.</span><p>From \(K = \tfrac12mv^2\):</p>
+        \[\begin{aligned}
+v &= \sqrt{\frac{2K}{m}} \\
+&= \sqrt{\frac{2(9.6\times10^{-17})}{9.11\times10^{-31}}} \\
+&= 1.45\times10^{7}\ \text{m/s}
+\end{aligned}\]
+        <p>About 5% of the speed of light, so the ordinary \(\tfrac12mv^2\) is fine.</p></li>
+      <li><span class="step-title">(c) Halfway.</span><p>Between large plates the field is uniform, so \(V\) changes in a straight line: the midpoint is at \(300\ \text{V}\). The electron has gained \(300\ \text{eV}\), half the energy. Speed goes as \(\sqrt K\), so \(v = \dfrac{1.45\times10^7}{\sqrt2} = 1.03\times10^7\ \text{m/s}\). Half the energy is not half the speed.</p></li>
+      <li><span class="step-title">Check with force and distance.</span><p>\(E = \Delta V/d = 600/0.015 = 4.0\times10^4\ \text{V/m}\), so \(F = eE = 6.4\times10^{-15}\ \text{N}\) and \(W = Fd = (6.4\times10^{-15})(0.015) = 9.6\times10^{-17}\ \text{J}\). Same answer: in a uniform field, \(qEd\) and \(q\,\Delta V\) are the same thing.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Closest approach to a fixed charge</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A small sphere with charge \(+6.0\ \text{nC}\) is fixed in place. A proton is \(0.30\ \text{m}\) from the sphere's center, moving directly toward it with kinetic energy \(300\ \text{eV}\). (a) How close does the proton get? (b) After it turns around, what is its speed when it is very far away? (Ignore gravity.)</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 112" width="320" role="img" aria-label="A fixed charged sphere at the left. A proton 0.30 m away moves toward it, stops at the distance of closest approach, and turns back.">
+        <circle cx="40" cy="44" r="10" fill="currentColor" fill-opacity="0.35" stroke="currentColor"/>
+        <circle cx="280" cy="44" r="4" fill="currentColor"/>
+        <circle cx="130" cy="44" r="4" fill="none" stroke="currentColor" stroke-dasharray="2 2"/>
+        <line x1="272" y1="44" x2="237" y2="44" stroke="currentColor" stroke-width="1.5"/><polygon points="230,44 237,40.5 237,47.5" fill="currentColor"/>
+        <line x1="40" y1="72" x2="130" y2="72" stroke="currentColor" stroke-width="1"/><line x1="40" y1="68" x2="40" y2="76" stroke="currentColor" stroke-width="1"/><line x1="130" y1="68" x2="130" y2="76" stroke="currentColor" stroke-width="1"/>
+        <line x1="40" y1="96" x2="280" y2="96" stroke="currentColor" stroke-width="1"/><line x1="40" y1="92" x2="40" y2="100" stroke="currentColor" stroke-width="1"/><line x1="280" y1="92" x2="280" y2="100" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12"><text x="16" y="22">+6.0 nC</text><text x="286" y="40">p</text><text x="218" y="30">300 eV</text><text x="104" y="30">turns</text><text x="75" y="67">r<tspan font-size="9" dy="3">min</tspan></text><text x="142" y="91">0.30 m</text></g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide: no integral.</span><p>The source acts like a point charge, so \(V = kQ/r\). The system is the proton moving in the fixed sphere's potential, with \(U = eV\).</p></li>
+      <li><span class="step-title">Find the starting potential.</span><p>\(kQ = (9.0\times10^9)(6.0\times10^{-9}) = 54\ \text{V}{\cdot}\text{m}\), so \(V_i = \dfrac{kQ}{r_i} = \dfrac{54}{0.30} = 180\ \text{V}\) and \(U_i = e(180\ \text{V}) = 180\ \text{eV}\). The proton does not start at infinity, so \(U_i\) is not zero. Dropping it is the most common error in this kind of problem.</p></li>
+      <li><span class="step-title">State the condition at closest approach.</span><p>Head-on, the proton slows, stops for an instant, and turns back. At that instant \(K_f = 0\). (The sphere is fixed, so none of the energy goes into moving it.)</p></li>
+      <li><span class="step-title">Write energy conservation in eV.</span>
+        \[\begin{aligned}
+K_i + U_i &= K_f + U_f \\
+300\ \text{eV} + 180\ \text{eV} &= 0 + e\,\frac{kQ}{r_{\min}}
+\end{aligned}\]
+        <p>Dividing by \(e\) leaves volts: \(\dfrac{kQ}{r_{\min}} = 480\ \text{V}\). This is where eV saves work: no \(10^{-19}\) appears anywhere.</p></li>
+      <li><span class="step-title">(a) Solve.</span><p>\(r_{\min} = \dfrac{54\ \text{V}{\cdot}\text{m}}{480\ \text{V}} = 0.11\ \text{m}\).</p></li>
+      <li><span class="step-title">(b) Far away.</span><p>Very far away, \(U_f = 0\), so \(K_f = K_i + U_i = 480\ \text{eV} = 7.68\times10^{-17}\ \text{J}\):</p>
+        \[\begin{aligned}
+v &= \sqrt{\frac{2(7.68\times10^{-17})}{1.67\times10^{-27}}} \\
+&= 3.0\times10^5\ \text{m/s}
+\end{aligned}\]
+        <p>That is faster than its starting speed (\(300\ \text{eV}\) corresponds to \(2.4\times10^5\ \text{m/s}\)), because the \(180\ \text{eV}\) of potential energy it started with also turns into kinetic energy.</p></li>
+      <li><span class="step-title">Check.</span><p>From far away, a \(300\ \text{eV}\) proton would stop at \(54/300 = 0.18\ \text{m}\). This proton also has the \(180\ \text{eV}\) stored at the start, so it must get closer: \(0.11\ \text{m} \lt 0.18\ \text{m}\). Equivalently, it behaves like a proton arriving from far away with \(480\ \text{eV}\): \(r_{\min} = kQe/K = (54\ \text{V}{\cdot}\text{m})/(480\ \text{V}) = 0.1125\ \text{m}\).</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Two spheres released from rest</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two small charged spheres rest on a frictionless, insulating horizontal surface, \(0.20\ \text{m}\) apart. Sphere A has mass \(1.0\ \text{g}\) and charge \(+2.0\ \mu\text{C}\); sphere B has mass \(3.0\ \text{g}\) and charge \(+4.0\ \mu\text{C}\). They are released from rest. Find the speed of each when they are very far apart.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 320 100" width="320" role="img" aria-label="Sphere A of mass 1.0 g and sphere B of mass 3.0 g on a frictionless surface, 0.20 m apart. After release A moves left three times as fast as B moves right.">
+        <line x1="10" y1="70" x2="310" y2="70" stroke="currentColor" stroke-width="1"/>
+        <circle cx="130" cy="62" r="8" fill="currentColor" fill-opacity="0.35" stroke="currentColor"/>
+        <circle cx="210" cy="59" r="11" fill="currentColor" fill-opacity="0.35" stroke="currentColor"/>
+        <line x1="124" y1="32" x2="71" y2="32" stroke="currentColor" stroke-width="2"/><polygon points="64,32 71,28.5 71,35.5" fill="currentColor"/>
+        <line x1="216" y1="32" x2="229" y2="32" stroke="currentColor" stroke-width="2"/><polygon points="236,32 229,35.5 229,28.5" fill="currentColor"/>
+        <line x1="130" y1="42" x2="210" y2="42" stroke="currentColor" stroke-width="1"/><line x1="130" y1="38" x2="130" y2="46" stroke="currentColor" stroke-width="1"/><line x1="210" y1="38" x2="210" y2="46" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12"><text x="126" y="66" font-size="11">A</text><text x="205" y="63" font-size="11">B</text><text x="66" y="22">v<tspan font-size="9" dy="3">A</tspan><tspan dy="-3"> = 3v</tspan><tspan font-size="9" dy="3">B</tspan></text><text x="222" y="22">v<tspan font-size="9" dy="3">B</tspan></text><text x="152" y="36">0.20 m</text><text x="30" y="90">1.0 g, +2.0 μC</text><text x="186" y="90">3.0 g, +4.0 μC</text></g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide: no integral, but two conservation laws.</span><p>Point charges, so \(U = kq_Aq_B/r\). Both spheres move, so the system is both of them, and energy gives one equation with two unknowns (\(v_A\) and \(v_B\)). The second equation comes from momentum.</p></li>
+      <li><span class="step-title">Momentum.</span><p>The only horizontal forces are the electric forces the spheres exert on each other, which are internal. (Gravity and the normal force cancel vertically.) The total momentum starts at zero and stays zero, so the spheres move in opposite directions with \(m_Av_A = m_Bv_B\):</p>
+        \[v_A = \frac{m_B}{m_A}v_B = 3v_B\]</li>
+      <li><span class="step-title">Energy.</span><p>Initial: \(U_i = \dfrac{kq_Aq_B}{0.20} = \dfrac{(9.0\times10^9)(2.0\times10^{-6})(4.0\times10^{-6})}{0.20} = 0.36\ \text{J}\), and \(K_i = 0\). Far apart: \(U_f = 0\). So</p>
+        \[0.36\ \text{J} = \tfrac12m_Av_A^2 + \tfrac12m_Bv_B^2\]</li>
+      <li><span class="step-title">Substitute and solve.</span><p>Put in \(v_A = 3v_B\) and the masses in kilograms:</p>
+        \[\begin{aligned}
+0.36 &= \tfrac12(0.0010)(9v_B^2) + \tfrac12(0.0030)v_B^2 \\
+&= (0.0045 + 0.0015)\,v_B^2 \\
+&= 0.0060\,v_B^2
+\end{aligned}\]
+        <p>so \(v_B^2 = 60\ \text{m}^2/\text{s}^2\), \(v_B = 7.7\ \text{m/s}\), and \(v_A = 3v_B = 23\ \text{m/s}\).</p></li>
+      <li><span class="step-title">Check the energy split.</span><p>\(K_A = \tfrac12(0.0010)(23.2)^2 = 0.27\ \text{J}\) and \(K_B = \tfrac12(0.0030)(7.75)^2 = 0.09\ \text{J}\). They add to \(0.36\ \text{J}\). The lighter sphere gets three quarters of the energy: \(K_A/K_B = m_B/m_A = 3\). That follows from equal momenta, since \(K = p^2/2m\).</p></li>
+      <li><span class="step-title">The traps.</span><p>Giving all \(0.36\ \text{J}\) to one sphere, or splitting it equally, are both wrong. The forces on the two spheres are equal (Newton's third law), but the lighter one moves farther while they act, so it receives more of the work.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Proton released inside a charged sphere</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> An insulating solid sphere of radius \(R = 5.0\ \text{cm}\) carries charge \(Q = +2.0\ \text{nC}\) spread uniformly through its volume. A narrow tunnel is drilled along a diameter; it does not disturb the charge distribution. A proton is released from rest in the tunnel at \(r = R/2\) from the center. Find its speed (a) when it leaves the sphere at \(r = R\) and (b) when it is very far away. Take \(V = 0\) at infinity.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 260 168" width="260" role="img" aria-label="Solid sphere of radius R with a narrow tunnel along a diameter. A proton sits in the tunnel at R over 2 from the center and is pushed outward.">
+        <circle cx="120" cy="84" r="70" fill="currentColor" fill-opacity="0.18" stroke="currentColor"/>
+        <rect x="44" y="80" width="152" height="8" style="fill: var(--bg)" stroke="currentColor" stroke-width="0.75"/>
+        <line x1="120" y1="84" x2="120" y2="14" stroke="currentColor" stroke-width="1"/>
+        <circle cx="155" cy="84" r="3.5" fill="currentColor"/>
+        <line x1="162" y1="74" x2="205" y2="74" stroke="currentColor" stroke-width="1.5"/><polygon points="212,74 205,77.5 205,70.5" fill="currentColor"/>
+        <line x1="120" y1="102" x2="155" y2="102" stroke="currentColor" stroke-width="1"/><line x1="120" y1="98" x2="120" y2="106" stroke="currentColor" stroke-width="1"/><line x1="155" y1="98" x2="155" y2="106" stroke="currentColor" stroke-width="1"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="12"><circle cx="120" cy="84" r="2"/><text x="124" y="50">R</text><text x="126" y="118">R/2</text><text x="150" y="70">p</text><text x="80" y="130">+Q</text><text x="204" y="94">tunnel</text></g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide: this one needs an integral first.</span><p>Energy conservation needs \(\Delta V\) between \(r = R/2\) and \(r = R\). \(kQ/r\) is valid only <em>outside</em>. The inside result in the key equations is a "derive" row, so on a free-response question you must build it from the field. Do that here (Route 2 of <a href="topic-9-2.html#big-idea">9.2</a>), then use energy.</p></li>
+      <li><span class="step-title">Find \(E\) inside with Gauss's law.</span><p>A Gaussian sphere of radius \(r \lt R\) encloses the fraction \(r^3/R^3\) of the charge (uniform density). So \(E\,(4\pi r^2) = \dfrac{Qr^3/R^3}{\varepsilon_0}\), which gives \(E = \dfrac{kQr}{R^3}\), pointing outward.</p></li>
+      <li><span class="step-title">Start from a point where you know \(V\).</span><p>At the surface the sphere looks like a point charge from outside, and \(V\) has no jump there: \(V(R) = \dfrac{kQ}{R} = \dfrac{(9.0\times10^9)(2.0\times10^{-9})}{0.050} = 360\ \text{V}\).</p></li>
+      <li><span class="step-title">Integrate inward from the surface.</span><p>Walking inward toward positive charge, \(V\) must increase. Using the inward-walk form from <a href="topic-9-2.html#ex3">9.2, Example 3</a>, with \(r'\) as the running radius:</p>
+        \[\begin{aligned}
+V(r) &= V(R) + \int_r^R\frac{kQr'}{R^3}\,dr' \\
+&= \frac{kQ}{R} + \frac{kQ}{R^3}\left[\frac{r'^2}{2}\right]_r^R \\
+&= \frac{kQ}{R} + \frac{kQ\left(R^2 - r^2\right)}{2R^3}
+\end{aligned}\]
+        <p>This is \(\dfrac{kQ(3R^2 - r^2)}{2R^3}\), the "derive" row on this site's <a href="../formulas.html#unit9">formula sheet</a>; it is not on the AP equation sheet.</p></li>
+      <li><span class="step-title">Evaluate at the release point.</span><p>At \(r = R/2\): \(\dfrac{kQ(R^2 - R^2/4)}{2R^3} = \dfrac38\cdot\dfrac{kQ}{R} = \dfrac38(360\ \text{V}) = 135\ \text{V}\). So \(V(R/2) = 360 + 135 = 495\ \text{V}\).</p></li>
+      <li><span class="step-title">(a) Energy from the release point to the surface.</span><p>\(\Delta V = V(R) - V(R/2) = -135\ \text{V}\). The proton is positive and moves to lower potential, so it speeds up: \(\Delta K = -q\,\Delta V = -e(-135\ \text{V}) = +135\ \text{eV} = 2.16\times10^{-17}\ \text{J}\).</p>
+        \[\begin{aligned}
+v &= \sqrt{\frac{2(2.16\times10^{-17})}{1.67\times10^{-27}}} \\
+&= 1.6\times10^5\ \text{m/s}
+\end{aligned}\]</li>
+      <li><span class="step-title">(b) All the way out.</span><p>Far away \(V = 0\), so \(\Delta V = 0 - 495\ \text{V}\) and \(K = 495\ \text{eV} = 7.92\times10^{-17}\ \text{J}\):</p>
+        \[\begin{aligned}
+v &= \sqrt{\frac{2(7.92\times10^{-17})}{1.67\times10^{-27}}} \\
+&= 3.1\times10^5\ \text{m/s}
+\end{aligned}\]
+        <p>Split it to see the pieces: \(135\ \text{eV}\) gained inside the sphere plus \(360\ \text{eV}\) gained outside.</p></li>
+      <li><span class="step-title">Check: the shortcut that fails.</span><p>Using \(kQ/r\) at \(r = R/2\) would give \(720\ \text{V}\) and a final energy of \(720\ \text{eV}\), far too much. The reason: shells of charge outside the proton contribute \(k\,dq/r'\) (using their own radius), not \(k\,dq/r\). Split the sphere at \(R/2\). The inner part holds \((1/2)^3 = 1/8\) of the charge and gives \(\dfrac{k(Q/8)}{R/2} = \dfrac{kQ}{4R} = 90\ \text{V}\). The outer shells, with \(\rho = \dfrac{3Q}{4\pi R^3}\), give \(\displaystyle\int_{R/2}^{R}k\rho\,4\pi r'\,dr' = \frac98\,\frac{kQ}{R} = 405\ \text{V}\). Total: \(495\ \text{V}\), matching step 5.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Dropping \(U_i\) when the start is not at infinity.</strong> Compute \(V\) at the starting point every time.</p>
+    <p><strong>Ignoring the sign of the charge.</strong> Use \(\Delta K = -q\,\Delta V\) with the sign of \(q\) included. An electron moving to <em>higher</em> potential speeds up.</p>
+    <p><strong>Forgetting the square root.</strong> Twice the kinetic energy is \(\sqrt2\) times the speed, not twice the speed.</p>
+    <p><strong>Two moving bodies, one equation.</strong> If both charges move, use momentum as well. Do not give all the energy to one of them, and do not split it equally.</p>
+    <p><strong>Assuming both particles stop at closest approach.</strong> In a head-on approach that is true only when the total momentum is zero; otherwise they share a common velocity at closest approach.</p>
+    <p><strong>Using \(kQ/r\) inside a charged sphere, or \(V = 0\) at infinity for a long line.</strong> Build \(\Delta V\) from the field instead.</p>
+    <p><strong>Mixing eV and joules.</strong> Convert to joules before using \(\tfrac12mv^2\) with a mass in kilograms.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>A proton moves from a point where \(V = +200\ \text{V}\) to a point where \(V = -100\ \text{V}\). What is its change in kinetic energy, in eV? What would it be for an electron moving between the same two points?</summary>
+    <p>\(\Delta V = -300\ \text{V}\). Proton: \(\Delta K = -e(-300\ \text{V}) = +300\ \text{eV}\), it speeds up. Electron: \(\Delta K = -(-e)(-300\ \text{V}) = -300\ \text{eV}\), it slows down, and it makes the trip only if it starts with at least \(300\ \text{eV}\).</p>
+  </details>
+  <details class="check">
+    <summary>A proton with speed \(v_0\) is fired from far away directly at a second proton that is at rest but free to move. How close do they get? Compare with a proton fired at a fixed proton.</summary>
+    <p>At closest approach the two protons have the same velocity (if one were faster, the gap would still be changing). Momentum: \(mv_0 = 2mv\), so \(v = v_0/2\). Energy: \(\tfrac12mv_0^2 = 2\cdot\tfrac12m\left(\tfrac{v_0}{2}\right)^2 + \dfrac{ke^2}{r_{\min}}\), so \(\dfrac{ke^2}{r_{\min}} = \tfrac14mv_0^2\) and \(r_{\min} = \dfrac{4ke^2}{mv_0^2}\). With a fixed target, all of \(\tfrac12mv_0^2\) becomes potential energy and \(r_{\min} = \dfrac{2ke^2}{mv_0^2}\), half as far. The free target keeps some energy as motion of the pair.</p>
+  </details>
+  <details class="check">
+    <summary>In Example 4, an electron is released from rest in the tunnel at the sphere's surface instead. Where is its speed greatest, and what is its kinetic energy there?</summary>
+    <p>The electron is pulled inward all the way to the center, where the field is zero and then reverses, so its speed is greatest at the center. \(V(0) = \dfrac{3kQ}{2R} = 540\ \text{V}\), so \(\Delta V = 540 - 360 = +180\ \text{V}\) and \(\Delta K = -(-e)(180\ \text{V}) = 180\ \text{eV}\). It then slows down and oscillates back and forth through the tunnel.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-9.html#u9-03">Unit 9, Problem 3</a>: a proton and an alpha particle accelerated through the same potential difference (Level 1)</li>
+    <li><a href="../practice/unit-9.html#u9-07">Unit 9, Problem 7</a>: two protons released from rest, with momentum and energy together (Level 2)</li>
+    <li><a href="../practice/unit-9.html#u9-08">Unit 9, Problem 8</a>: speed ratio of a repelled charge at two distances (Level 3)</li>
+    <li><a href="../practice/unit-9.html#u9-11">Unit 9, Problem 11</a>: \(V\) region by region inside a sphere, the field integral that problems like Example 4 need (Level 4)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-9-2.html">Previous: 9.2 Electric Potential</a>
+    <a href="topic-10-1.html">Next: 10.1 Electrostatics with Conductors</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

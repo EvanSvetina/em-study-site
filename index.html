@@ -5,7 +5,7 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AP Physics C: E&amp;M Study</title>
-<meta name="description" content="Practice problems with Socratic hints and a formula sheet for AP Physics C: Electricity and Magnetism.">
+<meta name="description" content="Lessons and practice problems with Socratic hints for AP Physics C: Electricity and Magnetism.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
@@ -18,9 +18,9 @@
   <div class="wrap">
     <a class="site-title" href="index.html">AP Physics C: E&amp;M Study</a>
     <nav class="site-nav" aria-label="Main">
-      <a href="unit-8.html">Unit 8</a>
-      <a href="unit-9.html">Unit 9</a>
-      <a href="unit-10.html">Unit 10</a>
+      <a href="daily/index.html">Daily</a>
+      <a href="lessons/index.html">Lessons</a>
+      <a href="practice/index.html">Practice</a>
       <a href="formulas.html" data-formula-link>Formula sheet</a>
     </nav>
   </div>
@@ -28,39 +28,44 @@
 
 <main class="wrap">
   <h1>AP Physics C: Electricity and Magnetism</h1>
-  <p class="lede">Practice problems organized by College Board unit, from warm-ups to calculus-heavy challenges, with hints that ask questions instead of giving answers.</p>
+  <p class="lede">Study Units 8 to 10 in two parts: lessons that explain each topic step by step, and practice problems that build from warm-ups to calculus-heavy challenges.</p>
 
-  <h2>Units</h2>
-  <ul class="unit-list">
-    <li>
-      <a class="unit-link" href="unit-8.html">Unit 8: Electric Charges, Fields, and Gauss's Law</a>
-      <p class="topics">Coulomb's law, charging, electric fields, continuous distributions, flux, Gauss's law</p>
-      <span class="progress" data-progress-prefix="u8-" data-total="18">18 problems</span>
-    </li>
-    <li>
-      <a class="unit-link" href="unit-9.html">Unit 9: Electric Potential</a>
-      <p class="topics">Electric potential energy, electric potential, conservation of energy</p>
-      <span class="progress" data-progress-prefix="u9-" data-total="12">12 problems</span>
-    </li>
-    <li>
-      <a class="unit-link" href="unit-10.html">Unit 10: Conductors and Capacitors</a>
-      <p class="topics">Conductors in equilibrium, redistribution of charge, capacitors, dielectrics</p>
-      <span class="progress" data-progress-prefix="u10-" data-total="12">12 problems</span>
-    </li>
-    <li class="soon">Unit 11: Electric Circuits (coming later)</li>
-    <li class="soon">Unit 12: Magnetic Fields and Electromagnetism (coming later)</li>
-    <li class="soon">Unit 13: Electromagnetic Induction (coming later)</li>
-  </ul>
+  <div class="daily-card">
+    <h2><a href="daily/index.html">Daily problems</a></h2>
+    <p>Three new problems every day: one easy, one medium, and one at AP exam level, drawn from Units 8 to 10. A new set appears at midnight Pacific time.</p>
+  </div>
 
-  <h2>How to use this site</h2>
+  <div class="sections">
+    <div>
+      <h2><a href="lessons/index.html">Lessons</a></h2>
+      <p>One lesson per topic. Each one tells you up front whether you need a simple formula, Gauss's law, or an integral, and works examples one numbered step at a time.</p>
+      <p><a href="lessons/integrals.html">Start here: Integrals in E&amp;M</a></p>
+      <ul>
+        <li><a href="lessons/index.html#unit-8">Unit 8: Electric Charges, Fields, and Gauss's Law</a></li>
+        <li><a href="lessons/index.html#unit-9">Unit 9: Electric Potential</a></li>
+        <li><a href="lessons/index.html#unit-10">Unit 10: Conductors and Capacitors</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2><a href="practice/index.html">Practice</a></h2>
+      <p>42 problems in four difficulty levels, with hints that ask questions instead of giving answers, and full solutions.</p>
+      <ul>
+        <li><a href="practice/unit-8.html">Unit 8: Electric Charges, Fields, and Gauss's Law</a><br><span class="note" data-progress-prefix="u8-" data-total="18">18 problems</span></li>
+        <li><a href="practice/unit-9.html">Unit 9: Electric Potential</a><br><span class="note" data-progress-prefix="u9-" data-total="12">12 problems</span></li>
+        <li><a href="practice/unit-10.html">Unit 10: Conductors and Capacitors</a><br><span class="note" data-progress-prefix="u10-" data-total="12">12 problems</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>A good way to study</h2>
   <ol>
-    <li><strong>Work in order of difficulty.</strong> Each unit has four levels. Level 1 checks single ideas, Level 2 combines two steps, Level 3 matches the AP exam, and Level 4 is calculus-heavy challenge work.</li>
-    <li><strong>Commit before you peek.</strong> Pick a multiple-choice option (click it to check) or write out your free-response work first.</li>
-    <li><strong>Use hints one at a time.</strong> Each hint is a question. Answer it for yourself before opening the next one; often a single hint is enough.</li>
-    <li><strong>Read the full solution</strong> even when you are right. The solutions point out the common traps the wrong choices are built on.</li>
-    <li><strong>Keep the formula sheet handy.</strong> Use the Formula sheet button (or press F) on any page to open it beside your work.</li>
+    <li><strong>Warm up with the daily problems.</strong> They take 15 to 20 minutes and mix all the units, which keeps older topics fresh.</li>
+    <li><strong>Read the lesson first</strong> when you start a new topic. Pay attention to its "Formula or integral? Decide first" table; deciding the method is half the problem.</li>
+    <li><strong>Practice in order of difficulty.</strong> Start at Level 1 and move up when the problems feel routine.</li>
+    <li><strong>Use hints one at a time.</strong> Each hint is a question; answer it before opening the next.</li>
+    <li><strong>Go back to the lesson</strong> when you are stuck on how to set a problem up. Every problem's topic tag links to its lesson.</li>
+    <li><strong>Keep the formula sheet open.</strong> Use the Formula sheet button (or press F) on any page.</li>
   </ol>
-  <p class="note">Problems marked "Solved" are saved in this browser only. Nothing is sent anywhere.</p>
 </main>
 
 <footer class="site-footer">

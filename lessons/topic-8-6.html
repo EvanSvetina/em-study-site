@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>8.6 Gauss's Law | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on Gauss's law: when it is useful and when it is not, the step-by-step procedure, and enclosed-charge integrals for spheres, cylinders, slabs, and shells.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 8 / Topic 8.6</p>
+  <h1>8.6 Gauss's Law</h1>
+  <p class="lede">Gauss's law turns a hard field calculation into two lines, but only for three symmetries. This lesson shows when it works and when it does not, the <a href="#procedure">procedure step by step</a>, and how to do the one integral it sometimes needs: the enclosed charge. It is the full version of <a href="integrals.html#gauss">section 7 of Start Here</a>.</p>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a>
+        <ol><li><a href="#procedure">The procedure, step by step</a></li></ol></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Uniform solid sphere, inside and outside</a></li>
+      <li><a href="#ex2">Example 2: A sphere with density \(\rho = A/r\)</a></li>
+      <li><a href="#ex3">Example 3: A long cylinder with a nonuniform density</a></li>
+      <li><a href="#ex4">Example 4: A thick slab, pillbox about the center</a></li>
+      <li><a href="#ex5">Example 5: A point charge inside a thick shell</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>Gauss's law connects the net flux through any closed surface to the charge inside it:</p>
+  \[\oint \vec E\cdot d\vec A = \frac{Q_{\text{enc}}}{\varepsilon_0}\]
+  <p>The closed surface is a <strong>Gaussian surface</strong>. It is imaginary: you choose its shape and size, and it is not made of anything. \(Q_{\text{enc}}\) is the net charge inside it. Charges outside change the field on the surface, but they add zero <em>net</em> flux, because every line they send in also comes out (<a href="topic-8-5.html#ex3">8.5, Example 3</a>).</p>
+  <p>Gauss's law is <strong>always true</strong>, for every closed surface and every arrangement of charge. But it only <strong>gives you \(E\)</strong> when you can pull \(E\) out of the integral. That needs a surface on which, part by part, the field is either perpendicular to the surface with the same magnitude everywhere, or lies along the surface (zero flux). Then the left side becomes \(E\times(\text{area})\), and one equation gives one unknown.</p>
+  <p>Only three symmetries guarantee such a surface:</p>
+  <div class="fig-row">
+    <figure>
+      <svg viewBox="0 0 160 120" width="160" role="img" aria-label="Charged sphere surrounded by a dashed concentric Gaussian sphere of radius r, with field arrows pointing radially outward through it.">
+          <circle cx="80" cy="60" r="22" fill="currentColor" fill-opacity="0.2" stroke="currentColor"/>
+          <circle cx="80" cy="60" r="42" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+          <ellipse cx="80" cy="60" rx="42" ry="10" fill="none" stroke="currentColor" stroke-dasharray="2 3" opacity="0.7"/>
+          <line x1="109.7" y1="30.3" x2="117.1" y2="22.9" stroke="currentColor" stroke-width="1.4"/><polygon points="121,19 118.5,26.4 113.6,21.5" fill="currentColor"/>
+          <line x1="50.3" y1="30.3" x2="42.9" y2="22.9" stroke="currentColor" stroke-width="1.4"/><polygon points="39,19 46.4,21.5 41.5,26.4" fill="currentColor"/>
+          <line x1="50.3" y1="89.7" x2="42.9" y2="97.1" stroke="currentColor" stroke-width="1.4"/><polygon points="39,101 41.5,93.6 46.4,98.5" fill="currentColor"/>
+          <line x1="109.7" y1="89.7" x2="117.1" y2="97.1" stroke="currentColor" stroke-width="1.4"/><polygon points="121,101 113.6,98.5 118.5,93.6" fill="currentColor"/>
+          <line x1="80" y1="60" x2="80" y2="18" stroke="currentColor"/>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="84" y="36">r</text>
+            <text x="124" y="16">E</text>
+          </g>
+      </svg>
+      <figcaption>Spherical: sphere, \(E\,(4\pi r^2)\)</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 120" width="160" role="img" aria-label="Long line of charge through the axis of a dashed Gaussian cylinder of radius r and length L. Field arrows point straight out through the curved side.">
+          <line x1="6" y1="60" x2="154" y2="60" stroke="currentColor" stroke-width="3"/>
+          <line x1="40" y1="32" x2="120" y2="32" stroke="currentColor" stroke-dasharray="5 3"/>
+          <line x1="40" y1="88" x2="120" y2="88" stroke="currentColor" stroke-dasharray="5 3"/>
+          <ellipse cx="40" cy="60" rx="8" ry="28" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+          <ellipse cx="120" cy="60" rx="8" ry="28" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+          <line x1="62" y1="32" x2="62" y2="17.6" stroke="currentColor" stroke-width="1.4"/><polygon points="62,12 65.5,19 58.5,19" fill="currentColor"/>
+          <line x1="62" y1="88" x2="62" y2="102.4" stroke="currentColor" stroke-width="1.4"/><polygon points="62,108 58.5,101 65.5,101" fill="currentColor"/>
+          <line x1="98" y1="32" x2="98" y2="17.6" stroke="currentColor" stroke-width="1.4"/><polygon points="98,12 101.5,19 94.5,19" fill="currentColor"/>
+          <line x1="98" y1="88" x2="98" y2="102.4" stroke="currentColor" stroke-width="1.4"/><polygon points="98,108 94.5,101 101.5,101" fill="currentColor"/>
+          <line x1="80" y1="60" x2="80" y2="32" stroke="currentColor"/>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="84" y="50">r</text>
+            <text x="76" y="104">L</text>
+            <text x="104" y="20">E</text>
+          </g>
+      </svg>
+      <figcaption>Cylindrical: can, \(E\,(2\pi rL)\)</figcaption>
+    </figure>
+    <figure>
+      <svg viewBox="0 0 160 120" width="160" role="img" aria-label="Edge-on view of a charged sheet with a dashed pillbox through it. Each end cap has area A, and the field points straight out through both caps.">
+          <rect x="76" y="6" width="8" height="108" fill="currentColor" fill-opacity="0.3" stroke="currentColor"/>
+          <line x1="50" y1="38" x2="110" y2="38" stroke="currentColor" stroke-dasharray="5 3"/>
+          <line x1="50" y1="82" x2="110" y2="82" stroke="currentColor" stroke-dasharray="5 3"/>
+          <ellipse cx="50" cy="60" rx="7" ry="22" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+          <ellipse cx="110" cy="60" rx="7" ry="22" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+          <line x1="43" y1="60" x2="21.6" y2="60" stroke="currentColor" stroke-width="1.4"/><polygon points="16,60 23,56.5 23,63.5" fill="currentColor"/>
+          <line x1="117" y1="60" x2="138.4" y2="60" stroke="currentColor" stroke-width="1.4"/><polygon points="144,60 137,63.5 137,56.5" fill="currentColor"/>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="112" y="32">A</text>
+            <text x="132" y="52">E</text>
+            <text x="18" y="52">E</text>
+          </g>
+      </svg>
+      <figcaption>Planar: pillbox, \(E\,(2A)\)</figcaption>
+    </figure>
+  </div>
+  <div class="callout key">
+    <p><strong>Why Gauss's law will not give you the field of a finite rod, a cube, or a disk.</strong></p>
+    <p><strong>Finite rod.</strong> Near the ends, the field lines spread and tilt. On a cylinder around the rod, \(E\) is weaker near the ends than at the middle, it is not perpendicular to the side, and some flux leaks out through the end caps. You cannot pull \(E\) out of \(\oint\vec E\cdot d\vec A\). The law still holds; it is just one equation with a different unknown \(E\) at every point.</p>
+    <p><strong>Cube of charge.</strong> On a cube-shaped surface around it, the field is stronger at the middle of each face than at the corners, and it points in different directions. On a sphere around it, the field is slightly stronger toward the corners than toward the faces, because the corners reach closer to the sphere. No surface has a constant, perpendicular field.</p>
+    <p><strong>Disk.</strong> A disk only looks like an infinite sheet close to its center. Farther out its field weakens with distance and tilts near the edge, so a pillbox does not work.</p>
+    <p><strong>What to do instead:</strong> integrate Coulomb's law piece by piece, as in <a href="topic-8-4.html">8.4</a> (segments \(\lambda\,dx\) for a rod, rings for a disk). Gauss's law can still tell you the <em>net flux</em> through any surface around these objects: \(Q_{\text{enc}}/\varepsilon_0\).</p>
+  </div>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>You want the net flux through a closed surface of any shape</td><td>\(\Phi_E = Q_{\text{enc}}/\varepsilon_0\). Only charges inside count. No field and no integral needed.</td></tr>
+    <tr><td>Spherical symmetry: point charge, uniform sphere, sphere with \(\rho(r)\), concentric shells</td><td>Gaussian sphere of radius \(r\), concentric, through the point: \(E\,(4\pi r^2) = Q_{\text{enc}}/\varepsilon_0\). Examples 1, 2, 5.</td></tr>
+    <tr><td>Cylindrical symmetry: infinitely long line, cylinder, or coaxial tubes (or long ones, far from the ends)</td><td>Coaxial Gaussian cylinder of radius \(r\) and length \(L\): \(E\,(2\pi rL) = Q_{\text{enc}}/\varepsilon_0\). The end caps contribute zero. Example 3.</td></tr>
+    <tr><td>Planar symmetry: infinite sheet or slab (or a large one, near its middle)</td><td>Pillbox through the sheet, symmetric about the central plane: \(E\,(2A) = Q_{\text{enc}}/\varepsilon_0\). This needs the charge to be the same on both sides of the central plane (a thin sheet, a uniform slab, or \(\rho(-z) = \rho(z)\)). The side wall contributes zero. Example 4.</td></tr>
+    <tr><td>One of those three, with <strong>uniform</strong> density</td><td>\(Q_{\text{enc}}\) = density \(\times\) (the part of the charged volume that is inside the Gaussian surface). <strong>No integral.</strong> Examples 1, 4, 5.</td></tr>
+    <tr><td>One of those three, with density that <strong>depends on position</strong> (\(\rho(r)\), \(\rho(z)\))</td><td><strong>One integral, only for \(Q_{\text{enc}}\)</strong>: \(\int\rho\,dV'\) with a thin-shell (or thin-layer) volume and a dummy variable: \(r'\) for spheres and cylinders, \(z'\) for slabs. The flux side is still \(E\times\text{area}\). Examples 2, 3.</td></tr>
+    <tr><td>Charge that starts at some radius \(a\) (a thick shell, a hollow tube)</td><td>The same, but the lower limit is \(a\), not 0. Add any point charge or inner object separately. Example 5.</td></tr>
+    <tr><td>Finite rod, ring, disk, cube, square plate, or hemisphere (even at a point on its axis)</td><td>Gauss's law is true but cannot give \(E\). <strong>Integrate</strong> with Coulomb's law (<a href="topic-8-4.html">8.4</a>).</td></tr>
+    <tr><td>Several symmetric objects whose combination has no single center, axis, or mirror plane (two unequal sheets, a sphere beside a line)</td><td>Use Gauss's law on each object <em>alone</em>, then add the field vectors (superposition). One Gaussian surface cannot handle them together.</td></tr>
+  </table>
+  <p class="note">On a free-response question that says "use Gauss's law," draw and name the Gaussian surface, state the symmetry argument in words, and show how you got \(Q_{\text{enc}}\). Each of those usually earns its own point.</p>
+
+  <h3 id="procedure">The procedure, step by step</h3>
+  <ol class="steps">
+    <li><span class="step-title">Identify the symmetry.</span><p>Ask: what can I do to the charge distribution without changing how it looks? Rotate it about a center (spherical); rotate it about an axis and slide it along that axis (cylindrical); slide it in any direction along a plane (planar). If none of these works, stop. Gauss's law will not give \(E\); integrate instead (<a href="topic-8-4.html">8.4</a>).</p></li>
+    <li><span class="step-title">Say which way \(\vec E\) points and what it depends on.</span><p>Spherical: radially, and its size depends only on \(r\). Cylindrical: straight out from the axis, depending only on the distance \(r\) from the axis. Planar: perpendicular to the plane, depending only on \(z\). If the distribution is also the same on both sides of its central plane (a thin sheet, a uniform slab, or \(\rho(-z) = \rho(z)\)), \(E\) has the same size at \(\pm z\) and points away from the central plane on both sides (for positive charge); without that mirror symmetry, the pillbox does not reduce to \(E\,(2A)\). Why: a sideways component would have to choose a direction, and nothing in a symmetric distribution picks one.</p></li>
+    <li><span class="step-title">Choose a Gaussian surface through the point where you want \(E\).</span><p>A sphere of radius \(r\); a cylinder of radius \(r\) and length \(L\); or a pillbox with caps of area \(A\) at \(-z\) and \(+z\). The point must lie <em>on</em> the surface, because the \(E\) you solve for is the field on the surface.</p></li>
+    <li><span class="step-title">Go part by part: perpendicular or parallel?</span><p>On each part of the surface, argue that \(\vec E\) is either perpendicular to it with the same magnitude everywhere (flux = \(E\times\) that part's area) or parallel to it (flux = 0). Sphere: one part, perpendicular everywhere. Cylinder: the curved side is perpendicular; the two caps are parallel. Pillbox: the two caps are perpendicular, both with field pointing outward; the side wall is parallel.</p></li>
+    <li><span class="step-title">Write the total flux.</span><p>\(E\,(4\pi r^2)\), \(E\,(2\pi rL)\), or \(E\,(2A)\). This is the only "integral of \(E\)" Gauss's law needs, and the symmetry has already done it for you.</p></li>
+    <li><span class="step-title">Find \(Q_{\text{enc}}\).</span><p>Only charge inside the Gaussian surface counts. <strong>Uniform density:</strong> density times the enclosed part of the volume. <strong>Nonuniform density:</strong> integrate with a dummy variable,</p>
+      \[Q_{\text{enc}} = \int \rho(r')\,dV'\]
+      <p>where the thin-shell volume is \(dV' = 4\pi r'^2\,dr'\) for a sphere, \(2\pi r'L\,dr'\) for a cylinder, or \(A\,dz'\) for a slab.</p>
+      <p><strong>Limits:</strong> from where the charge starts (0, or an inner radius \(a\)) up to whichever is <em>smaller</em>: the Gaussian radius \(r\) (surface inside the object) or the object's outer radius \(R\) (surface outside it, so all of its charge is enclosed). For a slab, the pillbox runs from \(-z\) to \(z\) (or twice from 0 to \(z\), when \(\rho(-z) = \rho(z)\)); once the caps are outside the slab, the limits stop at \(\pm a\). Then add any point charges or thin shells that are inside.</p></li>
+    <li><span class="step-title">Set flux equal to \(Q_{\text{enc}}/\varepsilon_0\) and solve for \(E\).</span><p>The sign of \(Q_{\text{enc}}\) gives the direction: positive means outward, negative means inward.</p></li>
+    <li><span class="step-title">Check.</span><p><strong>Continuity:</strong> at a boundary with no thin layer of surface charge (the edge of a solid sphere, cylinder, or slab), the inside and outside formulas must give the same \(E\). <strong>Limits:</strong> outside a sphere you must get \(kQ/r^2\); outside a cylinder, \(2k\lambda/r\); outside a slab, a constant. <strong>Units:</strong> for example, \(\rho r/\varepsilon_0\) is a field. If a check fails, look at the limits of \(Q_{\text{enc}}\) first.</p></li>
+  </ol>
+  <div class="callout key">
+    <p><strong>Two different radii.</strong> \(r\) is the radius of your Gaussian surface. It stays fixed while you integrate, and it is in your final answer. \(r'\) is the radius of one thin shell of charge being added up. It runs between the limits and is gone after you integrate. You will often see \(\int_0^r \rho(r)\,4\pi r^2\,dr\) written with one letter for both, even in scoring guidelines. It is not wrong, but it is ambiguous notation that invites substituting the wrong \(r\), such as pulling \(\rho(r)\) out of the integral as if it were a constant. A separate letter for the shell keeps the two apart.</p>
+  </div>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Gauss's law</td><td>\(\displaystyle\oint \vec E\cdot d\vec A = \frac{Q_{\text{enc}}}{\varepsilon_0}\)</td></tr>
+    <tr><td>With a symmetric Gaussian surface</td><td>\(E\times A_{\text{Gauss}} = \dfrac{Q_{\text{enc}}}{\varepsilon_0}\), with \(A_{\text{Gauss}} = 4\pi r^2,\ 2\pi rL,\) or \(2A\)</td></tr>
+    <tr><td>Enclosed charge, nonuniform density</td><td>\(Q_{\text{enc}} = \displaystyle\int \rho(r')\,4\pi r'^2\,dr'\), \(\displaystyle\int \rho(r')\,2\pi r'L\,dr'\), or \(\displaystyle\int \rho(z')\,A\,dz'\)</td></tr>
+    <tr><td>Point charge, or outside any spherical distribution <span class="note">(derive)</span></td><td>\(E = \dfrac{Q_{\text{enc}}}{4\pi\varepsilon_0 r^2} = \dfrac{kQ_{\text{enc}}}{r^2}\)</td></tr>
+    <tr><td>Uniform solid sphere, inside <span class="note">(derive)</span></td><td>\(E = \dfrac{kQr}{R^3} = \dfrac{\rho r}{3\varepsilon_0}\)</td></tr>
+    <tr><td>Thin spherical shell <span class="note">(derive)</span></td><td>\(E = 0\) inside; \(E = \dfrac{kQ}{r^2}\) outside</td></tr>
+    <tr><td>Infinite line, or outside a long cylinder <span class="note">(derive)</span></td><td>\(E = \dfrac{\lambda}{2\pi\varepsilon_0 r} = \dfrac{2k\lambda}{r}\)</td></tr>
+    <tr><td>Infinite sheet <span class="note">(derive)</span></td><td>\(E = \dfrac{\sigma}{2\varepsilon_0}\), the same at every distance</td></tr>
+    <tr><td>Uniform slab from \(-a\) to \(a\) <span class="note">(derive)</span></td><td>Inside: \(E = \dfrac{\rho|z|}{\varepsilon_0}\). Outside: \(E = \dfrac{\rho a}{\varepsilon_0}\)</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Uniform solid sphere, inside and outside</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A solid insulating sphere of radius \(R = 5.0\ \text{cm}\) carries charge \(Q = +4.0\ \text{nC}\) spread uniformly through its volume. Find \(E(r)\) inside and outside, evaluate it at \(r = 2.0\ \text{cm}\), \(5.0\ \text{cm}\), and \(10\ \text{cm}\), and describe the graph of \(E\) versus \(r\).</p>
+    <ol class="steps">
+      <li><span class="step-title">Symmetry and surface.</span><p>The sphere looks the same however you rotate it about its center: spherical symmetry. So \(\vec E\) is radial and depends only on \(r\). Use a concentric Gaussian sphere of radius \(r\). The field is perpendicular to it and the same size everywhere on it, so the flux is \(E\,(4\pi r^2)\).</p></li>
+      <li><span class="step-title">Enclosed charge, inside (\(r \lt R\)).</span><p>The density is uniform, so no integral: \(Q_{\text{enc}}\) is the density times the enclosed volume. The density is \(\rho = \dfrac{Q}{\tfrac43\pi R^3}\), so</p>
+        \[Q_{\text{enc}} = \rho\cdot\tfrac43\pi r^3 = Q\,\frac{r^3}{R^3}\]
+        <p>The fraction \(r^3/R^3\) is just the fraction of the sphere's volume inside the Gaussian surface.</p></li>
+      <li><span class="step-title">Solve, inside.</span>
+        \[\begin{aligned}
+E\,(4\pi r^2) &= \frac{Qr^3}{\varepsilon_0R^3} \\
+\Longrightarrow\quad E &= \frac{Qr}{4\pi\varepsilon_0R^3} \\
+&= \frac{kQr}{R^3}
+\end{aligned}\]
+        <p>The field grows in proportion to \(r\): the enclosed charge grows as \(r^3\), the area only as \(r^2\).</p></li>
+      <li><span class="step-title">Outside (\(r \gt R\)).</span><p>Now the Gaussian sphere encloses all of the charge, \(Q_{\text{enc}} = Q\), so \(E\,(4\pi r^2) = Q/\varepsilon_0\) and \(E = kQ/r^2\): exactly the field of a point charge at the center.</p></li>
+      <li><span class="step-title">Numbers.</span><p>\(kQ = (9.0\times10^9)(4.0\times10^{-9}) = 36\ \text{N}{\cdot}\text{m}^2/\text{C}\).</p>
+        <p>At \(2.0\ \text{cm}\) (inside): \(E = \dfrac{(36)(0.020)}{(0.050)^3} = 5.8\times10^3\ \text{N/C}\). At \(5.0\ \text{cm}\) (surface): \(E = \dfrac{36}{(0.050)^2} = 1.4\times10^4\ \text{N/C}\). At \(10\ \text{cm}\) (outside): \(E = \dfrac{36}{(0.10)^2} = 3.6\times10^3\ \text{N/C}\). All point outward.</p></li>
+      <li><span class="step-title">Check continuity.</span><p>At \(r = R\), the inside formula gives \(kQR/R^3 = kQ/R^2\), and so does the outside formula. They must agree, because there is no thin layer of charge at the surface to cause a jump.</p></li>
+      <li><span class="step-title">Describe the graph.</span><p>A straight line from zero at the center up to its maximum \(kQ/R^2\) at the surface, then a \(1/r^2\) fall (a quarter of the maximum at \(2R\)). The graph is continuous at \(R\) but has a corner there: the slope jumps from \(+kQ/R^3\) to \(-2kQ/R^3\). The field is strongest at the surface.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 310 165" width="310" role="img" aria-label="Graph of E versus r for a uniform solid sphere: a straight line from zero at the center up to kQ over R squared at r equals R, then a curve falling off as one over r squared.">
+        <line x1="40" y1="145" x2="294.4" y2="145" stroke="currentColor" stroke-width="1.2"/><polygon points="300,145 293,148.5 293,141.5" fill="currentColor"/>
+        <line x1="40" y1="145" x2="40" y2="19.6" stroke="currentColor" stroke-width="1.2"/><polygon points="40,14 43.5,21 36.5,21" fill="currentColor"/>
+        <polyline points="40,145 40.6,143.9 41.2,142.8 41.8,141.7 42.4,140.6 43,139.5 43.6,138.4 44.2,137.3 44.8,136.2 45.4,135.1 46,134 46.6,132.9 47.2,131.8 47.8,130.7 48.4,129.6 49,128.5 49.6,127.4 50.2,126.3 50.8,125.2 51.4,124.1 52,123 52.6,121.9 53.2,120.8 53.8,119.7 54.4,118.6 55,117.5 55.6,116.4 56.2,115.3 56.8,114.2 57.4,113.1 58,112 58.6,110.9 59.2,109.8 59.8,108.7 60.4,107.6 61,106.5 61.6,105.4 62.2,104.3 62.8,103.2 63.4,102.1 64,101 64.6,99.9 65.2,98.8 65.8,97.7 66.4,96.6 67,95.5 67.6,94.4 68.2,93.3 68.8,92.2 69.4,91.1 70,90 70.6,88.9 71.2,87.8 71.8,86.7 72.4,85.6 73,84.5 73.6,83.4 74.2,82.3 74.8,81.2 75.4,80.1 76,79 76.6,77.9 77.2,76.8 77.8,75.7 78.4,74.6 79,73.5 79.6,72.4 80.2,71.3 80.8,70.2 81.4,69.1 82,68 82.6,66.9 83.2,65.8 83.8,64.7 84.4,63.6 85,62.5 85.6,61.4 86.2,60.3 86.8,59.2 87.4,58.1 88,57 88.6,55.9 89.2,54.8 89.8,53.7 90.4,52.6 91,51.5 91.6,50.4 92.2,49.3 92.8,48.2 93.4,47.1 94,46 94.6,44.9 95.2,43.8 95.8,42.7 96.4,41.6 97,40.5 97.6,39.4 98.2,38.3 98.8,37.2 99.4,36.1 100,35 100,35 106,54.1 112,68.6 118,79.9 124,88.9 130,96.1 136,102 142,106.9 148,111 154,114.5 160,117.5 166,120.1 172,122.3 178,124.2 184,125.9 190,127.4 196,128.7 202,129.9 208,131 214,131.9 220,132.8 226,133.6 232,134.3 238,134.9 244,135.5 250,136 256,136.5 262,137 268,137.4 274,137.8 280,138.1 286,138.5 292,138.8" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="100" y1="35" x2="100" y2="145" stroke="currentColor" stroke-dasharray="3 3" opacity="0.6"/>
+        <line x1="40" y1="35" x2="100" y2="35" stroke="currentColor" stroke-dasharray="3 3" opacity="0.6"/>
+        <line x1="160" y1="142" x2="160" y2="148" stroke="currentColor"/>
+        <line x1="220" y1="142" x2="220" y2="148" stroke="currentColor"/>
+        <line x1="280" y1="142" x2="280" y2="148" stroke="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="96" y="161">R</text>
+            <text x="152" y="161">2R</text>
+            <text x="212" y="161">3R</text>
+            <text x="272" y="161">4R</text>
+            <text x="34" y="161">0</text>
+            <text x="22" y="22">E</text>
+            <text x="298" y="139">r</text>
+            <text x="106" y="31">kQ/R&#178;</text>
+            <text x="46" y="84">&#8733; r</text>
+            <text x="150" y="96">&#8733; 1/r&#178;</text>
+          </g>
+      </svg>
+        </figure></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: A sphere with density \(\rho = A/r\)</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A solid insulating sphere of radius \(R\) has volume charge density \(\rho(r) = A/r\), where \(A\) is a positive constant (units \(\text{C/m}^2\)). Find (a) the total charge \(Q\), (b) \(E\) inside, and (c) \(E\) outside. (d) Describe the graph.</p>
+    <ol class="steps">
+      <li><span class="step-title">Recognize what needs an integral, and what does not.</span><p>The density depends on \(r\), so there is no single \(\rho\) to multiply by a volume: \(Q_{\text{enc}}\) needs an integral. But the density depends <em>only</em> on \(r\), so the symmetry is still spherical, and the flux side is still just \(E\,(4\pi r^2)\). One integral, for the charge only.</p></li>
+      <li><span class="step-title">Name the two radii.</span><p>\(r\) is the radius of the Gaussian sphere, where we want \(E\). \(r'\) is the radius of one thin shell of charge inside it, with thickness \(dr'\).</p></li>
+      <li><span class="step-title">Write the shell's charge.</span><p>Shell volume = (surface area) \(\times\) (thickness) \(= 4\pi r'^2\,dr'\). Multiply by the density <em>at the shell</em>, \(A/r'\):</p>
+        \[dq = \rho(r')\,dV' = \frac{A}{r'}\cdot 4\pi r'^2\,dr' = 4\pi A\,r'\,dr'\]</li>
+      <li><span class="step-title">Set the limits.</span><p>For a Gaussian sphere inside the object (\(r \lt R\)), the shells it encloses run from the center, \(r' = 0\), out to the Gaussian surface, \(r' = r\).</p></li>
+      <li><span class="step-title">Integrate.</span>
+        \[Q_{\text{enc}}(r) = \int_0^r 4\pi A\,r'\,dr' = 4\pi A\,\frac{r^2}{2} = 2\pi A r^2\]
+        <p>(a) The total charge is the same integral with upper limit \(R\): \(Q = 2\pi AR^2\).</p></li>
+      <li><span class="step-title">(b) Solve, inside.</span>
+        \[E\,(4\pi r^2) = \frac{2\pi Ar^2}{\varepsilon_0} \quad\Longrightarrow\quad E = \frac{A}{2\varepsilon_0}\]
+        <p>The magnitude is constant: \(A/2\varepsilon_0\) at every point inside. The direction is still radially outward, so this is not a uniform field (and at \(r = 0\) the direction is undefined). The magnitude stays fixed because the enclosed charge grows as \(r^2\), exactly as fast as the Gaussian area.</p></li>
+      <li><span class="step-title">(c) Outside.</span><p>The upper limit becomes \(R\) and \(Q_{\text{enc}} = Q = 2\pi AR^2\), so \(E = \dfrac{AR^2}{2\varepsilon_0r^2} = \dfrac{kQ}{r^2}\).</p></li>
+      <li><span class="step-title">Check.</span><p><strong>Continuity:</strong> at \(r = R\), the outside formula gives \(AR^2/(2\varepsilon_0R^2) = A/2\varepsilon_0\), matching the inside. <strong>Units:</strong> \(A/\varepsilon_0\) is \((\text{C/m}^2)/(\text{C}^2/\text{N}{\cdot}\text{m}^2) = \text{N/C}\). <strong>In terms of \(Q\):</strong> \(A = Q/2\pi R^2\), so the inside field is \(kQ/R^2\), the surface value, all the way in.</p>
+        <p>The density blows up at the center, yet the charge there is tiny, because the shells near the center have tiny volume (\(dq \propto r'\,dr'\)). That is why the total stays finite.</p></li>
+      <li><span class="step-title">(d) Describe the graph.</span><p>Flat at \(kQ/R^2\) from the center to the surface, then a \(1/r^2\) fall. Compare Example 1, where the same total charge spread uniformly gives a line rising from zero.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 310 165" width="310" role="img" aria-label="Graph of E versus r for the sphere with density A over r: a flat line at kQ over R squared from the center to r equals R, then a curve falling off as one over r squared.">
+        <line x1="40" y1="145" x2="294.4" y2="145" stroke="currentColor" stroke-width="1.2"/><polygon points="300,145 293,148.5 293,141.5" fill="currentColor"/>
+        <line x1="40" y1="145" x2="40" y2="19.6" stroke="currentColor" stroke-width="1.2"/><polygon points="40,14 43.5,21 36.5,21" fill="currentColor"/>
+        <polyline points="40,35 40.6,35 41.2,35 41.8,35 42.4,35 43,35 43.6,35 44.2,35 44.8,35 45.4,35 46,35 46.6,35 47.2,35 47.8,35 48.4,35 49,35 49.6,35 50.2,35 50.8,35 51.4,35 52,35 52.6,35 53.2,35 53.8,35 54.4,35 55,35 55.6,35 56.2,35 56.8,35 57.4,35 58,35 58.6,35 59.2,35 59.8,35 60.4,35 61,35 61.6,35 62.2,35 62.8,35 63.4,35 64,35 64.6,35 65.2,35 65.8,35 66.4,35 67,35 67.6,35 68.2,35 68.8,35 69.4,35 70,35 70.6,35 71.2,35 71.8,35 72.4,35 73,35 73.6,35 74.2,35 74.8,35 75.4,35 76,35 76.6,35 77.2,35 77.8,35 78.4,35 79,35 79.6,35 80.2,35 80.8,35 81.4,35 82,35 82.6,35 83.2,35 83.8,35 84.4,35 85,35 85.6,35 86.2,35 86.8,35 87.4,35 88,35 88.6,35 89.2,35 89.8,35 90.4,35 91,35 91.6,35 92.2,35 92.8,35 93.4,35 94,35 94.6,35 95.2,35 95.8,35 96.4,35 97,35 97.6,35 98.2,35 98.8,35 99.4,35 100,35 100,35 106,54.1 112,68.6 118,79.9 124,88.9 130,96.1 136,102 142,106.9 148,111 154,114.5 160,117.5 166,120.1 172,122.3 178,124.2 184,125.9 190,127.4 196,128.7 202,129.9 208,131 214,131.9 220,132.8 226,133.6 232,134.3 238,134.9 244,135.5 250,136 256,136.5 262,137 268,137.4 274,137.8 280,138.1 286,138.5 292,138.8" fill="none" stroke="currentColor" stroke-width="2"/>
+        <line x1="100" y1="35" x2="100" y2="145" stroke="currentColor" stroke-dasharray="3 3" opacity="0.6"/>
+        <line x1="40" y1="35" x2="100" y2="35" stroke="currentColor" stroke-dasharray="3 3" opacity="0.6"/>
+        <line x1="160" y1="142" x2="160" y2="148" stroke="currentColor"/>
+        <line x1="220" y1="142" x2="220" y2="148" stroke="currentColor"/>
+        <line x1="280" y1="142" x2="280" y2="148" stroke="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="96" y="161">R</text>
+            <text x="152" y="161">2R</text>
+            <text x="212" y="161">3R</text>
+            <text x="272" y="161">4R</text>
+            <text x="34" y="161">0</text>
+            <text x="22" y="22">E</text>
+            <text x="298" y="139">r</text>
+            <text x="106" y="31">kQ/R&#178;</text>
+            <text x="44" y="56">constant</text>
+            <text x="150" y="96">&#8733; 1/r&#178;</text>
+          </g>
+      </svg>
+        </figure></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: A long cylinder with a nonuniform density</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A very long solid insulating cylinder of radius \(R\) has charge density \(\rho(r) = \rho_0\left(1 - \dfrac{r^2}{R^2}\right)\), where \(r\) is the distance from the axis and \(\rho_0 \gt 0\). The charge is densest on the axis and falls to zero at the surface. Find \(E\) inside and outside.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 200 172" width="200" role="img" aria-label="Cross-section of a long cylinder of radius R. A dashed Gaussian circle of radius r is inside it, and a thin shaded shell of radius r prime is inside the Gaussian circle.">
+        <circle cx="100" cy="86" r="72" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="100" cy="86" r="50" fill="none" stroke="currentColor" stroke-dasharray="5 3" stroke-width="1.5"/>
+        <circle cx="100" cy="86" r="28" fill="none" stroke="currentColor" stroke-width="6" opacity="0.5"/>
+        <circle cx="100" cy="86" r="2.5" fill="currentColor"/>
+        <line x1="100" y1="86" x2="162.4" y2="50" stroke="currentColor"/>
+        <line x1="100" y1="86" x2="56.7" y2="61" stroke="currentColor"/>
+        <line x1="100" y1="86" x2="100" y2="114" stroke="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="150.5" y="70">R</text>
+            <text x="64.8" y="62">r</text>
+            <text x="105" y="108">r&#8242;</text>
+          </g>
+      </svg>
+      <figcaption>Cross-section. The dashed Gaussian cylinder has radius \(r\). A thin shell of charge at radius \(r' \lt r\) has area \(2\pi r'L\) and thickness \(dr'\).</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Symmetry and surface.</span><p>The cylinder is long, and the density depends only on the distance from the axis: cylindrical symmetry. \(\vec E\) points straight out from the axis and depends only on \(r\). Use a coaxial Gaussian cylinder of radius \(r\) and length \(L\), far from the ends.</p></li>
+      <li><span class="step-title">Flux, part by part.</span><p>Curved side: \(\vec E\) is perpendicular to it and the same size everywhere on it, so its flux is \(E\,(2\pi rL)\). End caps: \(\vec E\) points outward from the axis, along the caps, so their flux is zero. Total: \(E\,(2\pi rL)\).</p></li>
+      <li><span class="step-title">Write the shell's volume carefully.</span><p>The thin piece is a <strong>cylindrical</strong> shell of radius \(r'\), thickness \(dr'\), and length \(L\). Unroll it: it becomes a flat sheet \(2\pi r'\) wide and \(L\) long, with thickness \(dr'\). So</p>
+        \[dV' = 2\pi r'L\,dr'\]
+        <p>Not \(4\pi r'^2\,dr'\) (that is a sphere), and not \(dr'\) alone.</p></li>
+      <li><span class="step-title">Write the shell's charge.</span><p>Use the density at the shell, in terms of \(r'\):</p>
+        \[dq = \rho_0\left(1 - \frac{r'^2}{R^2}\right)2\pi r'L\,dr'\]</li>
+      <li><span class="step-title">Limits and integral, inside (\(r \lt R\)).</span><p>From the axis, \(r' = 0\), to the Gaussian surface, \(r' = r\). Multiply out and integrate term by term:</p>
+        \[\begin{aligned}
+Q_{\text{enc}} &= 2\pi\rho_0 L\int_0^r \left(r' - \frac{r'^3}{R^2}\right)dr' \\
+&= 2\pi\rho_0L\left(\frac{r^2}{2} - \frac{r^4}{4R^2}\right)
+\end{aligned}\]</li>
+      <li><span class="step-title">Solve, inside.</span>
+        \[\begin{aligned}
+E\,(2\pi rL) &= \frac{Q_{\text{enc}}}{\varepsilon_0} \\
+\Longrightarrow\quad E &= \frac{\rho_0}{\varepsilon_0}\left(\frac{r}{2} - \frac{r^3}{4R^2}\right)
+\end{aligned}\]
+        <p>\(L\) cancels, as it must: the field cannot depend on the length of an imaginary surface.</p></li>
+      <li><span class="step-title">Outside (\(r \gt R\)).</span><p>The upper limit is now \(R\), because there is no charge beyond the surface:</p>
+        \[Q_{\text{enc}} = 2\pi\rho_0L\left(\frac{R^2}{2} - \frac{R^2}{4}\right) = \frac{\pi\rho_0R^2L}{2}\]
+        <p>That is a charge per length \(\lambda = \pi\rho_0R^2/2\). Then \(E\,(2\pi rL) = \pi\rho_0R^2L/(2\varepsilon_0)\), so</p>
+        \[E = \frac{\rho_0R^2}{4\varepsilon_0 r} = \frac{\lambda}{2\pi\varepsilon_0 r}\]</li>
+      <li><span class="step-title">Check.</span><p><strong>Continuity:</strong> at \(r = R\), inside gives \(\dfrac{\rho_0}{\varepsilon_0}\left(\dfrac R2 - \dfrac R4\right) = \dfrac{\rho_0R}{4\varepsilon_0}\), and outside gives \(\dfrac{\rho_0R^2}{4\varepsilon_0R} = \dfrac{\rho_0R}{4\varepsilon_0}\). <strong>Outside:</strong> it is the field of a line charge \(\lambda\), as it must be. <strong>Near the axis:</strong> \(E \approx \rho_0r/2\varepsilon_0\), the uniform-cylinder result, because near the axis the density is nearly \(\rho_0\).</p>
+        <p>Graph shape: rises from zero, peaks inside the cylinder (at \(r = \sqrt{2/3}\,R \approx 0.82R\)), then falls as \(1/r\) outside.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: A thick slab, pillbox about the center</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A very large insulating slab fills the region \(-a \le z \le a\) and carries uniform charge density \(\rho \gt 0\). Find \(E\) inside and outside. Then evaluate it for \(\rho = 2.0\ \mu\text{C/m}^3\) and a total thickness of \(4.0\ \text{cm}\), at \(z = 1.0\ \text{cm}\) and outside.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 300 198" width="300" role="img" aria-label="Edge-on view of a slab from minus a to plus a, with its central plane dashed. Upper pillbox: caps at minus z and plus z inside the slab. Lower pillbox: caps outside the slab. Field arrows point away from the central plane on both caps.">
+        <rect x="110" y="22" width="80" height="150" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="150" y1="16" x2="150" y2="178" stroke="currentColor" stroke-dasharray="2 3" opacity="0.7"/>
+        <line x1="128" y1="42" x2="172" y2="42" stroke="currentColor" stroke-dasharray="5 3"/>
+        <line x1="128" y1="82" x2="172" y2="82" stroke="currentColor" stroke-dasharray="5 3"/>
+        <ellipse cx="128" cy="62" rx="6" ry="20" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+        <ellipse cx="172" cy="62" rx="6" ry="20" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+        <line x1="122" y1="62" x2="111.1" y2="62" stroke="currentColor" stroke-width="1.4"/><polygon points="105.5,62 112.5,58.5 112.5,65.5" fill="currentColor"/>
+        <line x1="178" y1="62" x2="188.9" y2="62" stroke="currentColor" stroke-width="1.4"/><polygon points="194.5,62 187.5,65.5 187.5,58.5" fill="currentColor"/>
+        <line x1="78" y1="114" x2="222" y2="114" stroke="currentColor" stroke-dasharray="5 3"/>
+        <line x1="78" y1="154" x2="222" y2="154" stroke="currentColor" stroke-dasharray="5 3"/>
+        <ellipse cx="78" cy="134" rx="6" ry="20" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+        <ellipse cx="222" cy="134" rx="6" ry="20" fill="none" stroke="currentColor" stroke-dasharray="5 3"/>
+        <line x1="72" y1="134" x2="47.6" y2="134" stroke="currentColor" stroke-width="1.4"/><polygon points="42,134 49,130.5 49,137.5" fill="currentColor"/>
+        <line x1="228" y1="134" x2="252.4" y2="134" stroke="currentColor" stroke-width="1.4"/><polygon points="258,134 251,137.5 251,130.5" fill="currentColor"/>
+        <line x1="128" y1="84" x2="128" y2="90" stroke="currentColor"/>
+        <line x1="172" y1="84" x2="172" y2="90" stroke="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="101" y="190">&#8722;a</text>
+            <text x="146" y="190">0</text>
+            <text x="181" y="190">+a</text>
+            <text x="118" y="100">&#8722;z</text>
+            <text x="165" y="100">+z</text>
+            <text x="16" y="66">inside</text>
+            <text x="4" y="118">outside</text>
+            <text x="196" y="56">E</text>
+            <text x="254" y="128">E</text>
+          </g>
+      </svg>
+      <figcaption>Edge-on view. Both pillboxes are centered on the middle plane, so the field has the same size on both caps and points outward through both. Arrow lengths show field strength: the inside caps sit at \(|z| = 0.55a\), where the field is \(0.55\) of its outside value.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Symmetry.</span><p>The slab looks the same if you slide it in any direction along its plane: planar symmetry. So \(\vec E\) is perpendicular to the slab and depends only on \(z\). The slab is also the same from above and below, so the field at \(+z\) and \(-z\) has the same size and points away from the middle plane on both sides. At \(z = 0\) the field is zero: it has no reason to point up rather than down.</p></li>
+      <li><span class="step-title">Choose a pillbox symmetric about the center.</span><p>Caps of area \(A\) at \(-z\) and \(+z\). Why symmetric: then the field has the <em>same</em> unknown magnitude \(E\) on both caps, and both point outward. A lopsided pillbox (say, caps at \(-z_1\) and \(+z_2\)) would have two different unknowns and one equation.</p></li>
+      <li><span class="step-title">Flux, part by part.</span><p>Each cap: field perpendicular and outward, flux \(EA\). Side wall: field along the wall, flux zero. Total: \(E\,(2A)\).</p></li>
+      <li><span class="step-title">Enclosed charge, inside (\(|z| \lt a\)).</span><p>Take the point above the middle plane, \(0 \lt z \lt a\); below it, everything is the mirror image. Uniform density, so no integral: the pillbox holds a block of slab with face area \(A\) and thickness \(2z\).</p>
+        \[Q_{\text{enc}} = \rho\,A\,(2z)\]</li>
+      <li><span class="step-title">Solve, inside.</span>
+        \[E\,(2A) = \frac{2\rho Az}{\varepsilon_0} \quad\Longrightarrow\quad E = \frac{\rho z}{\varepsilon_0}\]
+        <p>pointing away from the middle plane (up, for \(z \gt 0\)). At a distance \(|z|\) on either side, the magnitude is \(\rho|z|/\varepsilon_0\): it grows linearly from zero at the center.</p></li>
+      <li><span class="step-title">Outside (\(|z| \gt a\)).</span><p>Now the caps are beyond the slab, and the pillbox holds the slab's full thickness \(2a\), however far out the caps are: \(Q_{\text{enc}} = \rho A(2a)\). So \(E\,(2A) = 2\rho Aa/\varepsilon_0\) and</p>
+        \[E = \frac{\rho a}{\varepsilon_0}\]
+        <p>the same at every distance outside, like an infinite sheet.</p></li>
+      <li><span class="step-title">Numbers.</span><p>Total thickness \(4.0\ \text{cm}\), so \(a = 0.020\ \text{m}\).</p>
+        \[\begin{aligned}
+E_{\text{outside}} &= \frac{(2.0\times10^{-6})(0.020)}{8.85\times10^{-12}} \\
+&= 4.5\times10^3\ \text{N/C}
+\end{aligned}\]
+        \[\begin{aligned}
+E(1.0\ \text{cm}) &= \frac{(2.0\times10^{-6})(0.010)}{8.85\times10^{-12}} \\
+&= 2.3\times10^3\ \text{N/C}
+\end{aligned}\]
+        <p>Halfway to the surface, the field is half the outside value, as the linear rise predicts.</p></li>
+      <li><span class="step-title">Check.</span><p><strong>Continuity:</strong> at \(z = a\), both formulas give \(\rho a/\varepsilon_0\). <strong>Thin-sheet limit:</strong> the slab's charge per area is \(\sigma = 2a\rho\), so the outside field is \(\sigma/2\varepsilon_0\), the infinite-sheet result. <strong>Graph</strong> of the signed component \(E_z\) (positive means up): the straight line \(E_z = \rho z/\varepsilon_0\) inside, passing through zero and negative below the middle plane, where the field points down; constant at \(+\rho a/\varepsilon_0\) above the slab and \(-\rho a/\varepsilon_0\) below it.</p>
+        <p>If the density depended on \(z\) but were the same on both sides of the middle plane, \(\rho(-z) = \rho(z)\), only Step 4 would change: \(Q_{\text{enc}} = A\displaystyle\int_{-z}^{z}\rho(z')\,dz' = 2A\int_0^z\rho(z')\,dz'\). That is <a href="../practice/unit-8.html#u8-17">practice problem 17</a>. If the density is <em>not</em> symmetric (for example \(\rho = \rho_0z/a\)), Step 1 fails: the fields at \(+z\) and \(-z\) need not be equal, so the flux is no longer \(E\,(2A)\). In that example the symmetric pillbox encloses zero charge, yet the field inside the slab is not zero.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: A point charge inside a thick shell</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A point charge \(-q\) sits at the center of a thick insulating spherical shell with inner radius \(a\) and outer radius \(b\). The shell material carries a uniform positive charge density \(\rho\). (a) Find \(E\) in all three regions. (b) What must \(\rho\) be for the field outside the shell to be zero? With that \(\rho\), simplify \(E\) inside the shell material.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 220 200" width="220" role="img" aria-label="A point charge minus q at the center of a thick spherical shell with inner radius a and outer radius b. Three dashed Gaussian spheres, labeled 1, 2, 3, lie in the hollow, in the shell material, and outside.">
+        <circle cx="110" cy="100" r="72" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="110" cy="100" r="38" style="fill: var(--bg)" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="110" cy="100" r="24" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+        <circle cx="110" cy="100" r="55" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+        <circle cx="110" cy="100" r="88" fill="none" stroke="currentColor" stroke-dasharray="4 3"/>
+        <line x1="110" y1="100" x2="126.1" y2="65.6" stroke="currentColor"/>
+        <line x1="110" y1="100" x2="177.7" y2="75.4" stroke="currentColor"/>
+        <circle cx="110" cy="100" r="4" fill="currentColor"/>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="92" y="95" font-size="12">&#8722;q</text>
+            <text x="111" y="72">a</text>
+            <text x="168.1" y="74.1">b</text>
+            <text x="130" y="128" font-size="12">1</text>
+            <text x="151.9" y="149.9" font-size="12">2</text>
+            <text x="175.2" y="173.2" font-size="12">3</text>
+          </g>
+      </svg>
+      <figcaption>One Gaussian sphere per region: 1 in the hollow (\(r \lt a\)), 2 in the shell material (\(a \lt r \lt b\)), 3 outside (\(r \gt b\)).</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Symmetry and surface.</span><p>Everything is concentric, so the symmetry is spherical in every region. Each region uses a Gaussian sphere of radius \(r\), with flux \(E\,(4\pi r^2)\). Only \(Q_{\text{enc}}\) changes from region to region, so build it piece by piece. Take \(E \gt 0\) to mean outward.</p></li>
+      <li><span class="step-title">Region 1 (\(r \lt a\)): only the point charge.</span><p>The Gaussian sphere is inside the hollow, so it encloses only \(-q\):</p>
+        \[\begin{aligned}
+E\,(4\pi r^2) &= \frac{-q}{\varepsilon_0} \\
+\Longrightarrow\quad E &= -\frac{kq}{r^2}\quad\text{(inward)}
+\end{aligned}\]
+        <p>The shell is outside this Gaussian surface, so it contributes no net flux. It does not block the field; a uniform shell simply produces zero net field anywhere inside its hollow.</p></li>
+      <li><span class="step-title">Region 2 (\(a \lt r \lt b\)): point charge plus part of the shell.</span><p>The shell charge inside the Gaussian sphere lies between \(r' = a\) and \(r' = r\). Written as an integral with the dummy variable:</p>
+        \[Q_{\text{shell}}(r) = \int_a^r \rho\,4\pi r'^2\,dr' = \tfrac43\pi\rho\left(r^3 - a^3\right)\]
+        <p>The lower limit is \(a\), where the charge starts, <em>not</em> 0: the hollow has no shell charge in it. (Because \(\rho\) is uniform, this is also just density times the volume between \(a\) and \(r\).) Adding the point charge:</p>
+        \[Q_{\text{enc}} = -q + \tfrac43\pi\rho\left(r^3 - a^3\right)\]
+        \[E = \frac{k\left[-q + \tfrac43\pi\rho\left(r^3 - a^3\right)\right]}{r^2}\]</li>
+      <li><span class="step-title">Region 3 (\(r \gt b\)): everything.</span><p>The upper limit of the shell integral stops at \(b\), the outer edge of the charge, no matter how big \(r\) is:</p>
+        \[Q_{\text{enc}} = -q + \tfrac43\pi\rho\left(b^3 - a^3\right)\]
+        \[E = \frac{k\left[-q + \tfrac43\pi\rho\left(b^3 - a^3\right)\right]}{r^2}\]</li>
+      <li><span class="step-title">(b) Make the outside field zero.</span><p>Set the region-3 enclosed charge to zero:</p>
+        \[\tfrac43\pi\rho\left(b^3 - a^3\right) = q \quad\Longrightarrow\quad \rho = \frac{3q}{4\pi\left(b^3 - a^3\right)}\]
+        <p>The shell's total charge is \(+q\), which exactly cancels the point charge.</p></li>
+      <li><span class="step-title">Simplify region 2 with that \(\rho\).</span><p>With \(\tfrac43\pi\rho = q/(b^3 - a^3)\):</p>
+        \[E = -\frac{kq}{r^2}\left[1 - \frac{r^3 - a^3}{b^3 - a^3}\right] = -\frac{kq\left(b^3 - r^3\right)}{\left(b^3 - a^3\right)r^2}\]
+        <p>Inward everywhere in the shell, shrinking to zero at the outer surface.</p></li>
+      <li><span class="step-title">Check the boundaries.</span><p>At \(r = a\), the factor \(b^3 - r^3\) becomes \(b^3 - a^3\) and cancels, leaving \(-kq/a^2\): matching region 1. At \(r = b\), the factor \(b^3 - r^3\) is \(0\): matching region 3. No jumps, because there is no thin layer of surface charge at \(a\) or \(b\); the charge is spread through the volume.</p></li>
+    </ol>
+    <p class="note">Once you have \(E(r)\) in every region, the potential follows by integrating the field region by region from the outside in: <a href="integrals.html#potential">Start Here, section 8</a>.</p>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Using the total charge instead of \(Q_{\text{enc}}\).</strong> Inside an object, only the charge inside the Gaussian surface counts. \(E = kQ/r^2\) inside a solid sphere is wrong.</p>
+    <p><strong>Mixing up the two radii.</strong> The Gaussian radius \(r\) is a limit; the shell radius \(r'\) is the variable. Writing \(\int_0^r \rho(r)\,4\pi r^2\,dr\) with one letter is ambiguous and invites substituting the wrong \(r\), for example pulling \(\rho(r)\) out of the integral as a constant.</p>
+    <p><strong>Wrong shell volume.</strong> Sphere: \(4\pi r'^2\,dr'\). Cylinder: \(2\pi r'L\,dr'\). Slab: \(A\,dz'\). Never just \(dr'\). See <a href="integrals.html#dq">the \(dq\) menu</a>.</p>
+    <p><strong>Wrong limits.</strong> The lower limit is where the charge starts (0 for a solid object, \(a\) for a shell). The upper limit is \(r\) only if the Gaussian surface is inside the charge; otherwise it is the outer edge of the charge.</p>
+    <p><strong>Counting only one cap of a pillbox.</strong> Through a sheet or slab, the field goes out through <em>both</em> caps: the flux is \(2EA\). Using \(EA\) gives \(\sigma/\varepsilon_0\), the field just outside a <em>conductor</em>, not a sheet.</p>
+    <p><strong>"Zero flux, so zero field."</strong> A Gaussian surface with \(Q_{\text{enc}} = 0\) has zero <em>net</em> flux. The field on it is zero only if symmetry also tells you the field is perpendicular to the surface and the same size everywhere on it (as inside a uniform shell).</p>
+    <p><strong>Using Gauss's law where there is no symmetry.</strong> A cube-shaped surface around a point charge has flux \(q/\varepsilon_0\), but \(E \ne q/(6\varepsilon_0 a^2)\), because \(E\) is not constant on the faces. Find the field of finite objects by integration (<a href="topic-8-4.html">8.4</a>). More in <a href="integrals.html#mistakes">Start Here, section 11</a>.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>A uniform solid sphere of radius \(R\) has its strongest field, \(E_{\max}\), at its surface. At which two radii is the field \(E_{\max}/2\)?</summary>
+    <p>Inside, \(E\) grows linearly with \(r\), so \(E = E_{\max}/2\) at \(r = R/2\). Outside, \(E = kQ/r^2\); setting \(kQ/r^2 = kQ/2R^2\) gives \(r = \sqrt2\,R \approx 1.41R\).</p>
+  </details>
+  <details class="check">
+    <summary>A student writes: "A cube of side \(a\) centered on a point charge \(q\) has flux \(q/\varepsilon_0\), so \(E\,(6a^2) = q/\varepsilon_0\) and \(E = q/(6\varepsilon_0a^2)\)." What is right and what is wrong?</summary>
+    <p>The flux is right: \(q/\varepsilon_0\) for any closed surface around \(q\). The next step is wrong. On a cube's faces, \(E\) is stronger at the face centers (closer to \(q\)) than at the corners, and it is perpendicular to the face only at the center. So \(\oint\vec E\cdot d\vec A\) is not \(E\times 6a^2\) for any single \(E\). Use a sphere, on which \(E\) is constant and perpendicular, to get \(E = kq/r^2\).</p>
+  </details>
+  <details class="check">
+    <summary>A long cylinder of radius \(R\) has \(\rho = \beta r\). Write \(Q_{\text{enc}}\) for a Gaussian cylinder of radius \(r\) and length \(L\), inside and outside, and find \(E\) in both regions.</summary>
+    <p>Inside: \(Q_{\text{enc}} = \displaystyle\int_0^r \beta r'\,2\pi r'L\,dr' = \frac{2\pi\beta L r^3}{3}\), so \(E\,(2\pi rL) = Q_{\text{enc}}/\varepsilon_0\) gives \(E = \dfrac{\beta r^2}{3\varepsilon_0}\). Outside: the upper limit becomes \(R\), \(Q_{\text{enc}} = \dfrac{2\pi\beta LR^3}{3}\), and \(E = \dfrac{\beta R^3}{3\varepsilon_0 r}\). Both give \(\beta R^2/3\varepsilon_0\) at \(r = R\).</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-8.html#u8-08">Unit 8, Problem 8</a>: net flux through a cube with charges inside and outside it (Level 2)</li>
+    <li><a href="../practice/unit-8.html#u8-09">Unit 8, Problem 9</a>: field of a long charged wire with a Gaussian cylinder (Level 2)</li>
+    <li><a href="../practice/unit-8.html#u8-10">Unit 8, Problem 10</a>: identify the charge distribution from its \(E\) versus \(r\) graph (Level 2)</li>
+    <li><a href="../practice/unit-8.html#u8-14">Unit 8, Problem 14</a>: two unequal parallel sheets, one sheet at a time plus superposition (Level 3)</li>
+    <li><a href="../practice/unit-8.html#u8-16">Unit 8, Problem 16</a>: a sphere with \(\rho = \rho_0(1 - r/R)\), full derivation and the field maximum (Level 4)</li>
+    <li><a href="../practice/unit-8.html#u8-17">Unit 8, Problem 17</a>: a slab with a quadratic density, pillbox integral (Level 4)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-8-5.html">Previous: 8.5 Electric Flux</a>
+    <a href="topic-9-1.html">Next: 9.1 Electric Potential Energy</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>
