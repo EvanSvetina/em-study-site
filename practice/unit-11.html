@@ -1,0 +1,1830 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 11: Electric Circuits | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Practice problems with Socratic hints for AP Physics C: E&amp;M Unit 11: current, resistance, power, compound circuits, Kirchhoff's rules, and RC circuits.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html">Lessons</a>
+      <a href="../practice/index.html" aria-current="true">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="breadcrumb"><a href="index.html">Practice</a> / Unit 11</p>
+  <h1>Unit 11: Electric Circuits</h1>
+  <p class="lede">Exam weighting: 15&ndash;25%, the most of any unit. Most circuit mistakes come from skipping one question: what is shared? Elements in series share the same current; elements in parallel share the same potential difference. Ask it first on every problem.</p>
+
+  <p class="note">Each topic links to its lesson. Review the lesson first if a problem stalls you. Unless a problem says otherwise, batteries, wires, and meters are ideal.</p>
+  <table class="topic-table">
+    <tr><td>11.1</td><td><a href="../lessons/topic-11-1.html">Electric Current</a></td></tr>
+    <tr><td>11.2</td><td><a href="../lessons/topic-11-2.html">Simple Circuits</a></td></tr>
+    <tr><td>11.3</td><td><a href="../lessons/topic-11-3.html">Resistance, Resistivity, and Ohm's Law</a></td></tr>
+    <tr><td>11.4</td><td><a href="../lessons/topic-11-4.html">Electric Power</a></td></tr>
+    <tr><td>11.5</td><td><a href="../lessons/topic-11-5.html">Compound Direct Current Circuits</a></td></tr>
+    <tr><td>11.6</td><td><a href="../lessons/topic-11-6.html">Kirchhoff's Loop Rule</a></td></tr>
+    <tr><td>11.7</td><td><a href="../lessons/topic-11-7.html">Kirchhoff's Junction Rule</a></td></tr>
+    <tr><td>11.8</td><td><a href="../lessons/topic-11-8.html">Resistor-Capacitor (RC) Circuits</a></td></tr>
+  </table>
+
+  <div class="toolbar" data-level-filter>
+    <span class="label">Show:</span>
+    <button type="button" data-level="all">All levels</button>
+    <button type="button" data-level="1">Level 1</button>
+    <button type="button" data-level="2">Level 2</button>
+    <button type="button" data-level="3">Level 3</button>
+    <button type="button" data-level="4">Level 4</button>
+    <span class="progress" data-unit-progress></span>
+  </div>
+
+  <!-- ===================== LEVEL 1 ===================== -->
+  <section class="level-section" data-level="1" id="level-1">
+    <h2>Level 1: Warm-up</h2>
+    <p class="level-note">One idea at a time: what flows, what is shared, and what is used up?</p>
+
+    <article class="problem" id="u11-01">
+      <div class="problem-head"><span class="num">Problem 1</span><span class="title">Counting electrons</span><span class="tag"><a href="../lessons/topic-11-1.html">Topic 11.1</a></span><span class="tag">Multiple choice</span></div>
+      <p>A copper wire carries a steady current of \(0.80\ \text{A}\) to the right for \(5.0\) minutes. How many electrons pass through a cross section of the wire in that time, and which way do they move?</p>
+      <ol class="choices" data-answer="B">
+        <li>\(2.5\times10^{19}\), to the left</li>
+        <li>\(1.5\times10^{21}\), to the left</li>
+        <li>\(1.5\times10^{21}\), to the right</li>
+        <li>\(2.5\times10^{19}\), to the right</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Current is the rate at which charge passes a cross section. What total charge passes in the time given? In what unit must the time be?</p></div>
+        <div class="hint"><p>Each electron carries a charge of magnitude \(1.60\times10^{-19}\ \text{C}\). How many electrons make up the total charge you found?</p></div>
+        <div class="hint"><p>Conventional current points the way positive charge would move. What is the sign of the charge carriers in copper, and so which way do they actually move?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> \(q = I\,\Delta t = (0.80\ \text{A})(300\ \text{s}) = 240\ \text{C}\). The number of electrons is \(N = q/e = 240/(1.60\times10^{-19}) = 1.5\times10^{21}\). Electrons are negative, so they drift opposite the conventional current: to the left.</p>
+        <p>Common trap: A and D use \(5.0\ \text{s}\) instead of \(300\ \text{s}\). C forgets that conventional current is defined by the motion of positive charge, while the carriers in a metal are electrons.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-02">
+      <div class="problem-head"><span class="num">Problem 2</span><span class="title">Stretching a wire</span><span class="tag"><a href="../lessons/topic-11-3.html">Topic 11.3</a></span><span class="tag">Multiple choice</span></div>
+      <p>A metal wire has resistance \(R\). It is drawn through a die until it is twice as long. Its volume and its resistivity do not change, and its cross section stays uniform. What is its new resistance?</p>
+      <ol class="choices" data-answer="C">
+        <li>\(R\)</li>
+        <li>\(2R\)</li>
+        <li>\(4R\)</li>
+        <li>\(8R\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Which properties of the wire appear in \(R = \rho\ell/A\)? Which of them change here?</p></div>
+        <div class="hint"><p>The volume \(A\ell\) is fixed. If \(\ell\) doubles, what must happen to \(A\)?</p></div>
+        <div class="hint"><p>Combine the two changes: by what factor does \(\ell\) change, and by what factor does \(1/A\) change?</p></div>
+        <div class="hint"><p>Check: is a longer, thinner wire easier or harder for charge to get through? Does your factor agree?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> The volume \(A\ell\) is fixed, so doubling \(\ell\) halves \(A\). In \(R = \rho\ell/A\), the length gives a factor of 2 and the smaller area gives another factor of 2: \(R_{\text{new}} = 4R\).</p>
+        <p>Common trap: B counts only the longer length. A confuses resistivity, a property of the material, with resistance, a property of the object. D assumes the diameter halves, but halving the area shrinks the diameter only by a factor of \(\sqrt2\).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-03">
+      <div class="problem-head"><span class="num">Problem 3</span><span class="title">A switch across a bulb</span><span class="tag"><a href="../lessons/topic-11-2.html">Topic 11.2</a></span><span class="tag">Multiple choice</span></div>
+      <p>Identical bulbs A and B are connected in series with an ideal battery. Switch S is connected across bulb B, as shown, and is initially open. When S is closed, what happens to the bulbs?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 330 190" width="330" role="img" aria-label="Battery of emf epsilon in series with bulb A on the top wire and bulb B on the right. An open switch S is connected in parallel with bulb B, in a separate branch to the right of B.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="70" y1="150" x2="70" y2="98.5" stroke-width="1.8"/>
+            <line x1="70" y1="91.5" x2="70" y2="40" stroke-width="1.8"/>
+            <line x1="63.5" y1="98.5" x2="76.5" y2="98.5" stroke-width="4"/>
+            <line x1="57" y1="91.5" x2="83" y2="91.5" stroke-width="1.8"/>
+            <line x1="70" y1="40" x2="119" y2="40" stroke-width="1.8"/>
+            <line x1="141" y1="40" x2="190" y2="40" stroke-width="1.8"/>
+            <circle cx="130" cy="40" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M119 40 L126 40 A4.6 4.6 0 1 1 134 40 L141 40" fill="none" stroke-width="1.4"/>
+            <polyline points="190,40 270,40" fill="none" stroke-width="1.8"/>
+            <line x1="190" y1="40" x2="190" y2="84" stroke-width="1.8"/>
+            <line x1="190" y1="106" x2="190" y2="150" stroke-width="1.8"/>
+            <circle cx="190" cy="95" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M190 84 L190 91 A4.6 4.6 0 1 1 190 99 L190 106" fill="none" stroke-width="1.4"/>
+            <line x1="270" y1="40" x2="270" y2="82" stroke-width="1.8"/>
+            <line x1="270" y1="108" x2="270" y2="150" stroke-width="1.8"/>
+            <line x1="270" y1="82" x2="258" y2="106" stroke-width="1.8"/>
+            <circle cx="270" cy="82" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <circle cx="270" cy="108" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <polyline points="270,150 70,150" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="53" y="89.5" text-anchor="middle" font-size="12">+</text>
+            <text x="53" y="108.5" text-anchor="middle" font-size="12">−</text>
+            <text x="43" y="99.5" text-anchor="end">ε</text>
+            <text x="130" y="23" text-anchor="middle">A</text>
+            <text x="173" y="99.5" text-anchor="end">B</text>
+            <text x="289" y="99.5">S</text>
+            <circle cx="190" cy="40" r="3.2"/>
+            <circle cx="190" cy="150" r="3.2"/>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="A">
+        <li>A gets brighter, and B goes out.</li>
+        <li>Neither bulb changes, because no current passes through an ideal switch.</li>
+        <li>A goes out, and B gets brighter.</li>
+        <li>Both bulbs get dimmer, because the current now splits between B and the switch.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>When S is closed, it is a plain wire with no resistance. What is the potential difference across it?</p></div>
+        <div class="hint"><p>Bulb B is connected to the same two points as the switch. So what is the potential difference across B, and what is the current in B?</p></div>
+        <div class="hint"><p>What is the total resistance of the circuit before S is closed? After?</p></div>
+        <div class="hint"><p>With a smaller total resistance, what happens to the current through A? How does A's power depend on its current?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> The closed switch is a short circuit: charge flows through it with no change in potential. B is connected across the same two points, so \(\Delta V_B = 0\), B carries no current, and it goes out. The total resistance drops from \(2R\) to \(R\), so the current through A doubles, from \(\varepsilon/2R\) to \(\varepsilon/R\). A's power, \(I^2R\), becomes four times as large, so A gets brighter.</p>
+        <p>Common trap: D assumes the current splits evenly, but a path with zero resistance takes all of it. B confuses "no resistance" with "no current": a closed ideal switch carries the whole current with no potential difference across it.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-04">
+      <div class="problem-head"><span class="num">Problem 4</span><span class="title">A voltmeter in the wrong place</span><span class="tag">Topics <a href="../lessons/topic-11-2.html">11.2</a>, <a href="../lessons/topic-11-5.html">11.5</a></span><span class="tag">Multiple choice</span></div>
+      <p>A student wants to measure the potential difference across a bulb connected to a \(6.0\ \text{V}\) battery. By mistake, the student connects an ideal voltmeter in series with the bulb, as shown. What does the student observe?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 320 190" width="320" role="img" aria-label="A 6.0 volt battery, a bulb, and an ideal voltmeter connected one after another in a single loop, so the voltmeter is in series with the bulb.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="80" y1="150" x2="80" y2="98.5" stroke-width="1.8"/>
+            <line x1="80" y1="91.5" x2="80" y2="40" stroke-width="1.8"/>
+            <line x1="73.5" y1="98.5" x2="86.5" y2="98.5" stroke-width="4"/>
+            <line x1="67" y1="91.5" x2="93" y2="91.5" stroke-width="1.8"/>
+            <line x1="80" y1="40" x2="149" y2="40" stroke-width="1.8"/>
+            <line x1="171" y1="40" x2="240" y2="40" stroke-width="1.8"/>
+            <circle cx="160" cy="40" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M149 40 L156 40 A4.6 4.6 0 1 1 164 40 L171 40" fill="none" stroke-width="1.4"/>
+            <line x1="240" y1="40" x2="240" y2="84" stroke-width="1.8"/>
+            <line x1="240" y1="106" x2="240" y2="150" stroke-width="1.8"/>
+            <circle cx="240" cy="95" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <polyline points="240,150 80,150" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="63" y="89.5" text-anchor="middle" font-size="12">+</text>
+            <text x="63" y="108.5" text-anchor="middle" font-size="12">−</text>
+            <text x="53" y="99.5" text-anchor="end">6.0 V</text>
+            <text x="160" y="23" text-anchor="middle">bulb</text>
+            <text x="240" y="99.5" text-anchor="middle" font-size="13">V</text>
+            <text x="257" y="99.5">voltmeter</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="D">
+        <li>The bulb lights normally, and the meter reads \(6.0\ \text{V}\).</li>
+        <li>The bulb lights normally, and the meter reads \(0\).</li>
+        <li>The bulb does not light, and the meter reads \(0\).</li>
+        <li>The bulb does not light, and the meter reads about \(6.0\ \text{V}\).</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>What is the resistance of an ideal voltmeter? How much current can pass through it?</p></div>
+        <div class="hint"><p>Everything in this loop is in series. So what is the current in the bulb?</p></div>
+        <div class="hint"><p>With that current, what is the potential difference across the bulb, \(\Delta V = IR\)?</p></div>
+        <div class="hint"><p>Apply the loop rule: the battery's \(6.0\ \text{V}\) must appear across something in the loop. Across what?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> An ideal voltmeter has infinite resistance, so no charge flows through it. In a single series loop, that means no current anywhere, and the bulb stays dark. With \(I = 0\), the bulb has \(\Delta V = IR = 0\), so by the loop rule the whole \(6.0\ \text{V}\) appears across the voltmeter: it reads the battery's emf.</p>
+        <p>The correct connection puts the voltmeter in parallel with the bulb, with its leads on the bulb's two terminals. The ammeter, which has nearly zero resistance, is the meter that goes in series.</p>
+        <p>Common trap: C reasons that no current means no reading. A voltmeter measures potential difference, and an ideal one needs no current to do it.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-05">
+      <div class="problem-head"><span class="num">Problem 5</span><span class="title">The instant the switch closes</span><span class="tag"><a href="../lessons/topic-11-8.html">Topic 11.8</a></span><span class="tag">Multiple choice</span></div>
+      <p>In the circuit shown, the capacitor is initially uncharged. Switch S is closed at time \(t = 0\). What is the current in the resistor immediately after S is closed, and what is the potential difference across the capacitor a long time later?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 340 200" width="340" role="img" aria-label="A 12 volt battery, an open switch S, a 3.0 kilohm resistor R, and an uncharged 10 microfarad capacitor C connected in series in one loop.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="70" y1="160" x2="70" y2="103.5" stroke-width="1.8"/>
+            <line x1="70" y1="96.5" x2="70" y2="40" stroke-width="1.8"/>
+            <line x1="63.5" y1="103.5" x2="76.5" y2="103.5" stroke-width="4"/>
+            <line x1="57" y1="96.5" x2="83" y2="96.5" stroke-width="1.8"/>
+            <line x1="70" y1="40" x2="147" y2="40" stroke-width="1.8"/>
+            <line x1="173" y1="40" x2="250" y2="40" stroke-width="1.8"/>
+            <line x1="147" y1="40" x2="171" y2="28" stroke-width="1.8"/>
+            <circle cx="147" cy="40" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <circle cx="173" cy="40" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <line x1="250" y1="40" x2="250" y2="82" stroke-width="1.8"/>
+            <line x1="250" y1="118" x2="250" y2="160" stroke-width="1.8"/>
+            <polyline points="250,82 244,85 256,91 244,97 256,103 244,109 256,115 250,118" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="250" y1="160" x2="164" y2="160" stroke-width="1.8"/>
+            <line x1="156" y1="160" x2="70" y2="160" stroke-width="1.8"/>
+            <line x1="164" y1="172" x2="164" y2="148" stroke-width="2.6"/>
+            <line x1="156" y1="172" x2="156" y2="148" stroke-width="2.6"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="53" y="94.5" text-anchor="middle" font-size="12">+</text>
+            <text x="53" y="113.5" text-anchor="middle" font-size="12">−</text>
+            <text x="43" y="104.5" text-anchor="end">12 V</text>
+            <text x="160" y="21" text-anchor="middle">S</text>
+            <text x="263" y="104.5">R = 3.0 kΩ</text>
+            <text x="160" y="188" text-anchor="middle">C = 10 μF (uncharged)</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="B">
+        <li>\(0\) just after; \(12\ \text{V}\) long after</li>
+        <li>\(4.0\ \text{mA}\) just after; \(12\ \text{V}\) long after</li>
+        <li>\(4.0\ \text{mA}\) just after; \(0\) long after</li>
+        <li>\(4.0\ \text{mA}\) just after; \(6.0\ \text{V}\) long after</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>An uncharged capacitor has \(q = 0\). What is the potential difference across it, \(q/C\), at that instant?</p></div>
+        <div class="hint"><p>With no potential difference across the capacitor, how much of the battery's \(12\ \text{V}\) is across the resistor? What current does that give?</p></div>
+        <div class="hint"><p>As charge builds up on the plates, what happens to the capacitor's potential difference, and so to the resistor's share of the \(12\ \text{V}\)?</p></div>
+        <div class="hint"><p>When does charging stop? What is the current then, and what is the potential difference across the resistor?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> At \(t = 0\) the capacitor holds no charge, so \(\Delta V_C = q/C = 0\): it acts like a wire. The full \(12\ \text{V}\) is across the resistor, so \(I = \dfrac{12\ \text{V}}{3.0\ \text{k}\Omega} = 4.0\ \text{mA}\).</p>
+        <p>As charge collects, \(\Delta V_C\) grows and the resistor's share shrinks, so the current falls. Charging stops when \(I = 0\). Then \(\Delta V_R = IR = 0\), and the loop rule gives \(\Delta V_C = 12\ \text{V}\): the capacitor ends with the battery's full potential difference. The capacitance sets how long this takes (\(\tau = RC = 30\ \text{ms}\)), not the starting or ending values.</p>
+        <p>Common trap: A treats the gap between the plates as an open circuit from the start; charge flows onto the plates even though none crosses the gap. D splits the potential difference evenly between the resistor and the capacitor, which is true at only one instant during charging.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-06">
+      <div class="problem-head"><span class="num">Problem 6</span><span class="title">Currents at a junction</span><span class="tag"><a href="../lessons/topic-11-7.html">Topic 11.7</a></span><span class="tag">Multiple choice</span></div>
+      <p>Four wires meet at a junction. The currents in three of them are shown. What are the magnitude and direction of the current \(I\) in the lower wire?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 320 200" width="320" role="img" aria-label="A junction where four wires meet. From the left, 4.0 amperes flows into the junction. In the upper wire, 1.5 amperes flows up, away from the junction. From the right, 2.0 amperes flows into the junction. The current in the lower wire is unknown.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <polyline points="40,95 280,95" fill="none" stroke-width="1.8"/>
+            <polyline points="160,20 160,175" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <circle cx="160" cy="95" r="4"/>
+            <polygon points="101,95 89,90.8 89,99.2"/>
+            <text x="95" y="85" text-anchor="middle">4.0 A</text>
+            <polygon points="160,46 155.8,58 164.2,58"/>
+            <text x="171" y="56.5">1.5 A</text>
+            <polygon points="219,95 231,90.8 231,99.2"/>
+            <text x="225" y="85" text-anchor="middle">2.0 A</text>
+            <text x="172" y="145">I = ?</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="A">
+        <li>\(4.5\ \text{A}\), away from the junction (downward)</li>
+        <li>\(4.5\ \text{A}\), toward the junction (upward)</li>
+        <li>\(0.5\ \text{A}\), toward the junction (upward)</li>
+        <li>\(7.5\ \text{A}\), away from the junction (downward)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Charge cannot pile up at a junction. What must be true about the total current into it and the total current out of it?</p></div>
+        <div class="hint"><p>Sort the three known currents by their arrows. Which flow in, and which flow out?</p></div>
+        <div class="hint"><p>Add up the currents in, then subtract the current already going out. Which way must the rest go?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> In: \(4.0 + 2.0 = 6.0\ \text{A}\). Out so far: \(1.5\ \text{A}\). The junction rule, \(\sum I_{\text{in}} = \sum I_{\text{out}}\), requires another \(6.0 - 1.5 = 4.5\ \text{A}\) out, so \(I = 4.5\ \text{A}\), downward, away from the junction.</p>
+        <p>Common trap: C subtracts the other currents from the first one without checking the arrows. D adds all three magnitudes. Current is a scalar, but it has a direction along the wire, and the arrows decide whether each current counts as in or out.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 2 ===================== -->
+  <section class="level-section" data-level="2" id="level-2">
+    <h2>Level 2: Core skills</h2>
+    <p class="level-note">Two steps: reduce or combine, then apply Ohm's law, the loop rule, or the junction rule.</p>
+
+    <article class="problem" id="u11-07">
+      <div class="problem-head"><span class="num">Problem 7</span><span class="title">Reduce the network</span><span class="tag"><a href="../lessons/topic-11-5.html">Topic 11.5</a></span><span class="tag">Multiple choice</span></div>
+      <p>In the circuit shown, the battery is ideal. What is the current in the \(3.0\ \Omega\) resistor?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 360 200" width="360" role="img" aria-label="A 12 volt battery in series with a 4.0 ohm resistor. The current then splits between a 6.0 ohm resistor and a 3.0 ohm resistor connected in parallel.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="70" y1="160" x2="70" y2="103.5" stroke-width="1.8"/>
+            <line x1="70" y1="96.5" x2="70" y2="40" stroke-width="1.8"/>
+            <line x1="63.5" y1="103.5" x2="76.5" y2="103.5" stroke-width="4"/>
+            <line x1="57" y1="96.5" x2="83" y2="96.5" stroke-width="1.8"/>
+            <line x1="70" y1="40" x2="112" y2="40" stroke-width="1.8"/>
+            <line x1="148" y1="40" x2="190" y2="40" stroke-width="1.8"/>
+            <polyline points="112,40 115,46 121,34 127,46 133,34 139,46 145,34 148,40" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <polyline points="190,40 290,40" fill="none" stroke-width="1.8"/>
+            <line x1="190" y1="40" x2="190" y2="82" stroke-width="1.8"/>
+            <line x1="190" y1="118" x2="190" y2="160" stroke-width="1.8"/>
+            <polyline points="190,82 184,85 196,91 184,97 196,103 184,109 196,115 190,118" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="290" y1="40" x2="290" y2="82" stroke-width="1.8"/>
+            <line x1="290" y1="118" x2="290" y2="160" stroke-width="1.8"/>
+            <polyline points="290,82 284,85 296,91 284,97 296,103 284,109 296,115 290,118" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <polyline points="290,160 70,160" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="53" y="94.5" text-anchor="middle" font-size="12">+</text>
+            <text x="53" y="113.5" text-anchor="middle" font-size="12">−</text>
+            <text x="43" y="104.5" text-anchor="end">12 V</text>
+            <text x="130" y="27" text-anchor="middle">4.0 Ω</text>
+            <text x="203" y="104.5">6.0 Ω</text>
+            <text x="303" y="104.5">3.0 Ω</text>
+            <circle cx="190" cy="40" r="3.2"/>
+            <circle cx="190" cy="160" r="3.2"/>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="C">
+        <li>\(0.67\ \text{A}\)</li>
+        <li>\(1.0\ \text{A}\)</li>
+        <li>\(1.3\ \text{A}\)</li>
+        <li>\(2.0\ \text{A}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Which two resistors connect the same pair of junctions? Combine them first. Should the result be larger or smaller than either one?</p></div>
+        <div class="hint"><p>Now the circuit is a single loop. What is its equivalent resistance, and what current leaves the battery?</p></div>
+        <div class="hint"><p>How much of the \(12\ \text{V}\) is used across the \(4.0\ \Omega\) resistor? How much is left across the parallel pair?</p></div>
+        <div class="hint"><p>Apply that potential difference to the \(3.0\ \Omega\) resistor alone. Does the \(3.0\ \Omega\) branch get more or less current than the \(6.0\ \Omega\) branch? Do the two branch currents add up to the battery current?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> The parallel pair: \(\dfrac{(6.0)(3.0)}{6.0 + 3.0} = 2.0\ \Omega\). The whole circuit: \(R_{\text{eq}} = 4.0 + 2.0 = 6.0\ \Omega\), so \(I = 12/6.0 = 2.0\ \text{A}\). The \(4.0\ \Omega\) resistor uses \((2.0)(4.0) = 8.0\ \text{V}\), leaving \(4.0\ \text{V}\) across the pair. Then \(I_3 = 4.0/3.0 = 1.3\ \text{A}\) and \(I_6 = 4.0/6.0 = 0.67\ \text{A}\), which together make the \(2.0\ \text{A}\) from the battery.</p>
+        <p>Common trap: B splits the current evenly, but the smaller resistance takes the larger share. A is the current in the \(6.0\ \Omega\) resistor. D is the whole battery current.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-08">
+      <div class="problem-head"><span class="num">Problem 8</span><span class="title">Terminal voltage</span><span class="tag"><a href="../lessons/topic-11-5.html">Topic 11.5</a></span><span class="tag">Multiple choice</span></div>
+      <p>A battery with emf \(\varepsilon = 9.0\ \text{V}\) and internal resistance \(r = 0.50\ \Omega\) is connected to a \(4.0\ \Omega\) resistor. An ideal voltmeter is connected across the battery's terminals a and b, as shown. What does the voltmeter read?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 400 230" width="400" role="img" aria-label="A battery drawn as a dashed box containing an ideal 9.0 volt emf in series with an internal resistance r of 0.50 ohm. Its terminals a and b connect to an external 4.0 ohm resistor. An ideal voltmeter is connected between the wires leaving terminals a and b.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="70" y1="185" x2="70" y2="161" stroke-width="1.8"/>
+            <line x1="70" y1="154" x2="70" y2="130" stroke-width="1.8"/>
+            <line x1="63.5" y1="161" x2="76.5" y2="161" stroke-width="4"/>
+            <line x1="57" y1="154" x2="83" y2="154" stroke-width="1.8"/>
+            <polyline points="70,130 70,120" fill="none" stroke-width="1.8"/>
+            <line x1="70" y1="120" x2="70" y2="113" stroke-width="1.8"/>
+            <line x1="70" y1="77" x2="70" y2="70" stroke-width="1.8"/>
+            <polyline points="70,113 76,110 64,104 76,98 64,92 76,86 64,80 70,77" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <polyline points="70,70 70,30 300,30" fill="none" stroke-width="1.8"/>
+            <polyline points="70,185 70,210 300,210" fill="none" stroke-width="1.8"/>
+            <rect x="30" y="55" width="140" height="145" fill="none" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <line x1="215" y1="30" x2="215" y2="109" stroke-width="1.8"/>
+            <line x1="215" y1="131" x2="215" y2="210" stroke-width="1.8"/>
+            <circle cx="215" cy="120" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <line x1="300" y1="30" x2="300" y2="102" stroke-width="1.8"/>
+            <line x1="300" y1="138" x2="300" y2="210" stroke-width="1.8"/>
+            <polyline points="300,102 294,105 306,111 294,117 306,123 294,129 306,135 300,138" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="53" y="152" text-anchor="middle" font-size="12">+</text>
+            <text x="53" y="171" text-anchor="middle" font-size="12">−</text>
+            <text x="89" y="162">ε = 9.0 V</text>
+            <text x="83" y="99.5">r = 0.50 Ω</text>
+            <text x="164" y="195" text-anchor="end" font-size="11">battery</text>
+            <circle cx="70" cy="55" r="3.2"/>
+            <text x="62" y="51" text-anchor="end">a</text>
+            <circle cx="70" cy="200" r="3.2"/>
+            <text x="62" y="214" text-anchor="end">b</text>
+            <text x="215" y="124.5" text-anchor="middle" font-size="13">V</text>
+            <circle cx="215" cy="30" r="3.2"/>
+            <circle cx="215" cy="210" r="3.2"/>
+            <text x="313" y="124.5">R = 4.0 Ω</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="B">
+        <li>\(1.0\ \text{V}\)</li>
+        <li>\(8.0\ \text{V}\)</li>
+        <li>\(9.0\ \text{V}\)</li>
+        <li>\(10\ \text{V}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Does the ideal voltmeter carry any current? Then which resistances are in series around the loop, and what is their total?</p></div>
+        <div class="hint"><p>What current is in the loop?</p></div>
+        <div class="hint"><p>Going through the battery from b to a, the potential rises by \(\varepsilon\) and drops by \(Ir\) across the internal resistance. What is the net change?</p></div>
+        <div class="hint"><p>Check: the terminal voltage is also the potential difference across the external resistor. Does \(IR\) give the same number?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> The ideal voltmeter draws no current, so the loop holds only \(r\) and \(R\): \(I = \dfrac{\varepsilon}{R + r} = \dfrac{9.0}{4.5} = 2.0\ \text{A}\). Then \(\Delta V_{\text{terminal}} = \varepsilon - Ir = 9.0 - (2.0)(0.50) = 8.0\ \text{V}\), which matches \(IR = (2.0)(4.0) = 8.0\ \text{V}\) across the external resistor.</p>
+        <p>Common trap: C is the reading only when no current is in the battery (an open circuit). A is the drop across the internal resistance. D adds \(Ir\) instead of subtracting it: while a battery delivers current, its terminal voltage is less than its emf.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-09">
+      <div class="problem-head"><span class="num">Problem 9</span><span class="title">Unscrewing a bulb</span><span class="tag">Topics <a href="../lessons/topic-11-4.html">11.4</a>, <a href="../lessons/topic-11-5.html">11.5</a></span><span class="tag">Multiple choice</span></div>
+      <p>Three identical bulbs are connected to an ideal battery as shown. Bulb B is unscrewed from its socket. Treat each bulb as a resistor with the same constant resistance. What happens to the brightness of bulbs A and C?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 330 190" width="330" role="img" aria-label="A battery in series with bulb A on the top wire. The current then splits between bulbs B and C, which are connected in parallel with each other. All three bulbs are identical.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="70" y1="150" x2="70" y2="98.5" stroke-width="1.8"/>
+            <line x1="70" y1="91.5" x2="70" y2="40" stroke-width="1.8"/>
+            <line x1="63.5" y1="98.5" x2="76.5" y2="98.5" stroke-width="4"/>
+            <line x1="57" y1="91.5" x2="83" y2="91.5" stroke-width="1.8"/>
+            <line x1="70" y1="40" x2="114" y2="40" stroke-width="1.8"/>
+            <line x1="136" y1="40" x2="180" y2="40" stroke-width="1.8"/>
+            <circle cx="125" cy="40" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M114 40 L121 40 A4.6 4.6 0 1 1 129 40 L136 40" fill="none" stroke-width="1.4"/>
+            <polyline points="180,40 270,40" fill="none" stroke-width="1.8"/>
+            <line x1="180" y1="40" x2="180" y2="84" stroke-width="1.8"/>
+            <line x1="180" y1="106" x2="180" y2="150" stroke-width="1.8"/>
+            <circle cx="180" cy="95" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M180 84 L180 91 A4.6 4.6 0 1 1 180 99 L180 106" fill="none" stroke-width="1.4"/>
+            <line x1="270" y1="40" x2="270" y2="84" stroke-width="1.8"/>
+            <line x1="270" y1="106" x2="270" y2="150" stroke-width="1.8"/>
+            <circle cx="270" cy="95" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M270 84 L270 91 A4.6 4.6 0 1 1 270 99 L270 106" fill="none" stroke-width="1.4"/>
+            <polyline points="270,150 70,150" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="53" y="89.5" text-anchor="middle" font-size="12">+</text>
+            <text x="53" y="108.5" text-anchor="middle" font-size="12">−</text>
+            <text x="43" y="99.5" text-anchor="end">ε</text>
+            <text x="125" y="23" text-anchor="middle">A</text>
+            <text x="197" y="99.5">B</text>
+            <text x="287" y="99.5">C</text>
+            <circle cx="180" cy="40" r="3.2"/>
+            <circle cx="180" cy="150" r="3.2"/>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="A">
+        <li>A gets dimmer, and C gets brighter.</li>
+        <li>A gets brighter, and C gets brighter.</li>
+        <li>A stays the same, and C gets brighter.</li>
+        <li>A gets dimmer, and C gets dimmer.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Brightness follows power. Before calculating anything: when one of two parallel paths is removed, does the circuit's equivalent resistance go up or down?</p></div>
+        <div class="hint"><p>What does that do to the current from the battery? All of that current passes through A.</p></div>
+        <div class="hint"><p>The battery's potential difference is shared between A and the parallel part. If A's share goes down, what happens to C's share?</p></div>
+        <div class="hint"><p>Confirm with numbers: with bulb resistance \(R\), find \(I_A\) and \(\Delta V_C\) before and after.</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> Before: \(R_{\text{eq}} = R + \tfrac12R = \tfrac32R\), so \(I_A = \dfrac{2\varepsilon}{3R}\). The parallel pair has resistance \(\tfrac12R\), so \(\Delta V_C = I_A\cdot\tfrac12R = \tfrac13\varepsilon\).</p>
+        <p>After: A and C are in series, \(R_{\text{eq}} = 2R\), \(I_A = \dfrac{\varepsilon}{2R}\) (smaller), and \(\Delta V_C = \tfrac12\varepsilon\) (larger). With \(P = I^2R = (\Delta V)^2/R\), A's power falls from \(\tfrac49\) to \(\tfrac14\) of \(\varepsilon^2/R\), so A dims, and C's rises from \(\tfrac19\) to \(\tfrac14\) of \(\varepsilon^2/R\), so C brightens. A and C end up equally bright.</p>
+        <p>Common trap: C assumes the battery current stays the same and C simply picks up B's share. Removing a parallel path raises the total resistance, so less current leaves the battery and A dims.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-10">
+      <div class="problem-head"><span class="num">Problem 10</span><span class="title">Drift speed in a thinner wire</span><span class="tag"><a href="../lessons/topic-11-1.html">Topic 11.1</a></span><span class="tag">Multiple choice</span></div>
+      <p>Wire 1 is a copper wire of diameter \(d\) carrying current \(I\). Wire 2 is made of the same copper, has diameter \(d/2\), and carries the same current \(I\). How do the drift speed \(v_d\), the current density \(J\), and the electric field \(E\) inside wire 2 compare with those in wire 1?</p>
+      <ol class="choices" data-answer="D">
+        <li>\(v_d\), \(J\), and \(E\) are each \(2\) times as large.</li>
+        <li>\(v_d\) is the same; \(J\) and \(E\) are each \(4\) times as large.</li>
+        <li>\(v_d\) and \(J\) are each \(4\) times as large; \(E\) is the same.</li>
+        <li>\(v_d\), \(J\), and \(E\) are each \(4\) times as large.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>When the diameter is halved, by what factor does the cross-sectional area change?</p></div>
+        <div class="hint"><p>In \(I = nqv_dA\), which quantities are the same for both wires? So how must \(v_d\) change to keep \(I\) the same?</p></div>
+        <div class="hint"><p>Current density is current per area, \(J = I/A\), or equivalently \(J = nqv_d\). What factor do you get?</p></div>
+        <div class="hint"><p>Inside a conductor, \(E = \rho J\). Is \(\rho\) the same for both wires?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> Halving the diameter makes \(A\) one-fourth as large. The carrier density \(n\) and the carrier charge \(q\) are properties of copper, so \(v_d = \dfrac{I}{nqA}\) is \(4\) times as large. \(J = I/A\) is \(4\) times as large, and with the same resistivity, \(E = \rho J\) is \(4\) times as large too: the thinner wire needs a stronger field to push the same current.</p>
+        <p>For scale: copper has \(n = 8.5\times10^{28}\ \text{m}^{-3}\). If wire 1 is \(1.0\ \text{mm}\) across and carries \(2.0\ \text{A}\), then \(A = 7.9\times10^{-7}\ \text{m}^2\) and</p>
+        \[v_d = \frac{2.0}{(8.5\times10^{28})(1.60\times10^{-19})(7.9\times10^{-7})} = 1.9\times10^{-4}\ \text{m/s},\]
+        <p>about \(0.2\ \text{mm}\) per second. The electrons' random thermal motion is far faster, around \(10^6\ \text{m/s}\); the drift is a slow net motion on top of it.</p>
+        <p>Common trap: A scales with the diameter instead of the area. B treats drift speed as fixed by the material. C forgets that \(E = \rho J\) ties the field to the current density.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-11">
+      <div class="problem-head"><span class="num">Problem 11</span><span class="title">Potential at a point</span><span class="tag"><a href="../lessons/topic-11-6.html">Topic 11.6</a></span><span class="tag">Multiple choice</span></div>
+      <p>In the circuit shown, the positive terminal of the ideal \(12\ \text{V}\) battery is connected to ground, so its potential is zero. What is the electric potential at point P?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 360 210" width="360" role="img" aria-label="A 12 volt battery with its positive terminal at the upper left, which is connected to ground. Current leaves the positive terminal, passes through R1 of 2.0 ohms on the top wire, then point P, then R2 of 4.0 ohms on the right side, and returns along the bottom wire to the negative terminal.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="70" y1="160" x2="70" y2="103.5" stroke-width="1.8"/>
+            <line x1="70" y1="96.5" x2="70" y2="40" stroke-width="1.8"/>
+            <line x1="63.5" y1="103.5" x2="76.5" y2="103.5" stroke-width="4"/>
+            <line x1="57" y1="96.5" x2="83" y2="96.5" stroke-width="1.8"/>
+            <line x1="70" y1="40" x2="112" y2="40" stroke-width="1.8"/>
+            <line x1="148" y1="40" x2="190" y2="40" stroke-width="1.8"/>
+            <polyline points="112,40 115,46 121,34 127,46 133,34 139,46 145,34 148,40" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <polyline points="190,40 270,40" fill="none" stroke-width="1.8"/>
+            <line x1="270" y1="40" x2="270" y2="82" stroke-width="1.8"/>
+            <line x1="270" y1="118" x2="270" y2="160" stroke-width="1.8"/>
+            <polyline points="270,82 264,85 276,91 264,97 276,103 264,109 276,115 270,118" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <polyline points="270,160 70,160" fill="none" stroke-width="1.8"/>
+            <polyline points="70,40 30,40 30,50" fill="none" stroke-width="1.8"/>
+            <line x1="30" y1="50" x2="30" y2="58" stroke-width="1.8"/>
+            <line x1="21" y1="58" x2="39" y2="58" stroke-width="1.8"/>
+            <line x1="24" y1="62" x2="36" y2="62" stroke-width="1.8"/>
+            <line x1="27" y1="66" x2="33" y2="66" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="53" y="94.5" text-anchor="middle" font-size="12">+</text>
+            <text x="53" y="113.5" text-anchor="middle" font-size="12">−</text>
+            <text x="43" y="104.5" text-anchor="end">12 V</text>
+            <text x="130" y="27" text-anchor="middle">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 2.0 Ω</text>
+            <circle cx="230" cy="40" r="3.2"/>
+            <text x="230" y="30" text-anchor="middle">P</text>
+            <text x="283" y="104.5">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 4.0 Ω</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="B">
+        <li>\(-8.0\ \text{V}\)</li>
+        <li>\(-4.0\ \text{V}\)</li>
+        <li>\(+4.0\ \text{V}\)</li>
+        <li>\(+8.0\ \text{V}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>What is the current in this single loop?</p></div>
+        <div class="hint"><p>Conventional current leaves the positive terminal and passes through \(R_1\) to reach P. Moving in the direction of the current through a resistor, does the potential rise or drop? By how much?</p></div>
+        <div class="hint"><p>Start at the grounded terminal, where \(V = 0\), and follow the current to P. What is \(V_P\)?</p></div>
+        <div class="hint"><p>Check by continuing around the loop: what should the potential of the negative terminal be, and does the drop across \(R_2\) take you there?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> \(I = \dfrac{12\ \text{V}}{2.0\ \Omega + 4.0\ \Omega} = 2.0\ \text{A}\). Moving with the current through \(R_1\), the potential drops by \(IR_1 = 4.0\ \text{V}\): \(V_P = 0 - 4.0 = -4.0\ \text{V}\). Continuing through \(R_2\) drops another \(8.0\ \text{V}\), reaching \(-12\ \text{V}\) at the negative terminal, exactly \(12\ \text{V}\) below the positive terminal. The loop closes.</p>
+        <p>Grounding a point only chooses where \(V = 0\). It does not change any current or any potential difference.</p>
+        <p>Common trap: D would be correct if the <em>negative</em> terminal were grounded. C has the right size for the change across \(R_1\) but treats it as a rise.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-12">
+      <div class="problem-head"><span class="num">Problem 12</span><span class="title">Capacitor in steady state</span><span class="tag"><a href="../lessons/topic-11-8.html">Topic 11.8</a></span><span class="tag">Multiple choice</span></div>
+      <p>The circuit shown has been connected for a long time. What is the charge on the capacitor?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 360 200" width="360" role="img" aria-label="A 12 volt battery in series with a 2.0 ohm resistor R1. Then the circuit splits between a 4.0 ohm resistor R2 and a 5.0 microfarad capacitor C, connected in parallel.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="70" y1="160" x2="70" y2="103.5" stroke-width="1.8"/>
+            <line x1="70" y1="96.5" x2="70" y2="40" stroke-width="1.8"/>
+            <line x1="63.5" y1="103.5" x2="76.5" y2="103.5" stroke-width="4"/>
+            <line x1="57" y1="96.5" x2="83" y2="96.5" stroke-width="1.8"/>
+            <line x1="70" y1="40" x2="112" y2="40" stroke-width="1.8"/>
+            <line x1="148" y1="40" x2="190" y2="40" stroke-width="1.8"/>
+            <polyline points="112,40 115,46 121,34 127,46 133,34 139,46 145,34 148,40" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <polyline points="190,40 280,40" fill="none" stroke-width="1.8"/>
+            <line x1="190" y1="40" x2="190" y2="82" stroke-width="1.8"/>
+            <line x1="190" y1="118" x2="190" y2="160" stroke-width="1.8"/>
+            <polyline points="190,82 184,85 196,91 184,97 196,103 184,109 196,115 190,118" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="280" y1="40" x2="280" y2="96" stroke-width="1.8"/>
+            <line x1="280" y1="104" x2="280" y2="160" stroke-width="1.8"/>
+            <line x1="292" y1="96" x2="268" y2="96" stroke-width="2.6"/>
+            <line x1="292" y1="104" x2="268" y2="104" stroke-width="2.6"/>
+            <polyline points="280,160 70,160" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="53" y="94.5" text-anchor="middle" font-size="12">+</text>
+            <text x="53" y="113.5" text-anchor="middle" font-size="12">−</text>
+            <text x="43" y="104.5" text-anchor="end">12 V</text>
+            <text x="130" y="27" text-anchor="middle">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 2.0 Ω</text>
+            <text x="177" y="104.5" text-anchor="end">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 4.0 Ω</text>
+            <text x="298" y="104.5">C = 5.0 μF</text>
+            <circle cx="190" cy="40" r="3.2"/>
+            <circle cx="190" cy="160" r="3.2"/>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="C">
+        <li>\(0\)</li>
+        <li>\(20\ \mu\text{C}\)</li>
+        <li>\(40\ \mu\text{C}\)</li>
+        <li>\(60\ \mu\text{C}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>After a long time, what is the current in the capacitor's branch?</p></div>
+        <div class="hint"><p>With no current into the capacitor, which resistors does the battery's current pass through? What is that current?</p></div>
+        <div class="hint"><p>The capacitor is in parallel with \(R_2\). What potential difference does it share with \(R_2\)?</p></div>
+        <div class="hint"><p>Use \(Q = C\Delta V\).</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> In steady state the capacitor's branch carries no current, so the battery's current passes through \(R_1\) and \(R_2\) in series: \(I = \dfrac{12}{2.0 + 4.0} = 2.0\ \text{A}\). The capacitor is in parallel with \(R_2\), so \(\Delta V_C = IR_2 = (2.0)(4.0) = 8.0\ \text{V}\), and \(Q = C\Delta V_C = (5.0\ \mu\text{F})(8.0\ \text{V}) = 40\ \mu\text{C}\).</p>
+        <p>Common trap: D charges the capacitor to the full \(12\ \text{V}\), which would require no current through \(R_1\). A confuses "no current in the branch" with "no charge on the capacitor." B uses the potential difference across \(R_1\) instead of across \(R_2\).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-13">
+      <div class="problem-head"><span class="num">Problem 13</span><span class="title">Capacitors combined</span><span class="tag"><a href="../lessons/topic-11-8.html">Topic 11.8</a></span><span class="tag">Multiple choice</span></div>
+      <p>The three capacitors shown are initially uncharged. They are connected to the \(12\ \text{V}\) battery and allowed to charge fully. What is the final charge on \(C_3\)?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 395 200" width="395" role="img" aria-label="A 12 volt battery in series with capacitor C1 of 2.0 microfarads. Then the circuit splits between capacitor C2 of 3.0 microfarads and capacitor C3 of 1.0 microfarad, connected in parallel. All capacitors start uncharged.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="70" y1="160" x2="70" y2="103.5" stroke-width="1.8"/>
+            <line x1="70" y1="96.5" x2="70" y2="40" stroke-width="1.8"/>
+            <line x1="63.5" y1="103.5" x2="76.5" y2="103.5" stroke-width="4"/>
+            <line x1="57" y1="96.5" x2="83" y2="96.5" stroke-width="1.8"/>
+            <line x1="70" y1="40" x2="126" y2="40" stroke-width="1.8"/>
+            <line x1="134" y1="40" x2="190" y2="40" stroke-width="1.8"/>
+            <line x1="126" y1="28" x2="126" y2="52" stroke-width="2.6"/>
+            <line x1="134" y1="28" x2="134" y2="52" stroke-width="2.6"/>
+            <polyline points="190,40 280,40" fill="none" stroke-width="1.8"/>
+            <line x1="190" y1="40" x2="190" y2="96" stroke-width="1.8"/>
+            <line x1="190" y1="104" x2="190" y2="160" stroke-width="1.8"/>
+            <line x1="202" y1="96" x2="178" y2="96" stroke-width="2.6"/>
+            <line x1="202" y1="104" x2="178" y2="104" stroke-width="2.6"/>
+            <line x1="280" y1="40" x2="280" y2="96" stroke-width="1.8"/>
+            <line x1="280" y1="104" x2="280" y2="160" stroke-width="1.8"/>
+            <line x1="292" y1="96" x2="268" y2="96" stroke-width="2.6"/>
+            <line x1="292" y1="104" x2="268" y2="104" stroke-width="2.6"/>
+            <polyline points="280,160 70,160" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="53" y="94.5" text-anchor="middle" font-size="12">+</text>
+            <text x="53" y="113.5" text-anchor="middle" font-size="12">−</text>
+            <text x="43" y="104.5" text-anchor="end">12 V</text>
+            <text x="130" y="22" text-anchor="middle">C<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 2.0 μF</text>
+            <text x="172" y="104.5" text-anchor="end">C<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 3.0 μF</text>
+            <text x="298" y="104.5">C<tspan dy="4" font-size="10">3</tspan><tspan dy="-4">​</tspan> = 1.0 μF</text>
+            <circle cx="190" cy="40" r="3.2"/>
+            <circle cx="190" cy="160" r="3.2"/>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="A">
+        <li>\(4.0\ \mu\text{C}\)</li>
+        <li>\(8.0\ \mu\text{C}\)</li>
+        <li>\(12\ \mu\text{C}\)</li>
+        <li>\(16\ \mu\text{C}\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>\(C_2\) and \(C_3\) connect the same pair of points. What is their combined capacitance?</p></div>
+        <div class="hint"><p>That combination is in series with \(C_1\). What is the equivalent capacitance of the whole network? Should it be smaller than \(C_1\)?</p></div>
+        <div class="hint"><p>What charge does the battery move? Capacitors in series carry the same charge, so what charge is on \(C_1\), and on the \(C_2\)&ndash;\(C_3\) pair as a whole?</p></div>
+        <div class="hint"><p>What potential difference is across the parallel pair? Apply it to \(C_3\) alone.</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>A.</strong> The parallel pair: \(C_2 + C_3 = 4.0\ \mu\text{F}\). In series with \(C_1\): \(C_{\text{eq}} = \dfrac{(2.0)(4.0)}{2.0 + 4.0} = \tfrac43\ \mu\text{F}\), less than the smallest capacitance, as it must be. The battery moves \(Q = C_{\text{eq}}(12\ \text{V}) = 16\ \mu\text{C}\). The pair as a whole holds \(16\ \mu\text{C}\) at \(\Delta V = \dfrac{16\ \mu\text{C}}{4.0\ \mu\text{F}} = 4.0\ \text{V}\), so \(Q_3 = (1.0\ \mu\text{F})(4.0\ \text{V}) = 4.0\ \mu\text{C}\) (and \(Q_2 = 12\ \mu\text{C}\)).</p>
+        <p>Check with the loop rule: \(C_1\) has \(\dfrac{16\ \mu\text{C}}{2.0\ \mu\text{F}} = 8.0\ \text{V}\), and \(8.0 + 4.0 = 12\ \text{V}\).</p>
+        <p>Common trap: D gives every capacitor the series charge; only \(C_1\) and the pair <em>as a whole</em> carry it. C puts the full \(12\ \text{V}\) across \(C_3\). B uses the \(8.0\ \text{V}\) across \(C_1\).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-14">
+      <div class="problem-head"><span class="num">Problem 14</span><span class="title">Two heater coils</span><span class="tag"><a href="../lessons/topic-11-4.html">Topic 11.4</a></span><span class="tag">Multiple choice</span></div>
+      <p>A space heater has two coils, with resistances \(24\ \Omega\) and \(48\ \Omega\). A selector switch connects the coils to a \(120\ \text{V}\) outlet either in series or in parallel. Treat the resistances as constant. Which claim and reasoning are correct?</p>
+      <ol class="choices" data-answer="D">
+        <li>Series gives more total power, because \(P = I^2R\) and the series combination has the larger resistance.</li>
+        <li>Both arrangements give the same total power, because the same two coils are connected to the same outlet.</li>
+        <li>Parallel gives \(4.5\) times as much total power, and in both arrangements the \(48\ \Omega\) coil delivers more power because it has more resistance.</li>
+        <li>Parallel gives \(4.5\) times as much total power; the \(24\ \Omega\) coil delivers more power in parallel, but the \(48\ \Omega\) coil delivers more in series.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Which quantity does the outlet hold fixed? Which form of the power equation uses only that quantity and a resistance?</p></div>
+        <div class="hint"><p>Find the equivalent resistance in each arrangement and the total power, \((\Delta V)^2/R_{\text{eq}}\).</p></div>
+        <div class="hint"><p>In series, which quantity is the same for both coils? So which form, \(I^2R\) or \((\Delta V)^2/R\), compares the two coils directly?</p></div>
+        <div class="hint"><p>In parallel, which quantity is the same for both coils? Which form compares them directly now?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>D.</strong> The outlet fixes \(\Delta V = 120\ \text{V}\), so use \(P = (\Delta V)^2/R_{\text{eq}}\). Series: \(R_{\text{eq}} = 72\ \Omega\), \(P = (120)^2/72 = 200\ \text{W}\). Parallel: \(R_{\text{eq}} = 16\ \Omega\), \(P = (120)^2/16 = 900\ \text{W}\). The ratio is \(900/200 = 4.5\).</p>
+        <p>In series both coils carry the same current, \(I = 120/72 = 1.67\ \text{A}\), so \(P = I^2R\) favors the larger resistance: \(133\ \text{W}\) in the \(48\ \Omega\) coil and \(67\ \text{W}\) in the \(24\ \Omega\) coil. In parallel both coils have \(120\ \text{V}\), so \(P = (\Delta V)^2/R\) favors the smaller resistance: \(600\ \text{W}\) versus \(300\ \text{W}\).</p>
+        <p>Common trap: A uses \(I^2R\) as if the current were fixed, but on a fixed outlet a larger resistance means a smaller current. C applies the series comparison to both arrangements. "More resistance, more power" holds only when the current is the same.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 3 ===================== -->
+  <section class="level-section" data-level="3" id="level-3">
+    <h2>Level 3: Exam level</h2>
+    <p class="level-note">Multi-loop circuits, transients, graphs, and lab analysis, in the style of the four AP free-response types.</p>
+
+    <article class="problem" id="u11-15">
+      <div class="problem-head"><span class="num">Problem 15</span><span class="title">Two batteries, three branches</span><span class="tag">Topics <a href="../lessons/topic-11-6.html">11.6</a>, <a href="../lessons/topic-11-7.html">11.7</a></span><span class="tag">Free response</span></div>
+      <p class="note">AP free-response type: Mathematical Routines.</p>
+      <p>Both batteries in the circuit are ideal. The currents \(I_1\), \(I_2\), and \(I_3\) are drawn in assumed directions; if a current comes out negative, it actually flows the other way.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 420 230" width="420" role="img" aria-label="Three-branch circuit between a top node a and a bottom node b. Left branch: battery epsilon 1 = 12 V with its positive terminal toward the top, in series with R1 = 2.0 ohms on the top wire. Middle branch: R2 = 4.0 ohms from a down to b. Right branch: R3 = 2.0 ohms on the top wire in series with battery epsilon 2 = 6.0 V, positive terminal toward the top. Assumed currents: I1 upward in the left branch, I2 downward through R2, I3 upward in the right branch.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="105" y1="195" x2="105" y2="123.5" stroke-width="1.8"/>
+            <line x1="105" y1="116.5" x2="105" y2="45" stroke-width="1.8"/>
+            <line x1="98.5" y1="123.5" x2="111.5" y2="123.5" stroke-width="4"/>
+            <line x1="92" y1="116.5" x2="118" y2="116.5" stroke-width="1.8"/>
+            <line x1="105" y1="45" x2="142" y2="45" stroke-width="1.8"/>
+            <line x1="178" y1="45" x2="215" y2="45" stroke-width="1.8"/>
+            <polyline points="142,45 145,51 151,39 157,51 163,39 169,51 175,39 178,45" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="215" y1="45" x2="252" y2="45" stroke-width="1.8"/>
+            <line x1="288" y1="45" x2="325" y2="45" stroke-width="1.8"/>
+            <polyline points="252,45 255,51 261,39 267,51 273,39 279,51 285,39 288,45" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="215" y1="45" x2="215" y2="102" stroke-width="1.8"/>
+            <line x1="215" y1="138" x2="215" y2="195" stroke-width="1.8"/>
+            <polyline points="215,102 209,105 221,111 209,117 221,123 209,129 221,135 215,138" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="325" y1="195" x2="325" y2="123.5" stroke-width="1.8"/>
+            <line x1="325" y1="116.5" x2="325" y2="45" stroke-width="1.8"/>
+            <line x1="318.5" y1="123.5" x2="331.5" y2="123.5" stroke-width="4"/>
+            <line x1="312" y1="116.5" x2="338" y2="116.5" stroke-width="1.8"/>
+            <polyline points="105,195 325,195" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="88" y="114.5" text-anchor="middle" font-size="12">+</text>
+            <text x="88" y="133.5" text-anchor="middle" font-size="12">−</text>
+            <text x="78" y="124.5" text-anchor="end">ε<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 12 V</text>
+            <text x="160" y="32" text-anchor="middle">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 2.0 Ω</text>
+            <text x="270" y="32" text-anchor="middle">R<tspan dy="4" font-size="10">3</tspan><tspan dy="-4">​</tspan> = 2.0 Ω</text>
+            <text x="228" y="124.5">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 4.0 Ω</text>
+            <text x="308" y="114.5" text-anchor="middle" font-size="12">+</text>
+            <text x="308" y="133.5" text-anchor="middle" font-size="12">−</text>
+            <text x="344" y="124.5">ε<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 6.0 V</text>
+            <circle cx="215" cy="45" r="3.2"/>
+            <text x="215" y="36" text-anchor="middle">a</text>
+            <circle cx="215" cy="195" r="3.2"/>
+            <text x="215" y="213" text-anchor="middle">b</text>
+            <polygon points="105,154 100.8,166 109.2,166"/>
+            <text x="116" y="164.5">I<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan></text>
+            <polygon points="215,176 210.8,164 219.2,164"/>
+            <text x="226" y="174.5">I<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan></text>
+            <polygon points="325,154 320.8,166 329.2,166"/>
+            <text x="314" y="164.5" text-anchor="end">I<tspan dy="4" font-size="10">3</tspan><tspan dy="-4">​</tspan></text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li>Apply Kirchhoff's junction rule at node a.</li>
+        <li>Apply Kirchhoff's loop rule to the left loop (\(\varepsilon_1\), \(R_1\), \(R_2\)) and to the right loop (\(\varepsilon_2\), \(R_3\), \(R_2\)).</li>
+        <li>Solve for \(I_1\), \(I_2\), and \(I_3\), and state the actual direction of each current.</li>
+        <li>Find the potential difference \(V_a - V_b\).</li>
+        <li>A student claims that both batteries must be supplying energy to the circuit, because each one "pushes" current. Calculate the rate at which energy is transferred to or from each battery, and use your results to evaluate the claim. Show that energy is conserved.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>With the arrows as drawn, which currents flow into node a and which flow out?</p></div>
+        <div class="hint"><p>Walk around the left loop clockwise, starting at b. Going up through \(\varepsilon_1\) from its \(-\) terminal to its \(+\) terminal, does the potential rise or fall? Going through a resistor in the direction of its current, does it rise or fall?</p></div>
+        <div class="hint"><p>You now have three equations and three unknowns. Solve each loop equation for \(I_1\) or \(I_3\) in terms of \(I_2\), then substitute into the junction equation.</p></div>
+        <div class="hint"><p>If \(I_3\) is negative, charge goes into \(\varepsilon_2\) at its \(+\) terminal and comes out at its \(-\) terminal. Does that charge gain or lose energy inside the battery?</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) \(I_1\) and \(I_3\) arrive at a, and \(I_2\) leaves: \(I_1 + I_3 = I_2\).</p>
+        <p>(b) Left loop, clockwise from b: \(+\varepsilon_1 - I_1R_1 - I_2R_2 = 0\), so \(12 - 2I_1 - 4I_2 = 0\). Right loop, counterclockwise from b (up through \(\varepsilon_2\), left through \(R_3\), down through \(R_2\)): \(+\varepsilon_2 - I_3R_3 - I_2R_2 = 0\), so \(6 - 2I_3 - 4I_2 = 0\). (Units: volts, amperes, ohms.)</p>
+        <p>(c) From the loop equations, \(I_1 = 6 - 2I_2\) and \(I_3 = 3 - 2I_2\). Substituting into the junction rule:</p>
+        \[\begin{aligned}
+(6 - 2I_2) + (3 - 2I_2) &= I_2 \\
+I_2 &= 1.8\ \text{A}
+\end{aligned}\]
+        <p>Then \(I_1 = 2.4\ \text{A}\) and \(I_3 = -0.6\ \text{A}\). So \(2.4\ \text{A}\) flows up through \(\varepsilon_1\), \(1.8\ \text{A}\) flows down through \(R_2\), and \(0.6\ \text{A}\) flows <em>down</em> the right branch, opposite the assumed arrow. Check: \(2.4 - 0.6 = 1.8\).</p>
+        <p>(d) \(V_a - V_b = I_2R_2 = (1.8\ \text{A})(4.0\ \Omega) = 7.2\ \text{V}\). Check through the left branch: \(\varepsilon_1 - I_1R_1 = 12 - 4.8 = 7.2\ \text{V}\). Through the right branch: \(\varepsilon_2 - I_3R_3 = 6.0 - (-0.6)(2.0) = 7.2\ \text{V}\).</p>
+        <p>(e) Battery 1 supplies \(\varepsilon_1I_1 = (12)(2.4) = 28.8\ \text{W}\). In battery 2, charge flows from the \(+\) terminal to the \(-\) terminal, from high potential to low, so the battery <em>absorbs</em> \(\varepsilon_2|I_3| = (6.0)(0.6) = 3.6\ \text{W}\): it is being charged. The claim is wrong. Node a sits at \(7.2\ \text{V}\) above b, higher than battery 2's \(6.0\ \text{V}\), so current is forced backward through it.</p>
+        <p>Energy check: the resistors dissipate \((2.4)^2(2.0) + (1.8)^2(4.0) + (0.6)^2(2.0) = 11.52 + 12.96 + 0.72 = 25.2\ \text{W}\), and \(28.8 - 3.6 = 25.2\ \text{W}\).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-16">
+      <div class="problem-head"><span class="num">Problem 16</span><span class="title">Potential around the loop</span><span class="tag"><a href="../lessons/topic-11-6.html">Topic 11.6</a></span><span class="tag">Multiple choice</span></div>
+      <p class="note">AP free-response skill: Translation Between Representations, here as multiple choice.</p>
+      <p>An ideal \(12\ \text{V}\) battery drives current through \(R_1 = 2.0\ \Omega\) and \(R_2 = 4.0\ \Omega\). Starting at point W, the battery's negative terminal, you walk once around the loop through X, Y, and Z and back to W. Which graph shows the electric potential \(V\), measured relative to W, as a function of position along the path?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 330 200" width="330" role="img" aria-label="Series loop. Left side: 12 V ideal battery, negative terminal at the bottom-left corner W and positive terminal toward the top-left corner X. Top side: R1 = 2.0 ohms between X and the top-right corner Y. Right side: R2 = 4.0 ohms between Y and the bottom-right corner Z. Bottom side: a plain wire from Z back to W.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="95" y1="165" x2="95" y2="108.5" stroke-width="1.8"/>
+            <line x1="95" y1="101.5" x2="95" y2="45" stroke-width="1.8"/>
+            <line x1="88.5" y1="108.5" x2="101.5" y2="108.5" stroke-width="4"/>
+            <line x1="82" y1="101.5" x2="108" y2="101.5" stroke-width="1.8"/>
+            <line x1="95" y1="45" x2="157" y2="45" stroke-width="1.8"/>
+            <line x1="193" y1="45" x2="255" y2="45" stroke-width="1.8"/>
+            <polyline points="157,45 160,51 166,39 172,51 178,39 184,51 190,39 193,45" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="255" y1="45" x2="255" y2="87" stroke-width="1.8"/>
+            <line x1="255" y1="123" x2="255" y2="165" stroke-width="1.8"/>
+            <polyline points="255,87 249,90 261,96 249,102 261,108 249,114 261,120 255,123" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <polyline points="255,165 95,165" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="78" y="99.5" text-anchor="middle" font-size="12">+</text>
+            <text x="78" y="118.5" text-anchor="middle" font-size="12">−</text>
+            <text x="68" y="109.5" text-anchor="end">12 V</text>
+            <text x="175" y="32" text-anchor="middle">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 2.0 Ω</text>
+            <text x="268" y="109.5">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 4.0 Ω</text>
+            <circle cx="95" cy="165" r="3.2"/>
+            <text x="87" y="181" text-anchor="end">W</text>
+            <circle cx="95" cy="45" r="3.2"/>
+            <text x="87" y="39" text-anchor="end">X</text>
+            <circle cx="255" cy="45" r="3.2"/>
+            <text x="263" y="39">Y</text>
+            <circle cx="255" cy="165" r="3.2"/>
+            <text x="263" y="181">Z</text>
+          </g>
+        </svg>
+      </figure>
+      <div class="fig-row">
+        <figure class="diagram">
+          <svg viewBox="0 0 190 150" width="170" role="img" aria-label="Graph A: potential versus position around the loop. V jumps from 0 to 12 V at the battery, falls 6 V across R1 and 6 V across R2, and stays at 0 along the bottom wire.">
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="40" y1="115" x2="40" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="73.8" y1="115" x2="73.8" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="107.5" y1="115" x2="107.5" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="141.2" y1="115" x2="141.2" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="175" y1="115" x2="175" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="115" x2="175" y2="115" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="85" x2="175" y2="85" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="55" x2="175" y2="55" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="25" x2="175" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="115" x2="183" y2="115" stroke-width="1.3"/>
+              <line x1="40" y1="115" x2="40" y2="17" stroke-width="1.3"/>
+              <line x1="40" y1="112" x2="40" y2="118" stroke-width="1.2"/>
+              <line x1="73.8" y1="112" x2="73.8" y2="118" stroke-width="1.2"/>
+              <line x1="107.5" y1="112" x2="107.5" y2="118" stroke-width="1.2"/>
+              <line x1="141.2" y1="112" x2="141.2" y2="118" stroke-width="1.2"/>
+              <line x1="175" y1="112" x2="175" y2="118" stroke-width="1.2"/>
+              <line x1="37" y1="115" x2="43" y2="115" stroke-width="1.2"/>
+              <line x1="37" y1="85" x2="43" y2="85" stroke-width="1.2"/>
+              <line x1="37" y1="55" x2="43" y2="55" stroke-width="1.2"/>
+              <line x1="37" y1="25" x2="43" y2="25" stroke-width="1.2"/>
+              <polyline points="40,115 56.9,115 56.9,25 87.2,25 94,70 121,70 127.8,115 175,115" fill="none" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+            <g fill="currentColor" font-family="sans-serif" font-size="13">
+              <polygon points="189,115 181,111.5 181,118.5"/>
+              <polygon points="40,11 36.5,19 43.5,19"/>
+              <text x="40" y="131" text-anchor="middle" font-size="11">W</text>
+              <text x="73.8" y="131" text-anchor="middle" font-size="11">X</text>
+              <text x="107.5" y="131" text-anchor="middle" font-size="11">Y</text>
+              <text x="141.2" y="131" text-anchor="middle" font-size="11">Z</text>
+              <text x="175" y="131" text-anchor="middle" font-size="11">W</text>
+              <text x="34" y="119" text-anchor="end" font-size="11">0</text>
+              <text x="34" y="89" text-anchor="end" font-size="11">4</text>
+              <text x="34" y="59" text-anchor="end" font-size="11">8</text>
+              <text x="34" y="29" text-anchor="end" font-size="11">12</text>
+              <text x="48" y="19" font-size="12">V (V)</text>
+            </g>
+          </svg>
+          <figcaption>Graph A</figcaption>
+        </figure>
+        <figure class="diagram">
+          <svg viewBox="0 0 190 150" width="170" role="img" aria-label="Graph B: potential versus position around the loop. V jumps from 0 to 12 V at the battery, falls 8 V across R1 and 4 V across R2, and stays at 0 along the bottom wire.">
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="40" y1="115" x2="40" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="73.8" y1="115" x2="73.8" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="107.5" y1="115" x2="107.5" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="141.2" y1="115" x2="141.2" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="175" y1="115" x2="175" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="115" x2="175" y2="115" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="85" x2="175" y2="85" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="55" x2="175" y2="55" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="25" x2="175" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="115" x2="183" y2="115" stroke-width="1.3"/>
+              <line x1="40" y1="115" x2="40" y2="17" stroke-width="1.3"/>
+              <line x1="40" y1="112" x2="40" y2="118" stroke-width="1.2"/>
+              <line x1="73.8" y1="112" x2="73.8" y2="118" stroke-width="1.2"/>
+              <line x1="107.5" y1="112" x2="107.5" y2="118" stroke-width="1.2"/>
+              <line x1="141.2" y1="112" x2="141.2" y2="118" stroke-width="1.2"/>
+              <line x1="175" y1="112" x2="175" y2="118" stroke-width="1.2"/>
+              <line x1="37" y1="115" x2="43" y2="115" stroke-width="1.2"/>
+              <line x1="37" y1="85" x2="43" y2="85" stroke-width="1.2"/>
+              <line x1="37" y1="55" x2="43" y2="55" stroke-width="1.2"/>
+              <line x1="37" y1="25" x2="43" y2="25" stroke-width="1.2"/>
+              <polyline points="40,115 56.9,115 56.9,25 87.2,25 94,85 121,85 127.8,115 175,115" fill="none" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+            <g fill="currentColor" font-family="sans-serif" font-size="13">
+              <polygon points="189,115 181,111.5 181,118.5"/>
+              <polygon points="40,11 36.5,19 43.5,19"/>
+              <text x="40" y="131" text-anchor="middle" font-size="11">W</text>
+              <text x="73.8" y="131" text-anchor="middle" font-size="11">X</text>
+              <text x="107.5" y="131" text-anchor="middle" font-size="11">Y</text>
+              <text x="141.2" y="131" text-anchor="middle" font-size="11">Z</text>
+              <text x="175" y="131" text-anchor="middle" font-size="11">W</text>
+              <text x="34" y="119" text-anchor="end" font-size="11">0</text>
+              <text x="34" y="89" text-anchor="end" font-size="11">4</text>
+              <text x="34" y="59" text-anchor="end" font-size="11">8</text>
+              <text x="34" y="29" text-anchor="end" font-size="11">12</text>
+              <text x="48" y="19" font-size="12">V (V)</text>
+            </g>
+          </svg>
+          <figcaption>Graph B</figcaption>
+        </figure>
+        <figure class="diagram">
+          <svg viewBox="0 0 190 150" width="170" role="img" aria-label="Graph C: potential versus position around the loop. V jumps from 0 to 12 V at the battery, falls 4 V across R1 and 8 V across R2, and stays at 0 along the bottom wire.">
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="40" y1="115" x2="40" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="73.8" y1="115" x2="73.8" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="107.5" y1="115" x2="107.5" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="141.2" y1="115" x2="141.2" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="175" y1="115" x2="175" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="115" x2="175" y2="115" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="85" x2="175" y2="85" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="55" x2="175" y2="55" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="25" x2="175" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="115" x2="183" y2="115" stroke-width="1.3"/>
+              <line x1="40" y1="115" x2="40" y2="17" stroke-width="1.3"/>
+              <line x1="40" y1="112" x2="40" y2="118" stroke-width="1.2"/>
+              <line x1="73.8" y1="112" x2="73.8" y2="118" stroke-width="1.2"/>
+              <line x1="107.5" y1="112" x2="107.5" y2="118" stroke-width="1.2"/>
+              <line x1="141.2" y1="112" x2="141.2" y2="118" stroke-width="1.2"/>
+              <line x1="175" y1="112" x2="175" y2="118" stroke-width="1.2"/>
+              <line x1="37" y1="115" x2="43" y2="115" stroke-width="1.2"/>
+              <line x1="37" y1="85" x2="43" y2="85" stroke-width="1.2"/>
+              <line x1="37" y1="55" x2="43" y2="55" stroke-width="1.2"/>
+              <line x1="37" y1="25" x2="43" y2="25" stroke-width="1.2"/>
+              <polyline points="40,115 56.9,115 56.9,25 87.2,25 94,55 121,55 127.8,115 175,115" fill="none" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+            <g fill="currentColor" font-family="sans-serif" font-size="13">
+              <polygon points="189,115 181,111.5 181,118.5"/>
+              <polygon points="40,11 36.5,19 43.5,19"/>
+              <text x="40" y="131" text-anchor="middle" font-size="11">W</text>
+              <text x="73.8" y="131" text-anchor="middle" font-size="11">X</text>
+              <text x="107.5" y="131" text-anchor="middle" font-size="11">Y</text>
+              <text x="141.2" y="131" text-anchor="middle" font-size="11">Z</text>
+              <text x="175" y="131" text-anchor="middle" font-size="11">W</text>
+              <text x="34" y="119" text-anchor="end" font-size="11">0</text>
+              <text x="34" y="89" text-anchor="end" font-size="11">4</text>
+              <text x="34" y="59" text-anchor="end" font-size="11">8</text>
+              <text x="34" y="29" text-anchor="end" font-size="11">12</text>
+              <text x="48" y="19" font-size="12">V (V)</text>
+            </g>
+          </svg>
+          <figcaption>Graph C</figcaption>
+        </figure>
+        <figure class="diagram">
+          <svg viewBox="0 0 190 150" width="170" role="img" aria-label="Graph D: potential versus position around the loop. V jumps from 0 to 12 V at the battery, then decreases steadily along the whole path from X back to W.">
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="40" y1="115" x2="40" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="73.8" y1="115" x2="73.8" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="107.5" y1="115" x2="107.5" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="141.2" y1="115" x2="141.2" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="175" y1="115" x2="175" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="115" x2="175" y2="115" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="85" x2="175" y2="85" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="55" x2="175" y2="55" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="25" x2="175" y2="25" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="40" y1="115" x2="183" y2="115" stroke-width="1.3"/>
+              <line x1="40" y1="115" x2="40" y2="17" stroke-width="1.3"/>
+              <line x1="40" y1="112" x2="40" y2="118" stroke-width="1.2"/>
+              <line x1="73.8" y1="112" x2="73.8" y2="118" stroke-width="1.2"/>
+              <line x1="107.5" y1="112" x2="107.5" y2="118" stroke-width="1.2"/>
+              <line x1="141.2" y1="112" x2="141.2" y2="118" stroke-width="1.2"/>
+              <line x1="175" y1="112" x2="175" y2="118" stroke-width="1.2"/>
+              <line x1="37" y1="115" x2="43" y2="115" stroke-width="1.2"/>
+              <line x1="37" y1="85" x2="43" y2="85" stroke-width="1.2"/>
+              <line x1="37" y1="55" x2="43" y2="55" stroke-width="1.2"/>
+              <line x1="37" y1="25" x2="43" y2="25" stroke-width="1.2"/>
+              <polyline points="40,115 56.9,115 56.9,25 73.8,25 175,115" fill="none" stroke-width="2" stroke-linejoin="round"/>
+            </g>
+            <g fill="currentColor" font-family="sans-serif" font-size="13">
+              <polygon points="189,115 181,111.5 181,118.5"/>
+              <polygon points="40,11 36.5,19 43.5,19"/>
+              <text x="40" y="131" text-anchor="middle" font-size="11">W</text>
+              <text x="73.8" y="131" text-anchor="middle" font-size="11">X</text>
+              <text x="107.5" y="131" text-anchor="middle" font-size="11">Y</text>
+              <text x="141.2" y="131" text-anchor="middle" font-size="11">Z</text>
+              <text x="175" y="131" text-anchor="middle" font-size="11">W</text>
+              <text x="34" y="119" text-anchor="end" font-size="11">0</text>
+              <text x="34" y="89" text-anchor="end" font-size="11">4</text>
+              <text x="34" y="59" text-anchor="end" font-size="11">8</text>
+              <text x="34" y="29" text-anchor="end" font-size="11">12</text>
+              <text x="48" y="19" font-size="12">V (V)</text>
+            </g>
+          </svg>
+          <figcaption>Graph D</figcaption>
+        </figure>
+      </div>
+      <ol class="choices" data-answer="C">
+        <li>Graph A</li>
+        <li>Graph B</li>
+        <li>Graph C</li>
+        <li>Graph D</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Going through the battery from W to X, from its \(-\) terminal to its \(+\) terminal, how much does \(V\) change, and in which direction?</p></div>
+        <div class="hint"><p>This is a single loop. Is the current in \(R_1\) the same as, larger than, or smaller than the current in \(R_2\)? What is its value?</p></div>
+        <div class="hint"><p>What is the potential drop \(IR\) across each resistor? Does the potential change anywhere along the ideal wires?</p></div>
+        <div class="hint"><p>Check with the loop rule: by the time you return to W, the rises and drops must add to zero.</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>C.</strong> From W to X the potential jumps up by \(12\ \text{V}\) across the battery. The current is \(I = \dfrac{12\ \text{V}}{6.0\ \Omega} = 2.0\ \text{A}\), the same everywhere in the loop, and it flows from X to Y to Z, the direction of the walk. The potential drops by \(IR_1 = 4.0\ \text{V}\) across \(R_1\) and by \(IR_2 = 8.0\ \text{V}\) across \(R_2\). Ideal wires have no resistance, so \(V\) is constant along them, including the whole bottom wire from Z to W. The rises and drops add to zero: \(+12 - 4 - 8 = 0\).</p>
+        <p>Common traps: B has the first resistor "using up" more of the potential, but the current is the same in both, so the larger resistor gets the larger drop. A splits the drop equally regardless of resistance. D lets the potential fall steadily along the wires, as if they had resistance.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-17">
+      <div class="problem-head"><span class="num">Problem 17</span><span class="title">Opening the switch</span><span class="tag"><a href="../lessons/topic-11-8.html">Topic 11.8</a></span><span class="tag">Free response</span></div>
+      <p class="note">AP free-response type: Qualitative/Quantitative Translation.</p>
+      <p>In the circuit shown, the battery is ideal and the capacitor is initially uncharged. Switch S is closed at time \(t = 0\).</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 440 230" width="440" role="img" aria-label="Battery epsilon = 12 V, positive terminal toward the top, in series with switch S and resistor R1 = 2.0 kilohms along the top wire to node a. From node a, two parallel branches go down to node b on the bottom wire: resistor R2 = 4.0 kilohms, and capacitor C = 50 microfarads. The bottom wire returns to the battery. The capacitor is initially uncharged and the switch is open.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="105" y1="195" x2="105" y2="123.5" stroke-width="1.8"/>
+            <line x1="105" y1="116.5" x2="105" y2="45" stroke-width="1.8"/>
+            <line x1="98.5" y1="123.5" x2="111.5" y2="123.5" stroke-width="4"/>
+            <line x1="92" y1="116.5" x2="118" y2="116.5" stroke-width="1.8"/>
+            <polyline points="105,45 120,45" fill="none" stroke-width="1.8"/>
+            <line x1="120" y1="45" x2="139.5" y2="45" stroke-width="1.8"/>
+            <line x1="165.5" y1="45" x2="185" y2="45" stroke-width="1.8"/>
+            <line x1="139.5" y1="45" x2="163.5" y2="33" stroke-width="1.8"/>
+            <circle cx="139.5" cy="45" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <circle cx="165.5" cy="45" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <line x1="185" y1="45" x2="207" y2="45" stroke-width="1.8"/>
+            <line x1="243" y1="45" x2="265" y2="45" stroke-width="1.8"/>
+            <polyline points="207,45 210,51 216,39 222,51 228,39 234,51 240,39 243,45" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <polyline points="265,45 365,45" fill="none" stroke-width="1.8"/>
+            <line x1="265" y1="45" x2="265" y2="102" stroke-width="1.8"/>
+            <line x1="265" y1="138" x2="265" y2="195" stroke-width="1.8"/>
+            <polyline points="265,102 259,105 271,111 259,117 271,123 259,129 271,135 265,138" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="365" y1="45" x2="365" y2="116" stroke-width="1.8"/>
+            <line x1="365" y1="124" x2="365" y2="195" stroke-width="1.8"/>
+            <line x1="377" y1="116" x2="353" y2="116" stroke-width="2.6"/>
+            <line x1="377" y1="124" x2="353" y2="124" stroke-width="2.6"/>
+            <polyline points="365,195 105,195" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="88" y="114.5" text-anchor="middle" font-size="12">+</text>
+            <text x="88" y="133.5" text-anchor="middle" font-size="12">−</text>
+            <text x="78" y="124.5" text-anchor="end">ε = 12 V</text>
+            <text x="152.5" y="26" text-anchor="middle">S</text>
+            <text x="225" y="32" text-anchor="middle">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 2.0 kΩ</text>
+            <text x="252" y="124.5" text-anchor="end">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 4.0 kΩ</text>
+            <text x="383" y="124.5">C = 50 μF</text>
+            <circle cx="265" cy="45" r="3.2"/>
+            <text x="272" y="62">a</text>
+            <circle cx="265" cy="195" r="3.2"/>
+            <text x="265" y="213" text-anchor="middle">b</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li>Find the current in \(R_1\) and the current in \(R_2\) immediately after S is closed.</li>
+        <li>Find the current in each resistor, the charge on the capacitor, and the energy stored in the capacitor a long time after S is closed.</li>
+        <li>After that long time, S is opened. A student claims: "The instant the switch opens, the current in \(R_2\) drops to zero, just like the current in \(R_1\), because the battery is no longer connected." Do you agree or disagree? Explain in words, without equations. Then calculate the current in \(R_2\) just after S is opened.</li>
+        <li>After S is opened, find the time constant of the circuit and the time at which the potential difference across the capacitor has fallen to \(2.0\ \text{V}\).</li>
+        <li>Sketch the current in \(R_2\) as a function of time, from shortly before S is opened until long after. Label the current just before and just after S opens, and the time constant. Is your sketch consistent with your answer to part (c)?</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Just after S closes, the capacitor has no charge. What is the potential difference across it? \(R_2\) is in parallel with the capacitor, so what is the potential difference across \(R_2\)?</p></div>
+        <div class="hint"><p>A long time later, what is the current in the capacitor's branch? With that branch carrying no current, what simple circuit is left?</p></div>
+        <div class="hint"><p>Can the charge on a capacitor, and so its potential difference, change in an instant? After S opens, which resistor still forms a closed loop with the capacitor?</p></div>
+        <div class="hint"><p>The discharge time constant uses only the resistance the capacitor discharges through. Then use \(\Delta V_C(t) = \Delta V_0e^{-t/\tau}\) and solve for \(t\).</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) The uncharged capacitor has \(\Delta V_C = 0\), so the potential difference across \(R_2\) is also zero: \(I_2 = 0\). The capacitor acts like a wire. All the current goes through \(R_1\) and into the capacitor: \(I_1 = \dfrac{\varepsilon}{R_1} = \dfrac{12\ \text{V}}{2.0\ \text{k}\Omega} = 6.0\ \text{mA}\).</p>
+        <p>(b) The capacitor's branch now carries no current, so \(R_1\) and \(R_2\) are in series: \(I_1 = I_2 = \dfrac{12\ \text{V}}{6.0\ \text{k}\Omega} = 2.0\ \text{mA}\). The capacitor has the same potential difference as \(R_2\): \(\Delta V_C = (2.0\ \text{mA})(4.0\ \text{k}\Omega) = 8.0\ \text{V}\). So \(Q = C\Delta V_C = (50\ \mu\text{F})(8.0\ \text{V}) = 400\ \mu\text{C}\) and \(U = \tfrac12C(\Delta V_C)^2 = \tfrac12(50\times10^{-6})(8.0)^2 = 1.6\times10^{-3}\ \text{J}\).</p>
+        <p>(c) Disagree. The capacitor's charge cannot change instantly, so just after S opens the capacitor still has \(8.0\ \text{V}\) across it. \(R_2\) is still connected directly across the capacitor, so it still has \(8.0\ \text{V}\) across it and still carries current, now supplied by the capacitor instead of the battery. Only \(R_1\)'s branch is broken by the open switch, so only \(I_1\) drops to zero. Numerically, \(I_2 = \dfrac{8.0\ \text{V}}{4.0\ \text{k}\Omega} = 2.0\ \text{mA}\), the same value and the same direction (from a down to b) as just before.</p>
+        <p>(d) The capacitor discharges through \(R_2\) alone: \(\tau = R_2C = (4.0\times10^3\ \Omega)(50\times10^{-6}\ \text{F}) = 0.20\ \text{s}\). Then</p>
+        \[\begin{aligned}
+2.0 &= 8.0\,e^{-t/0.20} \\
+t &= (0.20\ \text{s})\ln 4 = 0.28\ \text{s}
+\end{aligned}\]
+        <p>(e) The current in \(R_2\) is a steady \(2.0\ \text{mA}\) before S opens. It does not jump when S opens; it then decays exponentially, falling to \(2.0e^{-1} = 0.74\ \text{mA}\) at \(t = \tau = 0.20\ \text{s}\) and approaching zero. The continuous curve at \(t = 0\) is what part (c) predicted.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 320 190" width="320" role="img" aria-label="Current in R2 versus time. Constant at 2.0 milliamps before the switch opens at t = 0, then decays exponentially with time constant 0.20 s, never jumping.">
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="73.1" y1="150" x2="73.1" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="109.2" y1="150" x2="109.2" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="145.4" y1="150" x2="145.4" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="181.5" y1="150" x2="181.5" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="217.7" y1="150" x2="217.7" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="253.8" y1="150" x2="253.8" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="290" y1="150" x2="290" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="150" x2="290" y2="150" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="104" x2="290" y2="104" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="58" x2="290" y2="58" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="150" x2="298" y2="150" stroke-width="1.3"/>
+              <line x1="55" y1="150" x2="55" y2="27" stroke-width="1.3"/>
+              <line x1="73.1" y1="147" x2="73.1" y2="153" stroke-width="1.2"/>
+              <line x1="109.2" y1="147" x2="109.2" y2="153" stroke-width="1.2"/>
+              <line x1="145.4" y1="147" x2="145.4" y2="153" stroke-width="1.2"/>
+              <line x1="181.5" y1="147" x2="181.5" y2="153" stroke-width="1.2"/>
+              <line x1="217.7" y1="147" x2="217.7" y2="153" stroke-width="1.2"/>
+              <line x1="253.8" y1="147" x2="253.8" y2="153" stroke-width="1.2"/>
+              <line x1="290" y1="147" x2="290" y2="153" stroke-width="1.2"/>
+              <line x1="52" y1="150" x2="58" y2="150" stroke-width="1.2"/>
+              <line x1="52" y1="104" x2="58" y2="104" stroke-width="1.2"/>
+              <line x1="52" y1="58" x2="58" y2="58" stroke-width="1.2"/>
+              <polyline points="55,58 109.2,58" fill="none" stroke-width="2" stroke-linejoin="round"/>
+              <polyline points="109.2,58 112.2,65.4 115.3,72.1 118.3,78.4 121.3,84.1 124.3,89.3 127.3,94.2 130.3,98.7 133.3,102.8 136.3,106.5 139.4,110 142.4,113.2 145.4,116.2 148.4,118.9 151.4,121.4 154.4,123.6 157.4,125.7 160.4,127.7 163.5,129.5 166.5,131.1 169.5,132.6 172.5,134 175.5,135.3 178.5,136.5 181.5,137.5 184.6,138.5 187.6,139.5 190.6,140.3 193.6,141.1 196.6,141.8 199.6,142.4 202.6,143.1 205.6,143.6 208.7,144.1 211.7,144.6 214.7,145 217.7,145.4 220.7,145.8 223.7,146.1 226.7,146.4 229.7,146.7 232.8,147 235.8,147.2 238.8,147.4 241.8,147.6 244.8,147.8 247.8,148 250.8,148.2 253.8,148.3 256.9,148.4 259.9,148.6 262.9,148.7 265.9,148.8 268.9,148.9 271.9,149 274.9,149.1 277.9,149.1 281,149.2 284,149.3 287,149.3 290,149.4" fill="none" stroke-width="2" stroke-linejoin="round"/>
+              <polyline points="145.4,150 145.4,116.2" fill="none" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+            </g>
+            <g fill="currentColor" font-family="sans-serif" font-size="13">
+              <polygon points="304,150 296,146.5 296,153.5"/>
+              <polygon points="55,21 51.5,29 58.5,29"/>
+              <text x="73.1" y="166" text-anchor="middle" font-size="11">−0.2</text>
+              <text x="109.2" y="166" text-anchor="middle" font-size="11">0</text>
+              <text x="145.4" y="166" text-anchor="middle" font-size="11">0.2</text>
+              <text x="181.5" y="166" text-anchor="middle" font-size="11">0.4</text>
+              <text x="217.7" y="166" text-anchor="middle" font-size="11">0.6</text>
+              <text x="253.8" y="166" text-anchor="middle" font-size="11">0.8</text>
+              <text x="290" y="166" text-anchor="middle" font-size="11">1.0</text>
+              <text x="49" y="154" text-anchor="end" font-size="11">0</text>
+              <text x="49" y="108" text-anchor="end" font-size="11">1.0</text>
+              <text x="49" y="62" text-anchor="end" font-size="11">2.0</text>
+              <text x="292" y="180" text-anchor="end" font-size="12">t (s)</text>
+              <text x="63" y="29" font-size="12">I<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> (mA)</text>
+              <text x="149" y="106.3" font-size="11">0.74 mA at t = τ</text>
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-18">
+      <div class="problem-head"><span class="num">Problem 18</span><span class="title">Reading a battery from a graph</span><span class="tag"><a href="../lessons/topic-11-5.html">Topic 11.5</a></span><span class="tag">Multiple choice</span></div>
+      <p>To test a battery, students connect it to a variable resistor. For several settings they measure the current \(I\) in the battery and the potential difference \(\Delta V_{\text{terminal}}\) across its terminals. The graph shows their data and best-fit line. Which gives the battery's emf \(\varepsilon\) and internal resistance \(r\)?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 340 230" width="340" role="img" aria-label="Graph of terminal voltage versus current for a battery. Eight data points fall along a straight best-fit line that starts at 9.0 V when the current is zero and drops to 6.0 V at 2.0 A, reaching about 5.25 V at 2.5 A.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="55" y1="185" x2="55" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="106" y1="185" x2="106" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="157" y1="185" x2="157" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="208" y1="185" x2="208" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="259" y1="185" x2="259" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="310" y1="185" x2="310" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="55" y1="185" x2="310" y2="185" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="55" y1="155" x2="310" y2="155" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="55" y1="125" x2="310" y2="125" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="55" y1="95" x2="310" y2="95" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="55" y1="65" x2="310" y2="65" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="55" y1="35" x2="310" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+            <line x1="55" y1="185" x2="318" y2="185" stroke-width="1.3"/>
+            <line x1="55" y1="185" x2="55" y2="27" stroke-width="1.3"/>
+            <line x1="55" y1="182" x2="55" y2="188" stroke-width="1.2"/>
+            <line x1="106" y1="182" x2="106" y2="188" stroke-width="1.2"/>
+            <line x1="157" y1="182" x2="157" y2="188" stroke-width="1.2"/>
+            <line x1="208" y1="182" x2="208" y2="188" stroke-width="1.2"/>
+            <line x1="259" y1="182" x2="259" y2="188" stroke-width="1.2"/>
+            <line x1="310" y1="182" x2="310" y2="188" stroke-width="1.2"/>
+            <line x1="52" y1="185" x2="58" y2="185" stroke-width="1.2"/>
+            <line x1="52" y1="155" x2="58" y2="155" stroke-width="1.2"/>
+            <line x1="52" y1="125" x2="58" y2="125" stroke-width="1.2"/>
+            <line x1="52" y1="95" x2="58" y2="95" stroke-width="1.2"/>
+            <line x1="52" y1="65" x2="58" y2="65" stroke-width="1.2"/>
+            <line x1="52" y1="35" x2="58" y2="35" stroke-width="1.2"/>
+            <polyline points="55,50 310,106.2" fill="none" stroke-width="1.6" stroke-linejoin="round"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <polygon points="324,185 316,181.5 316,188.5"/>
+            <polygon points="55,21 51.5,29 58.5,29"/>
+            <text x="55" y="201" text-anchor="middle" font-size="11">0.0</text>
+            <text x="106" y="201" text-anchor="middle" font-size="11">0.5</text>
+            <text x="157" y="201" text-anchor="middle" font-size="11">1.0</text>
+            <text x="208" y="201" text-anchor="middle" font-size="11">1.5</text>
+            <text x="259" y="201" text-anchor="middle" font-size="11">2.0</text>
+            <text x="310" y="201" text-anchor="middle" font-size="11">2.5</text>
+            <text x="49" y="189" text-anchor="end" font-size="11">0</text>
+            <text x="49" y="159" text-anchor="end" font-size="11">2</text>
+            <text x="49" y="129" text-anchor="end" font-size="11">4</text>
+            <text x="49" y="99" text-anchor="end" font-size="11">6</text>
+            <text x="49" y="69" text-anchor="end" font-size="11">8</text>
+            <text x="49" y="39" text-anchor="end" font-size="11">10</text>
+            <text x="312" y="215" text-anchor="end" font-size="12">I (A)</text>
+            <text x="63" y="29" font-size="12">ΔV<tspan dy="4" font-size="10">terminal</tspan><tspan dy="-4">​</tspan> (V)</text>
+            <circle cx="80.5" cy="56" r="3"/>
+            <circle cx="106" cy="60.5" r="3"/>
+            <circle cx="131.5" cy="67.3" r="3"/>
+            <circle cx="157" cy="72.5" r="3"/>
+            <circle cx="182.5" cy="77" r="3"/>
+            <circle cx="208" cy="84.5" r="3"/>
+            <circle cx="233.5" cy="89" r="3"/>
+            <circle cx="259" cy="95" r="3"/>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="B">
+        <li>\(\varepsilon = 6.0\ \text{V}\) and \(r = 1.5\ \Omega\)</li>
+        <li>\(\varepsilon = 9.0\ \text{V}\) and \(r = 1.5\ \Omega\)</li>
+        <li>\(\varepsilon = 9.0\ \text{V}\) and \(r = 0.67\ \Omega\)</li>
+        <li>\(\varepsilon = 9.0\ \text{V}\) and \(r = 3.0\ \Omega\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Model the battery as an ideal emf in series with a resistor \(r\). Write \(\Delta V_{\text{terminal}}\) as a function of \(I\).</p></div>
+        <div class="hint"><p>Compare your equation with \(y = b + mx\). Which quantity is the vertical intercept? What does \(I = 0\) mean physically?</p></div>
+        <div class="hint"><p>Find the slope of the best-fit line, with units, from two points far apart on the line. How is the slope related to \(r\)?</p></div>
+        <div class="hint"><p>Why is dividing one data point's \(\Delta V\) by its \(I\) not the internal resistance? Whose resistance would that be?</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> \(\Delta V_{\text{terminal}} = \varepsilon - Ir\), a straight line with intercept \(\varepsilon\) and slope \(-r\). With no current there is no drop across \(r\), so the intercept is the emf: \(\varepsilon = 9.0\ \text{V}\). The slope is \(\dfrac{6.0\ \text{V} - 9.0\ \text{V}}{2.0\ \text{A} - 0} = -1.5\ \text{V/A}\), so \(r = 1.5\ \Omega\).</p>
+        <p>Common traps: D divides \(6.0\ \text{V}\) by \(2.0\ \text{A}\); that is the resistance of the external resistor at that setting, not of the battery. C inverts the slope. A takes the last data point as the emf, but the terminal voltage equals \(\varepsilon\) only when \(I = 0\).</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-19">
+      <div class="problem-head"><span class="num">Problem 19</span><span class="title">Measuring resistivity</span><span class="tag"><a href="../lessons/topic-11-3.html">Topic 11.3</a></span><span class="tag">Free response</span></div>
+      <p class="note">AP free-response type: Experimental Design and Analysis.</p>
+      <p>Students want to determine the resistivity \(\rho\) of nichrome. They have a long nichrome wire of diameter \(0.40\ \text{mm}\), a meter stick, an adjustable power supply, an ammeter, a voltmeter, connecting wires, and two clips that can be attached to the nichrome wire at any separation \(L\).</p>
+      <ol class="parts">
+        <li>Describe a procedure for collecting data that could be used to determine \(\rho\). Include how the meters are connected, which quantities are measured, and which are kept the same. Give one step that would reduce experimental uncertainty.</li>
+        <li>The students' results are shown in the table. Which quantities should be graphed to produce a straight line whose slope could be used to determine \(\rho\)? Plot the data and draw a best-fit line.</li>
+        <li>Use the slope of your line to calculate \(\rho\).</li>
+        <li>The best-fit line does not pass through the origin. Suggest a physical reason, and explain whether it affects the value of \(\rho\) found in part (c).</li>
+        <li>Another group used a much larger current and noticed that each resistance reading crept upward while they were recording it. Explain why, and state how this would affect their value of \(\rho\).</li>
+      </ol>
+      <table class="formula-table">
+        <tr><th style="text-transform: none">Length \(L\) (m)</th><th style="text-transform: none">Resistance \(R = \Delta V/I\) (\(\Omega\))</th></tr>
+        <tr><td>0.20</td><td>1.90</td></tr>
+        <tr><td>0.40</td><td>3.65</td></tr>
+        <tr><td>0.60</td><td>5.35</td></tr>
+        <tr><td>0.80</td><td>7.20</td></tr>
+        <tr><td>1.00</td><td>8.85</td></tr>
+      </table>
+      <div class="hints">
+        <div class="hint"><p>How must the ammeter be connected to measure the current in the wire segment, and how must the voltmeter be connected to measure the potential difference across it? How do you get \(R\) from the two readings?</p></div>
+        <div class="hint"><p>Start from \(R = \rho L/A\). If the same wire is used each time and only \(L\) changes, which variable is proportional to which? What does the slope equal?</p></div>
+        <div class="hint"><p>Find the cross-sectional area from the diameter. Is the radius \(0.40\ \text{mm}\) or \(0.20\ \text{mm}\)? Convert to meters before squaring.</p></div>
+        <div class="hint"><p>What extra resistance could be in series with every measured segment, the same for every \(L\)? Does adding the same constant to every \(R\) change the slope?</p></div>
+        <div class="hint"><p>What does a current do to a resistor's temperature, and what does temperature do to a metal's resistivity?</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) Lay the wire straight along the meter stick and attach the clips a measured distance \(L\) apart. Connect the power supply, the ammeter, and the segment between the clips in series, and connect the voltmeter in parallel across the segment, at the clips. Record the current \(I\) and the potential difference \(\Delta V\), and compute \(R = \Delta V/I\). Repeat for several lengths, for example \(0.20\ \text{m}\) to \(1.00\ \text{m}\), using the same wire so that \(A\) and the material stay the same. To reduce uncertainty: keep the current small and turn the supply off between readings so the wire does not heat up; repeat each length and average; measure the diameter at several places with a micrometer.</p>
+        <p>(b) Graph \(R\) on the vertical axis against \(L\) on the horizontal axis. Since \(R = \left(\dfrac{\rho}{A}\right)L\), the graph is a straight line with slope \(\rho/A\). The best-fit line has a slope of about \(8.7\ \Omega/\text{m}\) and an intercept of about \(0.16\ \Omega\).</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 330 230" width="330" role="img" aria-label="Graph of resistance versus length. Five data points lie close to a straight best-fit line with slope 8.7 ohms per meter and a vertical intercept of about 0.16 ohms.">
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="99.5" y1="185" x2="99.5" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="144.1" y1="185" x2="144.1" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="188.6" y1="185" x2="188.6" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="233.2" y1="185" x2="233.2" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="277.7" y1="185" x2="277.7" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="185" x2="300" y2="185" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="155" x2="300" y2="155" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="125" x2="300" y2="125" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="95" x2="300" y2="95" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="65" x2="300" y2="65" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="35" x2="300" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="185" x2="308" y2="185" stroke-width="1.3"/>
+              <line x1="55" y1="185" x2="55" y2="27" stroke-width="1.3"/>
+              <line x1="99.5" y1="182" x2="99.5" y2="188" stroke-width="1.2"/>
+              <line x1="144.1" y1="182" x2="144.1" y2="188" stroke-width="1.2"/>
+              <line x1="188.6" y1="182" x2="188.6" y2="188" stroke-width="1.2"/>
+              <line x1="233.2" y1="182" x2="233.2" y2="188" stroke-width="1.2"/>
+              <line x1="277.7" y1="182" x2="277.7" y2="188" stroke-width="1.2"/>
+              <line x1="52" y1="185" x2="58" y2="185" stroke-width="1.2"/>
+              <line x1="52" y1="155" x2="58" y2="155" stroke-width="1.2"/>
+              <line x1="52" y1="125" x2="58" y2="125" stroke-width="1.2"/>
+              <line x1="52" y1="95" x2="58" y2="95" stroke-width="1.2"/>
+              <line x1="52" y1="65" x2="58" y2="65" stroke-width="1.2"/>
+              <line x1="52" y1="35" x2="58" y2="35" stroke-width="1.2"/>
+              <polyline points="55,182.7 300,38.7" fill="none" stroke-width="1.6" stroke-linejoin="round"/>
+            </g>
+            <g fill="currentColor" font-family="sans-serif" font-size="13">
+              <polygon points="314,185 306,181.5 306,188.5"/>
+              <polygon points="55,21 51.5,29 58.5,29"/>
+              <text x="99.5" y="201" text-anchor="middle" font-size="11">0.2</text>
+              <text x="144.1" y="201" text-anchor="middle" font-size="11">0.4</text>
+              <text x="188.6" y="201" text-anchor="middle" font-size="11">0.6</text>
+              <text x="233.2" y="201" text-anchor="middle" font-size="11">0.8</text>
+              <text x="277.7" y="201" text-anchor="middle" font-size="11">1.0</text>
+              <text x="49" y="189" text-anchor="end" font-size="11">0</text>
+              <text x="49" y="159" text-anchor="end" font-size="11">2</text>
+              <text x="49" y="129" text-anchor="end" font-size="11">4</text>
+              <text x="49" y="99" text-anchor="end" font-size="11">6</text>
+              <text x="49" y="69" text-anchor="end" font-size="11">8</text>
+              <text x="49" y="39" text-anchor="end" font-size="11">10</text>
+              <text x="302" y="215" text-anchor="end" font-size="12">L (m)</text>
+              <text x="63" y="29" font-size="12">R (Ω)</text>
+              <circle cx="99.5" cy="156.5" r="3"/>
+              <circle cx="144.1" cy="130.2" r="3"/>
+              <circle cx="188.6" cy="104.8" r="3"/>
+              <circle cx="233.2" cy="77" r="3"/>
+              <circle cx="277.7" cy="52.2" r="3"/>
+            </g>
+          </svg>
+        </figure>
+        <p>(c) \(A = \pi\left(\dfrac d2\right)^2 = \pi(0.20\times10^{-3}\ \text{m})^2 = 1.26\times10^{-7}\ \text{m}^2\). Then</p>
+        \[\begin{aligned}
+\rho &= (\text{slope})\,A \\
+&= (8.73\ \Omega/\text{m})(1.26\times10^{-7}\ \text{m}^2) \\
+&= 1.1\times10^{-6}\ \Omega{\cdot}\text{m}
+\end{aligned}\]
+        <p>This matches the accepted value for nichrome, about \(1.1\times10^{-6}\ \Omega{\cdot}\text{m}\).</p>
+        <p>(d) The intercept of about \(0.16\ \Omega\) is a resistance that is present at every length: most likely the contact resistance where the clips touch the wire. It shifts every point up by the same amount, so it does not change the slope or the value of \(\rho\). This is one reason to use the slope: computing \(\rho = RA/L\) from a single point would include the contact resistance and overestimate \(\rho\), most of all for the short lengths.</p>
+        <p>(e) A large current dissipates energy in the wire at the rate \(I^2R\), so the wire warms up while it is being measured. The resistivity of a metal increases with temperature, so \(R\) rises as the wire heats. Their resistances would be too large, giving a value of \(\rho\) that is too large, and not the room-temperature value.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-20">
+      <div class="problem-head"><span class="num">Problem 20</span><span class="title">A capacitor discharging through a voltmeter</span><span class="tag"><a href="../lessons/topic-11-8.html">Topic 11.8</a></span><span class="tag">Free response</span></div>
+      <p class="note">AP free-response type: Experimental Design and Analysis.</p>
+      <p>A real voltmeter has a large but finite internal resistance \(R_V\). To measure it, a student charges a \(10.0\ \mu\text{F}\) capacitor with a battery, removes the battery, and connects the capacitor directly across the voltmeter, as shown. The student records the voltmeter reading \(V\) every \(20\ \text{s}\), starting when the meter is connected at \(t = 0\).</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 300 170" width="300" role="img" aria-label="A charged 10.0 microfarad capacitor C on the left is connected by wires to a voltmeter V on the right, forming a single loop with no battery.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="90" y1="135" x2="90" y2="94" stroke-width="1.8"/>
+            <line x1="90" y1="86" x2="90" y2="45" stroke-width="1.8"/>
+            <line x1="78" y1="94" x2="102" y2="94" stroke-width="2.6"/>
+            <line x1="78" y1="86" x2="102" y2="86" stroke-width="2.6"/>
+            <polyline points="90,45 210,45" fill="none" stroke-width="1.8"/>
+            <line x1="210" y1="45" x2="210" y2="79" stroke-width="1.8"/>
+            <line x1="210" y1="101" x2="210" y2="135" stroke-width="1.8"/>
+            <circle cx="210" cy="90" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <polyline points="210,135 90,135" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="72" y="94.5" text-anchor="end">C = 10.0 μF</text>
+            <text x="210" y="94.5" text-anchor="middle" font-size="13">V</text>
+            <text x="227" y="94.5">voltmeter</text>
+          </g>
+        </svg>
+      </figure>
+      <table class="formula-table">
+        <tr><th style="text-transform: none">Time \(t\) (s)</th><th style="text-transform: none">Voltmeter reading \(V\) (V)</th></tr>
+        <tr><td>0</td><td>9.00</td></tr>
+        <tr><td>20</td><td>7.32</td></tr>
+        <tr><td>40</td><td>6.05</td></tr>
+        <tr><td>60</td><td>4.90</td></tr>
+        <tr><td>80</td><td>4.08</td></tr>
+        <tr><td>100</td><td>3.28</td></tr>
+        <tr><td>120</td><td>2.75</td></tr>
+      </table>
+      <ol class="parts">
+        <li>Starting from Kirchhoff's loop rule, derive an expression for the voltmeter reading \(V\) as a function of time, in terms of the initial reading \(V_0\), \(R_V\), \(C\), and \(t\).</li>
+        <li>Which quantities should be graphed to produce a straight line? What does the slope of that line represent?</li>
+        <li>Plot the graph, draw a best-fit line, and use it to calculate \(R_V\).</li>
+        <li>The capacitor itself leaks a little charge through its dielectric, as if a very large resistor were connected between its plates. Is the value of \(R_V\) found in part (c) larger than, smaller than, or equal to the true value? Justify your answer.</li>
+        <li>Explain why this method could not be used with an ideal voltmeter.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>The loop contains only the capacitor and the meter's resistance. How do their potential differences compare? Is the capacitor's charge increasing or decreasing, so what is the sign relation between \(I\) and \(dq/dt\)?</p></div>
+        <div class="hint"><p>Separate variables: put every \(q\) on one side and \(t\) on the other, then integrate from \(q_0\) at \(t = 0\). Finally use \(V = q/C\).</p></div>
+        <div class="hint"><p>An exponential becomes a straight line when you take a logarithm. What is \(\ln V\) as a function of \(t\)?</p></div>
+        <div class="hint"><p>Find the slope from two points on your best-fit line that are far apart (not two data points). The slope equals \(-1/(R_VC)\).</p></div>
+        <div class="hint"><p>For part (d): two resistors in parallel have an equivalent resistance that is larger or smaller than either one alone?</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) Around the loop, \(\dfrac qC - IR_V = 0\). The capacitor is losing charge, so \(I = -\dfrac{dq}{dt}\):</p>
+        \[\begin{aligned}
+\frac{dq}{dt} &= -\frac{q}{R_VC} \\
+\int_{q_0}^{q}\frac{dq'}{q'} &= -\int_0^t\frac{dt'}{R_VC} \\
+\ln\frac{q}{q_0} &= -\frac{t}{R_VC}
+\end{aligned}\]
+        <p>So \(q = q_0e^{-t/R_VC}\), and because the meter reads the capacitor's potential difference \(V = q/C\): \(V = V_0e^{-t/R_VC}\).</p>
+        <p>(b) Taking the natural log, \(\ln V = \ln V_0 - \dfrac{1}{R_VC}\,t\). Graph \(\ln V\) on the vertical axis against \(t\) on the horizontal axis. The slope is \(-\dfrac{1}{R_VC}\), and the intercept is \(\ln V_0\).</p>
+        <p>(c) The values of \(\ln(V/1\ \text{V})\) are 2.197, 1.991, 1.800, 1.589, 1.406, 1.188, and 1.012. The best-fit line has a slope of about \(-9.9\times10^{-3}\ \text{s}^{-1}\).</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 330 230" width="330" role="img" aria-label="Graph of the natural log of the voltmeter reading versus time. Seven data points lie on a straight best-fit line falling from about 2.20 at t = 0 to about 1.00 at t = 120 s, a slope of about negative 0.0100 per second.">
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="55" y1="185" x2="55" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="92.7" y1="185" x2="92.7" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="130.4" y1="185" x2="130.4" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="168.1" y1="185" x2="168.1" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="205.8" y1="185" x2="205.8" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="243.5" y1="185" x2="243.5" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="281.2" y1="185" x2="281.2" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="185" x2="300" y2="185" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="155" x2="300" y2="155" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="125" x2="300" y2="125" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="95" x2="300" y2="95" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="65" x2="300" y2="65" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="35" x2="300" y2="35" stroke-width="0.6" stroke-opacity="0.3"/>
+              <line x1="55" y1="185" x2="308" y2="185" stroke-width="1.3"/>
+              <line x1="55" y1="185" x2="55" y2="27" stroke-width="1.3"/>
+              <line x1="55" y1="182" x2="55" y2="188" stroke-width="1.2"/>
+              <line x1="92.7" y1="182" x2="92.7" y2="188" stroke-width="1.2"/>
+              <line x1="130.4" y1="182" x2="130.4" y2="188" stroke-width="1.2"/>
+              <line x1="168.1" y1="182" x2="168.1" y2="188" stroke-width="1.2"/>
+              <line x1="205.8" y1="182" x2="205.8" y2="188" stroke-width="1.2"/>
+              <line x1="243.5" y1="182" x2="243.5" y2="188" stroke-width="1.2"/>
+              <line x1="281.2" y1="182" x2="281.2" y2="188" stroke-width="1.2"/>
+              <line x1="52" y1="185" x2="58" y2="185" stroke-width="1.2"/>
+              <line x1="52" y1="155" x2="58" y2="155" stroke-width="1.2"/>
+              <line x1="52" y1="125" x2="58" y2="125" stroke-width="1.2"/>
+              <line x1="52" y1="95" x2="58" y2="95" stroke-width="1.2"/>
+              <line x1="52" y1="65" x2="58" y2="65" stroke-width="1.2"/>
+              <line x1="52" y1="35" x2="58" y2="35" stroke-width="1.2"/>
+              <polyline points="55,53.4 300,130.8" fill="none" stroke-width="1.6" stroke-linejoin="round"/>
+            </g>
+            <g fill="currentColor" font-family="sans-serif" font-size="13">
+              <polygon points="314,185 306,181.5 306,188.5"/>
+              <polygon points="55,21 51.5,29 58.5,29"/>
+              <text x="55" y="201" text-anchor="middle" font-size="11">0</text>
+              <text x="92.7" y="201" text-anchor="middle" font-size="11">20</text>
+              <text x="130.4" y="201" text-anchor="middle" font-size="11">40</text>
+              <text x="168.1" y="201" text-anchor="middle" font-size="11">60</text>
+              <text x="205.8" y="201" text-anchor="middle" font-size="11">80</text>
+              <text x="243.5" y="201" text-anchor="middle" font-size="11">100</text>
+              <text x="281.2" y="201" text-anchor="middle" font-size="11">120</text>
+              <text x="49" y="189" text-anchor="end" font-size="11">0</text>
+              <text x="49" y="159" text-anchor="end" font-size="11">0.5</text>
+              <text x="49" y="129" text-anchor="end" font-size="11">1.0</text>
+              <text x="49" y="99" text-anchor="end" font-size="11">1.5</text>
+              <text x="49" y="69" text-anchor="end" font-size="11">2.0</text>
+              <text x="49" y="39" text-anchor="end" font-size="11">2.5</text>
+              <text x="302" y="215" text-anchor="end" font-size="12">t (s)</text>
+              <text x="63" y="29" font-size="12">ln(V / 1 V)</text>
+              <circle cx="55" cy="53.2" r="3"/>
+              <circle cx="92.7" cy="65.6" r="3"/>
+              <circle cx="130.4" cy="77" r="3"/>
+              <circle cx="168.1" cy="89.6" r="3"/>
+              <circle cx="205.8" cy="100.6" r="3"/>
+              <circle cx="243.5" cy="113.7" r="3"/>
+              <circle cx="281.2" cy="124.3" r="3"/>
+            </g>
+          </svg>
+        </figure>
+        \[\begin{aligned}
+R_VC &= \frac{1}{9.9\times10^{-3}\ \text{s}^{-1}} = 101\ \text{s} \\
+R_V &= \frac{101\ \text{s}}{10.0\times10^{-6}\ \text{F}} = 1.0\times10^{7}\ \Omega
+\end{aligned}\]
+        <p>About \(10\ \text{M}\Omega\), a typical value for a digital multimeter.</p>
+        <p>(d) Smaller. The leakage path is in parallel with the voltmeter, so the capacitor actually discharges through an equivalent resistance smaller than \(R_V\). It discharges faster, the slope is steeper, and the resistance calculated from the slope is that smaller equivalent resistance, not \(R_V\) itself.</p>
+        <p>(e) An ideal voltmeter has infinite resistance, so no charge would flow through it. The capacitor would not discharge, the reading would stay at \(V_0\), and the slope would be zero. This experiment works only because a real meter draws a small current, which is exactly how a nonideal meter changes the circuit it measures.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-21">
+      <div class="problem-head"><span class="num">Problem 21</span><span class="title">Rank the bulbs</span><span class="tag">Topics <a href="../lessons/topic-11-4.html">11.4</a>, <a href="../lessons/topic-11-5.html">11.5</a></span><span class="tag">Multiple choice</span></div>
+      <p>Four identical lightbulbs are connected to an ideal battery as shown. Treat each bulb as a resistor with the same constant resistance \(R\). Which correctly ranks the bulbs by brightness?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 360 240" width="360" role="img" aria-label="Ideal battery on the left, positive terminal toward the top. Bulb A is on the top wire. After bulb A the circuit splits into two parallel branches that rejoin on the bottom wire: one branch holds bulb D alone; the other holds bulbs B and C in series. All four bulbs are identical.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="85" y1="205" x2="85" y2="128.5" stroke-width="1.8"/>
+            <line x1="85" y1="121.5" x2="85" y2="45" stroke-width="1.8"/>
+            <line x1="78.5" y1="128.5" x2="91.5" y2="128.5" stroke-width="4"/>
+            <line x1="72" y1="121.5" x2="98" y2="121.5" stroke-width="1.8"/>
+            <line x1="85" y1="45" x2="134" y2="45" stroke-width="1.8"/>
+            <line x1="156" y1="45" x2="205" y2="45" stroke-width="1.8"/>
+            <circle cx="145" cy="45" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M134 45 L141 45 A4.6 4.6 0 1 1 149 45 L156 45" fill="none" stroke-width="1.4"/>
+            <polyline points="205,45 310,45" fill="none" stroke-width="1.8"/>
+            <line x1="205" y1="45" x2="205" y2="114" stroke-width="1.8"/>
+            <line x1="205" y1="136" x2="205" y2="205" stroke-width="1.8"/>
+            <circle cx="205" cy="125" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M205 114 L205 121 A4.6 4.6 0 1 1 205 129 L205 136" fill="none" stroke-width="1.4"/>
+            <line x1="310" y1="45" x2="310" y2="74" stroke-width="1.8"/>
+            <line x1="310" y1="96" x2="310" y2="125" stroke-width="1.8"/>
+            <circle cx="310" cy="85" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M310 74 L310 81 A4.6 4.6 0 1 1 310 89 L310 96" fill="none" stroke-width="1.4"/>
+            <line x1="310" y1="125" x2="310" y2="154" stroke-width="1.8"/>
+            <line x1="310" y1="176" x2="310" y2="205" stroke-width="1.8"/>
+            <circle cx="310" cy="165" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M310 154 L310 161 A4.6 4.6 0 1 1 310 169 L310 176" fill="none" stroke-width="1.4"/>
+            <polyline points="310,205 85,205" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="68" y="119.5" text-anchor="middle" font-size="12">+</text>
+            <text x="68" y="138.5" text-anchor="middle" font-size="12">−</text>
+            <text x="58" y="129.5" text-anchor="end">ε</text>
+            <text x="145" y="28" text-anchor="middle">A</text>
+            <text x="222" y="129.5">D</text>
+            <text x="327" y="89.5">B</text>
+            <text x="327" y="169.5">C</text>
+            <circle cx="205" cy="45" r="3.2"/>
+            <circle cx="205" cy="205" r="3.2"/>
+          </g>
+        </svg>
+      </figure>
+      <ol class="choices" data-answer="B">
+        <li>\(A = B = C = D\)</li>
+        <li>\(A \gt D \gt B = C\)</li>
+        <li>\(A = D \gt B = C\)</li>
+        <li>\(A \gt B = C \gt D\)</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Brightness increases with power. For identical bulbs, is comparing currents enough?</p></div>
+        <div class="hint"><p>All the charge that passes through A must then go through either D or the B–C branch. How does \(I_A\) compare with \(I_D + I_B\)?</p></div>
+        <div class="hint"><p>Branch D has resistance \(R\) and branch B–C has \(2R\), with the same potential difference across both. Which branch carries more current, and by what factor?</p></div>
+        <div class="hint"><p>Find \(R_{\text{eq}}\) and \(I_A\) in terms of \(\varepsilon\) and \(R\), then each bulb's power \(I^2R\).</p></div>
+      </div>
+      <div class="answer">
+        <p><strong>B.</strong> The parallel part has resistance \(\dfrac{(R)(2R)}{R + 2R} = \tfrac23R\), so \(R_{\text{eq}} = \tfrac53R\) and \(I_A = \dfrac{3\varepsilon}{5R}\). The parallel part has \(\Delta V = I_A\cdot\tfrac23R = \tfrac25\varepsilon\), so \(I_D = \dfrac{2\varepsilon}{5R}\) and \(I_B = I_C = \dfrac{\varepsilon}{5R}\). The powers \(I^2R\) are in the ratio \(9 : 4 : 1 : 1\) for A, D, B, C.</p>
+        <p>Common traps: A assumes identical bulbs always glow equally. C treats D as if it had the battery's full potential difference, but A takes part of it first. D gives the two-bulb branch more current, but its larger resistance gives it less.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================== LEVEL 4 ===================== -->
+  <section class="level-section" data-level="4" id="level-4">
+    <h2>Level 4: Challenge</h2>
+    <p class="level-note">Derive it: the RC differential equation, current-density and resistivity integrals, and optimization.</p>
+
+    <article class="problem" id="u11-22">
+      <div class="problem-head"><span class="num">Problem 22</span><span class="title">Charging, derived</span><span class="tag"><a href="../lessons/topic-11-8.html">Topic 11.8</a></span><span class="tag">Free response</span></div>
+      <p>A battery of emf \(\varepsilon\), a resistor \(R\), and an uncharged capacitor \(C\) are connected in series with a switch, as shown. The switch is closed at \(t = 0\).</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 330 190" width="330" role="img" aria-label="Series circuit: battery epsilon with positive terminal toward the top, switch S and resistor R on the top wire, and an initially uncharged capacitor C on the right side.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="95" y1="155" x2="95" y2="103.5" stroke-width="1.8"/>
+            <line x1="95" y1="96.5" x2="95" y2="45" stroke-width="1.8"/>
+            <line x1="88.5" y1="103.5" x2="101.5" y2="103.5" stroke-width="4"/>
+            <line x1="82" y1="96.5" x2="108" y2="96.5" stroke-width="1.8"/>
+            <line x1="95" y1="45" x2="117" y2="45" stroke-width="1.8"/>
+            <line x1="143" y1="45" x2="165" y2="45" stroke-width="1.8"/>
+            <line x1="117" y1="45" x2="141" y2="33" stroke-width="1.8"/>
+            <circle cx="117" cy="45" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <circle cx="143" cy="45" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <line x1="165" y1="45" x2="192" y2="45" stroke-width="1.8"/>
+            <line x1="228" y1="45" x2="255" y2="45" stroke-width="1.8"/>
+            <polyline points="192,45 195,51 201,39 207,51 213,39 219,51 225,39 228,45" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="255" y1="45" x2="255" y2="96" stroke-width="1.8"/>
+            <line x1="255" y1="104" x2="255" y2="155" stroke-width="1.8"/>
+            <line x1="267" y1="96" x2="243" y2="96" stroke-width="2.6"/>
+            <line x1="267" y1="104" x2="243" y2="104" stroke-width="2.6"/>
+            <polyline points="255,155 95,155" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="78" y="94.5" text-anchor="middle" font-size="12">+</text>
+            <text x="78" y="113.5" text-anchor="middle" font-size="12">−</text>
+            <text x="68" y="104.5" text-anchor="end">ε</text>
+            <text x="130" y="26" text-anchor="middle">S</text>
+            <text x="210" y="32" text-anchor="middle">R</text>
+            <text x="273" y="104.5">C</text>
+            <polygon points="204,155 216,150.8 216,159.2"/>
+            <text x="210" y="175" text-anchor="middle">I</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li>Apply Kirchhoff's loop rule to write a differential equation for the charge \(q(t)\) on the capacitor.</li>
+        <li>Solve it by separating variables, using \(q(0) = 0\).</li>
+        <li>Find the current \(I(t)\). Show that your result agrees with the rule that an uncharged capacitor acts like a wire, and find how long the capacitor takes to reach \(99\%\) of its final charge, in terms of \(\tau = RC\).</li>
+        <li>Find the total energy supplied by the battery while the capacitor charges fully, and the energy stored in the capacitor at the end.</li>
+        <li>By integrating the power dissipated in the resistor over all time, find the total energy converted to thermal energy. Show that the result does not depend on \(R\), and explain why it is consistent with part (d).</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Walk around the loop: a rise of \(\varepsilon\) across the battery, a drop of \(IR\) across the resistor, and a drop of \(q/C\) across the capacitor. While the capacitor charges, how is \(I\) related to \(q\)?</p></div>
+        <div class="hint"><p>Rearrange to \(\dfrac{dq}{C\varepsilon - q} = \dfrac{dt}{RC}\). What are the limits on each side?</p></div>
+        <div class="hint"><p>\(\displaystyle\int\frac{dq}{C\varepsilon - q} = -\ln(C\varepsilon - q)\). Exponentiate both sides to solve for \(q\).</p></div>
+        <div class="hint"><p>The battery moves a total charge \(C\varepsilon\) through a potential difference \(\varepsilon\). For the resistor you need \(\displaystyle\int_0^\infty e^{-2t/RC}\,dt\).</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) Around the loop, \(\varepsilon - IR - \dfrac qC = 0\), and the current carries charge onto the capacitor, so \(I = dq/dt\):</p>
+        \[\varepsilon = R\frac{dq}{dt} + \frac qC\]
+        <p>(b) Rearrange and integrate:</p>
+        \[\begin{aligned}
+\frac{dq}{dt} &= \frac{C\varepsilon - q}{RC} \\
+\int_0^q\frac{dq'}{C\varepsilon - q'} &= \int_0^t\frac{dt'}{RC} \\
+-\ln\frac{C\varepsilon - q}{C\varepsilon} &= \frac{t}{RC} \\
+q(t) &= C\varepsilon\left(1 - e^{-t/RC}\right)
+\end{aligned}\]
+        <p>(c) \(I = \dfrac{dq}{dt} = \dfrac{\varepsilon}{R}e^{-t/RC}\). At \(t = 0\), \(I = \varepsilon/R\): the current a wire in place of the capacitor would allow. For \(99\%\): \(1 - e^{-t/\tau} = 0.99\), so \(t = \tau\ln 100 \approx 4.6\tau\).</p>
+        <p>(d) The battery supplies energy at the rate \(\varepsilon I\):</p>
+        \[W_{\text{battery}} = \int_0^\infty \varepsilon I\,dt = \varepsilon\int_0^{C\varepsilon} dq = C\varepsilon^2\]
+        <p>The capacitor ends with \(U = \tfrac12C\varepsilon^2\).</p>
+        <p>(e) Integrate the power \(I^2R\) dissipated in the resistor, using \(I\) from part (c):</p>
+        \[\begin{aligned}
+E_{\text{thermal}} &= \int_0^\infty I^2R\,dt \\
+&= \frac{\varepsilon^2}{R}\int_0^\infty e^{-2t/RC}\,dt \\
+&= \frac{\varepsilon^2}{R}\cdot\frac{RC}{2} = \tfrac12C\varepsilon^2
+\end{aligned}\]
+        <p>\(R\) cancels: a larger resistance gives a smaller current that lasts longer, and the two effects balance exactly. The energy accounts close: \(C\varepsilon^2 = \tfrac12C\varepsilon^2 + \tfrac12C\varepsilon^2\). Charging a capacitor from a fixed emf always turns half of the battery's energy into thermal energy, whatever the resistance.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-23">
+      <div class="problem-head"><span class="num">Problem 23</span><span class="title">A nonuniform current density</span><span class="tag"><a href="../lessons/topic-11-1.html">Topic 11.1</a></span><span class="tag">Free response</span></div>
+      <p>A long composite wire of radius \(a\) is made so that its resistivity increases from the axis outward. When it carries a steady current, the current density points along the wire and has magnitude \(J(r) = J_0\left(1 - \dfrac ra\right)\), where \(r\) is the distance from the axis and \(J_0\) is a constant.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 330 180" width="330" role="img" aria-label="Cross-section of a wire of radius a. A thin ring of radius r and width dr is highlighted. To the right, a graph of current density J versus r falls linearly from J0 at the axis to zero at the surface r = a.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <circle cx="85" cy="90" r="65" fill="none" stroke-width="1.8"/>
+            <circle cx="85" cy="90" r="38" fill="none" stroke-width="7" stroke-opacity="0.35"/>
+            <line x1="85" y1="90" x2="131" y2="44" stroke-width="1.2"/>
+            <line x1="85" y1="90" x2="47" y2="90" stroke-width="1.2"/>
+            <line x1="195" y1="150" x2="313" y2="150" stroke-width="1.3"/>
+            <line x1="195" y1="150" x2="195" y2="47" stroke-width="1.3"/>
+            <line x1="290.7" y1="147" x2="290.7" y2="153" stroke-width="1.2"/>
+            <line x1="192" y1="67.4" x2="198" y2="67.4" stroke-width="1.2"/>
+            <polyline points="195,67.4 290.7,150" fill="none" stroke-width="2" stroke-linejoin="round"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="121" y="71">a</text>
+            <text x="62" y="85" text-anchor="middle">r</text>
+            <text x="85" y="172" text-anchor="middle" font-size="12">ring: dA = 2πr dr</text>
+            <polygon points="319,150 311,146.5 311,153.5"/>
+            <polygon points="195,41 191.5,49 198.5,49"/>
+            <text x="290.7" y="166" text-anchor="middle" font-size="11">a</text>
+            <text x="189" y="71.4" text-anchor="end" font-size="11">J<tspan dy="4" font-size="10">0</tspan><tspan dy="-4">​</tspan></text>
+            <text x="307" y="180" text-anchor="end" font-size="12">r</text>
+            <text x="203" y="49" font-size="12">J</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li>Explain why the total current is not \(J\) times the cross-sectional area, and write an integral for the total current.</li>
+        <li>Find the total current \(I\) in terms of \(J_0\) and \(a\).</li>
+        <li>What fraction of the total current flows within \(r \lt a/2\)?</li>
+        <li>Calculate \(I\) for \(a = 1.0\ \text{mm}\) and \(J_0 = 3.0\times10^6\ \text{A/m}^2\).</li>
+        <li>A segment of the wire of length \(\ell\) has potential difference \(\Delta V\) between its ends. Explain why the electric field in the wire has the same magnitude at every \(r\), and find the resistivity \(\rho(r)\).</li>
+        <li>The density of free electrons is the same throughout the wire. Compare the electrons' drift speed on the axis with their drift speed at \(r = a/2\), and state the direction of their drift relative to \(\vec J\).</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Does \(J\) have the same value everywhere on the cross-section? Which thin piece of the cross-section has the same \(J\) at every point on it?</p></div>
+        <div class="hint"><p>A thin ring of radius \(r\) and width \(dr\) has area \(dA = 2\pi r\,dr\). Write \(dI = J(r)\,dA\).</p></div>
+        <div class="hint"><p>Multiply out \(\left(1 - \dfrac ra\right)r\) before integrating. Integrate from \(0\) to \(a\) for the total and from \(0\) to \(a/2\) for part (c).</p></div>
+        <div class="hint"><p>For part (e): every thin strand of the wire, at any \(r\), runs between the same two end faces. What potential difference and what length does each strand have? Then use \(\vec E = \rho\vec J\).</p></div>
+        <div class="hint"><p>For part (f): \(\vec J = nq\vec v_d\). What is the sign of an electron's charge?</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) \(J\) changes with \(r\), so there is no single value to multiply by the area. Cut the cross-section into thin rings, each with a single value of \(J\): \(dI = J(r)\,2\pi r\,dr\), so \(I = \displaystyle\int_0^a J_0\left(1 - \frac ra\right)2\pi r\,dr\).</p>
+        <p>(b)</p>
+        \[\begin{aligned}
+I &= 2\pi J_0\int_0^a\left(r - \frac{r^2}{a}\right)dr \\
+&= 2\pi J_0\left(\frac{a^2}{2} - \frac{a^2}{3}\right) = \frac{\pi J_0a^2}{3}
+\end{aligned}\]
+        <p>The average current density is \(I/\pi a^2 = J_0/3\).</p>
+        <p>(c) \(I_{\text{inner}} = 2\pi J_0\left(\dfrac{(a/2)^2}{2} - \dfrac{(a/2)^3}{3a}\right) = 2\pi J_0\left(\dfrac{a^2}{8} - \dfrac{a^2}{24}\right) = \dfrac{\pi J_0a^2}{6}\), exactly half the total. The inner quarter of the area carries half the current.</p>
+        <p>(d) \(I = \dfrac{\pi(3.0\times10^6\ \text{A/m}^2)(1.0\times10^{-3}\ \text{m})^2}{3} = 3.1\ \text{A}\).</p>
+        <p>(e) Every thin strand parallel to the axis connects the same two end faces, so every strand has the same \(\Delta V\) across the same length \(\ell\). The field along each strand is \(E = \Delta V/\ell\), the same at every \(r\). Then \(\rho(r) = \dfrac EJ = \dfrac{\Delta V}{\ell J_0(1 - r/a)}\). The resistivity grows toward the surface, which is why less current flows there. (The model idealizes the outer surface as almost insulating.)</p>
+        <p>(f) \(v_d = J/nq\) with the same \(n\) everywhere, so \(v_d \propto J\). On the axis \(J = J_0\); at \(r = a/2\), \(J = J_0/2\). The drift speed on the axis is twice as large. Electrons have negative charge, so they drift opposite to \(\vec J\), against the conventional current.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-24">
+      <div class="problem-head"><span class="num">Problem 24</span><span class="title">A rod with graded resistivity</span><span class="tag"><a href="../lessons/topic-11-3.html">Topic 11.3</a></span><span class="tag">Free response</span></div>
+      <p>A rod of length \(L\) and uniform cross-sectional area \(A\) is made of a material whose resistivity increases along its length: \(\rho(x) = \rho_0\left(1 + \dfrac{3x}{L}\right)\), where \(x\) is measured from the left end. A steady current \(I\) flows through the rod from left to right.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 340 130" width="340" role="img" aria-label="A rod of length L and uniform cross-sectional area A along the x-axis from x = 0 to x = L. Shading gets darker toward the right because the resistivity rises from rho 0 at x = 0 to 4 rho 0 at x = L. A thin slice of thickness dx at position x is marked.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <defs><linearGradient id="u11-24-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="currentColor" stop-opacity="0.08"/><stop offset="1" stop-color="currentColor" stop-opacity="0.55"/></linearGradient></defs>
+            <rect x="50" y="40" width="240" height="34" fill="url(#u11-24-grad)" stroke-width="1.6"/>
+            <rect x="170" y="40" width="10" height="34" stroke-width="1.2" style="fill: var(--bg)"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="50" y="95" text-anchor="middle" font-size="12">x = 0</text>
+            <text x="290" y="95" text-anchor="middle" font-size="12">x = L</text>
+            <text x="175" y="32" text-anchor="middle" font-size="12">dx</text>
+            <text x="50" y="117" text-anchor="middle" font-size="12">ρ = ρ<tspan dy="4" font-size="10">0</tspan><tspan dy="-4">​</tspan></text>
+            <text x="290" y="117" text-anchor="middle" font-size="12">ρ = 4ρ<tspan dy="4" font-size="10">0</tspan><tspan dy="-4">​</tspan></text>
+            <text x="175" y="117" text-anchor="middle" font-size="12">area A</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li>Explain why the rod can be treated as thin slices in series, and write an integral for its resistance.</li>
+        <li>Find the resistance \(R\) in terms of \(\rho_0\), \(L\), and \(A\).</li>
+        <li>Find the magnitude of the electric field in the rod as a function of \(x\). Where is it largest, and by what factor compared with the field at \(x = 0\)?</li>
+        <li>Find the potential difference between the left end and the point at position \(x\). At what position has half of the total potential drop occurred? Explain why this point is not at the midpoint.</li>
+        <li>What fraction of the total power is dissipated in the left half of the rod?</li>
+        <li>Show that the rod has the same resistance as a uniform rod whose resistivity equals the average of \(\rho(x)\). Why does averaging work here, when averaging \(\kappa\) did not work for the graded capacitor in <a href="unit-10.html#u10-12">Unit 10, Problem 12</a>?</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Does every slice carry the same current? Then are the slices in series or in parallel? What is the resistance of one slice of thickness \(dx\)?</p></div>
+        <div class="hint"><p>Integrate \(\rho(x)\,dx/A\) from \(0\) to \(L\).</p></div>
+        <div class="hint"><p>The current density \(J = I/A\) is the same in every slice. Use \(E = \rho J\).</p></div>
+        <div class="hint"><p>The potential drop from \(0\) to \(x\) is \(I\) times the resistance of that part of the rod. Set it equal to half of \(IR\) and solve the quadratic for \(x/L\).</p></div>
+        <div class="hint"><p>The power in one slice is \(dP = I^2\,dR\). How does that compare with the potential-drop calculation?</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) There is only one path, so every slice carries the same current \(I\): the slices are in series, and their resistances add. A slice of thickness \(dx\) has \(dR = \rho(x)\,dx/A\), so \(R = \displaystyle\int_0^L\frac{\rho(x)\,dx}{A}\).</p>
+        <p>(b) \(R = \dfrac{\rho_0}{A}\displaystyle\int_0^L\left(1 + \frac{3x}{L}\right)dx = \frac{\rho_0}{A}\left(L + \frac{3L}{2}\right) = \frac{5\rho_0L}{2A}\).</p>
+        <p>(c) \(E(x) = \rho(x)J = \dfrac{\rho_0I}{A}\left(1 + \dfrac{3x}{L}\right)\), pointing in the direction of the current. It is largest at \(x = L\), where it is 4 times the field at \(x = 0\).</p>
+        <p>(d) \(V(0) - V(x) = \displaystyle\int_0^x E\,dx' = \frac{\rho_0I}{A}\left(x + \frac{3x^2}{2L}\right)\). The total drop is \(\dfrac{5\rho_0IL}{2A}\). Setting the drop equal to half of that, with \(u = x/L\):</p>
+        \[\begin{aligned}
+u + \tfrac32u^2 &= \tfrac54 \\
+6u^2 + 4u - 5 &= 0 \\
+u &= \frac{-4 + \sqrt{136}}{12} = 0.64
+\end{aligned}\]
+        <p>Half the drop has occurred at \(x \approx 0.64L\), past the midpoint. The right half has the higher resistivity, so it has more resistance and takes more of the drop.</p>
+        <p>(e) \(dP = I^2\rho(x)\,dx/A\), so the fraction is \(\dfrac{\int_0^{L/2}(1 + 3x/L)\,dx}{\int_0^{L}(1 + 3x/L)\,dx} = \dfrac{L/2 + 3L/8}{5L/2} = \dfrac{7}{20} = 0.35\). The left half dissipates 35% of the power, the same fraction of the potential drop it carries.</p>
+        <p>(f) The average resistivity is \(\bar\rho = \dfrac1L\displaystyle\int_0^L\rho\,dx = \tfrac52\rho_0\), and a uniform rod of that material has \(R = \bar\rho L/A = \dfrac{5\rho_0L}{2A}\), the same. For resistors in series, resistances add, so \(R\) depends on \(\int\rho\,dx\): the ordinary average. For dielectric layers in series, it is \(1/C\) that adds, which depends on \(\int dx/\kappa\): the harmonic average of \(\kappa\), not the ordinary one.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-25">
+      <div class="problem-head"><span class="num">Problem 25</span><span class="title">Maximum power to a load</span><span class="tag">Topics <a href="../lessons/topic-11-4.html">11.4</a>, <a href="../lessons/topic-11-5.html">11.5</a></span><span class="tag">Free response</span></div>
+      <p>A battery with emf \(\varepsilon\) and internal resistance \(r\) is connected to an external load resistor \(R\), as shown. The value of \(R\) can be changed.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 330 205" width="330" role="img" aria-label="A real battery drawn as a dashed box containing an ideal battery epsilon in series with internal resistance r. Its terminals connect to an external load resistor R on the right side.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <rect x="38" y="24" width="88" height="152" fill="none" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="95" y1="165" x2="95" y2="136" stroke-width="1.8"/>
+            <line x1="95" y1="129" x2="95" y2="100" stroke-width="1.8"/>
+            <line x1="88.5" y1="136" x2="101.5" y2="136" stroke-width="4"/>
+            <line x1="82" y1="129" x2="108" y2="129" stroke-width="1.8"/>
+            <line x1="95" y1="100" x2="95" y2="85.5" stroke-width="1.8"/>
+            <line x1="95" y1="49.5" x2="95" y2="35" stroke-width="1.8"/>
+            <polyline points="95,85.5 101,82.5 89,76.5 101,70.5 89,64.5 101,58.5 89,52.5 95,49.5" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <polyline points="95,35 240,35" fill="none" stroke-width="1.8"/>
+            <line x1="240" y1="35" x2="240" y2="82" stroke-width="1.8"/>
+            <line x1="240" y1="118" x2="240" y2="165" stroke-width="1.8"/>
+            <polyline points="240,82 234,85 246,91 234,97 246,103 234,109 246,115 240,118" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <polyline points="240,165 95,165" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="78" y="127" text-anchor="middle" font-size="12">+</text>
+            <text x="78" y="146" text-anchor="middle" font-size="12">−</text>
+            <text x="68" y="137" text-anchor="end">ε</text>
+            <text x="108" y="72">r</text>
+            <text x="253" y="104.5">R</text>
+            <text x="82" y="193" text-anchor="middle" font-size="12">real battery</text>
+            <polygon points="181,35 169,30.8 169,39.2"/>
+            <text x="175" y="25" text-anchor="middle">I</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li>Derive an expression for the power \(P\) delivered to the load, in terms of \(\varepsilon\), \(r\), and \(R\).</li>
+        <li>Find the value of \(R\) that makes \(P\) as large as possible, and the maximum power.</li>
+        <li>The efficiency is the fraction of the power supplied by the emf that is delivered to the load. Find it as a function of \(R\) and \(r\), and evaluate it at the condition from part (b).</li>
+        <li>Sketch \(P\) as a function of \(R\). Label the maximum.</li>
+        <li>For \(\varepsilon = 12\ \text{V}\) and \(r = 0.50\ \Omega\), calculate the maximum power. Then calculate the power delivered to, and the efficiency with, a \(2.0\ \Omega\) load.</li>
+        <li>An engineer claims that a power plant should be designed so that its customers' total load resistance equals the generator's internal resistance, because that delivers the most power. Evaluate the claim.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>The internal resistance is in series with \(R\). What is the current? Then what is the power in \(R\)?</p></div>
+        <div class="hint"><p>Differentiate \(P(R)\) with the quotient rule and set \(dP/dR = 0\). Factor out \((R + r)\) before simplifying.</p></div>
+        <div class="hint"><p>The emf supplies power \(\varepsilon I\); the load receives \(I^2R\). What is their ratio?</p></div>
+        <div class="hint"><p>For the sketch: what is \(P\) when \(R = 0\)? What happens to \(P\) as \(R\) becomes very large?</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) \(I = \dfrac{\varepsilon}{R + r}\), so \(P = I^2R = \dfrac{\varepsilon^2R}{(R + r)^2}\).</p>
+        <p>(b)</p>
+        \[\begin{aligned}
+\frac{dP}{dR} &= \varepsilon^2\,\frac{(R + r)^2 - 2R(R + r)}{(R + r)^4} \\
+&= \varepsilon^2\,\frac{r - R}{(R + r)^3}
+\end{aligned}\]
+        <p>This is zero when \(R = r\). It is positive for \(R \lt r\) and negative for \(R \gt r\), so \(R = r\) is a maximum: \(P_{\max} = \dfrac{\varepsilon^2r}{(2r)^2} = \dfrac{\varepsilon^2}{4r}\).</p>
+        <p>(c) Efficiency \(= \dfrac{I^2R}{\varepsilon I} = \dfrac{IR}{\varepsilon} = \dfrac{R}{R + r}\). At \(R = r\) it is \(\tfrac12\): half of the power is dissipated inside the battery.</p>
+        <p>(d) \(P = 0\) at \(R = 0\) (a short circuit: large current but no potential difference across the load). \(P\) rises to \(\varepsilon^2/4r\) at \(R = r\), then falls slowly, approaching \(\varepsilon^2/R\) for \(R \gg r\).</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 320 200" width="320" role="img" aria-label="Graph of power delivered to the load versus load resistance R. Zero at R = 0, rising to a maximum of epsilon squared over 4r at R = r, then falling slowly toward zero as R grows.">
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="50" y1="160" x2="298" y2="160" stroke-width="1.3"/>
+              <line x1="50" y1="160" x2="50" y2="32" stroke-width="1.3"/>
+              <line x1="90" y1="157" x2="90" y2="163" stroke-width="1.2"/>
+              <line x1="130" y1="157" x2="130" y2="163" stroke-width="1.2"/>
+              <line x1="170" y1="157" x2="170" y2="163" stroke-width="1.2"/>
+              <line x1="210" y1="157" x2="210" y2="163" stroke-width="1.2"/>
+              <line x1="250" y1="157" x2="250" y2="163" stroke-width="1.2"/>
+              <line x1="47" y1="55.7" x2="53" y2="55.7" stroke-width="1.2"/>
+              <polyline points="50,160 52,141.1 54,125.5 56,112.7 58,102 60,93.2 62,85.9 64,79.8 66,74.8 68,70.7 70,67.2 72,64.4 74,62.2 76,60.3 78,58.9 80,57.8 82,56.9 84,56.3 86,55.9 88,55.7 90,55.7 92,55.7 94,55.9 96,56.2 98,56.5 100,56.9 102,57.4 104,58 106,58.6 108,59.2 110,59.8 112,60.5 114,61.2 116,61.9 118,62.7 120,63.4 122,64.2 124,64.9 126,65.7 128,66.5 130,67.2 132,68 134,68.8 136,69.6 138,70.3 140,71.1 142,71.8 144,72.6 146,73.3 148,74.1 150,74.8 152,75.5 154,76.3 156,77 158,77.7 160,78.4 162,79.1 164,79.7 166,80.4 168,81.1 170,81.7 172,82.4 174,83 176,83.7 178,84.3 180,84.9 182,85.5 184,86.1 186,86.7 188,87.3 190,87.9 192,88.4 194,89 196,89.5 198,90.1 200,90.6 202,91.2 204,91.7 206,92.2 208,92.7 210,93.2 212,93.7 214,94.2 216,94.7 218,95.2 220,95.6 222,96.1 224,96.6 226,97 228,97.5 230,97.9 232,98.3 234,98.8 236,99.2 238,99.6 240,100 242,100.4 244,100.8 246,101.2 248,101.6 250,102 252,102.4 254,102.8 256,103.2 258,103.5 260,103.9 262,104.3 264,104.6 266,105 268,105.3 270,105.7 272,106 274,106.3 276,106.7 278,107 280,107.3 282,107.6 284,108 286,108.3 288,108.6 290,108.9" fill="none" stroke-width="2" stroke-linejoin="round"/>
+              <polyline points="90,160 90,55.7" fill="none" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="5 4"/>
+            </g>
+            <g fill="currentColor" font-family="sans-serif" font-size="13">
+              <polygon points="304,160 296,156.5 296,163.5"/>
+              <polygon points="50,26 46.5,34 53.5,34"/>
+              <text x="90" y="176" text-anchor="middle" font-size="11">r</text>
+              <text x="130" y="176" text-anchor="middle" font-size="11">2r</text>
+              <text x="170" y="176" text-anchor="middle" font-size="11">3r</text>
+              <text x="210" y="176" text-anchor="middle" font-size="11">4r</text>
+              <text x="250" y="176" text-anchor="middle" font-size="11">5r</text>
+              <text x="44" y="59.7" text-anchor="end" font-size="11">ε²/4r</text>
+              <text x="292" y="190" text-anchor="end" font-size="12">R</text>
+              <text x="58" y="34" font-size="12">P</text>
+            </g>
+          </svg>
+        </figure>
+        <p>(e) \(P_{\max} = \dfrac{(12\ \text{V})^2}{4(0.50\ \Omega)} = 72\ \text{W}\). With \(R = 2.0\ \Omega\): \(I = \dfrac{12\ \text{V}}{2.5\ \Omega} = 4.8\ \text{A}\), \(P = (4.8\ \text{A})^2(2.0\ \Omega) = 46\ \text{W}\), and efficiency \(= \dfrac{2.0}{2.5} = 80\%\).</p>
+        <p>(f) Disagree. Matching the load to the internal resistance maximizes the power delivered, but at only 50% efficiency: the generator would dissipate as much energy as the customers receive. A power plant wants high efficiency, so the load resistance is made much larger than the source's internal resistance, giving efficiency close to 1 at less than the maximum possible power.</p>
+      </div>
+    </article>
+
+    <article class="problem" id="u11-26">
+      <div class="problem-head"><span class="num">Problem 26</span><span class="title">Charging through a divider</span><span class="tag">Topics <a href="../lessons/topic-11-6.html">11.6</a>, <a href="../lessons/topic-11-7.html">11.7</a>, <a href="../lessons/topic-11-8.html">11.8</a></span><span class="tag">Free response</span></div>
+      <p>This is the circuit from <a href="#u11-17">Problem 17</a>. The capacitor is uncharged, and switch S is closed at \(t = 0\). Let \(I_1\) be the current in \(R_1\) (toward a), \(I_2\) the current in \(R_2\) (from a down to b), and \(q\) the charge on the capacitor's top plate.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 440 230" width="440" role="img" aria-label="Battery epsilon = 12 V, positive terminal toward the top, in series with switch S and resistor R1 = 2.0 kilohms along the top wire to node a. From node a, two parallel branches go down to node b on the bottom wire: resistor R2 = 4.0 kilohms, and capacitor C = 50 microfarads. The bottom wire returns to the battery. The capacitor is initially uncharged and the switch is open.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="105" y1="195" x2="105" y2="123.5" stroke-width="1.8"/>
+            <line x1="105" y1="116.5" x2="105" y2="45" stroke-width="1.8"/>
+            <line x1="98.5" y1="123.5" x2="111.5" y2="123.5" stroke-width="4"/>
+            <line x1="92" y1="116.5" x2="118" y2="116.5" stroke-width="1.8"/>
+            <polyline points="105,45 120,45" fill="none" stroke-width="1.8"/>
+            <line x1="120" y1="45" x2="139.5" y2="45" stroke-width="1.8"/>
+            <line x1="165.5" y1="45" x2="185" y2="45" stroke-width="1.8"/>
+            <line x1="139.5" y1="45" x2="163.5" y2="33" stroke-width="1.8"/>
+            <circle cx="139.5" cy="45" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <circle cx="165.5" cy="45" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <line x1="185" y1="45" x2="207" y2="45" stroke-width="1.8"/>
+            <line x1="243" y1="45" x2="265" y2="45" stroke-width="1.8"/>
+            <polyline points="207,45 210,51 216,39 222,51 228,39 234,51 240,39 243,45" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <polyline points="265,45 365,45" fill="none" stroke-width="1.8"/>
+            <line x1="265" y1="45" x2="265" y2="102" stroke-width="1.8"/>
+            <line x1="265" y1="138" x2="265" y2="195" stroke-width="1.8"/>
+            <polyline points="265,102 259,105 271,111 259,117 271,123 259,129 271,135 265,138" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            <line x1="365" y1="45" x2="365" y2="116" stroke-width="1.8"/>
+            <line x1="365" y1="124" x2="365" y2="195" stroke-width="1.8"/>
+            <line x1="377" y1="116" x2="353" y2="116" stroke-width="2.6"/>
+            <line x1="377" y1="124" x2="353" y2="124" stroke-width="2.6"/>
+            <polyline points="365,195 105,195" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="88" y="114.5" text-anchor="middle" font-size="12">+</text>
+            <text x="88" y="133.5" text-anchor="middle" font-size="12">−</text>
+            <text x="78" y="124.5" text-anchor="end">ε = 12 V</text>
+            <text x="152.5" y="26" text-anchor="middle">S</text>
+            <text x="225" y="32" text-anchor="middle">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 2.0 kΩ</text>
+            <text x="252" y="124.5" text-anchor="end">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 4.0 kΩ</text>
+            <text x="383" y="124.5">C = 50 μF</text>
+            <circle cx="265" cy="45" r="3.2"/>
+            <text x="272" y="62">a</text>
+            <circle cx="265" cy="195" r="3.2"/>
+            <text x="265" y="213" text-anchor="middle">b</text>
+          </g>
+        </svg>
+      </figure>
+      <ol class="parts">
+        <li>Write the junction rule at node a in terms of \(I_1\), \(I_2\), and \(dq/dt\).</li>
+        <li>Write the loop rule for the loop containing the battery, \(R_1\), and \(C\), and for the loop containing \(C\) and \(R_2\).</li>
+        <li>Eliminate \(I_1\) and \(I_2\) to get a single differential equation for \(q(t)\). Show that it can be written as \(dq/dt = (q_f - q)/\tau\).</li>
+        <li>Solve for \(q(t)\). Give expressions for the final charge \(q_f\) and the time constant \(\tau\) in terms of \(\varepsilon\), \(R_1\), \(R_2\), and \(C\), and evaluate both.</li>
+        <li>Show that \(\tau = R_{\text{eq}}C\), where \(R_{\text{eq}}\) is the equivalent resistance of \(R_1\) and \(R_2\) in parallel. Explain why the capacitor charges with this resistance but discharges with time constant \(R_2C\) once S is opened (Problem 17).</li>
+        <li>Find \(I_2(t)\), and check its values at \(t = 0\) and as \(t \to \infty\) against Problem 17.</li>
+      </ol>
+      <div class="hints">
+        <div class="hint"><p>Current \(I_1\) arrives at node a. Where can it go from there? The part that goes to the capacitor is the rate at which its charge grows.</p></div>
+        <div class="hint"><p>Battery loop: \(\varepsilon - I_1R_1 - q/C = 0\). For the other loop, how does the potential difference across \(R_2\) compare with the one across \(C\)?</p></div>
+        <div class="hint"><p>Use the second loop to write \(I_2 = q/(R_2C)\). Substitute into the junction rule to get \(I_1\), then put that into the battery loop.</p></div>
+        <div class="hint"><p>Collect the \(q\) terms. Compare your equation with the single-resistor version \(\dfrac{dq}{dt} = \dfrac{C\varepsilon - q}{RC}\) from <a href="#u11-22">Problem 22</a>.</p></div>
+        <div class="hint"><p>For part (e): with the ideal battery replaced by a wire, how are \(R_1\) and \(R_2\) connected as seen from the capacitor's terminals, a and b? After S opens, is \(R_1\) still in any loop with the capacitor?</p></div>
+      </div>
+      <div class="answer">
+        <p>(a) \(I_1 = I_2 + dq/dt\).</p>
+        <p>(b) Battery loop: \(\varepsilon - I_1R_1 - \dfrac qC = 0\). Capacitor loop: \(\dfrac qC - I_2R_2 = 0\).</p>
+        <p>(c) From the capacitor loop, \(I_2 = \dfrac{q}{R_2C}\), so \(I_1 = \dfrac{q}{R_2C} + \dfrac{dq}{dt}\). Substituting into the battery loop:</p>
+        \[\begin{aligned}
+\varepsilon &= R_1\frac{dq}{dt} + \frac{R_1}{R_2}\frac qC + \frac qC \\
+&= R_1\frac{dq}{dt} + \frac{(R_1 + R_2)}{R_2C}\,q
+\end{aligned}\]
+        <p>Dividing by \(R_1\): \(\dfrac{dq}{dt} = \dfrac{\varepsilon}{R_1} - \dfrac{q}{\tau}\) with \(\tau = \dfrac{R_1R_2C}{R_1 + R_2}\). Writing \(q_f = \dfrac{\varepsilon\tau}{R_1} = \dfrac{\varepsilon R_2C}{R_1 + R_2}\), this is \(dq/dt = (q_f - q)/\tau\).</p>
+        <p>(d) Separating variables exactly as in Problem 22, with \(q(0) = 0\): \(q(t) = q_f\left(1 - e^{-t/\tau}\right)\).</p>
+        \[\begin{aligned}
+q_f &= \frac{(50\ \mu\text{F})(12\ \text{V})(4.0\ \text{k}\Omega)}{6.0\ \text{k}\Omega} = 400\ \mu\text{C} \\
+\tau &= \frac{(2.0\ \text{k}\Omega)(4.0\ \text{k}\Omega)}{6.0\ \text{k}\Omega}(50\ \mu\text{F}) = 0.067\ \text{s}
+\end{aligned}\]
+        <p>The final charge matches Problem 17(b) (\(8.0\ \text{V}\) across \(50\ \mu\text{F}\)).</p>
+        <p>(e) \(\dfrac{R_1R_2}{R_1 + R_2}\) is exactly \(R_1\) and \(R_2\) in parallel. Seen from the capacitor's terminals a and b, with the ideal battery replaced by a wire (it has no resistance), both \(R_1\) and \(R_2\) connect a to b: they are in parallel. Once S is open, \(R_1\)'s branch is broken and the capacitor's only path is through \(R_2\), so it discharges with \(\tau = R_2C = 0.20\ \text{s}\), three times slower than it charged.</p>
+        <p>(f) \(I_2 = \dfrac{q}{R_2C} = \dfrac{\varepsilon}{R_1 + R_2}\left(1 - e^{-t/\tau}\right)\). At \(t = 0\), \(I_2 = 0\); as \(t \to \infty\), \(I_2 \to \dfrac{12\ \text{V}}{6.0\ \text{k}\Omega} = 2.0\ \text{mA}\). Both agree with Problem 17(a) and (b). (Also, \(\dfrac{dq}{dt} = \dfrac{q_f}{\tau}e^{-t/\tau} = \dfrac{\varepsilon}{R_1}e^{-t/\tau}\), which is \(6.0\ \text{mA}\) at \(t = 0\), matching \(I_1\) in Problem 17(a).)</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

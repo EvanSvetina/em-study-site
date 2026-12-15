@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.6 Kirchhoff's Loop Rule | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on Kirchhoff's loop rule: energy conservation around a loop, sign rules for batteries and resistors, potentials at labeled points with a ground, graphs of potential versus position around a loop, opposing batteries, and charging a battery.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 11 / Topic 11.6</p>
+  <h1>11.6 Kirchhoff's Loop Rule</h1>
+  <p class="lede">Go around any closed loop in a circuit and you end where you started, at the same potential. The loop rule turns that fact into an equation. This lesson gives the sign rules for walking a loop, uses them to find currents and the potential at any point, draws the potential around a loop as a graph, and shows what happens when one battery pushes against another.</p>
+
+  <div class="callout key">
+    <p><strong>College Board framework.</strong> Learning objective 11.6.A: Describe a circuit or elements of a circuit by applying Kirchhoff's loop rule.</p>
+    <p>Covers essential knowledge 11.6.A.1 to 11.6.A.2.ii: energy changes in a circuit described as charges moving through potential differences, \(\Delta U_E = q\Delta V\); the loop rule as conservation of energy, so that the potential differences around any closed loop add to zero; and showing the potential at points in a circuit as a graph of potential versus position around a loop (Example 3).</p>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Two batteries in one loop</a></li>
+      <li><a href="#ex2">Example 2: Potentials at labeled points</a></li>
+      <li><a href="#ex3">Example 3: Graphing the potential around the loop</a></li>
+      <li><a href="#ex4">Example 4: Charging a battery</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>In a steady circuit, every point has one definite potential, the way every point on a hiking trail has one elevation. Walk a closed loop, add up every rise and every drop, and you are back at the same height. The total change is zero:</p>
+  \[\sum_{\text{closed loop}}\Delta V = 0\]
+  <p>This is conservation of energy. A charge \(q\) that moves through a potential difference \(\Delta V\) changes its electric potential energy by \(\Delta U_E = q\Delta V\) (<a href="topic-9-1.html">9.1</a>). After one trip around the loop the charge is back where it started, with the same potential energy, so everything it gained (in batteries) must equal everything it lost (in resistors). Per coulomb: a \(12\ \text{V}\) battery gives each coulomb \(12\ \text{J}\), and the resistors around the loop take exactly \(12\ \text{J}\) back, transferring it to thermal energy.</p>
+
+  <h3>Sign rules for walking a loop</h3>
+  <table class="formula-table">
+    <tr><th>Element, crossed in your walking direction</th><th>\(\Delta V\)</th></tr>
+    <tr><td>Ideal battery, from the \(-\) terminal to the \(+\) terminal</td><td>\(+\varepsilon\)</td></tr>
+    <tr><td>Ideal battery, from \(+\) to \(-\)</td><td>\(-\varepsilon\)</td></tr>
+    <tr><td>Resistor, walking in the same direction as the (assumed) current</td><td>\(-IR\)</td></tr>
+    <tr><td>Resistor, walking against the current</td><td>\(+IR\)</td></tr>
+    <tr><td>Ideal wire</td><td>\(0\)</td></tr>
+    <tr><td>Capacitor, from the \(+\) plate to the \(-\) plate (used in <a href="topic-11-8.html">11.8</a>)</td><td>\(-q/C\)</td></tr>
+  </table>
+  <p>There are two separate choices: the direction you assume for each current, and the direction you walk. Make each choice once and keep it. A battery's sign depends only on which terminal you cross from, never on the current. A resistor's sign depends only on whether you walk with or against the current: current in a resistor flows from high potential to low, so walking with it is walking downhill.</p>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Anything in this topic</td><td><strong>No integrals.</strong> Every loop equation is algebra. The real decision is how many loops to write, and where to start walking.</td></tr>
+    <tr><td>A single loop (everything in series, any number of batteries)</td><td>One loop equation gives \(I\). See Example 1.</td></tr>
+    <tr><td>Potential at a point</td><td>Choose one point to be \(V = 0\) (the ground, if one is drawn), then walk from it to the point, adding up the \(\Delta V\)s. See Example 2.</td></tr>
+    <tr><td>Potential difference between two points</td><td>Walk any path from one to the other. Every path gives the same answer, so choose the one with the fewest unknowns.</td></tr>
+    <tr><td>Graph of \(V\) versus position around a loop</td><td>Walk the loop: flat along wires, a jump up of \(\varepsilon\) when you cross a battery from \(-\) to \(+\), a steady drop of \(IR\) across each resistor. See Example 3.</td></tr>
+    <tr><td>One battery and a network that reduces to series and parallel groups</td><td>Reducing (<a href="topic-11-5.html">11.5</a>) is usually faster. The reduction rules are built on the loop rule, and a loop equation is a good check.</td></tr>
+    <tr><td>Several loops, with batteries in more than one branch</td><td>Loop rule plus junction rule (<a href="topic-11-7.html">11.7</a>): one loop equation per independent loop.</td></tr>
+    <tr><td>Energy or power</td><td>\(\Delta U_E = q\Delta V\). A battery delivers \(\varepsilon I\) when current leaves its \(+\) terminal and absorbs \(\varepsilon I\) when current is forced into its \(+\) terminal. A resistor dissipates \(I^2R\) (<a href="topic-11-4.html">11.4</a>). See Examples 1 and 4.</td></tr>
+  </table>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Loop rule</td><td>\(\displaystyle\sum \Delta V = 0\) around any closed loop</td></tr>
+    <tr><td>Energy and potential</td><td>\(\Delta U_E = q\Delta V\)</td></tr>
+    <tr><td>Across a resistor</td><td>\(|\Delta V| = IR\), a drop in the direction of the current</td></tr>
+    <tr><td>Across an ideal battery</td><td>\(|\Delta V| = \varepsilon\), a rise from \(-\) to \(+\)</td></tr>
+    <tr><td>Single loop</td><td>\(I = \dfrac{\sum \varepsilon\ \text{(with signs)}}{\sum R}\)</td></tr>
+    <tr><td>Real battery delivering current <span class="note">(derive)</span></td><td>\(\Delta V_{\text{terminal}} = \varepsilon - Ir\)</td></tr>
+    <tr><td>Real battery being charged <span class="note">(derive)</span></td><td>\(\Delta V_{\text{terminal}} = \varepsilon + Ir\)</td></tr>
+    <tr><td>Battery power</td><td>\(P = \varepsilon I\): delivered when current leaves the \(+\) terminal, absorbed when it enters the \(+\) terminal</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Two batteries in one loop</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two ideal batteries and two resistors form one loop. Both batteries have their \(+\) terminal at the top, so they push in opposite directions around the loop. Find the current. Then find the power of each battery and of the resistors, and see what happens if you guess the wrong current direction.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 400 210" width="400" role="img" aria-label="One loop. Left side: battery epsilon 1 = 9.0 V with its positive terminal at the top. Top: R1 = 2.0 ohms. Right side: battery epsilon 2 = 3.0 V, also with its positive terminal at the top, so the two batteries push in opposite directions around the loop. Bottom: R2 = 1.0 ohm. The assumed current I is clockwise. Point a is the bottom-left corner.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <line x1="110" y1="170" x2="110" y2="113.5" stroke-width="1.8"/>
+          <line x1="110" y1="106.5" x2="110" y2="50" stroke-width="1.8"/>
+          <line x1="103.5" y1="113.5" x2="116.5" y2="113.5" stroke-width="4"/>
+          <line x1="97" y1="106.5" x2="123" y2="106.5" stroke-width="1.8"/>
+          <line x1="110" y1="50" x2="187" y2="50" stroke-width="1.8"/>
+          <line x1="223" y1="50" x2="300" y2="50" stroke-width="1.8"/>
+          <polyline points="187,50 190,56 196,44 202,56 208,44 214,56 220,44 223,50" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="300" y1="170" x2="300" y2="113.5" stroke-width="1.8"/>
+          <line x1="300" y1="106.5" x2="300" y2="50" stroke-width="1.8"/>
+          <line x1="293.5" y1="113.5" x2="306.5" y2="113.5" stroke-width="4"/>
+          <line x1="287" y1="106.5" x2="313" y2="106.5" stroke-width="1.8"/>
+          <line x1="300" y1="170" x2="223" y2="170" stroke-width="1.8"/>
+          <line x1="187" y1="170" x2="110" y2="170" stroke-width="1.8"/>
+          <polyline points="223,170 220,164 214,176 208,164 202,176 196,164 190,176 187,170" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="93" y="104.5" text-anchor="middle" font-size="12">+</text>
+          <text x="93" y="123.5" text-anchor="middle" font-size="12">−</text>
+          <text x="83" y="114.5" text-anchor="end">ε<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 9.0 V</text>
+          <text x="205" y="37" text-anchor="middle">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 2.0 Ω</text>
+          <text x="283" y="104.5" text-anchor="middle" font-size="12">+</text>
+          <text x="283" y="123.5" text-anchor="middle" font-size="12">−</text>
+          <text x="319" y="114.5">ε<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 3.0 V</text>
+          <text x="205" y="193" text-anchor="middle">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 1.0 Ω</text>
+          <polygon points="156,50 144,45.8 144,54.2"/>
+          <text x="150" y="40" text-anchor="middle">I</text>
+          <circle cx="110" cy="170" r="3.2"/>
+          <text x="104" y="188" text-anchor="end">a</text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Assume a current direction.</span><p>\(\varepsilon_1\) is larger, and on its own it would drive current out of its \(+\) terminal, to the right along the top: clockwise. Assume a clockwise current \(I\).</p></li>
+      <li><span class="step-title">Walk the loop.</span><p>Start at a and walk clockwise, with the current. Up through \(\varepsilon_1\) from \(-\) to \(+\): \(+9.0\ \text{V}\). Through \(R_1\) with the current: \(-2.0I\). Down through \(\varepsilon_2\), in at its \(+\) terminal and out at \(-\): \(-3.0\ \text{V}\). Through \(R_2\) with the current: \(-1.0I\). Back at a:</p>
+        \[+9.0 - 2.0I - 3.0 - 1.0I = 0\]</li>
+      <li><span class="step-title">Solve.</span><p>\(6.0 = 3.0I\), so \(I = 2.0\ \text{A}\). It is positive, so the guess was right: \(2.0\ \text{A}\) clockwise.</p></li>
+      <li><span class="step-title">What if you had guessed counterclockwise?</span><p>Call that current \(I'\). Walking clockwise is now against \(I'\) in each resistor, so each resistor term is \(+I'R\), while the battery terms don't change:</p>
+        \[+9.0 + 2.0I' - 3.0 + 1.0I' = 0 \quad\Rightarrow\quad I' = -2.0\ \text{A}\]
+        <p>The minus sign says the current runs opposite to the guess: \(2.0\ \text{A}\) clockwise, the same answer. A wrong guess costs nothing, as long as you keep it consistent.</p></li>
+      <li><span class="step-title">Read the loop equation as energy.</span><p>Each coulomb that goes around gains \(9.0\ \text{J}\) in \(\varepsilon_1\) (\(\Delta U_E = q\Delta V\)), gives up \(3.0\ \text{J}\) going backward through \(\varepsilon_2\), and gives up \((2.0)(2.0) = 4.0\ \text{J}\) in \(R_1\) and \((2.0)(1.0) = 2.0\ \text{J}\) in \(R_2\). \(9.0 = 3.0 + 4.0 + 2.0\): the loop rule is energy bookkeeping.</p></li>
+      <li><span class="step-title">Power.</span><p>\(\varepsilon_1\) delivers \(\varepsilon_1I = (9.0)(2.0) = 18\ \text{W}\). Current enters \(\varepsilon_2\) at its \(+\) terminal, so \(\varepsilon_2\) absorbs \((3.0)(2.0) = 6.0\ \text{W}\): it is being charged. The resistors dissipate \(I^2R_1 + I^2R_2 = 8.0 + 4.0 = 12\ \text{W}\). Check: \(18 = 6.0 + 12\).</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Potentials at labeled points</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A \(12\ \text{V}\) ideal battery drives current around the loop shown. Point B is grounded, so \(V_B = 0\). Find the current and the potential at A, C, and D.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 390 210" width="390" role="img" aria-label="One loop with a 12 V battery on the left, positive terminal at the top. Corners: A top-left, B top-right, C bottom-right, D bottom-left. R1 = 1.0 ohm on top from A to B, R2 = 2.0 ohms on the right from B to C, R3 = 3.0 ohms on the bottom from C to D. Point B is connected to ground. The current I is clockwise.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <line x1="100" y1="170" x2="100" y2="113.5" stroke-width="1.8"/>
+          <line x1="100" y1="106.5" x2="100" y2="50" stroke-width="1.8"/>
+          <line x1="93.5" y1="113.5" x2="106.5" y2="113.5" stroke-width="4"/>
+          <line x1="87" y1="106.5" x2="113" y2="106.5" stroke-width="1.8"/>
+          <line x1="100" y1="50" x2="177" y2="50" stroke-width="1.8"/>
+          <line x1="213" y1="50" x2="290" y2="50" stroke-width="1.8"/>
+          <polyline points="177,50 180,56 186,44 192,56 198,44 204,56 210,44 213,50" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="290" y1="50" x2="290" y2="92" stroke-width="1.8"/>
+          <line x1="290" y1="128" x2="290" y2="170" stroke-width="1.8"/>
+          <polyline points="290,92 284,95 296,101 284,107 296,113 284,119 296,125 290,128" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="290" y1="170" x2="213" y2="170" stroke-width="1.8"/>
+          <line x1="177" y1="170" x2="100" y2="170" stroke-width="1.8"/>
+          <polyline points="213,170 210,164 204,176 198,164 192,176 186,164 180,176 177,170" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <polyline points="290,50 335,50" fill="none" stroke-width="1.8"/>
+          <line x1="335" y1="50" x2="335" y2="58" stroke-width="1.8"/>
+          <line x1="326" y1="58" x2="344" y2="58" stroke-width="1.8"/>
+          <line x1="329" y1="62" x2="341" y2="62" stroke-width="1.8"/>
+          <line x1="332" y1="66" x2="338" y2="66" stroke-width="1.8"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="83" y="104.5" text-anchor="middle" font-size="12">+</text>
+          <text x="83" y="123.5" text-anchor="middle" font-size="12">−</text>
+          <text x="73" y="114.5" text-anchor="end">12 V</text>
+          <text x="195" y="37" text-anchor="middle">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 1.0 Ω</text>
+          <text x="303" y="114.5">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 2.0 Ω</text>
+          <text x="195" y="193" text-anchor="middle">R<tspan dy="4" font-size="10">3</tspan><tspan dy="-4">​</tspan> = 3.0 Ω</text>
+          <polygon points="141,50 129,45.8 129,54.2"/>
+          <text x="135" y="40" text-anchor="middle">I</text>
+          <circle cx="100" cy="50" r="3.2"/>
+          <text x="94" y="42" text-anchor="end">A</text>
+          <circle cx="290" cy="50" r="3.2"/>
+          <text x="285" y="41" text-anchor="end">B</text>
+          <circle cx="290" cy="170" r="3.2"/>
+          <text x="297" y="187">C</text>
+          <circle cx="100" cy="170" r="3.2"/>
+          <text x="94" y="187" text-anchor="end">D</text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Current first.</span><p>One loop: \(I = \dfrac{12\ \text{V}}{1.0 + 2.0 + 3.0\ \Omega} = 2.0\ \text{A}\), clockwise (out of the \(+\) terminal at A).</p></li>
+      <li><span class="step-title">The drop across each resistor.</span><p>\(\Delta V_1 = (2.0)(1.0) = 2.0\ \text{V}\), \(\Delta V_2 = 4.0\ \text{V}\), \(\Delta V_3 = 6.0\ \text{V}\). They add to \(12\ \text{V}\), the battery's emf.</p></li>
+      <li><span class="step-title">Start at the ground.</span><p>\(V_B = 0\). Grounding a point only names it as zero. With a single ground, no current flows into it, and no current or potential difference in the circuit changes.</p></li>
+      <li><span class="step-title">Walk from B to A, against the current.</span><p>Going from B back through \(R_1\) to A is walking against the current: uphill by \(2.0\ \text{V}\). So \(V_A = +2.0\ \text{V}\).</p></li>
+      <li><span class="step-title">Walk from B to C and on to D, with the current.</span><p>Down through \(R_2\) with the current: \(V_C = 0 - 4.0 = -4.0\ \text{V}\). Then through \(R_3\): \(V_D = -4.0 - 6.0 = -10.0\ \text{V}\).</p></li>
+      <li><span class="step-title">Close the loop as a check.</span><p>From D up through the battery, \(-\) to \(+\): \(V_A = -10.0 + 12 = +2.0\ \text{V}\), matching Step 4. Negative potentials are fine. Only differences matter, and \(V_A - V_D = 12\ \text{V}\), as the battery requires.</p></li>
+      <li><span class="step-title">Move the ground.</span><p>Grounding D instead adds \(10.0\ \text{V}\) to every potential: \(V_A = 12\ \text{V}\), \(V_B = 10\ \text{V}\), \(V_C = 6.0\ \text{V}\), \(V_D = 0\). Every potential difference, and the current, stays the same.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Graphing the potential around the loop</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> For the circuit of Example 2 (with B grounded), sketch the electric potential versus position for one clockwise trip around the loop, starting and ending at D.</p>
+    <ol class="steps">
+      <li><span class="step-title">What each element does to the graph.</span><p>Wire: flat, because an ideal wire has no potential difference along it. Battery, crossed from \(-\) to \(+\): a jump up of \(\varepsilon\), steep because the battery is short. Resistor: a drop of \(IR\). Inside a uniform resistor the field \(E = \rho J\) is the same all along it (<a href="topic-11-1.html">11.1</a>), so the potential falls steadily: a straight, sloping segment.</p></li>
+      <li><span class="step-title">Start at D.</span><p>\(V = -10\ \text{V}\). Flat along the wire to the battery.</p></li>
+      <li><span class="step-title">Across the battery.</span><p>Up \(12\ \text{V}\) to \(+2.0\ \text{V}\), then flat along the wire to A.</p></li>
+      <li><span class="step-title">Across the resistors.</span><p>\(R_1\): down \(2.0\ \text{V}\) to \(0\) at B. \(R_2\): down \(4.0\ \text{V}\) to \(-4.0\ \text{V}\) at C. \(R_3\): down \(6.0\ \text{V}\) to \(-10\ \text{V}\), back at D.</p></li>
+      <li><span class="step-title">The graph.</span>
+        <figure class="diagram">
+          <svg viewBox="0 0 430 250" width="430" role="img" aria-label="Graph of electric potential V, in volts, versus position around the loop of Example 2, starting at D. V is -10 V along the wire at D, jumps up to +2 V across the battery, stays at +2 V along the wire to A, drops to 0 across R1 and stays 0 at B, drops to -4 V across R2 and stays -4 V at C, then drops to -10 V across R3 back at D.">
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="70" y1="205" x2="398" y2="205" stroke-width="1.3"/>
+              <line x1="70" y1="205" x2="70" y2="22" stroke-width="1.3"/>
+              <line x1="70" y1="202" x2="70" y2="208" stroke-width="1.2"/>
+              <line x1="150" y1="202" x2="150" y2="208" stroke-width="1.2"/>
+              <line x1="230" y1="202" x2="230" y2="208" stroke-width="1.2"/>
+              <line x1="310" y1="202" x2="310" y2="208" stroke-width="1.2"/>
+              <line x1="390" y1="202" x2="390" y2="208" stroke-width="1.2"/>
+              <line x1="67" y1="48.1" x2="73" y2="48.1" stroke-width="1.2"/>
+              <line x1="67" y1="72.2" x2="73" y2="72.2" stroke-width="1.2"/>
+              <line x1="67" y1="120.5" x2="73" y2="120.5" stroke-width="1.2"/>
+              <line x1="67" y1="192.9" x2="73" y2="192.9" stroke-width="1.2"/>
+              <polyline points="70,72.2 390,72.2" fill="none" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+              <polyline points="70,192.9 96.7,192.9 96.7,48.1 176.7,48.1 203.3,72.2 256.7,72.2 283.3,120.5 336.7,120.5 363.3,192.9 390,192.9" fill="none" stroke-width="2" stroke-linejoin="round"/>
+              <polyline points="150,205 150,48.1" fill="none" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+              <polyline points="230,205 230,72.2" fill="none" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+              <polyline points="310,205 310,120.5" fill="none" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+              <polyline points="70,205 70,192.9" fill="none" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+              <polyline points="390,205 390,192.9" fill="none" stroke-width="1" stroke-linejoin="round" stroke-dasharray="5 4"/>
+            </g>
+            <g fill="currentColor" font-family="sans-serif" font-size="13">
+              <polygon points="404,205 396,201.5 396,208.5"/>
+              <polygon points="70,16 66.5,24 73.5,24"/>
+              <text x="64" y="52.1" text-anchor="end" font-size="11">2</text>
+              <text x="64" y="76.2" text-anchor="end" font-size="11">0</text>
+              <text x="64" y="124.5" text-anchor="end" font-size="11">−4</text>
+              <text x="64" y="196.9" text-anchor="end" font-size="11">−10</text>
+              <text x="392" y="235" text-anchor="end" font-size="12">position around the loop</text>
+              <text x="78" y="24" font-size="12">V (V)</text>
+              <circle cx="70" cy="192.9" r="3.2"/>
+              <text x="70" y="222" text-anchor="middle">D</text>
+              <circle cx="150" cy="48.1" r="3.2"/>
+              <text x="150" y="222" text-anchor="middle">A</text>
+              <circle cx="230" cy="72.2" r="3.2"/>
+              <text x="230" y="222" text-anchor="middle">B</text>
+              <circle cx="310" cy="120.5" r="3.2"/>
+              <text x="310" y="222" text-anchor="middle">C</text>
+              <circle cx="390" cy="192.9" r="3.2"/>
+              <text x="390" y="222" text-anchor="middle">D</text>
+              <text x="102.7" y="144.7" font-size="12">battery</text>
+              <text x="197" y="56.2" font-size="12">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan></text>
+              <text x="278" y="94.4" font-size="12">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan></text>
+              <text x="358" y="156.7" font-size="12">R<tspan dy="4" font-size="10">3</tspan><tspan dy="-4">​</tspan></text>
+            </g>
+          </svg>
+        </figure></li>
+      <li><span class="step-title">Read it back.</span><p>The graph ends at the height where it started: that is the loop rule. The three drops are in the ratio \(1{:}2{:}3\), the ratio of the resistances, because all three resistors carry the same current. Moving the ground slides the whole graph up or down without changing its shape.</p></li>
+      <li><span class="step-title">With internal resistance.</span><p>If the battery had internal resistance \(r\), the steep rise of \(\varepsilon\) inside the battery would be followed by a small drop of \(Ir\) before the \(+\) terminal. The rise from terminal to terminal would then be \(\varepsilon - Ir\), less than \(\varepsilon\).</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Charging a battery</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A charger that acts as an ideal \(14.0\ \text{V}\) source charges a \(12.0\ \text{V}\) battery whose internal resistance is \(r = 0.20\ \Omega\). The leads have resistance \(R = 0.30\ \Omega\). The two \(+\) terminals are connected together. Find the charging current, the terminal voltage of the battery being charged, and where the charger's power goes.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 410 225" width="410" role="img" aria-label="A 14.0 V charger on the left, positive terminal at the top, connected through a lead resistance R = 0.30 ohm on the top wire to a 12.0 V battery on the right. The battery is drawn inside a dashed box as an ideal emf of 12.0 V with internal resistance r = 0.20 ohm, its positive terminal at the top, so the positive terminals of the charger and battery are connected. Current I flows clockwise.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <line x1="110" y1="190" x2="110" y2="118.5" stroke-width="1.8"/>
+          <line x1="110" y1="111.5" x2="110" y2="40" stroke-width="1.8"/>
+          <line x1="103.5" y1="118.5" x2="116.5" y2="118.5" stroke-width="4"/>
+          <line x1="97" y1="111.5" x2="123" y2="111.5" stroke-width="1.8"/>
+          <line x1="110" y1="40" x2="187" y2="40" stroke-width="1.8"/>
+          <line x1="223" y1="40" x2="300" y2="40" stroke-width="1.8"/>
+          <polyline points="187,40 190,46 196,34 202,46 208,34 214,46 220,34 223,40" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <polyline points="300,40 300,62" fill="none" stroke-width="1.8"/>
+          <line x1="300" y1="62" x2="300" y2="66" stroke-width="1.8"/>
+          <line x1="300" y1="102" x2="300" y2="106" stroke-width="1.8"/>
+          <polyline points="300,66 294,69 306,75 294,81 306,87 294,93 306,99 300,102" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="300" y1="106" x2="300" y2="134.5" stroke-width="1.8"/>
+          <line x1="300" y1="141.5" x2="300" y2="170" stroke-width="1.8"/>
+          <line x1="306.5" y1="141.5" x2="293.5" y2="141.5" stroke-width="4"/>
+          <line x1="313" y1="134.5" x2="287" y2="134.5" stroke-width="1.8"/>
+          <polyline points="300,170 300,190 110,190" fill="none" stroke-width="1.8"/>
+          <rect x="262" y="62" width="140" height="108" fill="none" stroke-width="1.2" stroke-dasharray="4 3"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="93" y="109.5" text-anchor="middle" font-size="12">+</text>
+          <text x="93" y="128.5" text-anchor="middle" font-size="12">−</text>
+          <text x="83" y="119.5" text-anchor="end">14.0 V</text>
+          <text x="83" y="140" text-anchor="end" font-size="12">charger</text>
+          <text x="205" y="27" text-anchor="middle">R = 0.30 Ω</text>
+          <text x="313" y="88.5">r = 0.20 Ω</text>
+          <text x="283" y="132.5" text-anchor="middle" font-size="12">+</text>
+          <text x="283" y="151.5" text-anchor="middle" font-size="12">−</text>
+          <text x="319" y="142.5">ε = 12.0 V</text>
+          <circle cx="300" cy="62" r="3.2"/>
+          <circle cx="300" cy="170" r="3.2"/>
+          <text x="332" y="210" text-anchor="middle" font-size="12">battery being charged</text>
+          <polygon points="156,40 144,35.8 144,44.2"/>
+          <text x="150" y="30" text-anchor="middle">I</text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Which way does the current go?</span><p>With the \(+\) terminals joined, the two emfs push in opposite directions around the loop. The charger's emf is larger, so it wins: current leaves the charger's \(+\) terminal and is pushed into the battery's \(+\) terminal, backward through the battery. Assume a clockwise current \(I\).</p></li>
+      <li><span class="step-title">Walk the loop.</span><p>Start at the charger's \(-\) terminal and walk clockwise: up through the charger (\(+14.0\)), through the leads with the current (\(-0.30I\)), down through the internal resistance with the current (\(-0.20I\)), and through the battery's emf from \(+\) to \(-\) (\(-12.0\)):</p>
+        \[14.0 - 0.30I - 0.20I - 12.0 = 0 \quad\Rightarrow\quad I = \frac{2.0\ \text{V}}{0.50\ \Omega} = 4.0\ \text{A}\]</li>
+      <li><span class="step-title">Terminal voltage of the battery being charged.</span><p>Inside the dashed box, walk from the \(-\) terminal up to the \(+\) terminal. That is against the current. Through the emf, \(-\) to \(+\): \(+12.0\ \text{V}\). Through \(r\), against the current: \(+Ir = +0.80\ \text{V}\).</p>
+        \[\Delta V_{\text{terminal}} = \varepsilon + Ir = 12.0 + 0.80 = 12.8\ \text{V}\]
+        <p>A battery being charged has a terminal voltage <em>above</em> its emf. A battery delivering current has one below it, \(\varepsilon - Ir\) (<a href="topic-11-5.html#ex3">11.5, Example 3</a>).</p></li>
+      <li><span class="step-title">Check with the other side of the loop.</span><p>The charger's \(14.0\ \text{V}\) minus the lead drop \((4.0)(0.30) = 1.2\ \text{V}\) leaves \(12.8\ \text{V}\) at the battery's terminals. Same answer.</p></li>
+      <li><span class="step-title">Where the power goes.</span><p>The charger delivers \((14.0)(4.0) = 56\ \text{W}\). The battery stores \(\varepsilon I = (12.0)(4.0) = 48\ \text{W}\) as chemical energy. The resistances dissipate \(I^2(R + r) = (16)(0.50) = 8.0\ \text{W}\) as thermal energy. Check: \(56 = 48 + 8.0\).</p></li>
+      <li><span class="step-title">Why the charger's setting matters.</span><p>The current is the small difference between the emfs divided by a small resistance. Raising the charger to \(16.0\ \text{V}\) doubles that difference, so the current doubles to \(8.0\ \text{A}\) and the heating, \(I^2(R + r)\), goes up four times to \(32\ \text{W}\).</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Letting the current decide a battery's sign.</strong> Crossing a battery from \(-\) to \(+\) is always \(+\varepsilon\), whichever way the current flows.</p>
+    <p><strong>Getting the resistor sign backward.</strong> Walking with the current is a drop, \(-IR\). Walking against it is a rise, \(+IR\).</p>
+    <p><strong>Changing the assumed direction partway through.</strong> Pick a direction for each current, use it in every equation, and read a negative answer as "opposite to my arrow."</p>
+    <p><strong>Forgetting the internal resistance.</strong> A real battery contributes \(\pm\varepsilon\) and also \(\mp Ir\).</p>
+    <p><strong>Thinking a ground changes the circuit.</strong> Grounding one point only chooses where \(V = 0\). Currents and potential differences stay the same.</p>
+    <p><strong>Putting a potential drop along a wire.</strong> Every point on an ideal wire is at the same potential. On a graph of \(V\) versus position, wires are flat.</p>
+    <p><strong>Not closing the loop.</strong> You must come back to your starting point. If the \(\Delta V\)s don't add to zero, an element was skipped.</p>
+    <p><strong>Assuming every battery supplies energy.</strong> When current is forced into a battery's \(+\) terminal, the battery absorbs power \(\varepsilon I\).</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>In Example 1, the \(3.0\ \text{V}\) battery is turned around so both batteries push clockwise. What is the current, and does the power still balance?</summary>
+    <p>\(9.0 + 3.0 = I(2.0 + 1.0)\), so \(I = 4.0\ \text{A}\) clockwise. Both batteries now deliver power: \(36 + 12 = 48\ \text{W}\). The resistors dissipate \(I^2(3.0\ \Omega) = 48\ \text{W}\). It balances.</p>
+  </details>
+  <details class="check">
+    <summary>In Example 2, what does an ideal voltmeter read between A and C, and which point is at the higher potential? Check by walking two different paths.</summary>
+    <p>\(V_A - V_C = 2.0 - (-4.0) = 6.0\ \text{V}\); A is higher. The other way around: from A down through the battery (\(+\) to \(-\)): \(-12\ \text{V}\), then from D to C through \(R_3\), against the current: \(+6.0\ \text{V}\). So \(V_C = 2.0 - 12 + 6.0 = -4.0\ \text{V}\), the same as before.</p>
+  </details>
+  <details class="check">
+    <summary>In Example 2, \(R_3\) is replaced by a plain wire (B still grounded). Describe the new graph of potential around the loop.</summary>
+    <p>\(I = \dfrac{12}{1.0 + 2.0} = 4.0\ \text{A}\), so the drops are \(4.0\ \text{V}\) across \(R_1\) and \(8.0\ \text{V}\) across \(R_2\). \(V_A = +4.0\ \text{V}\), \(V_B = 0\), \(V_C = V_D = -8.0\ \text{V}\). The graph starts at \(-8.0\ \text{V}\) at D, jumps up \(12\ \text{V}\) to \(+4.0\ \text{V}\), drops \(4.0\ \text{V}\) to \(0\) at B, drops \(8.0\ \text{V}\) to \(-8.0\ \text{V}\) at C, and stays flat from C to D, where \(R_3\) used to be.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-11.html#u11-08">Unit 11, Problem 8</a>: the terminal voltage of a battery with internal resistance (Level 2)</li>
+    <li><a href="../practice/unit-11.html#u11-11">Unit 11, Problem 11</a>: the potential at a point between two resistors in a grounded circuit (Level 2)</li>
+    <li><a href="../practice/unit-11.html#u11-15">Unit 11, Problem 15</a>: loop and junction equations for two batteries in three branches, one battery being charged (Level 3)</li>
+    <li><a href="../practice/unit-11.html#u11-16">Unit 11, Problem 16</a>: match a circuit to its graph of potential versus position around the loop (Level 3)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-11-5.html">Previous: 11.5 Compound Direct Current Circuits</a>
+    <a href="topic-11-7.html">Next: 11.7 Kirchhoff's Junction Rule</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

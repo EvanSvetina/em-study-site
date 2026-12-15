@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.3 Resistance, Resistivity, and Ohm's Law | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on resistance: deriving R = ρℓ/A from E = ρJ, factor-of-change reasoning, joined materials, the resistance integral for resistivity that varies along a rod, Ohm's law, and testing whether an element is ohmic.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 11 / Topic 11.3</p>
+  <h1>11.3 Resistance, Resistivity, and Ohm's Law</h1>
+  <p class="lede">Resistance tells you how much current an object lets through for a given potential difference. This lesson shows where \(R = \rho\ell/A\) comes from, how to predict what happens when a wire is stretched or swapped, when you need an integral (when the resistivity changes along the resistor), and how to decide from data whether an element obeys Ohm's law.</p>
+
+  <div class="callout key">
+    <p><strong>College Board framework.</strong> Learning objective 11.3.A: Describe the resistance of an object using physical properties of that object. Learning objective 11.3.B: Describe the electrical characteristics of elements of a circuit.</p>
+    <p>Covers essential knowledge 11.3.A.1 to 11.3.A.2 and 11.3.B.1: resistance from resistivity, length, and cross-sectional area; resistivity as a property of the material that usually rises with temperature; the integral for the resistance of a uniform resistor whose resistivity changes along its length; Ohm's law and ohmic materials; resistors converting electrical energy to thermal energy; and finding \(R\) from the slope of a graph of \(I\) versus \(\Delta V\).</p>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: A copper wire, two ways (no integral)</a></li>
+      <li><a href="#ex2">Example 2: Factors of change: thicker, stretched, hotter</a></li>
+      <li><a href="#ex3">Example 3: Two materials end to end</a></li>
+      <li><a href="#ex4">Example 4: Resistivity that changes along the rod (an integral)</a></li>
+      <li><a href="#ex5">Example 5: Is it ohmic? Designing and analyzing the experiment</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>Put the same potential difference across a copper wire and across a strip of rubber, and wildly different currents flow. <strong>Resistance</strong> measures how strongly an object opposes the movement of charge through it:</p>
+  \[R = \frac{\Delta V}{I}\]
+  <p>A large \(R\) means a small current for a given \(\Delta V\). The unit is the ohm: \(1\ \Omega = 1\ \text{V/A}\).</p>
+
+  <h3>Where \(R = \rho\ell/A\) comes from</h3>
+  <p>In <a href="topic-11-1.html">11.1</a> you met the microscopic rule for a conducting material: the field needed to drive a current density \(J\) through it is proportional to \(J\),</p>
+  \[\vec E = \rho\vec J\]
+  <p>The constant \(\rho\) is the material's <strong>resistivity</strong> (units \(\Omega{\cdot}\text{m}\)). Apply it to a uniform wire of length \(\ell\) and cross-sectional area \(A\) with potential difference \(\Delta V\) between its ends:</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 340 135" width="340" role="img" aria-label="A cylindrical wire of length ell and cross-sectional area A. Current I flows to the right, and inside the wire the electric field E also points to the right, from the high-potential end to the low-potential end.">
+      <g stroke="currentColor" stroke-linecap="round">
+        <ellipse cx="70" cy="65" rx="9" ry="22" stroke-width="1.5" fill="currentColor" fill-opacity="0.2"/>
+        <line x1="70" y1="43" x2="250" y2="43" stroke-width="1.5"/>
+        <line x1="70" y1="87" x2="250" y2="87" stroke-width="1.5"/>
+        <path d="M250 43 A9 22 0 0 1 250 87" fill="none" stroke-width="1.5"/>
+        <line x1="115" y1="24" x2="198" y2="24" stroke-width="1.5"/>
+        <line x1="120" y1="65" x2="193" y2="65" stroke-width="1.5"/>
+        <line x1="70" y1="106" x2="250" y2="106" stroke-width="1"/>
+        <line x1="70" y1="100" x2="70" y2="112" stroke-width="1"/>
+        <line x1="250" y1="100" x2="250" y2="112" stroke-width="1"/>
+      </g>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+        <polygon points="205,24 198,27.5 198,20.5"/>
+        <text x="212" y="28">I</text>
+        <polygon points="200,65 193,68.5 193,61.5"/>
+        <text x="207" y="69">E</text>
+        <text x="160" y="124" text-anchor="middle">ℓ</text>
+        <text x="52" y="70" text-anchor="end">A</text>
+        <text x="62" y="28" text-anchor="middle" font-size="11">higher V</text>
+        <text x="262" y="28" text-anchor="middle" font-size="11">lower V</text>
+      </g>
+    </svg>
+    <figcaption>Current enters at the high-potential end. The field inside the wire points along the wire, from high potential to low.</figcaption>
+  </figure>
+  <ol class="steps">
+    <li><span class="step-title">Field in the wire.</span><p>The wire is uniform, so the field is the same all along it and points from the high-potential end to the low one: \(E = \Delta V/\ell\).</p></li>
+    <li><span class="step-title">Current density.</span><p>The current spreads evenly over the cross-section: \(J = I/A\).</p></li>
+    <li><span class="step-title">Combine with \(E = \rho J\).</span>
+      \[\frac{\Delta V}{\ell} = \rho\frac{I}{A} \quad\Longrightarrow\quad \Delta V = I\,\frac{\rho\ell}{A}\]</li>
+    <li><span class="step-title">Read off the resistance.</span>
+      \[R = \frac{\Delta V}{I} = \frac{\rho\ell}{A}\]
+      <p>A longer wire has more material to push through: \(R \propto \ell\). A thicker wire gives the charge more room side by side: \(R \propto 1/A\).</p></li>
+  </ol>
+
+  <h3>Resistance versus resistivity</h3>
+  <p><strong>Resistivity \(\rho\) belongs to the material.</strong> It depends on the material's atomic structure and its temperature, not on its shape. Copper has \(\rho \approx 1.7\times10^{-8}\ \Omega{\cdot}\text{m}\); nichrome (heater wire) has \(\rho \approx 1.1\times10^{-6}\ \Omega{\cdot}\text{m}\); glass is around \(10^{12}\ \Omega{\cdot}\text{m}\). <strong>Resistance \(R\) belongs to the object:</strong> the same copper can be made into a \(0.001\ \Omega\) bus bar or a \(100\ \Omega\) coil of fine wire.</p>
+  <p>For metals, resistivity <strong>rises with temperature</strong>: the hotter lattice vibrates more and scatters the moving electrons more often. That matters because resistors <strong>convert electrical energy to thermal energy</strong> (<a href="topic-11-4.html">11.4</a>), which can warm the resistor and its surroundings and so change its own resistance.</p>
+
+  <h3>Ohm's law</h3>
+  <p>The definition \(R = \Delta V/I\) works for any element at any moment. <strong>Ohm's law</strong> is the extra claim that, for some materials, this ratio stays the same for all currents:</p>
+  \[I = \frac{\Delta V}{R}\quad\text{with } R \text{ constant}\]
+  <p>Materials that behave this way are <strong>ohmic</strong>. Their graph of \(I\) versus \(\Delta V\) is a straight line through the origin, and its slope is \(1/R\). Ordinary resistors at steady temperature are ohmic. A light bulb is not: as the current rises, the filament gets hot, its resistivity rises, and the graph bends over toward the \(\Delta V\) axis (Example 5).</p>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>One uniform piece of one material, with \(\rho\), \(\ell\), and \(A\) given</td><td>\(R = \rho\ell/A\). No integral. Use \(A = \pi r^2 = \pi d^2/4\) for a round wire. See Example 1.</td></tr>
+    <tr><td>"What happens to \(R\) if the wire is thicker, longer, stretched, or a different metal?"</td><td>Ratios: \(R \propto \rho\ell/d^2\). When a wire is <strong>stretched</strong>, its volume \(\ell A\) stays the same, so \(A\) shrinks as \(\ell\) grows. No integral. See Example 2.</td></tr>
+    <tr><td>Two or more different pieces joined end to end</td><td>Each piece has its own \(\rho\ell/A\); the same current goes through each, so the resistances add. No integral. See Example 3.</td></tr>
+    <tr><td>Resistivity changes <strong>continuously</strong> along the length; cross-section uniform</td><td><strong>Integral:</strong> \(R = \displaystyle\int_0^\ell \frac{\rho(x)\,dx}{A}\). Thin slices are in series, so their resistances add. See Example 4 and <a href="../practice/unit-11.html#u11-24">Practice Problem 24</a>.</td></tr>
+    <tr><td>You know \(\Delta V\) across an element and \(I\) through it</td><td>\(R = \Delta V/I\). No integral.</td></tr>
+    <tr><td>A graph of \(I\) versus \(\Delta V\) (or a data table)</td><td>Ohmic if the points lie on a straight line through the origin; then the slope is \(1/R\). For a curve, the resistance at a point is \(\Delta V/I\) at that point. See Example 5.</td></tr>
+    <tr><td>Field inside a current-carrying wire</td><td>\(E = \rho J = \rho I/A\), or \(E = \Delta V/\ell\) for a uniform wire. No integral.</td></tr>
+    <tr><td>The cross-section changes, or current spreads out radially</td><td>Beyond the CED. It is an integral with \(A\) changing; one case is in Check yourself.</td></tr>
+  </table>
+  <p class="note">The only integral this topic requires is the one for resistivity that varies along the length of a uniform resistor (CED 11.3.A.2.iii). Most problems are factor-of-change reasoning with \(R = \rho\ell/A\).</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Resistance (definition)</td><td>\(R = \dfrac{\Delta V}{I}\); unit \(\Omega = \text{V/A}\)</td></tr>
+    <tr><td>Ohm's law (ohmic elements)</td><td>\(I = \dfrac{\Delta V}{R}\), with \(R\) the same for all currents</td></tr>
+    <tr><td>Uniform resistor</td><td>\(R = \dfrac{\rho\ell}{A}\)</td></tr>
+    <tr><td>Resistivity varying along the length, uniform \(A\) <span class="note">(derive)</span></td><td>\(R = \displaystyle\int_0^\ell \frac{\rho(x)\,dx}{A}\)</td></tr>
+    <tr><td>Field and current density (from 11.1)</td><td>\(\vec E = \rho\vec J\); for a uniform wire, \(J = I/A\)</td></tr>
+    <tr><td>Graph of \(I\) versus \(\Delta V\)</td><td>Ohmic: straight line through the origin, slope \(= 1/R\). (If you plot \(\Delta V\) versus \(I\) instead, the slope is \(R\).)</td></tr>
+    <tr><td>Temperature</td><td>For metals, \(\rho\) increases as temperature increases.</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: A copper wire, two ways (no integral)</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A copper extension-cord wire is \(20\ \text{m}\) long with a diameter of \(1.0\ \text{mm}\) (\(\rho = 1.7\times10^{-8}\ \Omega{\cdot}\text{m}\)). (a) Find its resistance. (b) It carries \(3.0\ \text{A}\). Find the potential difference between its ends and the electric field inside it, then check the field with \(E = \rho J\).</p>
+    <ol class="steps">
+      <li><span class="step-title">Area from the diameter.</span><p>The radius is half the diameter, \(0.50\times10^{-3}\ \text{m}\):</p>
+        \[A = \pi r^2 = \pi(0.50\times10^{-3})^2 = 7.85\times10^{-7}\ \text{m}^2\]</li>
+      <li><span class="step-title">Resistance.</span>
+        \[\begin{aligned}
+R &= \frac{\rho\ell}{A} = \frac{(1.7\times10^{-8})(20)}{7.85\times10^{-7}} \\
+&= 0.43\ \Omega
+\end{aligned}\]
+        <p>Small, as a connecting wire should be. That is why wires can usually be treated as ideal when the circuit has other resistors (<a href="topic-11-5.html">11.5</a>).</p></li>
+      <li><span class="step-title">Potential difference.</span><p>\(\Delta V = IR = (3.0)(0.43) = 1.3\ \text{V}\).</p></li>
+      <li><span class="step-title">Field from \(\Delta V\).</span><p>The wire is uniform, so \(E = \Delta V/\ell = 1.3/20 = 0.065\ \text{V/m}\). A tiny field drives a sizable current through a good conductor.</p></li>
+      <li><span class="step-title">Check with \(E = \rho J\).</span><p>\(J = I/A = 3.0/(7.85\times10^{-7}) = 3.8\times10^6\ \text{A/m}^2\), so \(E = \rho J = (1.7\times10^{-8})(3.8\times10^6) = 0.065\ \text{V/m}\). The same answer: \(R = \rho\ell/A\) is just \(E = \rho J\) applied to the whole wire.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Factors of change: thicker, stretched, hotter</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Wire A has resistance \(R_A = 12\ \Omega\). Find the resistance of: (a) wire B, the same metal and length as A but twice the diameter; (b) wire A after it is drawn out (stretched) to three times its original length; (c) wire C, the same metal as A but half as long and half the diameter. (d) Wire A heats up while carrying a large current. What happens to its resistance?</p>
+    <ol class="steps">
+      <li><span class="step-title">Write \(R\) in terms of what can change.</span><p>For a round wire, \(R = \dfrac{\rho\ell}{\pi d^2/4}\), so</p>
+        \[R \propto \frac{\rho\,\ell}{d^2}\]
+        <p>Same metal at the same temperature means the same \(\rho\), so only \(\ell\) and \(d\) matter in (a) to (c).</p></li>
+      <li><span class="step-title">(a) Twice the diameter.</span><p>\(d^2\) grows by 4 and \(\ell\) is unchanged, so \(R_B = R_A/4 = 3.0\ \Omega\).</p></li>
+      <li><span class="step-title">(b) Stretched to three times the length: the volume is fixed.</span><p>Stretching does not add metal. The volume \(\ell A\) stays the same, so tripling \(\ell\) makes \(A\) one-third as large. Both changes raise \(R\):</p>
+        \[R' = \rho\,\frac{3\ell}{A/3} = 9\,\frac{\rho\ell}{A} = 9R_A = 108\ \Omega\]
+        <p>In general, stretching by a factor \(n\) multiplies \(R\) by \(n^2\).</p></li>
+      <li><span class="step-title">(c) Half the length and half the diameter.</span>
+        \[\frac{R_C}{R_A} = \frac{\ell/2}{(d/2)^2}\cdot\frac{d^2}{\ell} = \frac{1/2}{1/4} = 2\]
+        <p>So \(R_C = 24\ \Omega\). Halving the length helps, but halving the diameter quarters the area and hurts more.</p></li>
+      <li><span class="step-title">(d) Hotter.</span><p>The geometry barely changes, but a metal's resistivity rises with temperature, so \(R\) increases. A hot wire lets less current through for the same \(\Delta V\).</p></li>
+      <li><span class="step-title">Check the units of thinking.</span><p>Every answer came from ratios; you never needed \(\rho\). On the exam, "by what factor" problems are almost always solved this way.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Two materials end to end</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A \(1.0\ \text{m}\) copper wire (\(\rho = 1.7\times10^{-8}\ \Omega{\cdot}\text{m}\)) is joined end to end with a \(1.0\ \text{m}\) nichrome wire (\(\rho = 1.1\times10^{-6}\ \Omega{\cdot}\text{m}\)). Both have diameter \(0.50\ \text{mm}\). The combination is connected across an ideal \(3.0\ \text{V}\) battery. Find the current, the potential difference across each wire, and the electric field in each.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 340 120" width="340" role="img" aria-label="A copper wire 1.0 m long joined end to end with a nichrome wire 1.0 m long, both of the same diameter. Current I flows through both.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <rect x="40" y="45" width="130" height="24" stroke-width="1.5" fill="currentColor" fill-opacity="0.08"/>
+          <rect x="170" y="45" width="130" height="24" stroke-width="1.5" fill="currentColor" fill-opacity="0.35"/>
+          <line x1="6" y1="57" x2="29" y2="57" stroke-width="1.5"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <polygon points="36,57 29,60.5 29,53.5"/>
+          <text x="14" y="47">I</text>
+          <text x="105" y="91" text-anchor="middle" font-size="12">copper</text>
+          <text x="235" y="91" text-anchor="middle" font-size="12">nichrome</text>
+          <text x="105" y="108" text-anchor="middle" font-size="11">1.0 m</text>
+          <text x="235" y="108" text-anchor="middle" font-size="11">1.0 m</text>
+          <text x="170" y="33" text-anchor="middle" font-size="11">same diameter, 0.50 mm</text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Area.</span><p>\(A = \pi(0.25\times10^{-3})^2 = 1.96\times10^{-7}\ \text{m}^2\), the same for both wires.</p></li>
+      <li><span class="step-title">Each resistance.</span><p>\(R_{\text{Cu}} = \dfrac{(1.7\times10^{-8})(1.0)}{1.96\times10^{-7}} = 0.087\ \Omega\) and \(R_{\text{Ni}} = \dfrac{(1.1\times10^{-6})(1.0)}{1.96\times10^{-7}} = 5.6\ \Omega\).</p></li>
+      <li><span class="step-title">Series: the resistances add.</span><p>All the charge that goes through the copper must then go through the nichrome; there is no other path. So the current is the same in both, and \(R = 0.087 + 5.6 = 5.69\ \Omega\). The current is \(I = 3.0/5.69 = 0.53\ \text{A}\).</p></li>
+      <li><span class="step-title">Potential differences.</span><p>\(\Delta V_{\text{Cu}} = (0.53)(0.087) = 0.046\ \text{V}\) and \(\Delta V_{\text{Ni}} = (0.53)(5.6) = 2.95\ \text{V}\). They add to \(3.0\ \text{V}\). Almost the whole battery voltage is across the nichrome.</p></li>
+      <li><span class="step-title">Fields, with \(E = \rho J\).</span><p>Same current and same area, so the same \(J = 0.53/(1.96\times10^{-7}) = 2.7\times10^6\ \text{A/m}^2\) in both. But the field follows \(\rho\): \(E_{\text{Cu}} = 0.046\ \text{V/m}\) and \(E_{\text{Ni}} = 2.95\ \text{V/m}\), about 65 times larger.</p></li>
+      <li><span class="step-title">The lesson.</span><p>In a series chain, the potential drop and the field concentrate where the resistivity is high. That is why the copper leads in a circuit can usually be ignored: almost none of the battery's \(\Delta V\) is used up across them. The next example asks what happens when \(\rho\) changes smoothly instead of in one jump.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Resistivity that changes along the rod (an integral)</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A rod of length \(L = 0.10\ \text{m}\) and uniform cross-sectional area \(A = 1.0\ \text{mm}^2\) is made of a doped material whose resistivity increases along its length as \(\rho(x) = \rho_0e^{x/L}\), with \(\rho_0 = 2.0\times10^{-5}\ \Omega{\cdot}\text{m}\) and \(x\) measured from the left end. Current flows along the rod. (a) Derive the resistance and evaluate it. (b) The rod carries \(0.50\ \text{A}\). Find the field at each end. (c) How far from the left end has half of the total potential drop occurred?</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 340 140" width="340" role="img" aria-label="A rod of length L and uniform cross-section, shaded more heavily toward the right because its resistivity grows as rho zero times e to the x over L. A thin slice of thickness dx at position x is outlined. Current I enters at the left end.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <rect x="50.0" y="40" width="25.0" height="34" stroke="none" fill="currentColor" fill-opacity="0.07"/>
+          <rect x="75.0" y="40" width="25.0" height="34" stroke="none" fill="currentColor" fill-opacity="0.09"/>
+          <rect x="100.0" y="40" width="25.0" height="34" stroke="none" fill="currentColor" fill-opacity="0.12"/>
+          <rect x="125.0" y="40" width="25.0" height="34" stroke="none" fill="currentColor" fill-opacity="0.14"/>
+          <rect x="150.0" y="40" width="25.0" height="34" stroke="none" fill="currentColor" fill-opacity="0.17"/>
+          <rect x="175.0" y="40" width="25.0" height="34" stroke="none" fill="currentColor" fill-opacity="0.21"/>
+          <rect x="200.0" y="40" width="25.0" height="34" stroke="none" fill="currentColor" fill-opacity="0.24"/>
+          <rect x="225.0" y="40" width="25.0" height="34" stroke="none" fill="currentColor" fill-opacity="0.28"/>
+          <rect x="250.0" y="40" width="25.0" height="34" stroke="none" fill="currentColor" fill-opacity="0.33"/>
+          <rect x="275.0" y="40" width="25.0" height="34" stroke="none" fill="currentColor" fill-opacity="0.37"/>
+          <rect x="50" y="40" width="250" height="34" fill="none" stroke-width="1.5"/>
+          <rect x="182" y="38" width="9" height="38" stroke-width="1.6" style="fill: var(--bg)" fill-opacity="0.6"/>
+          <line x1="12" y1="57" x2="39" y2="57" stroke-width="1.5"/>
+          <line x1="50" y1="90" x2="300" y2="90" stroke-width="1"/>
+          <line x1="50" y1="86" x2="50" y2="94" stroke-width="1"/>
+          <line x1="186.5" y1="86" x2="186.5" y2="94" stroke-width="1"/>
+          <line x1="300" y1="86" x2="300" y2="94" stroke-width="1"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <polygon points="46,57 39,60.5 39,53.5"/>
+          <text x="18" y="49">I</text>
+          <text x="186" y="30" text-anchor="middle" font-size="12">dx</text>
+          <text x="50" y="108" text-anchor="middle" font-size="12">0</text>
+          <text x="186.5" y="108" text-anchor="middle" font-size="12">x</text>
+          <text x="300" y="108" text-anchor="middle" font-size="12">L</text>
+          <text x="175" y="130" text-anchor="middle" font-size="12">ρ(x) = ρ<tspan dy="4" font-size="9">0</tspan><tspan dy="-4"> e</tspan><tspan dy="-6" font-size="9">x/L</tspan></text>
+        </g>
+      </svg>
+      <figcaption>Heavier shading means higher resistivity. Each slice \(dx\) is a small resistor, and the slices are in series.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Recognize why an integral is needed.</span><p>\(R = \rho L/A\) needs one value of \(\rho\), and this rod has a different \(\rho\) at every \(x\). So cut it into pieces in which \(\rho\) is constant: slices perpendicular to the current, each of thickness \(dx\).</p></li>
+      <li><span class="step-title">The piece.</span><p>A slice at position \(x\) is a tiny uniform resistor of length \(dx\), area \(A\), and resistivity \(\rho(x)\):</p>
+        \[dR = \frac{\rho(x)\,dx}{A}\]</li>
+      <li><span class="step-title">Series or parallel?</span><p>The current passes through one slice after another, the same current through every slice. That is a series chain, so the resistances add (as in Example 3, but with infinitely many pieces). Adding infinitely many thin pieces is an integral.</p></li>
+      <li><span class="step-title">Limits.</span><p>The slices run from one end of the rod to the other: \(x = 0\) to \(x = L\).</p></li>
+      <li><span class="step-title">Integrate.</span>
+        \[\begin{aligned}
+R &= \frac{\rho_0}{A}\int_0^L e^{x/L}\,dx = \frac{\rho_0}{A}\Big[L\,e^{x/L}\Big]_0^L \\
+&= \frac{\rho_0L}{A}\,(e - 1) \approx 1.72\,\frac{\rho_0L}{A}
+\end{aligned}\]</li>
+      <li><span class="step-title">Numbers.</span><p>Remember \(1\ \text{mm}^2 = 1.0\times10^{-6}\ \text{m}^2\):</p>
+        \[\frac{\rho_0L}{A} = \frac{(2.0\times10^{-5})(0.10)}{1.0\times10^{-6}} = 2.0\ \Omega\]
+        <p>so \(R = (2.0)(1.72) = 3.4\ \Omega\).</p></li>
+      <li><span class="step-title">(b) Fields at the ends.</span><p>The current density is the same everywhere along the rod: \(J = I/A = 0.50/(1.0\times10^{-6}) = 5.0\times10^5\ \text{A/m}^2\). With \(E = \rho J\): at the left end \(E = (2.0\times10^{-5})(5.0\times10^5) = 10\ \text{V/m}\); at the right end \(\rho\) is \(e\) times larger, so \(E = 27\ \text{V/m}\). The field is not uniform, so \(\Delta V = EL\) would be wrong.</p></li>
+      <li><span class="step-title">(c) Where half the drop occurs.</span><p>The potential drop from the left end to position \(x\) is \(I\) times the resistance of that part, the same integral with upper limit \(x\):</p>
+        \[\Delta V(x) = \frac{I\rho_0L}{A}\left(e^{x/L} - 1\right)\]
+        <p>Set this equal to half of the total, \(\tfrac12(e - 1)\) times the same prefactor, and solve:</p>
+        \[\begin{aligned}
+e^{x/L} - 1 &= \tfrac12(e - 1) \\
+e^{x/L} &= \frac{e + 1}{2} = 1.86 \\
+x &= L\ln1.86 = 0.62L = 6.2\ \text{cm}
+\end{aligned}\]
+        <p>The first 62% of the rod, where \(\rho\) is smaller, carries only half of the voltage.</p></li>
+      <li><span class="step-title">Check.</span><p>The result is \(R = \bar\rho L/A\), where \(\bar\rho = \tfrac1L\int_0^L\rho\,dx = (e - 1)\rho_0\) is the ordinary average of \(\rho\) along the length. For slices in series along the current, the plain average of \(\rho\) is exactly right. (Compare the graded dielectric in <a href="topic-10-4.html">10.4</a>, where layers in series add \(1/\kappa\).) Plugging in \(\rho\) at the midpoint, \(\rho_0e^{0.5} = 1.65\rho_0\), would be slightly wrong; the midpoint value works only when \(\rho\) changes linearly.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: Is it ohmic? Designing and analyzing the experiment</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A student has a small sample X (a strip of resistive material) and a small flashlight bulb Y. (a) Describe an experiment to decide whether each one is ohmic. (b) Use the data below to make and justify a claim for each, and find the resistance of any ohmic sample.</p>
+    <table class="formula-table">
+      <tr><td><strong>\(\Delta V\) (V)</strong></td><td><strong>\(I_X\) (mA)</strong></td><td><strong>\(I_Y\) (mA)</strong></td></tr>
+      <tr><td>0</td><td>0</td><td>0</td></tr>
+      <tr><td>1.0</td><td>20</td><td>90</td></tr>
+      <tr><td>2.0</td><td>40</td><td>140</td></tr>
+      <tr><td>3.0</td><td>61</td><td>175</td></tr>
+      <tr><td>4.0</td><td>80</td><td>205</td></tr>
+      <tr><td>5.0</td><td>99</td><td>230</td></tr>
+    </table>
+    <figure class="diagram">
+      <svg viewBox="0 0 340 190" width="340" role="img" aria-label="Test circuit: an adjustable supply, drawn as a battery with a diagonal arrow through it, in series with an ammeter and sample X. A voltmeter is connected in parallel with X.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <line x1="70" y1="150" x2="70" y2="103.5" stroke-width="1.8"/>
+          <line x1="70" y1="96.5" x2="70" y2="50" stroke-width="1.8"/>
+          <line x1="63.5" y1="103.5" x2="76.5" y2="103.5" stroke-width="4"/>
+          <line x1="57" y1="96.5" x2="83" y2="96.5" stroke-width="1.8"/>
+          <line x1="52" y1="122" x2="83.6" y2="83.4" stroke-width="1.3"/>
+          <line x1="70" y1="50" x2="109" y2="50" stroke-width="1.8"/>
+          <line x1="131" y1="50" x2="170" y2="50" stroke-width="1.8"/>
+          <circle cx="120" cy="50" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+          <polyline points="170,50 240,50" fill="none" stroke-width="1.8"/>
+          <line x1="240" y1="50" x2="240" y2="82" stroke-width="1.8"/>
+          <line x1="240" y1="118" x2="240" y2="150" stroke-width="1.8"/>
+          <polyline points="240,82 234,85 246,91 234,97 246,103 234,109 246,115 240,118" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <polyline points="240,50 300,50" fill="none" stroke-width="1.8"/>
+          <line x1="300" y1="50" x2="300" y2="89" stroke-width="1.8"/>
+          <line x1="300" y1="111" x2="300" y2="150" stroke-width="1.8"/>
+          <circle cx="300" cy="100" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+          <polyline points="300,150 70,150" fill="none" stroke-width="1.8"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="53" y="94.5" text-anchor="middle" font-size="12">+</text>
+          <text x="53" y="113.5" text-anchor="middle" font-size="12">−</text>
+          <polygon points="88,78 86.3,85.6 80.9,81.2"/>
+          <text x="120" y="54.5" text-anchor="middle" font-size="13">A</text>
+          <text x="227" y="104.5" text-anchor="end">X</text>
+          <text x="300" y="104.5" text-anchor="middle" font-size="13">V</text>
+          <circle cx="240" cy="50" r="3.2"/>
+          <circle cx="240" cy="150" r="3.2"/>
+        </g>
+      </svg>
+      <figcaption>The diagonal arrow marks a variable element (an adjustable supply). Ammeter in series with X; voltmeter in parallel with X.</figcaption>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Decide what data answer the question.</span><p>"Ohmic" means \(R = \Delta V/I\) is the same for every current. So you need pairs of \(\Delta V\) across the element and \(I\) through it, over a range of values.</p></li>
+      <li><span class="step-title">Set up the meters.</span><p>Put an ammeter in <em>series</em> with the sample, so the sample's current goes through it, and a voltmeter in <em>parallel</em> with the sample, so it reads the potential difference across the sample alone (see <a href="topic-11-5.html">11.5</a>). Use an adjustable supply, or a battery with a variable resistor, to change \(\Delta V\).</p></li>
+      <li><span class="step-title">Procedure.</span><p>Set \(\Delta V\) to about \(1\ \text{V}\), record both meter readings, and repeat in steps up to about \(5\ \text{V}\). Take each reading quickly and switch off between readings, so the sample does not warm up: resistivity changes with temperature, and you want to test the material, not its heating. Repeat everything for bulb Y.</p></li>
+      <li><span class="step-title">Graph the data.</span><p>Plot \(I\) on the vertical axis against \(\Delta V\) on the horizontal axis, with a scale that uses most of the grid:</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 360 240" width="360" role="img" aria-label="Graph of current in milliamps versus potential difference in volts. Sample X's data points lie on a straight line through the origin, reaching 99 milliamps at 5 volts. Bulb Y's points rise steeply at first and then bend over, reaching 230 milliamps at 5 volts.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <line x1="60" y1="200" x2="60" y2="40" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="110" y1="200" x2="110" y2="40" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="160" y1="200" x2="160" y2="40" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="210" y1="200" x2="210" y2="40" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="260" y1="200" x2="260" y2="40" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="310" y1="200" x2="310" y2="40" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="60" y1="200" x2="310" y2="200" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="60" y1="168" x2="310" y2="168" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="60" y1="136" x2="310" y2="136" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="60" y1="104" x2="310" y2="104" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="60" y1="72" x2="310" y2="72" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="60" y1="40" x2="310" y2="40" stroke-width="0.6" stroke-opacity="0.3"/>
+          <line x1="60" y1="200" x2="318" y2="200" stroke-width="1.3"/>
+          <line x1="60" y1="200" x2="60" y2="32" stroke-width="1.3"/>
+          <line x1="60" y1="197" x2="60" y2="203" stroke-width="1.2"/>
+          <line x1="110" y1="197" x2="110" y2="203" stroke-width="1.2"/>
+          <line x1="160" y1="197" x2="160" y2="203" stroke-width="1.2"/>
+          <line x1="210" y1="197" x2="210" y2="203" stroke-width="1.2"/>
+          <line x1="260" y1="197" x2="260" y2="203" stroke-width="1.2"/>
+          <line x1="310" y1="197" x2="310" y2="203" stroke-width="1.2"/>
+          <line x1="57" y1="200" x2="63" y2="200" stroke-width="1.2"/>
+          <line x1="57" y1="168" x2="63" y2="168" stroke-width="1.2"/>
+          <line x1="57" y1="136" x2="63" y2="136" stroke-width="1.2"/>
+          <line x1="57" y1="104" x2="63" y2="104" stroke-width="1.2"/>
+          <line x1="57" y1="72" x2="63" y2="72" stroke-width="1.2"/>
+          <line x1="57" y1="40" x2="63" y2="40" stroke-width="1.2"/>
+          <polyline points="60,200 310,136" fill="none" stroke-width="1.6" stroke-linejoin="round"/>
+          <polyline points="60,200 63.1,188.6 66.2,182.9 69.4,178.3 72.5,174.3 75.6,170.8 78.8,167.5 81.9,164.4 85,161.5 88.1,158.8 91.2,156.2 94.4,153.7 97.5,151.3 100.6,149 103.8,146.7 106.9,144.5 110,142.4 113.1,140.3 116.2,138.3 119.4,136.3 122.5,134.4 125.6,132.5 128.8,130.6 131.9,128.8 135,127 138.1,125.3 141.2,123.6 144.4,121.9 147.5,120.2 150.6,118.5 153.8,116.9 156.9,115.3 160,113.7 163.1,112.2 166.2,110.6 169.4,109.1 172.5,107.6 175.6,106.1 178.8,104.6 181.9,103.2 185,101.7 188.1,100.3 191.2,98.9 194.4,97.5 197.5,96.1 200.6,94.7 203.8,93.4 206.9,92 210,90.7 213.1,89.4 216.2,88.1 219.4,86.8 222.5,85.5 225.6,84.2 228.8,82.9 231.9,81.7 235,80.4 238.1,79.2 241.2,78 244.4,76.7 247.5,75.5 250.6,74.3 253.8,73.1 256.9,71.9 260,70.8 263.1,69.6 266.2,68.4 269.4,67.3 272.5,66.1 275.6,65 278.8,63.8 281.9,62.7 285,61.6 288.1,60.4 291.2,59.3 294.4,58.2 297.5,57.1 300.6,56 303.8,55 306.9,53.9 310,52.8" fill="none" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="5 4"/>
+          <circle cx="110.0" cy="142.4" r="3.5" stroke-width="1.5" style="fill: var(--bg)"/>
+          <circle cx="160.0" cy="110.4" r="3.5" stroke-width="1.5" style="fill: var(--bg)"/>
+          <circle cx="210.0" cy="88.0" r="3.5" stroke-width="1.5" style="fill: var(--bg)"/>
+          <circle cx="260.0" cy="68.8" r="3.5" stroke-width="1.5" style="fill: var(--bg)"/>
+          <circle cx="310.0" cy="52.8" r="3.5" stroke-width="1.5" style="fill: var(--bg)"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <polygon points="324,200 316,196.5 316,203.5"/>
+          <polygon points="60,26 56.5,34 63.5,34"/>
+          <text x="60" y="216" text-anchor="middle" font-size="11">0</text>
+          <text x="110" y="216" text-anchor="middle" font-size="11">1</text>
+          <text x="160" y="216" text-anchor="middle" font-size="11">2</text>
+          <text x="210" y="216" text-anchor="middle" font-size="11">3</text>
+          <text x="260" y="216" text-anchor="middle" font-size="11">4</text>
+          <text x="310" y="216" text-anchor="middle" font-size="11">5</text>
+          <text x="54" y="204" text-anchor="end" font-size="11">0</text>
+          <text x="54" y="172" text-anchor="end" font-size="11">50</text>
+          <text x="54" y="140" text-anchor="end" font-size="11">100</text>
+          <text x="54" y="108" text-anchor="end" font-size="11">150</text>
+          <text x="54" y="76" text-anchor="end" font-size="11">200</text>
+          <text x="54" y="44" text-anchor="end" font-size="11">250</text>
+          <text x="312" y="230" text-anchor="end" font-size="12">ΔV (V)</text>
+          <text x="68" y="34" font-size="12">I (mA)</text>
+          <circle cx="60" cy="200" r="3"/>
+          <circle cx="110" cy="187.2" r="3"/>
+          <circle cx="160" cy="174.4" r="3"/>
+          <circle cx="210" cy="161" r="3"/>
+          <circle cx="260" cy="148.8" r="3"/>
+          <circle cx="310" cy="136.6" r="3"/>
+          <text x="318" y="140" font-size="12">X</text>
+          <text x="318" y="56.8" font-size="12">Y</text>
+        </g>
+      </svg>
+      <figcaption>Filled points and solid line: sample X. Open points and dashed curve: bulb Y.</figcaption>
+    </figure>
+      </li>
+      <li><span class="step-title">Claim for X, with evidence.</span><p>X's points fall on a straight line through the origin, so \(I \propto \Delta V\) and \(R\) is constant: X is ohmic over this range. The slope of the best-fit line is about \((99\ \text{mA})/(5.0\ \text{V}) = 0.020\ \text{A/V}\). On an \(I\) versus \(\Delta V\) graph the slope is \(1/R\), so</p>
+        \[R_X = \frac{1}{0.020\ \text{A/V}} = 50\ \Omega\]</li>
+      <li><span class="step-title">Claim for Y, with evidence.</span><p>Y's points curve: equal steps in \(\Delta V\) give smaller and smaller increases in \(I\). Its resistance at each point is \(\Delta V/I\): \(1.0/0.090 = 11\ \Omega\) at \(1.0\ \text{V}\), but \(5.0/0.230 = 22\ \Omega\) at \(5.0\ \text{V}\). \(R\) doubles, so the bulb is not ohmic.</p></li>
+      <li><span class="step-title">Explain the physics.</span><p>A bulb is designed to get hot. More current means a hotter filament, and the filament metal's resistivity rises with temperature. That is why the curve bends toward the \(\Delta V\) axis.</p></li>
+      <li><span class="step-title">A trap in the analysis.</span><p>For a curve, the resistance at a point is \(\Delta V/I\) for that point: on this graph, one over the slope of a line drawn from the origin to the point. It is not found from the slope of the tangent there. Only for an ohmic element, whose graph is a straight line through the origin, do the two agree.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>Using the diameter as the radius.</strong> \(A = \pi r^2 = \pi d^2/4\). Mixing them up gives an answer off by a factor of 4.</p>
+    <p><strong>Stretching a wire without shrinking its area.</strong> The volume \(\ell A\) is fixed, so stretching by a factor \(n\) multiplies \(R\) by \(n^2\), not \(n\).</p>
+    <p><strong>Confusing resistance and resistivity.</strong> \(\rho\) is a property of the material (and temperature); \(R\) is a property of a particular object. Cutting a wire in half halves \(R\) but leaves \(\rho\) unchanged.</p>
+    <p><strong>Thinking \(R\) depends on \(\Delta V\) or \(I\) for an ohmic resistor.</strong> Doubling the battery voltage doubles the current; \(R\) stays the same. Only the material, the geometry, and the temperature change it.</p>
+    <p><strong>Reading the slope of an \(I\) versus \(\Delta V\) graph as \(R\).</strong> That slope is \(1/R\). Check which quantity is on which axis before you interpret a slope.</p>
+    <p><strong>Using the tangent slope for a non-ohmic element.</strong> Resistance at a point is \(\Delta V/I\) at that point.</p>
+    <p><strong>Using \(\rho\) at the midpoint for a graded rod.</strong> Integrate \(\int\rho\,dx/A\). The midpoint value gives the right answer only when \(\rho\) changes linearly with \(x\).</p>
+    <p><strong>Unit slips.</strong> \(1\ \text{mm} = 10^{-3}\ \text{m}\), but \(1\ \text{mm}^2 = 10^{-6}\ \text{m}^2\).</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>Wire B is made of the same metal as wire A but is twice as long and has twice the diameter. What is \(R_B/R_A\)?</summary>
+    <p>\(R \propto \ell/d^2\), so \(\dfrac{R_B}{R_A} = \dfrac{2}{2^2} = \dfrac12\). The doubled diameter (four times the area) outweighs the doubled length.</p>
+  </details>
+  <details class="check">
+    <summary>A bulb draws \(0.30\ \text{A}\) at \(2.0\ \text{V}\) and \(0.50\ \text{A}\) at \(6.0\ \text{V}\). Find its resistance at each voltage. Is it ohmic? Which way does its \(I\) versus \(\Delta V\) graph bend?</summary>
+    <p>\(R = 2.0/0.30 = 6.7\ \Omega\) and \(R = 6.0/0.50 = 12\ \Omega\). The resistance changes, so it is not ohmic. The current grows more slowly than the voltage, so the graph bends toward the \(\Delta V\) axis: the hotter filament has a higher resistivity.</p>
+  </details>
+  <details class="check">
+    <summary>Beyond the CED: a long cylindrical shell of resistive material (resistivity \(\rho\), inner radius \(a\), outer radius \(b\), length \(L\)) sits between a metal core and a metal sleeve, so current flows radially outward. Set up and evaluate the integral for its resistance.</summary>
+    <p>Slice the material into thin cylindrical shells of radius \(r\) and thickness \(dr\). The current crosses each shell through area \(2\pi rL\), along a length \(dr\), so \(dR = \dfrac{\rho\,dr}{2\pi rL}\). The shells are in series (the same current crosses each one), so</p>
+    \[R = \int_a^b \frac{\rho\,dr}{2\pi rL} = \frac{\rho}{2\pi L}\ln\frac ba\]
+    <p>The logarithm is the same one that appears in the cylindrical capacitor (<a href="topic-10-3.html#ex2">10.3, Example 2</a>). Here the area changes along the current's path, which is why this case goes beyond the CED's uniform-geometry integral.</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-11.html#u11-02">Unit 11, Problem 2</a>: stretching a wire to twice its length; the new resistance (Level 1)</li>
+    <li><a href="../practice/unit-11.html#u11-10">Unit 11, Problem 10</a>: drift speed, current density, and the field \(E = \rho J\) in a thinner wire (Level 2)</li>
+    <li><a href="../practice/unit-11.html#u11-19">Unit 11, Problem 19</a>: measuring resistivity from resistance-versus-length data: procedure, linearized graph, and slope (Level 3)</li>
+    <li><a href="../practice/unit-11.html#u11-24">Unit 11, Problem 24</a>: a rod with graded resistivity: its resistance, where half the potential drop occurs, and where the power goes (Level 4)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-11-2.html">Previous: 11.2 Simple Circuits</a>
+    <a href="topic-11-4.html">Next: 11.4 Electric Power</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

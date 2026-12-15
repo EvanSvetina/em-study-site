@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.5 Compound Direct Current Circuits | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on series and parallel resistors: identifying connections by their nodes, deriving the combination rules from Kirchhoff's rules, reducing and un-reducing a network, internal resistance and terminal voltage, and ideal versus real meters.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 11 / Topic 11.5</p>
+  <h1>11.5 Compound Direct Current Circuits</h1>
+  <p class="lede">Most circuits are resistors joined in series and in parallel. This lesson shows how to tell which is which, even when the drawing hides it, where the two combination rules come from, how to reduce a network to one resistor and then work back out to every current, and what changes when the battery and the meters are not ideal.</p>
+
+  <div class="callout key">
+    <p><strong>College Board framework.</strong> Learning objectives 11.5.A: Describe the equivalent resistance of multiple resistors connected in a circuit. 11.5.B: Describe a circuit with resistive wires and a battery with internal resistance. 11.5.C: Describe the measurement of current and potential difference in a circuit.</p>
+    <p>Covers essential knowledge 11.5.A.1 to 11.5.C.3: elements in series share one current, and parallel paths share one potential difference; the series and parallel equivalent-resistance rules, and why adding a parallel path lowers \(R_{\text{eq}}\); ideal wires and batteries; a real battery as an ideal emf in series with an internal resistance \(r\), so that \(\Delta V_{\text{terminal}} = \varepsilon - Ir\); ammeters in series (ideal: zero resistance) and voltmeters in parallel (ideal: infinite resistance), and how real meters change the circuit they measure. Boundary: batteries, wires, and meters are ideal unless a problem says otherwise, and circuits with batteries of different potential differences connected directly in parallel are not assessed.</p>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Series or parallel? Read the nodes</a></li>
+      <li><a href="#ex2">Example 2: Reduce, then un-reduce</a></li>
+      <li><a href="#ex3">Example 3: A real battery and its terminal voltage</a></li>
+      <li><a href="#ex4">Example 4: When the voltmeter changes the reading</a></li>
+      <li><a href="#ex5">Example 5: Build a circuit for a target current</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>Two resistors are in <strong>series</strong> when every charge that passes through one must also pass through the other: there is no junction between them where the current could split. Series elements carry the <strong>same current</strong>.</p>
+  <p>Two resistors are in <strong>parallel</strong> when each one connects the same two points: they are separate paths between one pair of nodes. Parallel elements have the <strong>same potential difference</strong> across them.</p>
+  <p>A <strong>node</strong> is a set of points joined only by ideal wire. Ideal wire has no resistance, so there is no potential difference along it (\(\Delta V = IR\) with \(R = 0\)): every point of a node is at one potential. That is why labeling nodes works. Give each node a letter, then ask which two nodes each resistor connects. Resistors that connect the same pair of nodes are in parallel, whatever the drawing looks like.</p>
+
+  <h3>Where the two rules come from</h3>
+  <p><strong>Series.</strong> \(R_1\) and \(R_2\) in series carry the same current \(I\): charge has nowhere else to go (the junction rule, <a href="topic-11-7.html">11.7</a>). Walking through both, the potential drops add (the loop rule, <a href="topic-11-6.html">11.6</a>): \(\Delta V = IR_1 + IR_2 = I(R_1 + R_2)\). One resistor that carries the same \(I\) with the same \(\Delta V\) must have</p>
+  \[R_{\text{eq}} = R_1 + R_2 + \cdots\]
+  <p><strong>Parallel.</strong> \(R_1\) and \(R_2\) in parallel connect the same two nodes, so they share the same \(\Delta V\). At the junction where they split, the currents add: \(I = \dfrac{\Delta V}{R_1} + \dfrac{\Delta V}{R_2}\). One resistor that draws the same total \(I\) at the same \(\Delta V\) must have</p>
+  \[\frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2} + \cdots\]
+  <p>A series resistor is one more obstacle on the only path, so \(R_{\text{eq}}\) goes up and is larger than the largest resistor. A parallel resistor is one more path, so \(R_{\text{eq}}\) goes <em>down</em> and is smaller than the smallest resistor, even though you added a resistor.</p>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Anything in this topic</td><td><strong>No integrals.</strong> Ohm's law, the two combination rules, and \(\Delta V_{\text{terminal}} = \varepsilon - Ir\) are all algebra. The real decision is below: reduce, or write Kirchhoff's equations?</td></tr>
+    <tr><td>One battery, and the resistors pair off step by step into groups that are purely series or purely parallel</td><td><strong>Reduce</strong> to \(R_{\text{eq}}\), find the battery current \(I = \varepsilon/R_{\text{eq}}\), then <strong>un-reduce</strong> to get each current and \(\Delta V\). See Examples 1 and 2.</td></tr>
+    <tr><td>Batteries in more than one branch, or a network that never reduces (for example a "bridge," where no pair of resistors is purely series or purely parallel)</td><td>Don't try to reduce. Write Kirchhoff's loop and junction equations (<a href="topic-11-6.html">11.6</a>, <a href="topic-11-7.html">11.7</a>).</td></tr>
+    <tr><td>Not sure whether two resistors are in series or in parallel</td><td>Label the nodes. Series: no junction between them. Parallel: both ends on the same two nodes. See Example 1.</td></tr>
+    <tr><td>A real battery (internal resistance \(r\) given)</td><td>Draw \(r\) as a resistor in series with an ideal \(\varepsilon\). Then \(I = \dfrac{\varepsilon}{R_{\text{ext}} + r}\) and \(\Delta V_{\text{terminal}} = \varepsilon - Ir\). See Example 3.</td></tr>
+    <tr><td>Meters</td><td>Ideal unless the problem gives a meter resistance: an ammeter acts like a wire, a voltmeter like a gap. If a meter resistance is given, draw it as a resistor and solve the new circuit. See Example 4.</td></tr>
+    <tr><td>"What happens when a switch closes, or a bulb is removed?"</td><td>First decide how \(R_{\text{eq}}\) changes (more parallel paths: down; more series resistance: up), then the battery current, then each branch. Rank bulbs by power (<a href="topic-11-4.html">11.4</a>).</td></tr>
+    <tr><td>Design a circuit for a given current</td><td>Turn the target current into a target \(R_{\text{eq}} = \varepsilon/I\), then search the combinations. See Example 5.</td></tr>
+  </table>
+  <p class="note">Reducing is fast but only works when the network reduces. Kirchhoff's rules always work. The two methods must agree, so use one to check the other.</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Series (same \(I\); potential differences add)</td><td>\(R_{\text{eq,s}} = \displaystyle\sum_i R_i\)</td></tr>
+    <tr><td>Parallel (same \(\Delta V\); currents add)</td><td>\(\dfrac{1}{R_{\text{eq,p}}} = \displaystyle\sum_i \dfrac{1}{R_i}\)</td></tr>
+    <tr><td>Exactly two in parallel</td><td>\(R_{\text{eq}} = \dfrac{R_1R_2}{R_1 + R_2}\)</td></tr>
+    <tr><td>\(N\) identical resistors in parallel</td><td>\(R_{\text{eq}} = \dfrac{R}{N}\)</td></tr>
+    <tr><td>Current divider (two in parallel)</td><td>\(I_1 = I\,\dfrac{R_2}{R_1 + R_2}\): the smaller resistor takes the larger share</td></tr>
+    <tr><td>Ohm's law, for each piece</td><td>\(I = \dfrac{\Delta V}{R}\)</td></tr>
+    <tr><td>Real battery <span class="note">(derive)</span></td><td>\(\Delta V_{\text{terminal}} = \varepsilon - Ir\); in a single loop, \(I = \dfrac{\varepsilon}{R_{\text{ext}} + r}\)</td></tr>
+    <tr><td>Open circuit; short circuit</td><td>\(I = 0\): \(\Delta V_{\text{terminal}} = \varepsilon\). Terminals joined by a wire: \(I = \varepsilon/r\), \(\Delta V_{\text{terminal}} = 0\)</td></tr>
+    <tr><td>Ideal meters</td><td>Ammeter in series, \(R_A = 0\). Voltmeter in parallel, \(R_V \to \infty\)</td></tr>
+  </table>
+  <p class="note">The series and parallel rules and \(\Delta V_{\text{terminal}} = \varepsilon - Ir\) all follow from the loop and junction rules. Be ready to show where they come from.</p>
+
+  <h2 id="ex1">Example 1: Series or parallel? Read the nodes</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Three identical \(6.0\ \Omega\) resistors and an ideal \(12\ \text{V}\) battery are connected as shown. A wire runs over the top from a to c, and another runs underneath from b to d. The resistors are drawn in a row, so they look as if they are in series. Find the equivalent resistance, the battery current, and the current in each resistor.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 370 225" width="370" role="img" aria-label="Circuit as drawn: a 12 V battery on the left connects to point a. Resistors R1, R2, and R3 are drawn in a row from a to b, b to c, and c to d. A wire runs over the top from a to c, and another runs underneath from b to d. The battery's other terminal connects to d.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <line x1="40" y1="200" x2="40" y2="158.5" stroke-width="1.8"/>
+          <line x1="40" y1="151.5" x2="40" y2="110" stroke-width="1.8"/>
+          <line x1="33.5" y1="158.5" x2="46.5" y2="158.5" stroke-width="4"/>
+          <line x1="27" y1="151.5" x2="53" y2="151.5" stroke-width="1.8"/>
+          <polyline points="40,110 80,110" fill="none" stroke-width="1.8"/>
+          <line x1="80" y1="110" x2="102" y2="110" stroke-width="1.8"/>
+          <line x1="138" y1="110" x2="160" y2="110" stroke-width="1.8"/>
+          <polyline points="102,110 105,116 111,104 117,116 123,104 129,116 135,104 138,110" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="160" y1="110" x2="182" y2="110" stroke-width="1.8"/>
+          <line x1="218" y1="110" x2="240" y2="110" stroke-width="1.8"/>
+          <polyline points="182,110 185,116 191,104 197,116 203,104 209,116 215,104 218,110" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="240" y1="110" x2="262" y2="110" stroke-width="1.8"/>
+          <line x1="298" y1="110" x2="320" y2="110" stroke-width="1.8"/>
+          <polyline points="262,110 265,116 271,104 277,116 283,104 289,116 295,104 298,110" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <polyline points="80,110 80,50 240,50 240,110" fill="none" stroke-width="1.8"/>
+          <polyline points="160,110 160,165 320,165 320,110" fill="none" stroke-width="1.8"/>
+          <polyline points="320,110 345,110 345,200 40,200" fill="none" stroke-width="1.8"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="23" y="149.5" text-anchor="middle" font-size="12">+</text>
+          <text x="23" y="168.5" text-anchor="middle" font-size="12">−</text>
+          <text x="59" y="159.5">12 V</text>
+          <text x="120" y="133" text-anchor="middle">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan></text>
+          <text x="200" y="133" text-anchor="middle">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan></text>
+          <text x="280" y="133" text-anchor="middle">R<tspan dy="4" font-size="10">3</tspan><tspan dy="-4">​</tspan></text>
+          <circle cx="80" cy="110" r="3.2"/>
+          <text x="76" y="102" text-anchor="end">a</text>
+          <circle cx="160" cy="110" r="3.2"/>
+          <text x="156" y="102" text-anchor="end">b</text>
+          <circle cx="240" cy="110" r="3.2"/>
+          <text x="244" y="102">c</text>
+          <circle cx="320" cy="110" r="3.2"/>
+          <text x="324" y="102">d</text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Don't trust the picture.</span><p>Resistors drawn in a straight line are not automatically in series. Series means no junction between them. Point b, between \(R_1\) and \(R_2\), has a third wire leaving it (down and over to d), so \(R_1\) and \(R_2\) are not in series. The same is true at c.</p></li>
+      <li><span class="step-title">Label the nodes.</span><p>Points joined by ideal wire alone are one node, at one potential. The top wire joins a and c: call that node "a = c." The bottom wire joins b and d: node "b = d." The battery connects a (its \(+\) terminal) to d. This whole circuit has only two nodes.</p></li>
+      <li><span class="step-title">Which two nodes does each resistor connect?</span><p>\(R_1\): a to b. \(R_2\): b to c, which is b to a. \(R_3\): c to d, which is a to b. All three connect the same two nodes, so all three are in parallel, with the battery across them. Redrawn:</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 270 205" width="270" role="img" aria-label="The same circuit redrawn: the 12 V battery connects across two wires, the top one labeled a and c, the bottom one labeled b and d. R1, R2, and R3 each connect the top wire to the bottom wire, side by side.">
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="70" y1="175" x2="70" y2="111" stroke-width="1.8"/>
+              <line x1="70" y1="104" x2="70" y2="40" stroke-width="1.8"/>
+              <line x1="63.5" y1="111" x2="76.5" y2="111" stroke-width="4"/>
+              <line x1="57" y1="104" x2="83" y2="104" stroke-width="1.8"/>
+              <polyline points="70,40 240,40" fill="none" stroke-width="1.8"/>
+              <polyline points="240,175 70,175" fill="none" stroke-width="1.8"/>
+              <line x1="130" y1="40" x2="130" y2="89.5" stroke-width="1.8"/>
+              <line x1="130" y1="125.5" x2="130" y2="175" stroke-width="1.8"/>
+              <polyline points="130,89.5 124,92.5 136,98.5 124,104.5 136,110.5 124,116.5 136,122.5 130,125.5" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+              <line x1="185" y1="40" x2="185" y2="89.5" stroke-width="1.8"/>
+              <line x1="185" y1="125.5" x2="185" y2="175" stroke-width="1.8"/>
+              <polyline points="185,89.5 179,92.5 191,98.5 179,104.5 191,110.5 179,116.5 191,122.5 185,125.5" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+              <line x1="240" y1="40" x2="240" y2="89.5" stroke-width="1.8"/>
+              <line x1="240" y1="125.5" x2="240" y2="175" stroke-width="1.8"/>
+              <polyline points="240,89.5 234,92.5 246,98.5 234,104.5 246,110.5 234,116.5 246,122.5 240,125.5" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+            </g>
+            <g fill="currentColor" font-family="sans-serif" font-size="13">
+              <text x="53" y="102" text-anchor="middle" font-size="12">+</text>
+              <text x="53" y="121" text-anchor="middle" font-size="12">−</text>
+              <text x="43" y="112" text-anchor="end">12 V</text>
+              <text x="143" y="112">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan></text>
+              <text x="198" y="112">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan></text>
+              <text x="253" y="112">R<tspan dy="4" font-size="10">3</tspan><tspan dy="-4">​</tspan></text>
+              <circle cx="130" cy="40" r="3.2"/>
+              <circle cx="130" cy="175" r="3.2"/>
+              <circle cx="185" cy="40" r="3.2"/>
+              <circle cx="185" cy="175" r="3.2"/>
+              <text x="155" y="30" text-anchor="middle" font-size="12">a = c</text>
+              <text x="155" y="196" text-anchor="middle" font-size="12">b = d</text>
+            </g>
+          </svg>
+        </figure></li>
+      <li><span class="step-title">Equivalent resistance.</span>
+        \[\frac{1}{R_{\text{eq}}} = \frac{1}{6.0} + \frac{1}{6.0} + \frac{1}{6.0} = \frac{3}{6.0\ \Omega} \quad\Rightarrow\quad R_{\text{eq}} = 2.0\ \Omega\]
+        <p>Three identical resistors in parallel: \(R/3\).</p></li>
+      <li><span class="step-title">Currents.</span><p>Battery current: \(I = \dfrac{12\ \text{V}}{2.0\ \Omega} = 6.0\ \text{A}\). Each resistor has the full \(12\ \text{V}\) across it, so each carries \(\dfrac{12}{6.0} = 2.0\ \text{A}\). Check with the junction rule: \(3 \times 2.0 = 6.0\ \text{A}\).</p></li>
+      <li><span class="step-title">Compare with the wrong reading.</span><p>Had they really been in series, \(R_{\text{eq}} = 18\ \Omega\) and \(I = 0.67\ \text{A}\), nine times less. Multiple-choice questions are built on exactly this trap.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Reduce, then un-reduce</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> For the circuit shown, with an ideal \(24\ \text{V}\) battery, find the current in and the potential difference across each resistor.</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 360 220" width="360" role="img" aria-label="A 24 V battery on the left. Along the top wire, R1 = 4.0 ohms. Then the circuit splits: R2 = 12 ohms goes straight down; the other branch, on the right, has R3 = 2.0 ohms and R4 = 4.0 ohms in series. Both branches rejoin on the bottom wire back to the battery.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <line x1="60" y1="185" x2="60" y2="118.5" stroke-width="1.8"/>
+          <line x1="60" y1="111.5" x2="60" y2="45" stroke-width="1.8"/>
+          <line x1="53.5" y1="118.5" x2="66.5" y2="118.5" stroke-width="4"/>
+          <line x1="47" y1="111.5" x2="73" y2="111.5" stroke-width="1.8"/>
+          <line x1="60" y1="45" x2="102" y2="45" stroke-width="1.8"/>
+          <line x1="138" y1="45" x2="180" y2="45" stroke-width="1.8"/>
+          <polyline points="102,45 105,51 111,39 117,51 123,39 129,51 135,39 138,45" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <polyline points="180,45 310,45" fill="none" stroke-width="1.8"/>
+          <line x1="180" y1="45" x2="180" y2="97" stroke-width="1.8"/>
+          <line x1="180" y1="133" x2="180" y2="185" stroke-width="1.8"/>
+          <polyline points="180,97 174,100 186,106 174,112 186,118 174,124 186,130 180,133" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="310" y1="45" x2="310" y2="62" stroke-width="1.8"/>
+          <line x1="310" y1="98" x2="310" y2="115" stroke-width="1.8"/>
+          <polyline points="310,62 304,65 316,71 304,77 316,83 304,89 316,95 310,98" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="310" y1="115" x2="310" y2="132" stroke-width="1.8"/>
+          <line x1="310" y1="168" x2="310" y2="185" stroke-width="1.8"/>
+          <polyline points="310,132 304,135 316,141 304,147 316,153 304,159 316,165 310,168" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <polyline points="310,185 60,185" fill="none" stroke-width="1.8"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="43" y="109.5" text-anchor="middle" font-size="12">+</text>
+          <text x="43" y="128.5" text-anchor="middle" font-size="12">−</text>
+          <text x="33" y="119.5" text-anchor="end">24 V</text>
+          <text x="120" y="32" text-anchor="middle">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 4.0 Ω</text>
+          <text x="167" y="119.5" text-anchor="end">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 12 Ω</text>
+          <text x="297" y="84.5" text-anchor="end">R<tspan dy="4" font-size="10">3</tspan><tspan dy="-4">​</tspan> = 2.0 Ω</text>
+          <text x="297" y="154.5" text-anchor="end">R<tspan dy="4" font-size="10">4</tspan><tspan dy="-4">​</tspan> = 4.0 Ω</text>
+          <circle cx="180" cy="45" r="3.2"/>
+          <circle cx="180" cy="185" r="3.2"/>
+          <polygon points="86,45 74,40.8 74,49.2"/>
+          <text x="80" y="65" text-anchor="middle">I</text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Find the innermost pure combination.</span><p>\(R_3\) and \(R_4\) are in series: nothing branches off between them. \(R_{34} = 2.0 + 4.0 = 6.0\ \Omega\).</p></li>
+      <li><span class="step-title">Next combination.</span><p>\(R_2\) and \(R_{34}\) both run from the junction at the top of \(R_2\) to the bottom wire, so they are in parallel:</p>
+        \[R_{\text{p}} = \frac{(12)(6.0)}{12 + 6.0} = 4.0\ \Omega\]</li>
+      <li><span class="step-title">Last combination.</span><p>\(R_1\) is in series with \(R_{\text{p}}\): \(R_{\text{eq}} = 4.0 + 4.0 = 8.0\ \Omega\).</p>
+        <div class="fig-row">
+          <figure>
+            <svg viewBox="0 0 230 170" width="230" role="img" aria-label="First reduction: R1 = 4.0 ohms in series with two parallel branches, 12 ohms and 6.0 ohms.">
+              <g stroke="currentColor" stroke-linecap="round">
+                <line x1="45" y1="145" x2="45" y2="93.5" stroke-width="1.8"/>
+                <line x1="45" y1="86.5" x2="45" y2="35" stroke-width="1.8"/>
+                <line x1="38.5" y1="93.5" x2="51.5" y2="93.5" stroke-width="4"/>
+                <line x1="32" y1="86.5" x2="58" y2="86.5" stroke-width="1.8"/>
+                <line x1="45" y1="35" x2="67" y2="35" stroke-width="1.8"/>
+                <line x1="103" y1="35" x2="125" y2="35" stroke-width="1.8"/>
+                <polyline points="67,35 70,41 76,29 82,41 88,29 94,41 100,29 103,35" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+                <polyline points="125,35 195,35" fill="none" stroke-width="1.8"/>
+                <line x1="125" y1="35" x2="125" y2="72" stroke-width="1.8"/>
+                <line x1="125" y1="108" x2="125" y2="145" stroke-width="1.8"/>
+                <polyline points="125,72 119,75 131,81 119,87 131,93 119,99 131,105 125,108" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+                <line x1="195" y1="35" x2="195" y2="72" stroke-width="1.8"/>
+                <line x1="195" y1="108" x2="195" y2="145" stroke-width="1.8"/>
+                <polyline points="195,72 189,75 201,81 189,87 201,93 189,99 201,105 195,108" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+                <polyline points="195,145 45,145" fill="none" stroke-width="1.8"/>
+              </g>
+              <g fill="currentColor" font-family="sans-serif" font-size="13">
+                <text x="26" y="94.5" text-anchor="end">24 V</text>
+                <text x="85" y="22" text-anchor="middle">4.0 Ω</text>
+                <text x="112" y="94.5" text-anchor="end">12 Ω</text>
+                <text x="182" y="94.5" text-anchor="end">6.0 Ω</text>
+                <circle cx="125" cy="35" r="3.2"/>
+                <circle cx="125" cy="145" r="3.2"/>
+              </g>
+            </svg>
+            <figcaption>Step 1: \(R_3 + R_4\)</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 190 170" width="190" role="img" aria-label="Second reduction: 4.0 ohms in series with 4.0 ohms.">
+              <g stroke="currentColor" stroke-linecap="round">
+                <line x1="45" y1="145" x2="45" y2="93.5" stroke-width="1.8"/>
+                <line x1="45" y1="86.5" x2="45" y2="35" stroke-width="1.8"/>
+                <line x1="38.5" y1="93.5" x2="51.5" y2="93.5" stroke-width="4"/>
+                <line x1="32" y1="86.5" x2="58" y2="86.5" stroke-width="1.8"/>
+                <line x1="45" y1="35" x2="79.5" y2="35" stroke-width="1.8"/>
+                <line x1="115.5" y1="35" x2="150" y2="35" stroke-width="1.8"/>
+                <polyline points="79.5,35 82.5,41 88.5,29 94.5,41 100.5,29 106.5,41 112.5,29 115.5,35" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+                <line x1="150" y1="35" x2="150" y2="72" stroke-width="1.8"/>
+                <line x1="150" y1="108" x2="150" y2="145" stroke-width="1.8"/>
+                <polyline points="150,72 144,75 156,81 144,87 156,93 144,99 156,105 150,108" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+                <polyline points="150,145 45,145" fill="none" stroke-width="1.8"/>
+              </g>
+              <g fill="currentColor" font-family="sans-serif" font-size="13">
+                <text x="26" y="94.5" text-anchor="end">24 V</text>
+                <text x="97.5" y="22" text-anchor="middle">4.0 Ω</text>
+                <text x="137" y="94.5" text-anchor="end">4.0 Ω</text>
+              </g>
+            </svg>
+            <figcaption>Step 2: the parallel pair</figcaption>
+          </figure>
+          <figure>
+            <svg viewBox="0 0 160 170" width="160" role="img" aria-label="Final: a single 8.0 ohm equivalent resistor across the 24 V battery.">
+              <g stroke="currentColor" stroke-linecap="round">
+                <line x1="45" y1="145" x2="45" y2="93.5" stroke-width="1.8"/>
+                <line x1="45" y1="86.5" x2="45" y2="35" stroke-width="1.8"/>
+                <line x1="38.5" y1="93.5" x2="51.5" y2="93.5" stroke-width="4"/>
+                <line x1="32" y1="86.5" x2="58" y2="86.5" stroke-width="1.8"/>
+                <polyline points="45,35 120,35" fill="none" stroke-width="1.8"/>
+                <line x1="120" y1="35" x2="120" y2="72" stroke-width="1.8"/>
+                <line x1="120" y1="108" x2="120" y2="145" stroke-width="1.8"/>
+                <polyline points="120,72 114,75 126,81 114,87 126,93 114,99 126,105 120,108" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+                <polyline points="120,145 45,145" fill="none" stroke-width="1.8"/>
+              </g>
+              <g fill="currentColor" font-family="sans-serif" font-size="13">
+                <text x="26" y="94.5" text-anchor="end">24 V</text>
+                <text x="107" y="94.5" text-anchor="end">8.0 Ω</text>
+              </g>
+            </svg>
+            <figcaption>Step 3: \(R_{\text{eq}}\)</figcaption>
+          </figure>
+        </div></li>
+      <li><span class="step-title">Battery current.</span><p>\(I = \dfrac{24\ \text{V}}{8.0\ \Omega} = 3.0\ \text{A}\). This is also the current in \(R_1\), which is in series with the battery.</p></li>
+      <li><span class="step-title">Un-reduce: work back out.</span><p>\(\Delta V_1 = (3.0)(4.0) = 12\ \text{V}\). The loop rule leaves the other \(24 - 12 = 12\ \text{V}\) across the parallel block. So \(\Delta V_2 = 12\ \text{V}\) and \(I_2 = \dfrac{12}{12} = 1.0\ \text{A}\). The right branch has the same \(12\ \text{V}\) across it: \(I_{34} = \dfrac{12}{6.0} = 2.0\ \text{A}\).</p></li>
+      <li><span class="step-title">Inside the right branch.</span><p>\(R_3\) and \(R_4\) carry the same \(2.0\ \text{A}\): \(\Delta V_3 = (2.0)(2.0) = 4.0\ \text{V}\) and \(\Delta V_4 = (2.0)(4.0) = 8.0\ \text{V}\). They add to \(12\ \text{V}\), as they must.</p></li>
+      <li><span class="step-title">Check two ways.</span><p>Junction rule: \(1.0 + 2.0 = 3.0\ \text{A}\). Power: the battery supplies \((24)(3.0) = 72\ \text{W}\), and the resistors take \(I^2R\): \(36 + 12 + 8.0 + 16 = 72\ \text{W}\). Notice that the \(12\ \Omega\) branch carries half as much current as the \(6.0\ \Omega\) branch: in parallel, current divides in inverse proportion to resistance.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: A real battery and its terminal voltage</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A battery has emf \(\varepsilon = 4.5\ \text{V}\) and internal resistance \(r = 0.30\ \Omega\). An ideal voltmeter is connected across its terminals. What does the voltmeter read (a) with switch S open; (b) with S closed and \(R = 1.2\ \Omega\); (c) when a second \(1.2\ \Omega\) resistor is added in parallel with \(R\)? (d) What happens if the terminals are joined by a plain wire?</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 380 215" width="380" role="img" aria-label="A real battery drawn as an ideal emf in series with an internal resistance r, inside a dashed box whose top and bottom edges are the terminals. A voltmeter is connected across the terminals. A switch S and an external resistor R are connected across the terminals too.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <rect x="75" y="60" width="85" height="110" fill="none" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="110" y1="170" x2="110" y2="146" stroke-width="1.8"/>
+          <line x1="110" y1="139" x2="110" y2="115" stroke-width="1.8"/>
+          <line x1="103.5" y1="146" x2="116.5" y2="146" stroke-width="4"/>
+          <line x1="97" y1="139" x2="123" y2="139" stroke-width="1.8"/>
+          <line x1="110" y1="115" x2="110" y2="105.5" stroke-width="1.8"/>
+          <line x1="110" y1="69.5" x2="110" y2="60" stroke-width="1.8"/>
+          <polyline points="110,105.5 116,102.5 104,96.5 116,90.5 104,84.5 116,78.5 104,72.5 110,69.5" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <polyline points="110,60 110,35 215,35" fill="none" stroke-width="1.8"/>
+          <line x1="215" y1="35" x2="232" y2="35" stroke-width="1.8"/>
+          <line x1="258" y1="35" x2="275" y2="35" stroke-width="1.8"/>
+          <line x1="232" y1="35" x2="256" y2="23" stroke-width="1.8"/>
+          <circle cx="232" cy="35" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+          <circle cx="258" cy="35" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+          <polyline points="275,35 320,35" fill="none" stroke-width="1.8"/>
+          <line x1="320" y1="35" x2="320" y2="94.5" stroke-width="1.8"/>
+          <line x1="320" y1="130.5" x2="320" y2="190" stroke-width="1.8"/>
+          <polyline points="320,94.5 314,97.5 326,103.5 314,109.5 326,115.5 314,121.5 326,127.5 320,130.5" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <polyline points="320,190 110,190 110,170" fill="none" stroke-width="1.8"/>
+          <line x1="190" y1="35" x2="190" y2="101.5" stroke-width="1.8"/>
+          <line x1="190" y1="123.5" x2="190" y2="190" stroke-width="1.8"/>
+          <circle cx="190" cy="112.5" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="93" y="137" text-anchor="middle" font-size="12">+</text>
+          <text x="93" y="156" text-anchor="middle" font-size="12">−</text>
+          <text x="129" y="147">ε</text>
+          <text x="123" y="92">r</text>
+          <text x="245" y="16" text-anchor="middle">S</text>
+          <text x="333" y="117">R</text>
+          <text x="190" y="117" text-anchor="middle" font-size="13">V</text>
+          <circle cx="190" cy="35" r="3.2"/>
+          <circle cx="190" cy="190" r="3.2"/>
+          <circle cx="110" cy="60" r="3.2"/>
+          <circle cx="110" cy="170" r="3.2"/>
+          <text x="70" y="118" text-anchor="end" font-size="12">battery</text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Model the battery.</span><p>A real battery acts like an ideal emf in series with a small resistance \(r\), both inside the case (the dashed box). A voltmeter can only touch the terminals, at the edges of the box.</p></li>
+      <li><span class="step-title">(a) S open: no current.</span><p>With \(I = 0\) there is no potential difference across \(r\), so \(\Delta V_{\text{terminal}} = \varepsilon - (0)r = 4.5\ \text{V}\). This is how you measure an emf: read the terminals while no current flows. An ideal voltmeter draws no current, so it doesn't spoil the measurement.</p></li>
+      <li><span class="step-title">(b) S closed.</span><p>\(\varepsilon\), \(r\), and \(R\) form one loop: \(I = \dfrac{\varepsilon}{R + r} = \dfrac{4.5}{1.2 + 0.30} = 3.0\ \text{A}\). Going through the battery from \(-\) to \(+\), you gain \(\varepsilon\) and lose \(Ir\):</p>
+        \[\Delta V_{\text{terminal}} = \varepsilon - Ir = 4.5 - (3.0)(0.30) = 3.6\ \text{V}\]
+        <p>Check: that is also \(IR = (3.0)(1.2) = 3.6\ \text{V}\) across the external resistor, which is connected to the same two terminals.</p></li>
+      <li><span class="step-title">(c) Add a parallel load.</span><p>\(R_{\text{ext}} = 0.60\ \Omega\), so \(I = \dfrac{4.5}{0.60 + 0.30} = 5.0\ \text{A}\) and \(\Delta V_{\text{terminal}} = 4.5 - (5.0)(0.30) = 3.0\ \text{V}\). More load, more current, a bigger drop inside the battery, and a lower terminal voltage. Each \(1.2\ \Omega\) resistor now has \(3.0\ \text{V}\) (and \(2.5\ \text{A}\)) instead of \(3.6\ \text{V}\): switching on a second load dims the first. With an ideal battery it would not.</p></li>
+      <li><span class="step-title">(d) Short circuit.</span><p>A wire across the terminals makes \(R_{\text{ext}} = 0\): \(I = \dfrac{\varepsilon}{r} = \dfrac{4.5}{0.30} = 15\ \text{A}\), and \(\Delta V_{\text{terminal}} = 0\). All the power, \(\varepsilon^2/r \approx 68\ \text{W}\), goes into the battery's own internal resistance, which is why a shorted battery gets hot.</p></li>
+      <li><span class="step-title">The pattern.</span><p>\(\Delta V_{\text{terminal}} = \varepsilon - Ir\) is a straight line when plotted against \(I\), with slope \(-r\). It meets the voltage axis at \(\varepsilon\) (no current) and the current axis at \(\varepsilon/r\) (short circuit). <a href="../practice/unit-11.html#u11-18">Practice Problem 18</a> reads a battery from exactly this graph.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: When the voltmeter changes the reading</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two \(100\ \text{k}\Omega\) resistors are in series across an ideal \(10\ \text{V}\) battery. (a) What is the potential difference across \(R_2\)? (b) A voltmeter with internal resistance \(R_V = 100\ \text{k}\Omega\) is connected across \(R_2\). What does it read? (c) What does a digital meter with \(R_V = 10\ \text{M}\Omega\) read?</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 330 205" width="330" role="img" aria-label="A 10 V battery connected to two 100 kilo-ohm resistors in series. A voltmeter with internal resistance R_V is connected across the lower resistor, R2.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <line x1="60" y1="180" x2="60" y2="113.5" stroke-width="1.8"/>
+          <line x1="60" y1="106.5" x2="60" y2="40" stroke-width="1.8"/>
+          <line x1="53.5" y1="113.5" x2="66.5" y2="113.5" stroke-width="4"/>
+          <line x1="47" y1="106.5" x2="73" y2="106.5" stroke-width="1.8"/>
+          <polyline points="60,40 200,40" fill="none" stroke-width="1.8"/>
+          <line x1="200" y1="40" x2="200" y2="57" stroke-width="1.8"/>
+          <line x1="200" y1="93" x2="200" y2="110" stroke-width="1.8"/>
+          <polyline points="200,57 194,60 206,66 194,72 206,78 194,84 206,90 200,93" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="200" y1="110" x2="200" y2="127" stroke-width="1.8"/>
+          <line x1="200" y1="163" x2="200" y2="180" stroke-width="1.8"/>
+          <polyline points="200,127 194,130 206,136 194,142 206,148 194,154 206,160 200,163" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+          <polyline points="200,180 60,180" fill="none" stroke-width="1.8"/>
+          <polyline points="200,110 270,110" fill="none" stroke-width="1.8"/>
+          <line x1="270" y1="110" x2="270" y2="134" stroke-width="1.8"/>
+          <line x1="270" y1="156" x2="270" y2="180" stroke-width="1.8"/>
+          <circle cx="270" cy="145" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+          <polyline points="270,180 200,180" fill="none" stroke-width="1.8"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <text x="43" y="104.5" text-anchor="middle" font-size="12">+</text>
+          <text x="43" y="123.5" text-anchor="middle" font-size="12">−</text>
+          <text x="33" y="114.5" text-anchor="end">10 V</text>
+          <text x="187" y="79.5" text-anchor="end">R<tspan dy="4" font-size="10">1</tspan><tspan dy="-4">​</tspan> = 100 kΩ</text>
+          <text x="187" y="149.5" text-anchor="end">R<tspan dy="4" font-size="10">2</tspan><tspan dy="-4">​</tspan> = 100 kΩ</text>
+          <text x="270" y="149.5" text-anchor="middle" font-size="13">V</text>
+          <text x="287" y="149.5">R<tspan dy="4" font-size="10">V</tspan><tspan dy="-4">​</tspan></text>
+          <circle cx="200" cy="110" r="3.2"/>
+          <circle cx="200" cy="180" r="3.2"/>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">(a) No meter.</span><p>Equal resistors in series split the \(10\ \text{V}\) equally: \(5.0\ \text{V}\) across \(R_2\).</p></li>
+      <li><span class="step-title">Draw the meter as a resistor.</span><p>A real voltmeter is a resistor \(R_V\) that reports the potential difference across itself. Connected across \(R_2\), it is in parallel with \(R_2\), and the circuit is now a different circuit.</p></li>
+      <li><span class="step-title">(b) Solve the new circuit.</span><p>\(R_2\) in parallel with \(R_V\): \(\dfrac{(100)(100)}{200} = 50\ \text{k}\Omega\). In series with \(R_1\), the total is \(150\ \text{k}\Omega\). The \(10\ \text{V}\) divides in proportion to resistance:</p>
+        \[\Delta V_{\text{reading}} = (10\ \text{V})\,\frac{50\ \text{k}\Omega}{150\ \text{k}\Omega} = 3.3\ \text{V}\]
+        <p>The meter reads \(3.3\ \text{V}\), not \(5.0\ \text{V}\): by drawing current, it lowered the very potential difference it was measuring.</p></li>
+      <li><span class="step-title">(c) A better meter.</span><p>\(R_2\) in parallel with \(10\ \text{M}\Omega\): \(\dfrac{(100)(10\,000)}{10\,100} = 99.0\ \text{k}\Omega\). Reading: \((10\ \text{V})\dfrac{99.0}{199.0} = 4.97\ \text{V}\), within \(1\%\) of the true \(5.0\ \text{V}\).</p></li>
+      <li><span class="step-title">The rule.</span><p>A voltmeter barely disturbs a circuit only when \(R_V\) is much larger than the resistance it is placed across. An ammeter barely disturbs a circuit only when \(R_A\) is much smaller than the resistance of the branch it is in. Ideal meters are the limits: \(R_V \to \infty\) and \(R_A = 0\).</p></li>
+      <li><span class="step-title">Meters in the wrong place.</span><p>A voltmeter connected in series adds a huge resistance: the current drops to almost zero, and the meter reads nearly the whole emf. An ammeter connected in parallel is a near-zero-resistance path: it shorts whatever it is across and can carry a dangerously large current. <a href="../practice/unit-11.html#u11-04">Practice Problem 4</a> asks about the first mistake.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: Build a circuit for a target current</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> You have an ideal \(6.0\ \text{V}\) battery and three \(10\ \Omega\) resistors. Using one, two, or all three resistors, build a circuit in which the battery delivers \(0.90\ \text{A}\).</p>
+    <ol class="steps">
+      <li><span class="step-title">Turn the current into a resistance.</span><p>The battery sees only \(R_{\text{eq}}\), so you need \(R_{\text{eq}} = \dfrac{\varepsilon}{I} = \dfrac{6.0}{0.90} = 6.7\ \Omega\) (exactly \(\tfrac{20}{3}\ \Omega\)).</p></li>
+      <li><span class="step-title">Bracket the target.</span><p>One resistor alone is \(10\ \Omega\), too much. You need less than one resistor's worth, so some resistors must be in parallel. All three in parallel is \(3.3\ \Omega\), too little. The answer is a mix.</p></li>
+      <li><span class="step-title">List the possibilities.</span>
+        <table class="formula-table">
+          <tr><th>Arrangement</th><th>Equivalent resistance; battery current</th></tr>
+          <tr><td>One resistor</td><td>\(10\ \Omega\); \(0.60\ \text{A}\)</td></tr>
+          <tr><td>Two in series</td><td>\(20\ \Omega\); \(0.30\ \text{A}\)</td></tr>
+          <tr><td>Two in parallel</td><td>\(5.0\ \Omega\); \(1.2\ \text{A}\)</td></tr>
+          <tr><td>Three in series</td><td>\(30\ \Omega\); \(0.20\ \text{A}\)</td></tr>
+          <tr><td>Three in parallel</td><td>\(3.3\ \Omega\); \(1.8\ \text{A}\)</td></tr>
+          <tr><td>A parallel pair, then one in series</td><td>\(5.0 + 10 = 15\ \Omega\); \(0.40\ \text{A}\)</td></tr>
+          <tr><td>A series pair, in parallel with the third</td><td>\(\dfrac{(20)(10)}{20 + 10} = 6.7\ \Omega\); \(0.90\ \text{A}\)</td></tr>
+        </table></li>
+      <li><span class="step-title">The answer, with its branch currents.</span><p>Two resistors in series, with the third in parallel across the pair. Both branches have the full \(6.0\ \text{V}\): the pair carries \(\dfrac{6.0}{20} = 0.30\ \text{A}\) and the single resistor carries \(\dfrac{6.0}{10} = 0.60\ \text{A}\), for \(0.90\ \text{A}\) in total.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 330 205" width="330" role="img" aria-label="Solution circuit: a 6.0 V battery with two branches in parallel. The left branch has two 10 ohm resistors in series and carries 0.30 A. The right branch has one 10 ohm resistor and carries 0.60 A. The battery current is 0.90 A.">
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="60" y1="180" x2="60" y2="113.5" stroke-width="1.8"/>
+              <line x1="60" y1="106.5" x2="60" y2="40" stroke-width="1.8"/>
+              <line x1="53.5" y1="113.5" x2="66.5" y2="113.5" stroke-width="4"/>
+              <line x1="47" y1="106.5" x2="73" y2="106.5" stroke-width="1.8"/>
+              <polyline points="60,40 270,40" fill="none" stroke-width="1.8"/>
+              <line x1="160" y1="40" x2="160" y2="57" stroke-width="1.8"/>
+              <line x1="160" y1="93" x2="160" y2="110" stroke-width="1.8"/>
+              <polyline points="160,57 154,60 166,66 154,72 166,78 154,84 166,90 160,93" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+              <line x1="160" y1="110" x2="160" y2="127" stroke-width="1.8"/>
+              <line x1="160" y1="163" x2="160" y2="180" stroke-width="1.8"/>
+              <polyline points="160,127 154,130 166,136 154,142 166,148 154,154 166,160 160,163" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+              <line x1="270" y1="40" x2="270" y2="92" stroke-width="1.8"/>
+              <line x1="270" y1="128" x2="270" y2="180" stroke-width="1.8"/>
+              <polyline points="270,92 264,95 276,101 264,107 276,113 264,119 276,125 270,128" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+              <polyline points="270,180 60,180" fill="none" stroke-width="1.8"/>
+            </g>
+            <g fill="currentColor" font-family="sans-serif" font-size="13">
+              <text x="43" y="104.5" text-anchor="middle" font-size="12">+</text>
+              <text x="43" y="123.5" text-anchor="middle" font-size="12">−</text>
+              <text x="33" y="114.5" text-anchor="end">6.0 V</text>
+              <text x="147" y="79.5" text-anchor="end">10 Ω</text>
+              <text x="147" y="149.5" text-anchor="end">10 Ω</text>
+              <text x="283" y="114.5">10 Ω</text>
+              <circle cx="160" cy="40" r="3.2"/>
+              <circle cx="160" cy="180" r="3.2"/>
+              <polygon points="111,40 99,35.8 99,44.2"/>
+              <text x="105" y="30" text-anchor="middle">0.90 A</text>
+              <polygon points="160,116 155.8,104 164.2,104"/>
+              <text x="171" y="114.5">0.30 A</text>
+              <polygon points="270,70 265.8,58 274.2,58"/>
+              <text x="259" y="68.5" text-anchor="end">0.60 A</text>
+            </g>
+          </svg>
+        </figure></li>
+      <li><span class="step-title">If you build it with a real battery.</span><p>If an ammeter in the main line reads a little less than \(0.90\ \text{A}\), the battery's internal resistance (and, much less, the wires' resistance) is the likely reason: it adds to \(R_{\text{eq}}\). Measuring the terminal voltage with the circuit running would show it below \(6.0\ \text{V}\).</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>"Drawn in a line" means series.</strong> Series means no junction between the elements. Look for a third wire at the point between two resistors.</p>
+    <p><strong>Forgetting to flip at the end.</strong> \(\dfrac{1}{R_{\text{eq}}} = \dfrac16 + \dfrac13 = \dfrac12\) means \(R_{\text{eq}} = 2\ \Omega\), not \(0.5\ \Omega\). A parallel result must be smaller than the smallest resistor.</p>
+    <p><strong>Product over sum for three resistors.</strong> \(\dfrac{R_1R_2}{R_1 + R_2}\) is only for two. For three, add the reciprocals, or combine two at a time.</p>
+    <p><strong>"The current gets used up."</strong> Series elements all carry the same current. Energy is transferred in each resistor; charge is not used up.</p>
+    <p><strong>Thinking a parallel resistor adds resistance.</strong> Each new parallel path lowers \(R_{\text{eq}}\) and raises the battery current.</p>
+    <p><strong>Using \(\varepsilon\) as the terminal voltage while current flows.</strong> The terminal voltage is \(\varepsilon - Ir\). It equals \(\varepsilon\) only when \(I = 0\).</p>
+    <p><strong>Missing a short.</strong> If an ideal wire connects the two ends of a resistor, that resistor has \(\Delta V = 0\) and carries no current. Remove it before reducing.</p>
+    <p><strong>Meters in the wrong place.</strong> Ammeter in series with the element, voltmeter in parallel across it. Swapped, the voltmeter blocks the current and the ammeter shorts the element.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>Four identical \(8.0\ \Omega\) resistors: two are connected in parallel, and that pair is in series with another parallel pair. What is the equivalent resistance?</summary>
+    <p>Each parallel pair is \(8.0/2 = 4.0\ \Omega\). In series: \(4.0 + 4.0 = 8.0\ \Omega\), the same as a single resistor.</p>
+  </details>
+  <details class="check">
+    <summary>An ideal voltmeter across a battery reads \(6.0\ \text{V}\) with nothing else connected. When the battery delivers \(2.0\ \text{A}\) to a resistor, the voltmeter (still across the terminals) reads \(5.2\ \text{V}\). Find the internal resistance and the external resistance.</summary>
+    <p>With no current the reading is the emf, so \(\varepsilon = 6.0\ \text{V}\). Then \(Ir = 6.0 - 5.2 = 0.80\ \text{V}\), so \(r = 0.40\ \Omega\). The external resistor has the terminal voltage across it: \(R = \dfrac{5.2}{2.0} = 2.6\ \Omega\).</p>
+  </details>
+  <details class="check">
+    <summary>In Example 1, a fourth \(6.0\ \Omega\) resistor is placed between the battery's \(+\) terminal and point a. What is the battery current now, and the current in \(R_2\)?</summary>
+    <p>The new resistor is in series with the parallel block: \(R_{\text{eq}} = 6.0 + 2.0 = 8.0\ \Omega\), so \(I = \dfrac{12}{8.0} = 1.5\ \text{A}\). The block has \((1.5)(2.0) = 3.0\ \text{V}\) across it, so \(R_1\), \(R_2\), and \(R_3\) each carry \(\dfrac{3.0}{6.0} = 0.50\ \text{A}\).</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-11.html#u11-04">Unit 11, Problem 4</a>: an ideal voltmeter connected in series with a bulb by mistake (Level 1)</li>
+    <li><a href="../practice/unit-11.html#u11-07">Unit 11, Problem 7</a>: reduce a resistor in series with a parallel pair, then find one branch current (Level 2)</li>
+    <li><a href="../practice/unit-11.html#u11-08">Unit 11, Problem 8</a>: what a voltmeter across a battery with internal resistance reads (Level 2)</li>
+    <li><a href="../practice/unit-11.html#u11-18">Unit 11, Problem 18</a>: emf and internal resistance from a graph of terminal voltage versus current (Level 3)</li>
+    <li><a href="../practice/unit-11.html#u11-21">Unit 11, Problem 21</a>: rank the brightness of identical bulbs in a series-parallel network (Level 3)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-11-4.html">Previous: 11.4 Electric Power</a>
+    <a href="topic-11-6.html">Next: 11.6 Kirchhoff's Loop Rule</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

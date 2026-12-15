@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.1 Electric Current | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on electric current: I = dq/dt, charge from a changing current, drift velocity and I = nqv_dA, current density and E = &rho;J, integrating a nonuniform current density, and conventional current.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 11 / Topic 11.1</p>
+  <h1>11.1 Electric Current</h1>
+  <p class="lede">Units 8 to 10 were about charges at rest. From here on, charge moves. This lesson defines current, connects it to the slow drift of electrons inside a wire, introduces current density and the field that drives it, and shows exactly when you need an integral: when the current changes with time, or when the current density changes across the wire.</p>
+
+  <div class="callout key">
+    <p><strong>College Board framework.</strong> Learning objective 11.1.A: Describe the movement of electric charges through a medium.</p>
+    <p>Covers essential knowledge 11.1.A.1 to 11.1.A.4: current as the rate at which charge crosses an area; drift velocity and \(I = nqv_dA\); what zero current means for the charge carriers; current density \(\vec J = nq\vec v_d\) and the field \(\vec E = \rho\vec J\) that drives it; finding a total current by integrating a given \(J(r)\) over the cross-section; and current as a scalar that still has a direction (conventional current versus the electrons that actually move).</p>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Charge and electrons from a steady current</a></li>
+      <li><a href="#ex2">Example 2: Charge from a decaying current (an integral)</a></li>
+      <li><a href="#ex3">Example 3: Drift speed in a copper wire</a></li>
+      <li><a href="#ex4">Example 4: Current density and the field inside the wire</a></li>
+      <li><a href="#ex5">Example 5: Total current from a nonuniform current density</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>Pick a cross-section of a wire, a flat slice straight across it. <strong>Current</strong> is the rate at which charge passes through that slice:</p>
+  \[I = \frac{dq}{dt}\]
+  <p>The unit is the ampere: \(1\ \text{A} = 1\ \text{C/s}\). One ampere means about \(6.25\times10^{18}\) electrons cross the slice every second, because each carries \(e = 1.60\times10^{-19}\ \text{C}\).</p>
+
+  <h3>What actually moves</h3>
+  <p>A metal wire is full of free electrons, roughly one per atom. Even with no current, they race around at about \(10^6\ \text{m/s}\), but in random directions, so as many cross any slice going left as going right. <strong>Zero current means zero <em>net</em> motion, not motionless charges.</strong></p>
+  <p>Connect a battery and its potential difference (its <strong>emf</strong>, \(\varepsilon\)) sets up an electric field \(\vec E\) along the wire. Unlike the conductors in Unit 10, a wire carrying current is <em>not</em> in electrostatic equilibrium, so \(\vec E \ne 0\) inside it. The field nudges every free electron the same way, and on top of the random motion they pick up a tiny average <strong>drift velocity</strong> \(\vec v_d\), opposite \(\vec E\) because electrons are negative.</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 340 150" width="340" role="img" aria-label="A segment of wire drawn as a cylinder. Inside, the electric field E points to the right. Two electrons drift to the left with drift velocity v d, opposite the field. Above the wire, the conventional current I points to the right. The circular end of the wire is the cross-sectional area A.">
+      <g stroke="currentColor" stroke-linecap="round">
+        <line x1="50" y1="45" x2="270" y2="45" stroke-width="1.8"/>
+        <line x1="50" y1="105" x2="270" y2="105" stroke-width="1.8"/>
+        <ellipse cx="50" cy="75" rx="12" ry="30" stroke-width="1.8" fill="currentColor" fill-opacity="0.15"/>
+        <path d="M270 45 A12 30 0 0 1 270 105" fill="none" stroke-width="1.8"/>
+        <line x1="95" y1="62" x2="208" y2="62" stroke-width="1.5"/>
+        <circle cx="145" cy="88" r="6" stroke-width="1.3" style="fill: var(--bg)"/>
+        <line x1="136" y1="88" x2="110" y2="88" stroke-width="1.3"/>
+        <circle cx="225" cy="88" r="6" stroke-width="1.3" style="fill: var(--bg)"/>
+        <line x1="216" y1="88" x2="190" y2="88" stroke-width="1.3"/>
+        <line x1="120" y1="24" x2="213" y2="24" stroke-width="1.5"/>
+      </g>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+        <polygon points="215,62 208,65.5 208,58.5"/>
+        <text x="221" y="67">E</text>
+        <text x="145" y="92" text-anchor="middle" font-size="12">−</text>
+        <polygon points="103,88 110,84.5 110,91.5"/>
+        <text x="119" y="81" text-anchor="middle" font-size="12">v<tspan dy="4" font-size="10">d</tspan><tspan dy="-4">​</tspan></text>
+        <text x="225" y="92" text-anchor="middle" font-size="12">−</text>
+        <polygon points="183,88 190,84.5 190,91.5"/>
+        <text x="199" y="81" text-anchor="middle" font-size="12">v<tspan dy="4" font-size="10">d</tspan><tspan dy="-4">​</tspan></text>
+        <polygon points="220,24 213,27.5 213,20.5"/>
+        <text x="226" y="29">I</text>
+        <text x="50" y="128" text-anchor="middle" font-size="12">area A</text>
+        <text x="160" y="140" text-anchor="middle" font-size="12">electrons drift opposite E and I</text>
+      </g>
+    </svg>
+  </figure>
+  <p>Count the charge that crosses the slice in time \(dt\). Every carrier within a distance \(v_d\,dt\) of the slice gets through: that is a cylinder of volume \(Av_d\,dt\). With \(n\) carriers per cubic meter, each of charge \(q\):</p>
+  \[dq = nq\,(Av_d\,dt) \quad\Longrightarrow\quad I = nqv_dA\]
+  <p>Here \(n\) is a <em>number density</em> (carriers per \(\text{m}^3\)); for copper, \(n = 8.5\times10^{28}\ \text{m}^{-3}\).</p>
+
+  <h3>Current density: current per area, with a direction</h3>
+  <p>The current density \(\vec J\) tells you how much current flows through each square meter, and which way:</p>
+  \[\vec J = nq\vec v_d, \qquad I = \int \vec J\cdot d\vec A\]
+  <p>\(\vec J\) is a vector that points the way positive charge would move. For electrons, \(q = -e\) and \(\vec v_d\) points against the field, so the two minus signs cancel and \(\vec J\) points along \(\vec E\). If \(\vec J\) is uniform and perpendicular to the slice, the integral is just \(I = JA\). The field that drives the current is set by the material's <strong>resistivity</strong> \(\rho\) (Topic <a href="topic-11-3.html">11.3</a>):</p>
+  \[\vec E = \rho\vec J\]
+
+  <h3>Current is a scalar, but it has a direction</h3>
+  <p>A current of \(2.0\ \text{A}\) "to the right" means \(2.0\ \text{C}\) per second crosses the wire heading that way along the wire. If the wire bends, the current follows it; there are no \(x\)- and \(y\)-components. So currents add as signed numbers, never as vectors:</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 320 140" width="320" role="img" aria-label="Two wires meet at a junction at an angle of 60 degrees. One carries 2.0 A into the junction and the other carries 3.0 A into it. A single wire leaves the junction to the right carrying 5.0 A.">
+      <g stroke="currentColor" stroke-linecap="round">
+        <polyline points="83.4,20 170,70" fill="none" stroke-width="1.8"/>
+        <polyline points="83.4,120 170,70" fill="none" stroke-width="1.8"/>
+        <polyline points="170,70 290,70" fill="none" stroke-width="1.8"/>
+        <line x1="109.4" y1="35" x2="131" y2="47.5" stroke-width="1.5"/>
+        <line x1="109.4" y1="105" x2="131" y2="92.5" stroke-width="1.5"/>
+        <path d="M147.5 57 A26 26 0 0 0 147.5 83" fill="none" stroke-width="1"/>
+      </g>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+        <circle cx="170" cy="70" r="3.2"/>
+        <polygon points="137.1,51 129.3,50.5 132.8,44.5"/>
+        <polygon points="137.1,89 132.8,95.5 129.3,89.5"/>
+        <text x="77.4" y="24" text-anchor="end">2.0 A</text>
+        <text x="77.4" y="126" text-anchor="end">3.0 A</text>
+        <polygon points="246,70 234,65.8 234,74.2"/>
+        <text x="240" y="60" text-anchor="middle">5.0 A</text>
+        <text x="130" y="74.5" text-anchor="middle" font-size="12">60°</text>
+      </g>
+    </svg>
+  </figure>
+  <p>Adding the two incoming currents as vectors at \(60^\circ\) would give about \(4.4\ \text{A}\), which is wrong. Every second, \(2.0\ \text{C}\) plus \(3.0\ \text{C}\) arrives and must leave, so the outgoing wire carries \(5.0\ \text{A}\). (This is Kirchhoff's junction rule, Topic <a href="topic-11-7.html">11.7</a>.)</p>
+  <p><strong>Conventional current</strong> is defined as the direction positive charge would move: out of the battery's \(+\) terminal, through the circuit, and back into the \(-\) terminal. In wires the carriers are really electrons moving the other way, but a negative charge moving left transfers charge exactly like a positive charge moving right, so the two descriptions give the same circuit physics. Unless a problem says otherwise, every schematic on the AP exam shows conventional current.</p>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <table class="formula-table">
+    <tr><th>Situation</th><th>What to do</th></tr>
+    <tr><td>Steady current; find the charge or the number of carriers that pass</td><td>\(q = I\,\Delta t\), then \(N = q/e\). No integral. See Example 1.</td></tr>
+    <tr><td>Current changes with time, \(I(t)\) given</td><td><strong>Integral:</strong> \(q = \int I\,dt\), the area under the \(I\) versus \(t\) graph. See Example 2.</td></tr>
+    <tr><td>Charge given as a function of time, \(q(t)\)</td><td>Differentiate: \(I = dq/dt\). The slope of the \(q\) versus \(t\) graph.</td></tr>
+    <tr><td>Drift speed from a current</td><td>\(v_d = \dfrac{I}{nqA}\). No integral. See Example 3.</td></tr>
+    <tr><td>Current density that is the same everywhere in the cross-section</td><td>\(J = I/A\). No integral.</td></tr>
+    <tr><td>Current density that changes across the cross-section, \(J(r)\)</td><td><strong>Integral:</strong> \(I = \int J\,dA\) with thin rings, \(dA = 2\pi r\,dr\). See Example 5 and <a href="../practice/unit-11.html#u11-23">Practice Problem 23</a>.</td></tr>
+    <tr><td>Field inside a wire that carries current</td><td>\(E = \rho J\), or \(E = \Delta V/L\) for a uniform wire. No integral. See Example 4.</td></tr>
+    <tr><td>Currents meeting at a junction</td><td>Add them as signed numbers: in equals out. Never use components.</td></tr>
+  </table>
+  <p class="note">The integral \(\int I\,dt\) returns in Topic <a href="topic-11-8.html">11.8</a>, where capacitor currents decay exponentially.</p>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation</th></tr>
+    <tr><td>Current (definition)</td><td>\(I = \dfrac{dq}{dt}\); average current \(I_{\text{avg}} = \dfrac{\Delta q}{\Delta t}\); \(1\ \text{A} = 1\ \text{C/s}\)</td></tr>
+    <tr><td>Charge from current</td><td>\(q = \displaystyle\int I\,dt\) (area under \(I\) versus \(t\))</td></tr>
+    <tr><td>Current and drift velocity <span class="note">(derive)</span></td><td>\(I = nqv_dA\) (\(n\): carriers per \(\text{m}^3\); \(A\): cross-sectional area)</td></tr>
+    <tr><td>Current density</td><td>\(\vec J = nq\vec v_d\); uniform: \(J = \dfrac IA\)</td></tr>
+    <tr><td>Current from current density</td><td>\(I = \displaystyle\int\vec J\cdot d\vec A\); round wire with \(J(r)\) along it: \(I = \displaystyle\int_0^R J(r)\,2\pi r\,dr\)</td></tr>
+    <tr><td>Field in a current-carrying material</td><td>\(\vec E = \rho\vec J\)</td></tr>
+    <tr><td>Elementary charge</td><td>\(e = 1.60\times10^{-19}\ \text{C}\)</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Charge and electrons from a steady current</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A phone charger delivers a steady \(1.5\ \text{A}\) for \(2.0\) hours. (a) How much charge passes through a cross-section of the cable? (b) How many electrons is that? (c) In the wire that carries current toward the phone's \(+\) terminal, which way do the electrons move?</p>
+    <ol class="steps">
+      <li><span class="step-title">Is the current steady?</span><p>Yes, so \(I = \Delta q/\Delta t\) with no integral: \(\Delta q = I\,\Delta t\).</p></li>
+      <li><span class="step-title">Convert the time to seconds.</span><p>\(\Delta t = 2.0\ \text{h}\times3600\ \text{s/h} = 7200\ \text{s}\). Amperes are coulombs per <em>second</em>, so hours must go.</p></li>
+      <li><span class="step-title">(a) Charge.</span>
+        \[\Delta q = (1.5\ \text{A})(7200\ \text{s}) = 1.08\times10^4\ \text{C}\]</li>
+      <li><span class="step-title">(b) Count the electrons.</span>
+        \[N = \frac{\Delta q}{e} = \frac{1.08\times10^4}{1.60\times10^{-19}} = 6.8\times10^{22}\]
+        <p>That is about a tenth of a mole of electrons, all pushed through the cable by the charger.</p></li>
+      <li><span class="step-title">(c) Direction.</span><p>Conventional current in that wire points toward the phone's \(+\) terminal. Electrons carry negative charge, so they move the opposite way: away from the \(+\) terminal, back toward the charger.</p></li>
+      <li><span class="step-title">Check.</span><p>A cable is neutral overall, and it stays neutral: for every electron that enters one end, one leaves the other. "Passing charge" through a wire does not pile up charge anywhere in a steady current.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: Charge from a decaying current (an integral)</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> The current in a wire decreases with time as \(I(t) = I_0e^{-t/\tau}\), with \(I_0 = 3.0\ \text{mA}\) and \(\tau = 2.0\ \text{s}\). (This is how the current behaves when a capacitor discharges; see <a href="topic-11-8.html">11.8</a>.) (a) How much charge passes from \(t = 0\) to \(t = \tau\)? (b) How much passes in total, as \(t \to \infty\)?</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 330 210" width="330" role="img" aria-label="Graph of current in milliamps versus time in seconds. The current starts at 3.0 mA and decays exponentially toward zero. The area under the curve from t = 0 to t = 2.0 s, one time constant, is shaded. A dashed vertical line marks t = tau = 2.0 s.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <line x1="55" y1="170" x2="303" y2="170" stroke-width="1.3"/>
+          <line x1="55" y1="170" x2="55" y2="32" stroke-width="1.3"/>
+          <line x1="55" y1="167" x2="55" y2="173" stroke-width="1.2"/>
+          <line x1="115" y1="167" x2="115" y2="173" stroke-width="1.2"/>
+          <line x1="175" y1="167" x2="175" y2="173" stroke-width="1.2"/>
+          <line x1="235" y1="167" x2="235" y2="173" stroke-width="1.2"/>
+          <line x1="295" y1="167" x2="295" y2="173" stroke-width="1.2"/>
+          <line x1="52" y1="170" x2="58" y2="170" stroke-width="1.2"/>
+          <line x1="52" y1="132.9" x2="58" y2="132.9" stroke-width="1.2"/>
+          <line x1="52" y1="95.7" x2="58" y2="95.7" stroke-width="1.2"/>
+          <line x1="52" y1="58.6" x2="58" y2="58.6" stroke-width="1.2"/>
+          <polyline points="55,58.6 59,65.8 63,72.5 67,78.8 71,84.7 75,90.2 79,95.3 83,100.1 87,104.6 91,108.8 95,112.8 99,116.5 103,119.9 107,123.2 111,126.2 115,129 119,131.7 123,134.1 127,136.4 131,138.6 135,140.6 139,142.5 143,144.3 147,146 151,147.5 155,149 159,150.3 163,151.6 167,152.8 171,153.9 175,154.9 179,155.9 183,156.8 187,157.7 191,158.4 195,159.2 199,159.9 203,160.5 207,161.2 211,161.7 215,162.3 219,162.8 223,163.2 227,163.7 231,164.1 235,164.5 239,164.8 243,165.1 247,165.5 251,165.8 255,166 259,166.3 263,166.5 267,166.7 271,167 275,167.2 279,167.3 283,167.5 287,167.7 291,167.8 295,168" fill="none" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="115" y1="170" x2="115" y2="51.1" stroke-width="1" stroke-dasharray="4 3"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <polygon points="309,170 301,166.5 301,173.5"/>
+          <polygon points="55,26 51.5,34 58.5,34"/>
+          <text x="55" y="186" text-anchor="middle" font-size="11">0</text>
+          <text x="115" y="186" text-anchor="middle" font-size="11">2</text>
+          <text x="175" y="186" text-anchor="middle" font-size="11">4</text>
+          <text x="235" y="186" text-anchor="middle" font-size="11">6</text>
+          <text x="295" y="186" text-anchor="middle" font-size="11">8</text>
+          <text x="49" y="174" text-anchor="end" font-size="11">0</text>
+          <text x="49" y="136.9" text-anchor="end" font-size="11">1</text>
+          <text x="49" y="99.7" text-anchor="end" font-size="11">2</text>
+          <text x="49" y="62.6" text-anchor="end" font-size="11">3</text>
+          <text x="297" y="200" text-anchor="end" font-size="12">t (s)</text>
+          <text x="63" y="34" font-size="12">I (mA)</text>
+          <polygon points="55,58.6 57,62.2 59,65.8 61,69.2 63,72.5 65,75.7 67,78.8 69,81.8 71,84.7 73,87.5 75,90.2 77,92.8 79,95.3 81,97.8 83,100.1 85,102.4 87,104.6 89,106.8 91,108.8 93,110.9 95,112.8 97,114.7 99,116.5 101,118.2 103,119.9 105,121.6 107,123.2 109,124.7 111,126.2 113,127.6 115,129 115,170 55,170" fill-opacity="0.18"/>
+          <text x="119" y="55.1" font-size="12">t = τ</text>
+          <text x="83.5" y="142.1" text-anchor="middle" font-size="13">q</text>
+          <text x="187" y="88.3" font-size="12">I = I<tspan dy="4" font-size="10">0</tspan><tspan dy="-4"> e</tspan><tspan dy="-6" font-size="10">−t/τ</tspan></text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Recognize why an integral is needed.</span><p>\(q = I\,\Delta t\) needs a single value of \(I\), but here \(I\) is different at every instant. In a short time \(dt\) the current is nearly constant, so the charge that passes is \(dq = I\,dt\). Adding up all the \(dq\) is an integral: the shaded area under the graph.</p></li>
+      <li><span class="step-title">Set up the integral with general limits.</span>
+        \[q = \int_0^{t} I_0e^{-t'/\tau}\,dt'\]
+        <p>The prime on \(t'\) keeps the integration variable separate from the upper limit \(t\).</p></li>
+      <li><span class="step-title">Integrate.</span><p>Use \(\int e^{ax}\,dx = e^{ax}/a\) with \(a = -1/\tau\):</p>
+        \[\begin{aligned}
+q &= I_0\Big[-\tau e^{-t'/\tau}\Big]_0^{t} \\
+&= I_0\tau\left(1 - e^{-t/\tau}\right)
+\end{aligned}\]</li>
+      <li><span class="step-title">(a) From 0 to \(\tau\).</span><p>\(I_0\tau = (3.0\times10^{-3}\ \text{A})(2.0\ \text{s}) = 6.0\times10^{-3}\ \text{C}\). Then</p>
+        \[q = (6.0\ \text{mC})\left(1 - e^{-1}\right) = (6.0\ \text{mC})(0.632) = 3.8\ \text{mC}\]</li>
+      <li><span class="step-title">(b) Total.</span><p>As \(t \to \infty\), \(e^{-t/\tau} \to 0\), so \(q_{\text{total}} = I_0\tau = 6.0\ \text{mC}\). About 63% of all the charge passes during the first time constant.</p></li>
+      <li><span class="step-title">Check with the graph.</span><p>A rectangle of height \(I_0 = 3.0\ \text{mA}\) and width \(\tau = 2.0\ \text{s}\) has area \(6.0\ \text{mC}\), the same as the whole area under the curve. Reasonable: the curve starts at \(I_0\), and its long tail makes up for the area it loses early. Also, differentiating \(q(t) = I_0\tau(1 - e^{-t/\tau})\) gives back \(I_0e^{-t/\tau}\), as it must.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Drift speed in a copper wire</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A copper wire of diameter \(2.0\ \text{mm}\) carries a steady \(5.0\ \text{A}\). Copper has \(n = 8.5\times10^{28}\) free electrons per cubic meter. (a) Find the drift speed. (b) How long would one electron take to drift the length of a \(2.0\ \text{m}\) lamp cord? (c) Then why does a lamp light the instant you flip the switch?</p>
+    <ol class="steps">
+      <li><span class="step-title">Cross-sectional area (radius, not diameter).</span>
+        \[A = \pi r^2 = \pi\left(1.0\times10^{-3}\ \text{m}\right)^2 = 3.14\times10^{-6}\ \text{m}^2\]</li>
+      <li><span class="step-title">Solve \(I = nqv_dA\) for \(v_d\).</span><p>Use the magnitude of the electron's charge, \(e\):</p>
+        \[\begin{aligned}
+v_d &= \frac{I}{neA} \\
+&= \frac{5.0}{(8.5\times10^{28})(1.60\times10^{-19})(3.14\times10^{-6})} \\
+&= \frac{5.0}{4.27\times10^4} \\
+&= 1.2\times10^{-4}\ \text{m/s}
+\end{aligned}\]
+        <p>About a tenth of a millimeter per second: slower than a snail.</p></li>
+      <li><span class="step-title">(b) Time to cross the cord.</span><p>\(t = \dfrac{L}{v_d} = \dfrac{2.0\ \text{m}}{1.2\times10^{-4}\ \text{m/s}} = 1.7\times10^4\ \text{s}\), close to five hours.</p></li>
+      <li><span class="step-title">(c) Why the lamp lights at once.</span><p>The cord is already full of free electrons, including the filament. Closing the switch sets up the field along the whole circuit almost at the speed of light, so electrons <em>everywhere</em> start drifting at the same moment, the ones already in the filament included. No electron needs to travel from the switch to the lamp. (Think of a hose that is already full of water: water comes out of the nozzle as soon as you open the tap.)</p></li>
+      <li><span class="step-title">Compare with the random motion.</span><p>The random speeds are about \(10^6\ \text{m/s}\), some \(10^{10}\) times the drift speed. The current is a tiny, organized drift on top of fast, disorganized motion. Turn the current off and the fast motion continues; only the drift, and so the net flow, stops.</p></li>
+      <li><span class="step-title">Check the scaling.</span><p>\(v_d = I/(neA)\): for the same current, a thinner wire forces a faster drift (\(v_d \propto 1/r^2\)), and a metal with fewer free electrons per volume needs a faster drift to carry the same current. <a href="../practice/unit-11.html#u11-10">Practice Problem 10</a> uses this.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Current density and the field inside the wire</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> For the wire of Example 3 (copper, \(5.0\ \text{A}\), diameter \(2.0\ \text{mm}\), resistivity \(\rho = 1.7\times10^{-8}\ \Omega\cdot\text{m}\)), find (a) the current density, two ways, (b) its direction, (c) the electric field inside the wire, and (d) the potential difference along the \(2.0\ \text{m}\) cord.</p>
+    <ol class="steps">
+      <li><span class="step-title">(a) From the current.</span><p>The current is spread evenly over the cross-section, so</p>
+        \[J = \frac IA = \frac{5.0\ \text{A}}{3.14\times10^{-6}\ \text{m}^2} = 1.6\times10^6\ \text{A/m}^2\]</li>
+      <li><span class="step-title">(a) From the carriers.</span><p>\(J = nev_d = (8.5\times10^{28})(1.60\times10^{-19})(1.17\times10^{-4}) = 1.6\times10^6\ \text{A/m}^2\). The same, as it must be: \(I = nqv_dA\) is just \(I = JA\).</p></li>
+      <li><span class="step-title">(b) Direction.</span><p>In \(\vec J = nq\vec v_d\), the charge is \(q = -e\) and \(\vec v_d\) points opposite the field. Two reversals: \(\vec J\) points along \(\vec E\), the direction of the conventional current. That is true for any carrier, positive or negative.</p></li>
+      <li><span class="step-title">(c) The field.</span>
+        \[E = \rho J = (1.7\times10^{-8}\ \Omega\cdot\text{m})(1.6\times10^6\ \text{A/m}^2) = 2.7\times10^{-2}\ \text{V/m}\]
+        <p>Check the units: \(\Omega\cdot\text{m}\times\text{A/m}^2 = \Omega\cdot\text{A/m} = \text{V/m}\).</p></li>
+      <li><span class="step-title">(d) Potential difference along the cord.</span><p>The field is uniform along a uniform wire, so \(\Delta V = EL = (2.7\times10^{-2})(2.0) = 0.054\ \text{V}\).</p></li>
+      <li><span class="step-title">What the numbers say.</span><p>Two lessons here. First, the field inside a current-carrying wire is <em>not</em> zero; a conductor in electrostatic equilibrium (Unit 10) has no current. Second, it is tiny: a \(120\ \text{V}\) lamp loses only about \(0.05\ \text{V}\) along its cord, which is why good wires can usually be treated as having no resistance (Topic <a href="topic-11-5.html">11.5</a>).</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: Total current from a nonuniform current density</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> In a round wire of radius \(R = 1.0\ \text{mm}\), the current density points along the wire and grows from the axis outward: \(J(r) = J_0\,r/R\), with \(J_0 = 3.0\times10^6\ \text{A/m}^2\). (a) Find the total current. (b) What fraction of it flows in the outer region, \(R/2 \lt r \lt R\)?</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 330 180" width="330" role="img" aria-label="Cross-section of a round wire of radius R. A thin ring of radius r and width dr is highlighted. The current density J equals J zero times r over R and points out of the page, along the wire.">
+        <g stroke="currentColor" stroke-linecap="round">
+          <circle cx="92" cy="90" r="70" stroke-width="1.8" fill="currentColor" fill-opacity="0.08"/>
+          <circle cx="92" cy="90" r="44" fill="none" stroke-width="8" stroke-opacity="0.35"/>
+          <line x1="92" y1="90" x2="57" y2="29.4" stroke-width="1.2"/>
+          <line x1="92" y1="90" x2="129.7" y2="116.4" stroke-width="1.2"/>
+          <line x1="99.3" y1="131.4" x2="100.7" y2="139.2" stroke-width="1"/>
+        </g>
+        <g fill="currentColor" font-family="sans-serif" font-size="13">
+          <circle cx="92" cy="90" r="2"/>
+          <text x="60" y="66" text-anchor="middle">R</text>
+          <text x="123.4" y="105" text-anchor="middle">r</text>
+          <text x="103.2" y="152.1" text-anchor="middle" font-size="12">dr</text>
+          <text x="182" y="40" font-size="12">thin ring: radius r,</text>
+          <text x="182" y="56" font-size="12">width dr</text>
+          <text x="182" y="72" font-size="12">dA = 2πr dr</text>
+          <text x="182" y="104" font-size="12">J = J<tspan dy="4" font-size="10">0</tspan><tspan dy="-4">​</tspan> r/R,</text>
+          <text x="182" y="120" font-size="12">out of the page</text>
+          <text x="182" y="136" font-size="12">(along the wire)</text>
+        </g>
+      </svg>
+    </figure>
+    <ol class="steps">
+      <li><span class="step-title">Recognize why an integral is needed.</span><p>\(I = JA\) needs one value of \(J\), but \(J\) changes with \(r\). Cut the cross-section into pieces on which \(J\) is constant: thin rings. Every point on a ring of radius \(r\) has the same \(J(r)\).</p></li>
+      <li><span class="step-title">The piece.</span><p>A ring of radius \(r\) and width \(dr\), unrolled, is a strip of length \(2\pi r\) and width \(dr\):</p>
+        \[dA = 2\pi r\,dr\]</li>
+      <li><span class="step-title">Current through the piece.</span><p>\(\vec J\) is along the wire, perpendicular to the cross-section, so \(\vec J\cdot d\vec A = J\,dA\):</p>
+        \[dI = J(r)\,dA = J_0\frac rR\,2\pi r\,dr = \frac{2\pi J_0}{R}\,r^2\,dr\]</li>
+      <li><span class="step-title">Limits.</span><p>Rings run from the axis, \(r = 0\), to the surface, \(r = R\).</p></li>
+      <li><span class="step-title">(a) Integrate.</span>
+        \[\begin{aligned}
+I &= \frac{2\pi J_0}{R}\int_0^R r^2\,dr = \frac{2\pi J_0}{R}\cdot\frac{R^3}{3} \\
+&= \tfrac23\pi J_0R^2 \\
+&= \tfrac23\pi\left(3.0\times10^6\right)\left(1.0\times10^{-3}\right)^2 = 6.3\ \text{A}
+\end{aligned}\]</li>
+      <li><span class="step-title">(b) The outer region.</span><p>Same integrand, limits \(R/2\) to \(R\):</p>
+        \[\frac{I_{\text{outer}}}{I} = \frac{\int_{R/2}^R r^2\,dr}{\int_0^R r^2\,dr} = \frac{R^3 - R^3/8}{R^3} = \frac78\]
+        <p>Seven-eighths of the current flows in the outer half of the radius: \(J\) is largest there, <em>and</em> the outer rings have more area.</p></li>
+      <li><span class="step-title">Check.</span><p>Units: \((\text{A/m}^2)(\text{m}^2) = \text{A}\). Size: if \(J\) were \(J_0\) everywhere, \(I = \pi J_0R^2 = 9.4\ \text{A}\). Our \(J\) is never larger than \(J_0\), so \(I\) must be less, and \(\tfrac23\) of \(9.4\ \text{A}\) is. Writing \(I = J_{\text{avg}}A\) gives \(J_{\text{avg}} = \tfrac23J_0\), not \(\tfrac12J_0\): the average over the <em>area</em> leans toward the outer rings, where most of the area is.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>"Zero current means the electrons are at rest."</strong> They still move at about \(10^6\ \text{m/s}\), in random directions. Zero current means zero <em>net</em> flow through a cross-section.</p>
+    <p><strong>"Electrons race from the battery to the bulb."</strong> They drift at fractions of a millimeter per second. The field sets them all moving at once.</p>
+    <p><strong>Using the diameter as the radius.</strong> \(A = \pi r^2 = \pi d^2/4\). Using \(d\) for \(r\) makes \(A\) four times too large.</p>
+    <p><strong>Treating \(n\) as moles.</strong> In \(I = nqv_dA\), \(n\) is the number of carriers per cubic meter, about \(10^{28}\) to \(10^{29}\ \text{m}^{-3}\) for metals.</p>
+    <p><strong>\(q = I\,\Delta t\) for a changing current.</strong> When \(I\) depends on \(t\), integrate: \(q = \int I\,dt\).</p>
+    <p><strong>\(I = JA\) for a nonuniform \(J\).</strong> Integrate with rings, and use \(dA = 2\pi r\,dr\), not \(dr\). Check that your answer comes out in amperes.</p>
+    <p><strong>Adding currents with components.</strong> Current follows the wire. At a junction, add signed values: in equals out.</p>
+    <p><strong>Saying the field in a wire is zero "because it is a conductor."</strong> That is only true in electrostatic equilibrium. A wire carrying current has \(E = \rho J\), small but not zero.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>The current in a wire rises steadily as \(I(t) = (2.0\ \text{A/s})\,t\). How much charge passes from \(t = 0\) to \(t = 3.0\ \text{s}\)?</summary>
+    <p>\(q = \displaystyle\int_0^{3.0}2.0\,t\,dt = \Big[t^2\Big]_0^{3.0} = 9.0\ \text{C}\). The graph check agrees: a triangle with base \(3.0\ \text{s}\) and height \(6.0\ \text{A}\) has area \(\tfrac12(3.0)(6.0) = 9.0\ \text{C}\).</p>
+  </details>
+  <details class="check">
+    <summary>Metal X has half as many free electrons per cubic meter as copper. Two wires of the same diameter, one of each metal, carry the same current. Compare their drift speeds and their current densities.</summary>
+    <p>\(J = I/A\) depends only on the current and the area, so the current densities are equal. From \(J = nev_d\), half the \(n\) needs twice the drift speed: \(v_{d,X} = 2v_{d,\text{Cu}}\).</p>
+  </details>
+  <details class="check">
+    <summary>In a wire of radius \(R\), \(J(r) = br^2\), where \(b\) is a constant. Find the total current, and the fraction that flows inside \(r = R/2\).</summary>
+    <p>\(I = \displaystyle\int_0^R br^2\,2\pi r\,dr = 2\pi b\frac{R^4}{4} = \frac{\pi bR^4}{2}\). Inside \(R/2\), the same integral gives \(\dfrac{\pi b(R/2)^4}{2}\), so the fraction is \(\left(\tfrac12\right)^4 = \tfrac1{16}\). (The units of \(b\) are \(\text{A/m}^4\).)</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-11.html#u11-01">Unit 11, Problem 1</a>: counting the electrons that pass in a steady current, and which way they move (Level 1)</li>
+    <li><a href="../practice/unit-11.html#u11-10">Unit 11, Problem 10</a>: how drift speed, current density, and the field change in a thinner wire (Level 2)</li>
+    <li><a href="../practice/unit-11.html#u11-23">Unit 11, Problem 23</a>: total current from a nonuniform current density, by integrating over rings (Level 4)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-10-4.html">Previous: 10.4 Dielectrics</a>
+    <a href="topic-11-2.html">Next: 11.2 Simple Circuits</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>

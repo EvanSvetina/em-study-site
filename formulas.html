@@ -5,7 +5,7 @@
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formula Sheet | AP Physics C: E&amp;M Study</title>
-<meta name="description" content="Formula and cheat sheet for AP Physics C: Electricity and Magnetism, Units 8 to 10.">
+<meta name="description" content="Formula and cheat sheet for AP Physics C: Electricity and Magnetism, Units 8 to 11.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
@@ -31,7 +31,7 @@
   <p class="callout">Rows marked <strong>derive</strong> are results you are expected to be able to <em>derive</em> (with Gauss's law, an integral, or superposition); they are not printed on the AP exam's equation sheet. Everything else is a definition or a core relationship. Check AP Central for the official exam equation sheet.</p>
 
   <nav class="page-only" aria-label="Sections">
-    <p><a href="#constants">Constants</a> &middot; <a href="#unit8">Unit 8</a> &middot; <a href="#unit9">Unit 9</a> &middot; <a href="#unit10">Unit 10</a> &middot; <a href="#calculus">Calculus toolkit</a></p>
+    <p><a href="#constants">Constants</a> &middot; <a href="#unit8">Unit 8</a> &middot; <a href="#unit9">Unit 9</a> &middot; <a href="#unit10">Unit 10</a> &middot; <a href="#unit11">Unit 11</a> &middot; <a href="#calculus">Calculus toolkit</a></p>
   </nav>
 
   <section class="formula-section" id="constants">
@@ -146,6 +146,41 @@
     </table>
   </section>
 
+  <section class="formula-section" id="unit11">
+    <h2>Unit 11: Electric Circuits</h2>
+    <table class="formula-table">
+      <tr><th>Relationship</th><th>Equation and notes</th></tr>
+      <tr><td>Current</td><td>\(I = \dfrac{dq}{dt}\); charge moved \(Q = \displaystyle\int I\,dt\). Conventional current points the way positive charge would move; in wires, electrons drift the opposite way.</td></tr>
+      <tr><td>Drift velocity</td><td>\(I = nqv_dA\), where \(n\) is the number of charge carriers per unit volume</td></tr>
+      <tr><td>Current density</td><td>\(\vec J = nq\vec v_d\); \(I = \displaystyle\int \vec J\cdot d\vec A\). For \(J(r)\) across a round wire, use rings: \(dA = 2\pi r\,dr\) <span class="note">(derive)</span></td></tr>
+      <tr><td>Field in a conductor</td><td>\(\vec E = \rho\vec J\)</td></tr>
+      <tr><td>Resistance</td><td>\(R = \dfrac{\rho\ell}{A}\). Resistivity \(\rho\) is a property of the material and usually rises with temperature.</td></tr>
+      <tr><td>Resistivity that varies along the length <span class="note">(derive)</span></td><td>\(R = \displaystyle\int \frac{\rho(\ell)\,d\ell}{A}\) (uniform cross-section)</td></tr>
+      <tr><td>Ohm's law</td><td>\(I = \dfrac{\Delta V}{R}\). Ohmic element: a graph of \(I\) versus \(\Delta V\) is a straight line through the origin with slope \(1/R\).</td></tr>
+      <tr><td>Power</td><td>\(P = I\Delta V = I^2R = \dfrac{(\Delta V)^2}{R}\); energy \(= \displaystyle\int P\,dt\). Brighter bulb = more power.</td></tr>
+      <tr><td>Series resistors</td><td>\(R_{\text{eq}} = \sum R_i\) (same current through each)</td></tr>
+      <tr><td>Parallel resistors</td><td>\(\dfrac{1}{R_{\text{eq}}} = \sum \dfrac{1}{R_i}\) (same \(\Delta V\) across each). Adding a parallel path lowers \(R_{\text{eq}}\).</td></tr>
+      <tr><td>Battery with internal resistance</td><td>\(\Delta V_{\text{terminal}} = \varepsilon - Ir\). The emf \(\varepsilon\) is the terminal voltage when no current flows.</td></tr>
+      <tr><td>Meters</td><td>Ammeter in series (ideal: zero resistance). Voltmeter in parallel (ideal: infinite resistance). Batteries, wires, and meters are ideal unless a problem says otherwise.</td></tr>
+      <tr><td>Kirchhoff's loop rule</td><td>\(\sum \Delta V = 0\) around any closed loop (conservation of energy, \(\Delta U_E = q\Delta V\)). Crossing a battery from \(-\) to \(+\): \(+\varepsilon\). Crossing a resistor in the direction of the current: \(-IR\).</td></tr>
+      <tr><td>Kirchhoff's junction rule</td><td>\(\sum I_{\text{in}} = \sum I_{\text{out}}\) (conservation of charge). A negative answer means the current flows opposite to the arrow you drew.</td></tr>
+      <tr><td>Series capacitors</td><td>\(\dfrac{1}{C_{\text{eq}}} = \sum \dfrac{1}{C_i}\); each carries the same charge; \(C_{\text{eq}}\) is less than the smallest \(C_i\)</td></tr>
+      <tr><td>Parallel capacitors</td><td>\(C_{\text{eq}} = \sum C_i\) (same \(\Delta V\))</td></tr>
+    </table>
+
+    <h3>RC circuits</h3>
+    <table class="formula-table">
+      <tr><th>Situation</th><th>Equation and notes</th></tr>
+      <tr><td>Loop equation while charging <span class="note">(derive)</span></td><td>\(\varepsilon = R\dfrac{dq}{dt} + \dfrac{q}{C}\)</td></tr>
+      <tr><td>Time constant</td><td>\(\tau = R_{\text{eq}}C_{\text{eq}}\), using the resistance the capacitor's current actually passes through (it can differ for charging and discharging)</td></tr>
+      <tr><td>Charging from uncharged <span class="note">(derive)</span></td><td>\(q = C\varepsilon\left(1 - e^{-t/\tau}\right)\), \(I = \dfrac{\varepsilon}{R}e^{-t/\tau}\). At \(t = \tau\), \(q\) is about 63% of its final value.</td></tr>
+      <tr><td>Discharging <span class="note">(derive)</span></td><td>\(q = Q_0e^{-t/\tau}\), \(I = \dfrac{Q_0}{\tau}e^{-t/\tau}\). At \(t = \tau\), about 37% of the charge remains.</td></tr>
+      <tr><td>Just after a switch changes</td><td>An uncharged capacitor acts like a wire. A capacitor's \(\Delta V\) (and charge) cannot jump.</td></tr>
+      <tr><td>Long after (\(t \gg \tau\))</td><td>Steady state: no current in the capacitor's branch; it acts like a break in the circuit.</td></tr>
+      <tr><td>Energy while charging fully</td><td>Battery supplies \(C\varepsilon^2\); capacitor stores \(\tfrac12C\varepsilon^2\); the resistance dissipates \(\tfrac12C\varepsilon^2\), whatever the value of \(R\).</td></tr>
+    </table>
+  </section>
+
   <section class="formula-section" id="calculus">
     <h2>Calculus toolkit</h2>
     <table class="formula-table">
@@ -156,6 +191,7 @@
       <tr><td>Perpendicular-to-rod integrals</td><td>\(\displaystyle \int \frac{dx}{(x^2+a^2)^{3/2}} = \frac{x}{a^2\sqrt{x^2+a^2}}\)<br>\(\displaystyle \int \frac{dx}{\sqrt{x^2+a^2}} = \ln\!\left(x+\sqrt{x^2+a^2}\right)\)</td></tr>
       <tr><td>Trig</td><td>\(\displaystyle \int \cos\theta\,d\theta = \sin\theta\)<br>\(\displaystyle \int \sin\theta\,d\theta = -\cos\theta\)</td></tr>
       <tr><td>Exponential</td><td>\(\displaystyle\int e^{ax}\,dx = \frac{e^{ax}}{a}\)</td></tr>
+      <tr><td>Separable equations (RC circuits)</td><td>\(\displaystyle \int \frac{dq}{a - bq} = -\frac1b\ln(a - bq)\)<br>\(\dfrac{dq}{dt} = -\dfrac{q}{\tau} \Rightarrow q = q_0e^{-t/\tau}\)</td></tr>
     </table>
     <p class="note">Strategy for any continuous distribution: (1) pick a small piece \(dq\); (2) write its distance \(r\) to the field point; (3) use symmetry to decide which components cancel; (4) integrate only the surviving component with consistent limits.</p>
   </section>

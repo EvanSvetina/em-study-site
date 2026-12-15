@@ -2,9 +2,9 @@
 
 A lightweight static study site for AP Physics C: Electricity and Magnetism, with daily problems and two main sections:
 
-- **Daily problems**: three new problems every day (easy, medium, AP level), drawn from a bank that covers Units 8 to 10.
-- **Lessons**: one page per College Board topic (8.1 to 10.4), plus a "Start here" page on integrals. Every lesson begins by deciding whether a problem needs a simple formula, Gauss's law, or an integral, then works examples one numbered step at a time.
-- **Practice**: problem sets for Units 8 to 10 in four difficulty levels, with progressive Socratic hints and full solutions.
+- **Daily problems**: three new problems every day (easy, medium, AP level), drawn from a bank that covers Units 8 to 11.
+- **Lessons**: one page per College Board topic (8.1 to 11.8), plus a "Start here" page on integrals. Every lesson begins by deciding whether a problem needs a simple formula, Gauss's law, or an integral, then works examples one numbered step at a time.
+- **Practice**: problem sets for Units 8 to 11 in four difficulty levels, with progressive Socratic hints and full solutions.
 
 A formula sheet can be opened from any page.
 
@@ -30,13 +30,14 @@ formulas.html            Formula sheet (also shown in the side panel on every pa
 404.html                 Not-found page
 lessons/index.html       Lessons hub
 lessons/integrals.html   Start here: when and how to use integrals
-lessons/topic-8-1.html   One lesson per topic, 8.1 through 10.4
+lessons/topic-8-1.html   One lesson per topic, 8.1 through 11.8
   ...
-lessons/topic-10-4.html
+lessons/topic-11-8.html
 practice/index.html      Practice hub with progress
 practice/unit-8.html     Unit 8 problems (18)
 practice/unit-9.html     Unit 9 problems (12)
 practice/unit-10.html    Unit 10 problems (12)
+practice/unit-11.html    Unit 11 problems (26)
 unit-8.html, unit-9.html, unit-10.html
                          Redirects from the old addresses to practice/. Safe to delete
                          if you never shared links to the old pages.
@@ -87,15 +88,15 @@ Copy any `<article>` in the bank and edit it. The format matches the practice pr
 - `data-id` must be unique: `d<unit>-<e|m|a><number>`, for example `d11-m04`.
 - `data-tier` is `easy`, `medium`, or `ap`. `data-unit` and `data-topic` tag the problem.
 
-### Turning on Units 11 to 13
+### Turning on Units 12 and 13
 
 Problems from a unit are only used when the unit is listed in `data-active-units` on the bank template:
 
 ```html
-<template id="daily-bank" data-active-units="8 9 10 11">
+<template id="daily-bank" data-active-units="8 9 10 11 12">
 ```
 
-So you can write Unit 11 problems ahead of time and switch them on when the class reaches that unit. Older units stay in the rotation as review. Note that adding problems or turning on a unit reshuffles the upcoming order (and can change the current day's set), so it is best to make those changes in the evening or on a weekend.
+Unit 11 is already on. You can write Unit 12 problems ahead of time and switch them on when the class reaches that unit. Older units stay in the rotation as review. Note that adding problems or turning on a unit reshuffles the upcoming order (and can change the current day's set), so it is best to make those changes in the evening or on a weekend.
 
 ## Adding or editing practice problems
 
@@ -136,10 +137,30 @@ Each problem is a self-contained block in a `practice/unit-N.html` page. Copy an
 
 Copy an existing lesson (for example `lessons/topic-8-4.html`) and keep its section order: big idea, "Formula or integral? Decide first," key equations, worked examples (`<div class="example">` with an `<ol class="steps">`), common mistakes, check yourself (`<details class="check">`), practice links, and the previous/next links at the bottom. Pages inside `lessons/` and `practice/` must keep `<body data-root="../">` so the formula panel finds `formulas.html`.
 
-## Adding Units 11 to 13
+## Adding Units 12 and 13
 
-1. Add `practice/unit-11.html` (copy `practice/unit-10.html`, use ids like `u11-01`) and lesson pages `lessons/topic-11-1.html` and so on.
+1. Add `practice/unit-12.html` (copy `practice/unit-11.html`, use ids like `u12-01`) and lesson pages `lessons/topic-12-1.html` and so on.
 2. Add the unit to `lessons/index.html`, `practice/index.html`, and `index.html` (replace the "coming later" line).
 3. Update the last lesson's "Next" link, and add the unit's formulas to `formulas.html`.
+
+Unit 11 pages follow the College Board course and exam description (CED): the eight topic titles match it, and each lesson opens with a "College Board framework" box naming its learning objectives and essential knowledge.
+
+## Circuit diagrams
+
+Diagrams are inline SVG drawn in `currentColor`, so they work in light and dark mode. The Unit 11 circuit diagrams were made with `tools/circuit_svg.py`, which draws the CED's schematic symbols (battery, bulb, switch, capacitor, resistor, ammeter, voltmeter) and simple graphs. To make a new one:
+
+```python
+import sys; sys.path.insert(0, 'tools')
+from circuit_svg import Fig
+f = Fig(300, 180, "Battery and resistor in series.")   # width, height, description for screen readers
+f.bat((70, 150), (70, 30), "12 V", side="left")         # + terminal toward the second point
+f.R((70, 30), (260, 30), "R = 4.0 Ω", side="up")
+f.wire((260, 30), (260, 150), (70, 150))
+print(f.figure())                                       # paste the output into the page
+```
+
+Leave about 45 px of margin on any side that carries labels, or they get cut off.
+
+The script is not used by the site itself; GitHub Pages ignores it.
 
 Problems and lessons are original and written in the style of AP Classroom progress checks. This is an independent study resource and is not affiliated with or endorsed by College Board.

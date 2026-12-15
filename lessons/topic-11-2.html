@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11.2 Simple Circuits | AP Physics C: E&amp;M Study</title>
+<meta name="description" content="Lesson on simple circuits: circuit elements and schematic symbols, closed, open, and short circuits, elements that belong to several loops, reading schematics by labeling nodes, and where ideal meters go.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.className += ' js' + (/[?&]embed/.test(location.search) ? ' embed' : '');</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="../assets/site.js"></script>
+</head>
+<body data-root="../">
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">AP Physics C: E&amp;M Study</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../daily/index.html">Daily</a>
+      <a href="../lessons/index.html" aria-current="true">Lessons</a>
+      <a href="../practice/index.html">Practice</a>
+      <a href="../formulas.html" data-formula-link>Formula sheet</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap lesson">
+  <p class="breadcrumb"><a href="index.html">Lessons</a> / Unit 11 / Topic 11.2</p>
+  <h1>11.2 Simple Circuits</h1>
+  <p class="lede">Before you calculate anything in a circuit, you have to read it: which elements form closed loops, which are bypassed, and which points are really the same point. This lesson gives you the symbols, the three kinds of circuit (closed, open, short), and one habit that makes every later topic easier: labeling the nodes.</p>
+
+  <div class="callout key">
+    <p><strong>College Board framework.</strong> Learning objective 11.2.A: Describe the behavior of a circuit.</p>
+    <p>Covers essential knowledge 11.2.A.1 to 11.2.A.4: what circuits are built from; closed, open, and short circuits; a single element belonging to several loops; and reading and drawing schematics with the standard symbols, where only the arrangement of connections matters. Boundary statement: unless a problem says otherwise, schematics show conventional current.</p>
+  </div>
+
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ol>
+      <li><a href="#big-idea">The big idea</a></li>
+      <li><a href="#decide">Formula or integral? Decide first</a></li>
+      <li><a href="#equations">Key equations</a></li>
+      <li><a href="#ex1">Example 1: Closed, open, and short circuits</a></li>
+      <li><a href="#ex2">Example 2: One element, several loops</a></li>
+      <li><a href="#ex3">Example 3: Same parts, different arrangement</a></li>
+      <li><a href="#ex4">Example 4: Do these drawings show the same circuit?</a></li>
+      <li><a href="#ex5">Example 5: Where the meters go</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#check">Check yourself</a></li>
+      <li><a href="#practice">Practice this</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="big-idea">The big idea</h2>
+  <p>A circuit is a set of elements (wires, batteries, resistors, lightbulbs, capacitors, inductors, switches, ammeters, voltmeters) joined into one or more <strong>closed loops</strong>. A battery keeps a potential difference, its emf \(\varepsilon\), between its terminals. That potential difference sets up a field in the wires (<a href="topic-11-1.html">11.1</a>), and charge flows around any closed loop that contains the battery.</p>
+  <p>Charge is not used up as it goes around. In a single loop, the same current passes through every element: the charge that leaves the battery's \(+\) terminal is the charge that returns to its \(-\) terminal. What the elements use is <em>energy</em>. The battery gives each coulomb \(\varepsilon\) joules of potential energy, and the elements take that energy back out around the loop (<a href="topic-11-6.html">11.6</a>).</p>
+
+  <h3>Three rules for reading any circuit</h3>
+  <ol>
+    <li><strong>No closed loop, no current.</strong> An element carries current only if it is part of a closed loop that contains a source of emf.</li>
+    <li><strong>No potential difference, no current through a resistive element.</strong> A bulb lights only if there is a potential difference across its two terminals.</li>
+    <li><strong>Ideal wires are equipotentials.</strong> Every point connected to another by wire alone, with no element in between, is at the same potential. Such a set of points is one <strong>node</strong>. Label each node with a letter; most circuit reasoning comes down to asking which nodes an element connects.</li>
+  </ol>
+
+  <h3>The standard symbols</h3>
+  <p>These are the schematic symbols used in the AP course. On the battery, the long thin line is the \(+\) terminal and the short thick line is the \(-\) terminal. A diagonal arrow drawn through any symbol means that element is adjustable (variable).</p>
+  <figure class="diagram">
+    <svg viewBox="0 0 450 232" width="450" role="img" aria-label="Table of standard circuit symbols. Battery: a long thin line and a short thick line, the long line is the positive terminal. Bulb: a circle with a loop of filament inside. Switch: a blade hinged at one contact, shown open. Capacitor: two equal parallel lines. Resistor: a zigzag. Variable resistor: a zigzag with a diagonal arrow through it. Ammeter: a circle with the letter A. Voltmeter: a circle with the letter V. Inductor: a row of loops.">
+      <g stroke="currentColor" stroke-linecap="round">
+        <line x1="20" y1="30" x2="56.5" y2="30" stroke-width="1.8"/>
+        <line x1="63.5" y1="30" x2="100" y2="30" stroke-width="1.8"/>
+        <line x1="63.5" y1="23.5" x2="63.5" y2="36.5" stroke-width="4"/>
+        <line x1="56.5" y1="17" x2="56.5" y2="43" stroke-width="1.8"/>
+        <line x1="20" y1="78" x2="49" y2="78" stroke-width="1.8"/>
+        <line x1="71" y1="78" x2="100" y2="78" stroke-width="1.8"/>
+        <circle cx="60" cy="78" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+        <path d="M49 78 L56 78 A4.6 4.6 0 1 1 64 78 L71 78" fill="none" stroke-width="1.4"/>
+        <line x1="20" y1="126" x2="47" y2="126" stroke-width="1.8"/>
+        <line x1="73" y1="126" x2="100" y2="126" stroke-width="1.8"/>
+        <line x1="47" y1="126" x2="71" y2="114" stroke-width="1.8"/>
+        <circle cx="47" cy="126" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+        <circle cx="73" cy="126" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+        <line x1="20" y1="174" x2="56" y2="174" stroke-width="1.8"/>
+        <line x1="64" y1="174" x2="100" y2="174" stroke-width="1.8"/>
+        <line x1="56" y1="162" x2="56" y2="186" stroke-width="2.6"/>
+        <line x1="64" y1="162" x2="64" y2="186" stroke-width="2.6"/>
+        <line x1="230" y1="30" x2="252" y2="30" stroke-width="1.8"/>
+        <line x1="288" y1="30" x2="310" y2="30" stroke-width="1.8"/>
+        <polyline points="252,30 255,36 261,24 267,36 273,24 279,36 285,24 288,30" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+        <line x1="230" y1="78" x2="252" y2="78" stroke-width="1.8"/>
+        <line x1="288" y1="78" x2="310" y2="78" stroke-width="1.8"/>
+        <polyline points="252,78 255,84 261,72 267,84 273,72 279,84 285,72 288,78" fill="none" stroke-width="1.8" stroke-linejoin="round"/>
+        <line x1="252" y1="92" x2="284.4" y2="67.2" stroke-width="1.3"/>
+        <line x1="230" y1="126" x2="259" y2="126" stroke-width="1.8"/>
+        <line x1="281" y1="126" x2="310" y2="126" stroke-width="1.8"/>
+        <circle cx="270" cy="126" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+        <line x1="230" y1="174" x2="259" y2="174" stroke-width="1.8"/>
+        <line x1="281" y1="174" x2="310" y2="174" stroke-width="1.8"/>
+        <circle cx="270" cy="174" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+        <path d="M230 216 L250 216 a5 6 0 0 1 10 0 a5 6 0 0 1 10 0 a5 6 0 0 1 10 0 a5 6 0 0 1 10 0 L310 216" fill="none" stroke-width="1.8"/>
+      </g>
+      <g fill="currentColor" font-family="sans-serif" font-size="13">
+        <text x="50.5" y="21" text-anchor="middle" font-size="12">+</text>
+        <text x="69.5" y="21" text-anchor="middle" font-size="12">−</text>
+        <text x="118" y="34.5">Battery</text>
+        <text x="118" y="82.5">Lightbulb</text>
+        <text x="118" y="130.5">Switch (open)</text>
+        <text x="118" y="178.5">Capacitor</text>
+        <text x="328" y="34.5">Resistor</text>
+        <polygon points="290,63 286.6,70 282.3,64.5"/>
+        <text x="328" y="82.5">Variable resistor</text>
+        <text x="270" y="130.5" text-anchor="middle" font-size="13">A</text>
+        <text x="328" y="130.5">Ammeter</text>
+        <text x="270" y="178.5" text-anchor="middle" font-size="13">V</text>
+        <text x="328" y="178.5">Voltmeter</text>
+        <text x="328" y="220.5">Inductor (Unit 13)</text>
+      </g>
+    </svg>
+  </figure>
+  <p>Every schematic on the exam shows <strong>conventional current</strong>, the direction positive charge would move: out of the battery's \(+\) terminal and back into its \(-\) terminal. In metal wires the electrons actually move the other way (<a href="topic-11-1.html">11.1</a>).</p>
+
+  <h3>Closed, open, and short</h3>
+  <ul>
+    <li>A <strong>closed circuit</strong> has a complete path, so charge can flow.</li>
+    <li>An <strong>open circuit</strong> has a break (an open switch, a burned-out filament, a cut wire), so charge cannot flow around that path.</li>
+    <li>A <strong>short circuit</strong> is a path that lets charge flow with <em>no change in potential</em>: a bare wire joining two points. Anything connected between those same two points is bypassed.</li>
+  </ul>
+
+  <h2 id="decide">Formula or integral? Decide first</h2>
+  <p>This topic has no integrals and almost no formulas. It is all about reading the circuit correctly before you calculate.</p>
+  <table class="formula-table">
+    <tr><th>Question</th><th>What to do</th></tr>
+    <tr><td>Will this bulb light?</td><td>Trace a closed path from the battery's \(+\) terminal, through the bulb, back to the \(-\) terminal. Then check that the bulb's two terminals are on different nodes. See Example 1.</td></tr>
+    <tr><td>Is an element shorted?</td><td>Label the nodes. If both terminals of an element are on the same node, \(\Delta V = 0\) across it and it carries no current.</td></tr>
+    <tr><td>What does a switch do?</td><td>Redraw the circuit twice: closed switch as a wire, open switch as a gap.</td></tr>
+    <tr><td>Which elements does a break (or a burned-out bulb) affect?</td><td>List the closed loops. Every loop that runs through the break stops carrying current; loops that avoid it keep working. See Example 2.</td></tr>
+    <tr><td>Do two drawings show the same circuit?</td><td>Label nodes in both and list which nodes each element connects. Shapes, wire lengths, and positions on the page do not matter. See Example 4.</td></tr>
+    <tr><td>Where do I put a meter?</td><td>Ammeter in series (break the path and insert it). Voltmeter in parallel (leads on the two points you are comparing). See Example 5.</td></tr>
+    <tr><td>Actual values of current, potential difference, or brightness</td><td>Ohm's law (<a href="topic-11-3.html">11.3</a>), power (<a href="topic-11-4.html">11.4</a>), series and parallel rules (<a href="topic-11-5.html">11.5</a>), and Kirchhoff's rules (<a href="topic-11-6.html">11.6</a>, <a href="topic-11-7.html">11.7</a>).</td></tr>
+  </table>
+
+  <h2 id="equations">Key equations</h2>
+  <table class="formula-table">
+    <tr><th>Relationship</th><th>Equation or fact</th></tr>
+    <tr><td>Energy a battery gives charge \(q\)</td><td>\(\Delta U_E = q\varepsilon\) (more generally \(\Delta U_E = q\,\Delta V\))</td></tr>
+    <tr><td>Around any closed loop</td><td>\(\sum\Delta V = 0\): the rises across batteries equal the drops across the other elements (<a href="topic-11-6.html">11.6</a>)</td></tr>
+    <tr><td>Single loop</td><td>The same current passes through every element</td></tr>
+    <tr><td>Ideal wire or closed switch</td><td>\(\Delta V = 0\) between its ends</td></tr>
+    <tr><td>Open circuit (single loop, ideal battery)</td><td>\(I = 0\) everywhere in the loop, and the full \(\varepsilon\) appears across the gap</td></tr>
+    <tr><td>Shorted element</td><td>\(\Delta V = 0\) across it, so \(I = 0\) through it</td></tr>
+    <tr><td>Ideal ammeter</td><td>In series; zero resistance, so no \(\Delta V\) across it</td></tr>
+    <tr><td>Ideal voltmeter</td><td>In parallel; infinite resistance, so no current through it</td></tr>
+  </table>
+
+  <h2 id="ex1">Example 1: Closed, open, and short circuits</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> A \(9.0\ \text{V}\) battery, a switch S, and a bulb are connected in one loop. For each arrangement below, does the bulb light? What is the potential difference across the bulb, and across the switch?</p>
+    <div class="fig-row">
+      <figure>
+        <svg viewBox="0 0 190 158" width="190" role="img" aria-label="Circuit with a 9.0 V battery, a switch, and a bulb in one loop. Closed: complete loop through the bulb.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="40" y1="125" x2="40" y2="81" stroke-width="1.8"/>
+            <line x1="40" y1="74" x2="40" y2="30" stroke-width="1.8"/>
+            <line x1="33.5" y1="81" x2="46.5" y2="81" stroke-width="4"/>
+            <line x1="27" y1="74" x2="53" y2="74" stroke-width="1.8"/>
+            <line x1="40" y1="30" x2="82" y2="30" stroke-width="1.8"/>
+            <line x1="108" y1="30" x2="150" y2="30" stroke-width="1.8"/>
+            <line x1="82" y1="30" x2="108" y2="30" stroke-width="1.8"/>
+            <circle cx="82" cy="30" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <circle cx="108" cy="30" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <line x1="150" y1="30" x2="150" y2="66.5" stroke-width="1.8"/>
+            <line x1="150" y1="88.5" x2="150" y2="125" stroke-width="1.8"/>
+            <circle cx="150" cy="77.5" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M150 66.5 L150 73.5 A4.6 4.6 0 1 1 150 81.5 L150 88.5" fill="none" stroke-width="1.4"/>
+            <polyline points="150,125 40,125" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="23" y="72" text-anchor="middle" font-size="12">+</text>
+            <text x="23" y="91" text-anchor="middle" font-size="12">−</text>
+            <text x="59" y="82">9.0 V</text>
+            <text x="95" y="11" text-anchor="middle">S</text>
+            <polygon points="89,125 101,120.8 101,129.2"/>
+            <text x="95" y="145" text-anchor="middle">I</text>
+          </g>
+        </svg>
+        <figcaption>Closed circuit</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 190 158" width="190" role="img" aria-label="Circuit with a 9.0 V battery, a switch, and a bulb in one loop. Open: the switch breaks the only loop.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="40" y1="125" x2="40" y2="81" stroke-width="1.8"/>
+            <line x1="40" y1="74" x2="40" y2="30" stroke-width="1.8"/>
+            <line x1="33.5" y1="81" x2="46.5" y2="81" stroke-width="4"/>
+            <line x1="27" y1="74" x2="53" y2="74" stroke-width="1.8"/>
+            <line x1="40" y1="30" x2="82" y2="30" stroke-width="1.8"/>
+            <line x1="108" y1="30" x2="150" y2="30" stroke-width="1.8"/>
+            <line x1="82" y1="30" x2="106" y2="18" stroke-width="1.8"/>
+            <circle cx="82" cy="30" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <circle cx="108" cy="30" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <line x1="150" y1="30" x2="150" y2="66.5" stroke-width="1.8"/>
+            <line x1="150" y1="88.5" x2="150" y2="125" stroke-width="1.8"/>
+            <circle cx="150" cy="77.5" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M150 66.5 L150 73.5 A4.6 4.6 0 1 1 150 81.5 L150 88.5" fill="none" stroke-width="1.4"/>
+            <polyline points="150,125 40,125" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="23" y="72" text-anchor="middle" font-size="12">+</text>
+            <text x="23" y="91" text-anchor="middle" font-size="12">−</text>
+            <text x="59" y="82">9.0 V</text>
+            <text x="95" y="11" text-anchor="middle">S</text>
+            <text x="95" y="145" text-anchor="middle">I = 0</text>
+          </g>
+        </svg>
+        <figcaption>Open circuit</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 220 158" width="220" role="img" aria-label="Circuit with a 9.0 V battery, a switch, and a bulb in one loop. Short: a bare wire joins the bulb's two terminals.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="40" y1="125" x2="40" y2="81" stroke-width="1.8"/>
+            <line x1="40" y1="74" x2="40" y2="30" stroke-width="1.8"/>
+            <line x1="33.5" y1="81" x2="46.5" y2="81" stroke-width="4"/>
+            <line x1="27" y1="74" x2="53" y2="74" stroke-width="1.8"/>
+            <line x1="40" y1="30" x2="82" y2="30" stroke-width="1.8"/>
+            <line x1="108" y1="30" x2="150" y2="30" stroke-width="1.8"/>
+            <line x1="82" y1="30" x2="108" y2="30" stroke-width="1.8"/>
+            <circle cx="82" cy="30" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <circle cx="108" cy="30" r="2.6" stroke-width="1.4" style="fill: var(--bg)"/>
+            <line x1="150" y1="30" x2="150" y2="66.5" stroke-width="1.8"/>
+            <line x1="150" y1="88.5" x2="150" y2="125" stroke-width="1.8"/>
+            <circle cx="150" cy="77.5" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M150 66.5 L150 73.5 A4.6 4.6 0 1 1 150 81.5 L150 88.5" fill="none" stroke-width="1.4"/>
+            <polyline points="150,125 40,125" fill="none" stroke-width="1.8"/>
+            <polyline points="150,30 190,30 190,125 150,125" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="23" y="72" text-anchor="middle" font-size="12">+</text>
+            <text x="23" y="91" text-anchor="middle" font-size="12">−</text>
+            <text x="59" y="82">9.0 V</text>
+            <text x="95" y="11" text-anchor="middle">S</text>
+            <circle cx="150" cy="30" r="3.2"/>
+            <circle cx="150" cy="125" r="3.2"/>
+            <polygon points="190,84 185.8,72 194.2,72"/>
+            <text x="201" y="82.5">I</text>
+          </g>
+        </svg>
+        <figcaption>Short circuit across the bulb</figcaption>
+      </figure>
+    </div>
+    <ol class="steps">
+      <li><span class="step-title">Closed: trace the loop.</span><p>From the \(+\) terminal, through the closed switch, down through the bulb, along the bottom wire to the \(-\) terminal. The loop is complete, so there is a current and the bulb lights.</p></li>
+      <li><span class="step-title">Closed: where is the 9.0 V?</span><p>The closed switch and the wires are ideal, so there is no potential difference along them. All \(9.0\ \text{V}\) is across the bulb, and \(0\) is across the switch.</p></li>
+      <li><span class="step-title">Open: trace the loop.</span><p>The path stops at the gap in the switch. This is the only loop, so \(I = 0\) everywhere, including in the bulb. The bulb is dark.</p></li>
+      <li><span class="step-title">Open: where is the 9.0 V now?</span><p>With no current, there is no potential drop across the bulb's filament (a resistor with no current has no \(\Delta V\) across it; see <a href="topic-11-3.html">11.3</a>). So the left contact of the switch sits at the potential of the \(+\) terminal and the right contact at the potential of the \(-\) terminal: a voltmeter across the open switch reads the full \(9.0\ \text{V}\), and one across the bulb reads \(0\). That is why the contacts of an open switch in a house circuit can still give you a shock.</p></li>
+      <li><span class="step-title">Short: label the nodes.</span><p>The extra wire joins the bulb's top terminal to its bottom terminal. Both terminals are now on the same node, so \(\Delta V = 0\) across the bulb, no current passes through it, and it is dark. All the current takes the wire.</p></li>
+      <li><span class="step-title">Short: what limits the current?</span><p>Only the tiny resistance of the wires and the battery's own internal resistance (<a href="topic-11-5.html">11.5</a>). For a \(9.0\ \text{V}\) battery with \(0.50\ \Omega\) of internal resistance, that is \(9.0/0.50 = 18\ \text{A}\), enough to heat the wire and drain the battery fast. In a house, this is what trips the circuit breaker.</p></li>
+      <li><span class="step-title">Check against the definitions.</span><p>Closed: complete path, charge flows. Open: no complete path, no flow. Short: charge flows with no change in potential, so whatever the short bypasses carries no current.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex2">Example 2: One element, several loops</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> In the circuit below, the bulbs are identical. (a) List every closed loop and say which loops each element belongs to. (b) Bulb C burns out (its filament breaks). Which bulbs stay lit? (c) Instead, bulb B burns out. Which bulbs stay lit?</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 340 205" width="340" role="img" aria-label="A battery on the left. Its positive terminal at the top connects through bulb A to node X. From X, bulb B goes straight down to node Y. Also from X, a wire runs right to bulbs C and D in series, which lead down to the bottom wire and back to node Y. Node Y connects to the battery's negative terminal.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="40" y1="170" x2="40" y2="108.5" stroke-width="1.8"/>
+            <line x1="40" y1="101.5" x2="40" y2="40" stroke-width="1.8"/>
+            <line x1="33.5" y1="108.5" x2="46.5" y2="108.5" stroke-width="4"/>
+            <line x1="27" y1="101.5" x2="53" y2="101.5" stroke-width="1.8"/>
+            <line x1="40" y1="40" x2="84" y2="40" stroke-width="1.8"/>
+            <line x1="106" y1="40" x2="150" y2="40" stroke-width="1.8"/>
+            <circle cx="95" cy="40" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M84 40 L91 40 A4.6 4.6 0 1 1 99 40 L106 40" fill="none" stroke-width="1.4"/>
+            <polyline points="150,40 300,40" fill="none" stroke-width="1.8"/>
+            <line x1="150" y1="40" x2="150" y2="94" stroke-width="1.8"/>
+            <line x1="150" y1="116" x2="150" y2="170" stroke-width="1.8"/>
+            <circle cx="150" cy="105" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M150 94 L150 101 A4.6 4.6 0 1 1 150 109 L150 116" fill="none" stroke-width="1.4"/>
+            <line x1="300" y1="40" x2="300" y2="61.5" stroke-width="1.8"/>
+            <line x1="300" y1="83.5" x2="300" y2="105" stroke-width="1.8"/>
+            <circle cx="300" cy="72.5" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M300 61.5 L300 68.5 A4.6 4.6 0 1 1 300 76.5 L300 83.5" fill="none" stroke-width="1.4"/>
+            <line x1="300" y1="105" x2="300" y2="126.5" stroke-width="1.8"/>
+            <line x1="300" y1="148.5" x2="300" y2="170" stroke-width="1.8"/>
+            <circle cx="300" cy="137.5" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M300 126.5 L300 133.5 A4.6 4.6 0 1 1 300 141.5 L300 148.5" fill="none" stroke-width="1.4"/>
+            <polyline points="300,170 40,170" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="23" y="99.5" text-anchor="middle" font-size="12">+</text>
+            <text x="23" y="118.5" text-anchor="middle" font-size="12">−</text>
+            <text x="59" y="109.5">ε</text>
+            <text x="95" y="23" text-anchor="middle">A</text>
+            <text x="167" y="109.5">B</text>
+            <text x="317" y="77">C</text>
+            <text x="317" y="142">D</text>
+            <circle cx="150" cy="40" r="3.2"/>
+            <text x="154" y="32">X</text>
+            <circle cx="150" cy="170" r="3.2"/>
+            <text x="154" y="188">Y</text>
+          </g>
+        </svg>
+      </figure>
+    <ol class="steps">
+      <li><span class="step-title">Label the nodes.</span><p>Node X is the top wire to the right of bulb A. Node Y is the whole bottom wire. Bulb B connects X to Y directly; bulbs C and D connect X to Y one after the other.</p></li>
+      <li><span class="step-title">(a) List the loops.</span><p>Loop 1: battery, A, B. Loop 2: battery, A, C, D. Loop 3: B, C, D (around the right-hand rectangle, with no battery in it).</p></li>
+      <li><span class="step-title">(a) Who belongs to which loop.</span><p>The battery and A are in loops 1 and 2. B is in loops 1 and 3. C and D are in loops 2 and 3. Every element belongs to two loops, which is why a single element can affect parts of a circuit far from it.</p></li>
+      <li><span class="step-title">(b) C burns out.</span><p>Loops 2 and 3 both run through C, so they are broken. Loop 1 (battery, A, B) is still complete, so A and B stay lit. D's only loops both contain C, so D goes dark, even though D itself is fine. A voltmeter across D would read \(0\): no current through it, so no potential difference across it.</p></li>
+      <li><span class="step-title">(c) B burns out instead.</span><p>Loops 1 and 3 run through B and are broken. Loop 2 (battery, A, C, D) is still complete, so A, C, and D stay lit.</p></li>
+      <li><span class="step-title">What this method does not tell you.</span><p>Loop tracing tells you which bulbs are lit, not how bright. In (c), A is still lit, but is it brighter or dimmer than before? That needs series and parallel reasoning (<a href="topic-11-5.html">11.5</a>); try it in <a href="../practice/unit-11.html#u11-09">Practice Problem 9</a>.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex3">Example 3: Same parts, different arrangement</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two identical bulbs and a \(6.0\ \text{V}\) battery are connected first in series, then in parallel. In each case, what is the potential difference across each bulb, and what happens to bulb 2 when bulb 1 is unscrewed?</p>
+    <div class="fig-row">
+      <figure>
+        <svg viewBox="0 0 200 150" width="200" role="img" aria-label="Two identical bulbs, 1 and 2, in series with a 6.0 V battery: one loop through both bulbs.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="40" y1="125" x2="40" y2="81" stroke-width="1.8"/>
+            <line x1="40" y1="74" x2="40" y2="30" stroke-width="1.8"/>
+            <line x1="33.5" y1="81" x2="46.5" y2="81" stroke-width="4"/>
+            <line x1="27" y1="74" x2="53" y2="74" stroke-width="1.8"/>
+            <line x1="40" y1="30" x2="61.5" y2="30" stroke-width="1.8"/>
+            <line x1="83.5" y1="30" x2="105" y2="30" stroke-width="1.8"/>
+            <circle cx="72.5" cy="30" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M61.5 30 L68.5 30 A4.6 4.6 0 1 1 76.5 30 L83.5 30" fill="none" stroke-width="1.4"/>
+            <line x1="105" y1="30" x2="126.5" y2="30" stroke-width="1.8"/>
+            <line x1="148.5" y1="30" x2="170" y2="30" stroke-width="1.8"/>
+            <circle cx="137.5" cy="30" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M126.5 30 L133.5 30 A4.6 4.6 0 1 1 141.5 30 L148.5 30" fill="none" stroke-width="1.4"/>
+            <polyline points="170,30 170,125 40,125" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="23" y="72" text-anchor="middle" font-size="12">+</text>
+            <text x="23" y="91" text-anchor="middle" font-size="12">−</text>
+            <text x="59" y="82">6.0 V</text>
+            <text x="72.5" y="13" text-anchor="middle">1</text>
+            <text x="137.5" y="13" text-anchor="middle">2</text>
+          </g>
+        </svg>
+        <figcaption>Series</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 200 150" width="200" role="img" aria-label="Two identical bulbs, 1 and 2, in parallel with a 6.0 V battery: each bulb connects directly across the battery's terminals.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="40" y1="125" x2="40" y2="81" stroke-width="1.8"/>
+            <line x1="40" y1="74" x2="40" y2="30" stroke-width="1.8"/>
+            <line x1="33.5" y1="81" x2="46.5" y2="81" stroke-width="4"/>
+            <line x1="27" y1="74" x2="53" y2="74" stroke-width="1.8"/>
+            <polyline points="40,30 170,30" fill="none" stroke-width="1.8"/>
+            <line x1="110" y1="30" x2="110" y2="66.5" stroke-width="1.8"/>
+            <line x1="110" y1="88.5" x2="110" y2="125" stroke-width="1.8"/>
+            <circle cx="110" cy="77.5" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M110 66.5 L110 73.5 A4.6 4.6 0 1 1 110 81.5 L110 88.5" fill="none" stroke-width="1.4"/>
+            <line x1="170" y1="30" x2="170" y2="66.5" stroke-width="1.8"/>
+            <line x1="170" y1="88.5" x2="170" y2="125" stroke-width="1.8"/>
+            <circle cx="170" cy="77.5" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M170 66.5 L170 73.5 A4.6 4.6 0 1 1 170 81.5 L170 88.5" fill="none" stroke-width="1.4"/>
+            <polyline points="170,125 40,125" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="23" y="72" text-anchor="middle" font-size="12">+</text>
+            <text x="23" y="91" text-anchor="middle" font-size="12">−</text>
+            <text x="59" y="82">6.0 V</text>
+            <text x="127" y="82">1</text>
+            <text x="187" y="82">2</text>
+            <circle cx="110" cy="30" r="3.2"/>
+            <circle cx="110" cy="125" r="3.2"/>
+          </g>
+        </svg>
+        <figcaption>Parallel</figcaption>
+      </figure>
+    </div>
+    <ol class="steps">
+      <li><span class="step-title">Series: count the loops.</span><p>There is one loop, through both bulbs. The same current passes through each.</p></li>
+      <li><span class="step-title">Series: share the potential difference.</span><p>Going around the loop, the drops across the two bulbs must add up to the battery's \(6.0\ \text{V}\). The bulbs are identical and carry the same current, so by symmetry they split it evenly: \(3.0\ \text{V}\) each.</p></li>
+      <li><span class="step-title">Parallel: label the nodes.</span><p>Each bulb has one terminal on the top wire and one on the bottom wire. Those wires connect straight to the battery's terminals, so each bulb has the full \(6.0\ \text{V}\) across it.</p></li>
+      <li><span class="step-title">Compare brightness.</span><p>The same bulb with twice the potential difference across it carries more current, and it is brighter. The parallel bulbs are brighter than the series bulbs. (Topic <a href="topic-11-4.html">11.4</a> shows that each parallel bulb uses four times the power of a series bulb.)</p></li>
+      <li><span class="step-title">Unscrew bulb 1.</span><p>Series: the only loop is broken, so bulb 2 goes out too. Parallel: bulb 2's own loop (battery, top wire, bulb 2, bottom wire) is untouched, so it still has \(6.0\ \text{V}\) across it and stays exactly as bright as before.</p></li>
+      <li><span class="step-title">Connect to the real world.</span><p>House wiring is parallel. Every outlet and light gets the full line voltage, and switching one off does not affect the others. A circuit breaker sits in series with one group of outlets, so a tripped breaker cuts power to those rooms but not to the rest of the house.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex4">Example 4: Do these drawings show the same circuit?</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two students drew schematics of the same three bulbs and battery. Are the circuits the same? If the battery's emf is \(6.0\ \text{V}\), how does the potential difference across B compare with the potential difference across C in each drawing?</p>
+    <div class="fig-row">
+      <figure>
+        <svg viewBox="0 0 250 190" width="250" role="img" aria-label="Drawing 1: battery on the left with its positive terminal at the top, point P. Bulb A runs along the top wire from P to node X. From X, bulb B goes straight down to node Y on the bottom wire, and bulb C, further right, also runs from the top wire down to the bottom wire. The bottom wire returns to the battery's negative terminal.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="40" y1="160" x2="40" y2="98.5" stroke-width="1.8"/>
+            <line x1="40" y1="91.5" x2="40" y2="30" stroke-width="1.8"/>
+            <line x1="33.5" y1="98.5" x2="46.5" y2="98.5" stroke-width="4"/>
+            <line x1="27" y1="91.5" x2="53" y2="91.5" stroke-width="1.8"/>
+            <line x1="40" y1="30" x2="74" y2="30" stroke-width="1.8"/>
+            <line x1="96" y1="30" x2="130" y2="30" stroke-width="1.8"/>
+            <circle cx="85" cy="30" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M74 30 L81 30 A4.6 4.6 0 1 1 89 30 L96 30" fill="none" stroke-width="1.4"/>
+            <polyline points="130,30 210,30" fill="none" stroke-width="1.8"/>
+            <line x1="130" y1="30" x2="130" y2="84" stroke-width="1.8"/>
+            <line x1="130" y1="106" x2="130" y2="160" stroke-width="1.8"/>
+            <circle cx="130" cy="95" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M130 84 L130 91 A4.6 4.6 0 1 1 130 99 L130 106" fill="none" stroke-width="1.4"/>
+            <line x1="210" y1="30" x2="210" y2="84" stroke-width="1.8"/>
+            <line x1="210" y1="106" x2="210" y2="160" stroke-width="1.8"/>
+            <circle cx="210" cy="95" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M210 84 L210 91 A4.6 4.6 0 1 1 210 99 L210 106" fill="none" stroke-width="1.4"/>
+            <polyline points="210,160 40,160" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="23" y="89.5" text-anchor="middle" font-size="12">+</text>
+            <text x="23" y="108.5" text-anchor="middle" font-size="12">−</text>
+            <text x="59" y="99.5">ε</text>
+            <text x="85" y="13" text-anchor="middle">A</text>
+            <text x="113" y="99.5" text-anchor="end">B</text>
+            <text x="227" y="99.5">C</text>
+            <circle cx="40" cy="30" r="3.2"/>
+            <text x="33" y="26" text-anchor="end">P</text>
+            <circle cx="130" cy="30" r="3.2"/>
+            <text x="135" y="22">X</text>
+            <circle cx="130" cy="160" r="3.2"/>
+            <text x="135" y="177">Y</text>
+          </g>
+        </svg>
+        <figcaption>Drawing 1</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 250 195" width="250" role="img" aria-label="Drawing 2: battery along the top with its positive terminal on the left, point P. Bulb A runs down the left side from P to node X. From X, bulb B runs horizontally across to the right-hand wire, and a short wire continues down to bulb C, which also runs horizontally across to the right-hand wire. The right-hand wire, node Y, runs up to the battery's negative terminal.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="40" y1="30" x2="116.5" y2="30" stroke-width="1.8"/>
+            <line x1="123.5" y1="30" x2="200" y2="30" stroke-width="1.8"/>
+            <line x1="123.5" y1="23.5" x2="123.5" y2="36.5" stroke-width="4"/>
+            <line x1="116.5" y1="17" x2="116.5" y2="43" stroke-width="1.8"/>
+            <line x1="40" y1="30" x2="40" y2="59" stroke-width="1.8"/>
+            <line x1="40" y1="81" x2="40" y2="110" stroke-width="1.8"/>
+            <circle cx="40" cy="70" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M40 59 L40 66 A4.6 4.6 0 1 1 40 74 L40 81" fill="none" stroke-width="1.4"/>
+            <line x1="40" y1="110" x2="109" y2="110" stroke-width="1.8"/>
+            <line x1="131" y1="110" x2="200" y2="110" stroke-width="1.8"/>
+            <circle cx="120" cy="110" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M109 110 L116 110 A4.6 4.6 0 1 1 124 110 L131 110" fill="none" stroke-width="1.4"/>
+            <polyline points="40,110 40,160" fill="none" stroke-width="1.8"/>
+            <line x1="40" y1="160" x2="109" y2="160" stroke-width="1.8"/>
+            <line x1="131" y1="160" x2="200" y2="160" stroke-width="1.8"/>
+            <circle cx="120" cy="160" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M109 160 L116 160 A4.6 4.6 0 1 1 124 160 L131 160" fill="none" stroke-width="1.4"/>
+            <polyline points="200,160 200,30" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="110.5" y="21" text-anchor="middle" font-size="12">+</text>
+            <text x="129.5" y="21" text-anchor="middle" font-size="12">−</text>
+            <text x="120" y="59" text-anchor="middle">ε</text>
+            <text x="23" y="74.5" text-anchor="end">A</text>
+            <text x="120" y="93" text-anchor="middle">B</text>
+            <text x="120" y="187" text-anchor="middle">C</text>
+            <circle cx="40" cy="30" r="3.2"/>
+            <text x="33" y="26" text-anchor="end">P</text>
+            <circle cx="40" cy="110" r="3.2"/>
+            <text x="33" y="126" text-anchor="end">X</text>
+            <circle cx="200" cy="110" r="3.2"/>
+            <text x="207" y="115">Y</text>
+          </g>
+        </svg>
+        <figcaption>Drawing 2</figcaption>
+      </figure>
+    </div>
+    <ol class="steps">
+      <li><span class="step-title">Label the nodes in drawing 1.</span><p>P is the battery's \(+\) terminal and the wire up to bulb A. X is the top wire to the right of A. Y is the whole bottom wire, connected to the \(-\) terminal.</p></li>
+      <li><span class="step-title">Label the nodes in drawing 2.</span><p>P is the battery's \(+\) terminal and the left wire down to A. X is the left-hand wire below A. Y is the whole right-hand wire, connected to the \(-\) terminal.</p></li>
+      <li><span class="step-title">Make a connection list for each.</span><p>Drawing 1: battery P to Y (\(+\) at P); A joins P and X; B joins X and Y; C joins X and Y. Drawing 2: exactly the same list.</p></li>
+      <li><span class="step-title">Conclude.</span><p>Same connection list, same circuit. The shape of the drawing, the lengths of the wires, and whether an element is drawn horizontally or vertically make no difference; only which nodes each element connects does.</p></li>
+      <li><span class="step-title">Potential differences across B and C.</span><p>B and C both connect node X to node Y, so they have the same potential difference across them, in both drawings. (With identical bulbs, <a href="topic-11-5.html">11.5</a> gives \(4.0\ \text{V}\) across A and \(2.0\ \text{V}\) across each of B and C.)</p></li>
+      <li><span class="step-title">A useful habit.</span><p>When a circuit looks complicated, label the nodes first, then redraw it in a tidy form. Most "trick" circuits on exams are familiar circuits drawn in an unfamiliar way.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="ex5">Example 5: Where the meters go</h2>
+  <div class="example">
+    <p><strong>Problem.</strong> Two identical bulbs are in series with a \(6.0\ \text{V}\) battery. A student wants to measure the current through bulb 2 and the potential difference across it. (a) Where should the ideal ammeter and voltmeter go, and what does the voltmeter read? (b) What happens if the student connects the ammeter across bulb 2 instead?</p>
+    <div class="fig-row">
+      <figure>
+        <svg viewBox="0 0 285 178" width="285" role="img" aria-label="A 6.0 V battery, bulb 1, an ammeter, and bulb 2 in one loop. A voltmeter is connected across bulb 2's two terminals.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="40" y1="150" x2="40" y2="93.5" stroke-width="1.8"/>
+            <line x1="40" y1="86.5" x2="40" y2="30" stroke-width="1.8"/>
+            <line x1="33.5" y1="93.5" x2="46.5" y2="93.5" stroke-width="4"/>
+            <line x1="27" y1="86.5" x2="53" y2="86.5" stroke-width="1.8"/>
+            <line x1="40" y1="30" x2="64" y2="30" stroke-width="1.8"/>
+            <line x1="86" y1="30" x2="110" y2="30" stroke-width="1.8"/>
+            <circle cx="75" cy="30" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M64 30 L71 30 A4.6 4.6 0 1 1 79 30 L86 30" fill="none" stroke-width="1.4"/>
+            <line x1="110" y1="30" x2="144" y2="30" stroke-width="1.8"/>
+            <line x1="166" y1="30" x2="200" y2="30" stroke-width="1.8"/>
+            <circle cx="155" cy="30" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <line x1="200" y1="30" x2="200" y2="79" stroke-width="1.8"/>
+            <line x1="200" y1="101" x2="200" y2="150" stroke-width="1.8"/>
+            <circle cx="200" cy="90" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M200 79 L200 86 A4.6 4.6 0 1 1 200 94 L200 101" fill="none" stroke-width="1.4"/>
+            <polyline points="200,150 40,150" fill="none" stroke-width="1.8"/>
+            <polyline points="200,55 250,55" fill="none" stroke-width="1.8"/>
+            <line x1="250" y1="55" x2="250" y2="79" stroke-width="1.8"/>
+            <line x1="250" y1="101" x2="250" y2="125" stroke-width="1.8"/>
+            <circle cx="250" cy="90" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <polyline points="250,125 200,125" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="23" y="84.5" text-anchor="middle" font-size="12">+</text>
+            <text x="23" y="103.5" text-anchor="middle" font-size="12">−</text>
+            <text x="59" y="94.5">6.0 V</text>
+            <text x="75" y="13" text-anchor="middle">1</text>
+            <text x="155" y="34.5" text-anchor="middle" font-size="13">A</text>
+            <text x="183" y="94.5" text-anchor="end">2</text>
+            <text x="250" y="94.5" text-anchor="middle" font-size="13">V</text>
+            <circle cx="200" cy="55" r="3.2"/>
+            <circle cx="200" cy="125" r="3.2"/>
+          </g>
+        </svg>
+        <figcaption>Correct: ammeter in series, voltmeter across bulb 2</figcaption>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 285 178" width="285" role="img" aria-label="The same circuit with the ammeter removed from the loop and instead connected across bulb 2's two terminals, in parallel with bulb 2.">
+          <g stroke="currentColor" stroke-linecap="round">
+            <line x1="40" y1="150" x2="40" y2="93.5" stroke-width="1.8"/>
+            <line x1="40" y1="86.5" x2="40" y2="30" stroke-width="1.8"/>
+            <line x1="33.5" y1="93.5" x2="46.5" y2="93.5" stroke-width="4"/>
+            <line x1="27" y1="86.5" x2="53" y2="86.5" stroke-width="1.8"/>
+            <line x1="40" y1="30" x2="69" y2="30" stroke-width="1.8"/>
+            <line x1="91" y1="30" x2="120" y2="30" stroke-width="1.8"/>
+            <circle cx="80" cy="30" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M69 30 L76 30 A4.6 4.6 0 1 1 84 30 L91 30" fill="none" stroke-width="1.4"/>
+            <polyline points="120,30 200,30" fill="none" stroke-width="1.8"/>
+            <line x1="200" y1="30" x2="200" y2="79" stroke-width="1.8"/>
+            <line x1="200" y1="101" x2="200" y2="150" stroke-width="1.8"/>
+            <circle cx="200" cy="90" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <path d="M200 79 L200 86 A4.6 4.6 0 1 1 200 94 L200 101" fill="none" stroke-width="1.4"/>
+            <polyline points="200,150 40,150" fill="none" stroke-width="1.8"/>
+            <polyline points="200,55 250,55" fill="none" stroke-width="1.8"/>
+            <line x1="250" y1="55" x2="250" y2="79" stroke-width="1.8"/>
+            <line x1="250" y1="101" x2="250" y2="125" stroke-width="1.8"/>
+            <circle cx="250" cy="90" r="11" stroke-width="1.8" style="fill: var(--bg)"/>
+            <polyline points="250,125 200,125" fill="none" stroke-width="1.8"/>
+          </g>
+          <g fill="currentColor" font-family="sans-serif" font-size="13">
+            <text x="23" y="84.5" text-anchor="middle" font-size="12">+</text>
+            <text x="23" y="103.5" text-anchor="middle" font-size="12">−</text>
+            <text x="59" y="94.5">6.0 V</text>
+            <text x="80" y="13" text-anchor="middle">1</text>
+            <text x="183" y="94.5" text-anchor="end">2</text>
+            <text x="250" y="94.5" text-anchor="middle" font-size="13">A</text>
+            <circle cx="200" cy="55" r="3.2"/>
+            <circle cx="200" cy="125" r="3.2"/>
+          </g>
+        </svg>
+        <figcaption>Mistake: ammeter across bulb 2</figcaption>
+      </figure>
+    </div>
+    <ol class="steps">
+      <li><span class="step-title">(a) The ammeter: in series.</span><p>An ammeter measures the current that passes <em>through</em> it, so all of bulb 2's current must go through the meter. Break the path next to bulb 2 and insert the ammeter. In a single loop the current is the same everywhere, so any point in the loop works.</p></li>
+      <li><span class="step-title">(a) Why it does not disturb the circuit.</span><p>An ideal ammeter has zero resistance, so there is no potential difference across it. The circuit behaves as if it were a piece of wire.</p></li>
+      <li><span class="step-title">(a) The voltmeter: in parallel.</span><p>A voltmeter compares the potentials of two points, so its leads go on bulb 2's two terminals. An ideal voltmeter has infinite resistance, so no current goes through it, and the circuit is unchanged. The identical bulbs split the \(6.0\ \text{V}\), so it reads \(3.0\ \text{V}\).</p></li>
+      <li><span class="step-title">(b) Ammeter across bulb 2: label the nodes.</span><p>The ammeter's zero resistance joins bulb 2's two terminals with what is effectively a wire. That is a short circuit: both terminals are on one node, so bulb 2 has \(\Delta V = 0\) and goes dark.</p></li>
+      <li><span class="step-title">(b) What the rest of the circuit does.</span><p>Bulb 1 now has the full \(6.0\ \text{V}\) across it, so it carries more current and gets brighter. The ammeter reads bulb 1's new, larger current, which is not the current bulb 2 had. A misplaced ammeter changes the circuit it is supposed to measure. (Real ammeters can also be damaged this way.)</p></li>
+      <li><span class="step-title">The other mistake.</span><p>Putting a voltmeter <em>in series</em> is the opposite error: its huge resistance blocks the loop. Work out what happens in <a href="../practice/unit-11.html#u11-04">Practice Problem 4</a>. Real, nonideal meters change circuits slightly even when placed correctly; that is part of Topic <a href="topic-11-5.html">11.5</a>.</p></li>
+    </ol>
+  </div>
+
+  <h2 id="mistakes">Common mistakes</h2>
+  <div class="callout warn">
+    <p><strong>"The first bulb uses up some of the current."</strong> Current is not used up. In a single loop, every element carries the same current. What gets used is energy.</p>
+    <p><strong>"A bulb touching the battery with one wire should light."</strong> Current needs a closed loop that goes into the bulb through one terminal and out through the other.</p>
+    <p><strong>"A shorted bulb gets extra current."</strong> A short puts both of the bulb's terminals on one node, so the bulb has no potential difference across it and carries no current. The wire carries the current instead.</p>
+    <p><strong>"An open switch has no voltage across it."</strong> In a single loop with an ideal battery, the full emf appears across the open switch, and none across the other elements.</p>
+    <p><strong>Judging circuits by their shape.</strong> Two drawings that look different can be the same circuit, and two that look alike can differ by one connection. Label the nodes.</p>
+    <p><strong>Ammeter in parallel, voltmeter in series.</strong> An ammeter across an element shorts it. A voltmeter in series blocks the current.</p>
+    <p><strong>Drawing the current arrow the way the electrons move.</strong> Schematics use conventional current: out of the \(+\) terminal, through the circuit, into the \(-\) terminal.</p>
+  </div>
+
+  <h2 id="check">Check yourself</h2>
+  <details class="check">
+    <summary>Two bulbs and an open switch are in series with a \(12\ \text{V}\) battery. What does an ideal voltmeter read across the first bulb, and across the switch?</summary>
+    <p>With the switch open there is no current, so there is no potential difference across either bulb: \(0\ \text{V}\) across the first bulb. The full \(12\ \text{V}\) appears across the open switch.</p>
+  </details>
+  <details class="check">
+    <summary>In Example 2's circuit, someone connects a wire across bulb A's two terminals. Which bulbs light?</summary>
+    <p>A is shorted (both terminals on one node), so it goes dark. B, C, and D are still in closed loops with the battery and still have potential differences across them, so they stay lit. (They get brighter, because the battery's full emf is now across nodes X and Y.)</p>
+  </details>
+  <details class="check">
+    <summary>In the parallel circuit of Example 3, a student says the battery supplies the same current whether one or both bulbs are screwed in. Is that right?</summary>
+    <p>No. Each bulb has the full \(6.0\ \text{V}\) across it and carries its own current. With both bulbs in, the battery supplies both currents, twice as much as with one bulb in. Charge leaving the battery splits at the junction and rejoins on the way back (<a href="topic-11-7.html">11.7</a>).</p>
+  </details>
+
+  <h2 id="practice">Practice this</h2>
+  <ul>
+    <li><a href="../practice/unit-11.html#u11-03">Unit 11, Problem 3</a>: closing a switch wired across one of two series bulbs (Level 1)</li>
+    <li><a href="../practice/unit-11.html#u11-04">Unit 11, Problem 4</a>: what happens when a voltmeter is placed in series with a bulb (Level 1)</li>
+    <li><a href="../practice/unit-11.html#u11-09">Unit 11, Problem 9</a>: which bulbs change brightness when one bulb is unscrewed (Level 2)</li>
+  </ul>
+
+  <nav class="pager" aria-label="Lesson navigation">
+    <a href="topic-11-1.html">Previous: 11.1 Electric Current</a>
+    <a href="topic-11-3.html">Next: 11.3 Resistance, Resistivity, and Ohm's Law</a>
+  </nav>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">Independent study resource. Not affiliated with or endorsed by College Board. AP is a registered trademark of College Board.</div>
+</footer>
+</body>
+</html>
